@@ -8,13 +8,34 @@ export default function Contactus() {
     <Layout>
  {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-        <Image
-          className="w-full h-full object-cover"
-          src={"/shared/cateringNationwide2.jpg"}
-          fill
-          priority
-          alt={"Sub Banner for Contact Us"}
-        />
+       {/* Mobile Image */}
+                               <Image
+                                 className="w-full h-full object-cover block md:hidden"
+                                 src="/shared/contact/banner-768-by-400.webp" // 768 × 400
+                                 fill
+                                 priority
+                                 alt="Mobile Sub Banner for Catering service for contact"
+                               />
+                             
+                               {/* Tablet Image */}
+                               <Image
+                                 className="w-full h-full object-cover hidden md:block lg:hidden"
+                                 src="/shared/contact/banner-1280-by-500.webp" // 1280 × 500
+                                 fill
+                                 priority
+                                 alt="Tablet Sub Banner for Catering service for contact"
+                               />
+                             
+                               {/* Desktop Image */}
+                               <Image
+                                 className="w-full h-full object-cover hidden lg:block"
+                                 src="/shared/contact/banner-1920-by-800.webp" // 1920 × 800
+                                 fill
+                                 priority
+                                 alt="Desktop Sub Banner for Catering service for contact"
+                               />
+                             
+                                     {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex lg:items-center items-end lg:pb-0 pb-16 px-8 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-3xl md:text-4xl font-bold mb-0">Contact Us</h1>
