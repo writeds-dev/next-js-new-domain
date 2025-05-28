@@ -35,6 +35,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             alt="Fb pixel"
           />
         </noscript>
+
+
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-JHW6867LNN');
+          `}
+        </Script>
+
 </head>
 
       <body>
