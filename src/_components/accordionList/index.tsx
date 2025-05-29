@@ -71,7 +71,7 @@ export default function AccordionList({accordionData}:any) {
 
         {accordionData.map((item: any) => (
           <details key={item.question} className="mb-4 border border-gray-200 rounded-lg p-4">
-            <summary className="cursor-pointer font-semibold text-lg text-red-900">
+            <summary className="cursor-pointer font-semibold text-lg">
               {item.question}
             </summary>
             <div className="mt-2 text-gray-700">{item.answer}</div>

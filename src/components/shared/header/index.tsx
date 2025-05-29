@@ -34,7 +34,7 @@ const [menuOpen, setMenuOpen] = useState(false);
             </div>
             <Link href="/ballroom" className="font-bold hover:text-red-800  nav-link">Ballroom</Link>
             <Link href="/pricing" className="font-bold hover:text-red-800  nav-link">Packages</Link>
-            {/* <Link href="/gallery" className="font-bold hover:text-red-800  nav-link">Gallery</Link> */}
+            {/* <Link href="/party-favours" className="font-bold hover:text-red-800  nav-link">Party Favours</Link> */}
             <Link href="/blogs" className="font-bold hover:text-red-800  nav-link">Blogs</Link>
    <Link href="/contactus" className="font-bold hover:text-red-800  nav-link">Contact us</Link>
           </nav>
@@ -89,7 +89,7 @@ const [menuOpen, setMenuOpen] = useState(false);
             </div>
           <Link href="/ballroom" className="block font-bold nav-link">Ballroom</Link>
           <Link href="/pricing" className="block font-bold nav-link">Packages</Link>
-          {/* <Link href="/gallery" className="block font-bold nav-link">Gallery</Link> */}
+            {/* <Link href="/party-favours" className="font-bold hover:text-red-800  nav-link">Party Favours</Link> */}
            <Link href="/blogs" className="block font-bold nav-link">Blogs</Link>
             <Link href="/contactus" className="block font-bold nav-link">
 Contact us</Link>

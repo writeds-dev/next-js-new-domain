@@ -799,3 +799,41 @@ button:focus, a:focus {
      scroll-behavior: auto !important;
   }
 }
+
+
+.lets-list {
+    display: flex;
+    flex-wrap: wrap;
+    li {
+    padding: 4px 10px;
+    border-right: 1px solid #616161;
+    &:last-child{
+      border-right: none;
+    }
+}
+}
+
+.box-img img{
+  height: 400px;
+}
+
+@media(max-width: 1023px){
+  .choose-bg-image {
+    height: 100%;
+}
+.why-chhose-favours svg{
+  display: none;
+}
+}
+
+@media(max-width: 576px){
+  .about-two-img{
+    display: none;
+  }
+  .lets-list{
+    justify-content: center;
+  }
+  .lets-list li{
+    border-right: none;
+  }
+}
