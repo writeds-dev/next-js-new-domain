@@ -1,40 +1,41 @@
 import Image from "next/image";
 import Layout from "@/components/shared/layout";
 import { FaCheck } from "react-icons/fa";
+import { Metadata } from "next";
 
 export default function Ballroom() {
   return (
     <Layout>
       {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-       {/* Mobile Image */}
-                                  <Image
-                                    className="w-full h-full object-cover block md:hidden"
-                                    src="/shared/ballroom/banner-768-by-400.webp" // 768 × 400
-                                    fill
-                                    priority
-                                    alt="Mobile Sub Banner for Catering service for ballroom"
-                                  />
-                                
-                                  {/* Tablet Image */}
-                                  <Image
-                                    className="w-full h-full object-cover hidden md:block lg:hidden"
-                                    src="/shared/ballroom/banner-1280-by-500.webp" // 1280 × 500
-                                    fill
-                                    priority
-                                    alt="Tablet Sub Banner for Catering service for ballroom"
-                                  />
-                                
-                                  {/* Desktop Image */}
-                                  <Image
-                                    className="w-full h-full object-cover hidden lg:block"
-                                    src="/shared/ballroom/banner-1920-by-800.webp" // 1920 × 800
-                                    fill
-                                    priority
-                                    alt="Desktop Sub Banner for Catering service for ballroom"
-                                  />
-                                
-                                        {/* Overlay */}
+        {/* Mobile Image */}
+        <Image
+          className="w-full h-full object-cover block md:hidden"
+          src="/shared/ballroom/banner-768-by-400.webp" // 768 × 400
+          fill
+          priority
+          alt="Mobile Sub Banner for Catering service for ballroom"
+        />
+
+        {/* Tablet Image */}
+        <Image
+          className="w-full h-full object-cover hidden md:block lg:hidden"
+          src="/shared/ballroom/banner-1280-by-500.webp" // 1280 × 500
+          fill
+          priority
+          alt="Tablet Sub Banner for Catering service for ballroom"
+        />
+
+        {/* Desktop Image */}
+        <Image
+          className="w-full h-full object-cover hidden lg:block"
+          src="/shared/ballroom/banner-1920-by-800.webp" // 1920 × 800
+          fill
+          priority
+          alt="Desktop Sub Banner for Catering service for ballroom"
+        />
+
+        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-3xl md:text-4xl font-bold mb-2">Ballroom</h1>
@@ -220,155 +221,155 @@ export default function Ballroom() {
       <section className="ballroom-sec max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-12">
         {/* Block 1 - Image Left, Text Right */}
         <div className="ballroom-list">
-      <div className="img-part">
-      <Image
-                  className="rounded-xl object-cover"
-                  src={"/shared/ballroom/perfects.webp"}
-                  width={700}
-                  height={400}
-                  priority
-                  alt={"Perfect image"}
-                />
-      </div>
-      <div className="flex flex-col justify-center desc-part">
-        <h3 className="text-xl font-semibold my-4">Perfect for Any Occasion</h3>
-        <p className="text-gray-600 mb-4">
-        Tabla Ballroom is your go-to venue for:
-        </p>
-        <ul className="space-y-2 text-sm text-gray-700">
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Weddings & Receptions
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Anniversary Parties          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Corporate Meetings & Networking Events
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Convention center events
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Graduations & Fundraisers
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Birthday Celebrations
-          </li>
-        </ul>
-        <p className="text-gray-600 mt-4">
-        Our team also specializes in convention catering services and large event catering services, ensuring every event—no matter the size—is executed flawlessly. </p>
-      </div>
-      </div>
-      {/* Block 2 - Text Left, Image Right */}
-      <div className="ballroom-list">
-      <div className="flex flex-col justify-center order-2 md:order-1 desc-part">
-        <h3 className="text-xl font-semibold mb-4">What&apos;s Included with the Ballroom Rental?</h3>
-        {/* <p className="text-gray-600 mb-4">
+          <div className="img-part">
+            <Image
+              className="rounded-xl object-cover"
+              src={"/shared/ballroom/perfects.webp"}
+              width={700}
+              height={400}
+              priority
+              alt={"Perfect image"}
+            />
+          </div>
+          <div className="flex flex-col justify-center desc-part">
+            <h3 className="text-xl font-semibold my-4">Perfect for Any Occasion</h3>
+            <p className="text-gray-600 mb-4">
+              Tabla Ballroom is your go-to venue for:
+            </p>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Weddings & Receptions
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Anniversary Parties          </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Corporate Meetings & Networking Events
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Convention center events
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Graduations & Fundraisers
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Birthday Celebrations
+              </li>
+            </ul>
+            <p className="text-gray-600 mt-4">
+              Our team also specializes in convention catering services and large event catering services, ensuring every event—no matter the size—is executed flawlessly. </p>
+          </div>
+        </div>
+        {/* Block 2 - Text Left, Image Right */}
+        <div className="ballroom-list">
+          <div className="flex flex-col justify-center order-2 md:order-1 desc-part">
+            <h3 className="text-xl font-semibold mb-4">What&apos;s Included with the Ballroom Rental?</h3>
+            {/* <p className="text-gray-600 mb-4">
           Deliver great service experiences fast – without the complexity of traditional ITSM solutions.
         </p> */}
-        <ul className="space-y-2 text-sm text-gray-700">
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Full Grand Ballroom Rental
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Up to 20 72” Round Tables
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Seating for up to 200 Guests
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Elegant Chair Covers and Sashes
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Floor-length Tablecloths and Napkins (In-house Linen)
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            China, Silverware, and Glassware
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            4-Hour Event Duration (+ Setup & Breakdown Time)
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Bridal Suite (Subject to Availability & Party Size)
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Water Station with Disposable Glasses
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Optional LED Votive Candles and Centerpieces
-          </li>
-        </ul>
-      </div>
-      <div className="order-1 md:order-2 img-part">
-      <Image
-                  className="rounded-xl w-100 object-cover my-4"
-                  src={"/shared/ballroom/rentals.webp"}
-                  width={700}
-                  height={300}
-                  priority
-                  alt={"Rentals image"}
-                />
-      </div>
-    </div>
-      {/* Block 3 - Image Left, Text Right */}
-      <div className="ballroom-list">
-      <div className="img-part">
-      <Image
-                  className="rounded-xl object-cover"
-                  src={"/shared/ballroom/packages.webp"}
-                  width={700}
-                  height={300}
-                  priority
-                  alt={"Package image"}
-                />
-      </div>
-      <div className="flex flex-col justify-center desc-part">
-        <h3 className="text-xl font-semibold my-4">Ballroom Packages to Suit Every Need:</h3>
-       
-        <ul className="space-y-2 text-sm text-gray-700">
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Silver
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Gold
-          </li>
-          <li className="flex items-start text-[15px]">
-            <span className="text-red-800 mr-2"><FaCheck /></span>
-            Platinum
-          </li>
-        </ul>
-        <p className="text-gray-600 mt-4">
-        Each package is thoughtfully curated to match your event size, theme, and budget—whether you&apos;re hosting a <span className="font-semibold">corporate lunch, networking dinner, or convention celebration.</span> </p>
-      </div>
-      </div>
-    </section>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Full Grand Ballroom Rental
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Up to 20 72” Round Tables
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Seating for up to 200 Guests
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Elegant Chair Covers and Sashes
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Floor-length Tablecloths and Napkins (In-house Linen)
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                China, Silverware, and Glassware
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                4-Hour Event Duration (+ Setup & Breakdown Time)
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Bridal Suite (Subject to Availability & Party Size)
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Water Station with Disposable Glasses
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Optional LED Votive Candles and Centerpieces
+              </li>
+            </ul>
+          </div>
+          <div className="order-1 md:order-2 img-part">
+            <Image
+              className="rounded-xl w-100 object-cover my-4"
+              src={"/shared/ballroom/rentals.webp"}
+              width={700}
+              height={300}
+              priority
+              alt={"Rentals image"}
+            />
+          </div>
+        </div>
+        {/* Block 3 - Image Left, Text Right */}
+        <div className="ballroom-list">
+          <div className="img-part">
+            <Image
+              className="rounded-xl object-cover"
+              src={"/shared/ballroom/packages.webp"}
+              width={700}
+              height={300}
+              priority
+              alt={"Package image"}
+            />
+          </div>
+          <div className="flex flex-col justify-center desc-part">
+            <h3 className="text-xl font-semibold my-4">Ballroom Packages to Suit Every Need:</h3>
 
-    <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Silver
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Gold
+              </li>
+              <li className="flex items-start text-[15px]">
+                <span className="text-red-800 mr-2"><FaCheck /></span>
+                Platinum
+              </li>
+            </ul>
+            <p className="text-gray-600 mt-4">
+              Each package is thoughtfully curated to match your event size, theme, and budget—whether you&apos;re hosting a <span className="font-semibold">corporate lunch, networking dinner, or convention celebration.</span> </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
-              Let&apos;s Make Your Event Unforgettable
+                Let&apos;s Make Your Event Unforgettable
               </h2>
               <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
-              Ready to book our Ballroom for your next celebration? Contact us today to reserve your date and request a quote!
+                Ready to book our Ballroom for your next celebration? Contact us today to reserve your date and request a quote!
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
@@ -382,3 +383,32 @@ export default function Ballroom() {
     </Layout>
   );
 }
+
+
+export const metadata: Metadata = {
+  title: 'Elegant Ballroom Venue in Orlando, FL | Tabla Catering',
+  description: `Host weddings, receptions, or corporate events at Tabla Catering’s elegant ballroom venue in Orlando with full-service catering and a stunning ambiance.`,
+  keywords: ["ballroom venues", "wedding ballroom", "ballroom for birthday party", "ballroom rental", "ballroom venue", "ballroom Orlando", "ballroom in orlando fl", "ballroom rental orlando"],
+  authors: [{ name: 'Tabla', url: 'https://www.tablafranchise.com' }],
+  // openGraph: {
+  //   title: 'Convention Catering Services | Tabla Catering',
+  //   description: 'This is a blog post about something awesome.',
+  //   url: 'https://example.com/blog/slug',
+  //   siteName: 'My Awesome Blog',
+  //   images: [
+  //     {
+  //       url: 'https://example.com/og-image.jpg',
+  //       width: 1200,
+  //       height: 630,
+  //     },
+  //   ],
+  //   locale: 'en_US',
+  //   type: 'article',
+  // },
+  // twitter: {
+  //   card: 'summary_large_image',
+  //   title: 'Awesome Blog Post Title',
+  //   description: 'This is a blog post about something awesome.',
+  //   images: ['https://example.com/og-image.jpg'],
+  // },
+};

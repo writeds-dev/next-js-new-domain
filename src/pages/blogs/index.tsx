@@ -31,22 +31,22 @@ export default function Blog({ blogs }: { blogs: BlogPost[] }) {
         {/* Primary Meta Tags */}
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Explore expert tips, trends, and insights on catering services for weddings, parties, and events in Florida. Discover delicious menus & planning advice!" />
+        <meta name="description" content="Discover event planning tips, Indian catering trends, and food inspiration on the Tabla Catering blog. Stay informed and inspired for your next gathering." />
         <meta name="author" content="Tabla Catering" />
-        <title>Tabla Catering Blogs | Tips & Insights on Catering Services</title>
+        <title>Catering Tips & Indian Cuisine Insights | Tabla Catering Blog</title>
         {/* <link rel="canonical" href={url} /> */}
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Tabla Catering Blogs | Tips & Insights on Catering Services" />
-        <meta property="og:description" content="Explore expert tips, trends, and insights on catering services for weddings, parties, and events in Florida. Discover delicious menus & planning advice!" />
+        <meta property="og:description" content="Discover event planning tips, Indian catering trends, and food inspiration on the Tabla Catering blog. Stay informed and inspired for your next gathering." />
         {/* <meta property="og:image" content={image} />
         <meta property="og:url" content={url} /> */}
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Tabla Catering Blogs | Tips & Insights on Catering Services" />
-        <meta name="twitter:description" content="Explore expert tips, trends, and insights on catering services for weddings, parties, and events in Florida. Discover delicious menus & planning advice!" />
+        <meta name="twitter:description" content="Discover event planning tips, Indian catering trends, and food inspiration on the Tabla Catering blog. Stay informed and inspired for your next gathering." />
         {/* <meta name="twitter:image" content={image} /> */}
       </Head>
 
