@@ -320,13 +320,13 @@ export default function PartyFavours() {
               />
               <div className="overlay-text">
                 <h2 className="text-2xl font-bold mb-2">
-                  Let's Make Your Celebration Extra Special
+                  Let&apos;s Make Your Celebration Extra Special
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 <p className="text-sm md:text-base mb-4">
                   Get a quote or discuss your gift box needs with our gift
                   stylists. If you need gift boxes for wedding gifts, party
-                  favors, or to design a custom bride present box, we'll help
+                  favors, or to design a custom bride present box, we&apos;ll help
                   make it happen.
                 </p>
                 <ul className="text-sm md:text-base lets-list">
@@ -396,7 +396,7 @@ export default function PartyFavours() {
            Bride & Groom Gift Box 
             </h2>
             <p className="text-white mt-3">
-            This box represents a union, and reflects balance, care, and charm. Our couple boxes can be given as a very intentional tribute filled with the couple's favorites, including Assorted Bengali sweets, gourmet snacks and wellness-based surprises. 
+            This box represents a union, and reflects balance, care, and charm. Our couple boxes can be given as a very intentional tribute filled with the couple&apos;s favorites, including Assorted Bengali sweets, gourmet snacks and wellness-based surprises. 
             </p>
           </div>
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
