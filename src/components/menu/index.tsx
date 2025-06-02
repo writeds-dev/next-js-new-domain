@@ -35,7 +35,7 @@ export default function Menu() {
                       in.
                     </p>
                     <a
-                      href="https://tabla-static.s3.us-east-2.amazonaws.com/NORTH+INDIAN-min+1.pdf"
+                      href="/shared/NORTH+INDIAN.pdf"
                       target="_blank"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       rel="noopener noreferrer"
@@ -89,7 +89,7 @@ export default function Menu() {
                       Sambar.
                     </p>
                     <a
-                      href="https://tabla-static.s3.us-east-2.amazonaws.com/SOUTH+INDIAN-min.pdf"
+                      href="/shared/SOUTH+INDIAN.pdf"
                       target="_blank"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       rel="noopener noreferrer"
@@ -136,7 +136,7 @@ export default function Menu() {
                       amongst some of the favorites.
                     </p>
                     <a
-                      href="/shared/Wedding Gujarati Lunch Choices.pdf"
+                      href="/shared/Gujarati.pdf"
                       target="_blank"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       rel="noopener noreferrer"
@@ -190,7 +190,7 @@ export default function Menu() {
                       countries.
                     </p>
                     <a
-                      href="https://tabla-static.s3.us-east-2.amazonaws.com/Indo-Chinese-min.pdf"
+                      href="/shared/Indo-Chinese.pdf"
                       target="_blank"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       rel="noopener noreferrer"
@@ -235,7 +235,7 @@ export default function Menu() {
                       with other style dishes.
                     </p>
                     <a
-                      href="https://tabla-static.s3.us-east-2.amazonaws.com/INTERNATIONAL+FUSION-min.pdf"
+                      href="/shared/INTERNATIONAL+FUSION.pdf"
                       target="_blank"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       rel="noopener noreferrer"
