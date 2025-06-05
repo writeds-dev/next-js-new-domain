@@ -2,12 +2,22 @@ import Image from "next/image";
 import Layout from "@/components/shared/layout";
 import AccordionList from "../../_components/accordionList";
 import Carousel from "../../_components/carousel";
+import { FaLayerGroup } from "react-icons/fa";
+import { RiPoliceBadgeFill } from "react-icons/ri";
+import { BsCartCheck } from "react-icons/bs";
+import { MdDeliveryDining } from "react-icons/md";
+import { IoGiftOutline } from "react-icons/io5";
+import { GiFruitBowl } from "react-icons/gi";
+import { FaPeopleCarryBox } from "react-icons/fa6";
+import { HiOutlineGiftTop } from "react-icons/hi2";
+
+
 
 export default function PartyFavours() {
   const slides = [
-    "/shared/wedding/lets-make-slide1.webp",
-    "/shared/wedding/lets-make-slide2.webp",
-    "/shared/wedding/lets-make-slide3.webp",
+    "/shared/favours/lets-make-large1.webp",
+    "/shared/favours/lets-make-large2.webp",
+    "/shared/favours/lets-make-large3.webp",
   ];
 
   const accordionData = [
@@ -44,7 +54,7 @@ export default function PartyFavours() {
         {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
-          src="/shared/wedding/banner-768-by-400.webp" // 768 × 400
+          src="/shared/favours/banner-768-by-400.webp" // 768 × 400
           fill
           priority
           alt="Mobile Sub Banner for Catering service for wedding"
@@ -53,7 +63,7 @@ export default function PartyFavours() {
         {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
-          src="/shared/wedding/banner-1280-by-500.webp" // 1280 × 500
+          src="/shared/favours/banner-1280-by-500.webp" // 1280 × 500
           fill
           priority
           alt="Tablet Sub Banner for Catering service for wedding"
@@ -62,7 +72,7 @@ export default function PartyFavours() {
         {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
-          src="/shared/wedding/banner-1920-by-800.webp" // 1920 × 800
+          src="/shared/favours/banner-1920-by-800.webp" // 1920 × 800
           fill
           priority
           alt="Desktop Sub Banner for Catering service for wedding"
@@ -114,7 +124,7 @@ export default function PartyFavours() {
        {/* Main Image */}
         <div className="relative h-90 w-full">
 <Image
-  src="/shared/about01.jpg"
+  src="/shared/favours/about-long.webp"
   alt="People working"
   width={600}
   height={400}
@@ -126,7 +136,7 @@ export default function PartyFavours() {
  <div className="flex flex-col gap-4 w-full about-two-img">
 <div className="relative w-full h-55">
 <Image
-  src="/shared/ballroom1.jpg"
+  src="/shared/favours/about-short.webp"
   alt="Laptop with plant"
   width={300}
   height={200}
@@ -153,11 +163,19 @@ export default function PartyFavours() {
           {/* Image */}
           <div className="lg:col-span-6">
             <div className="relative">
-            <img
+              <Image
+  src="/shared/favours/why-choose.webp"
+  alt="Laptop with plant"
+  width={450}
+  height={560}
+  className="rounded-xl shadow-xl shadow-gray-200 dark:shadow-gray-900/20"
+/>
+
+            {/* <img
               src="https://images.unsplash.com/photo-1605629921711-2f6b00c6bbf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=560&h=720&q=80"
               alt="Features"
               className="rounded-xl shadow-xl shadow-gray-200 dark:shadow-gray-900/20"
-            />
+            /> */}
             <div className="hidden absolute top-0 end-0 translate-x-20 md:block lg:translate-x-20">
             <svg className="w-16 h-auto text-orange-500" width="121" height="135" viewBox="0 0 121 135" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M5 16.4754C11.7688 27.4499 21.2452 57.3224 5 89.0164" stroke="currentColor" stroke-width="10" stroke-linecap="round"></path>
@@ -179,7 +197,7 @@ export default function PartyFavours() {
               {/* Tab 1 */}
               <div className="p-4 md:px-5 md:py-3 rounded-xl bg-white shadow-md dark:bg-neutral-700">
                 <div className="flex gap-x-4">
-                  <svg
+                  {/* <svg
                     className="shrink-0 size-6 md:size-7 text-red-900 mt-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -192,7 +210,8 @@ export default function PartyFavours() {
                     <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z" />
                     <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z" />
                     <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
-                  </svg>
+                  </svg> */}
+                  <FaLayerGroup className="shrink-0 size-6 md:size-7 text-red-900 mt-1" />
                   <div>
                     <p className="text-lg font-semibold text-red-900">	Custom Designs </p>
                     <p className="text-gray-800 dark:text-gray-200 mt-1">
@@ -205,7 +224,7 @@ export default function PartyFavours() {
               {/* Tab 2 */}
               <div className="p-4 md:px-5 md:py-3 rounded-xl hover:bg-gray-100 hover:bg-neutral-200">
                 <div className="flex gap-x-4">
-                  <svg
+                  {/* <svg
                     className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -215,7 +234,8 @@ export default function PartyFavours() {
                   >
                     <path d="m12 14 4-4" />
                     <path d="M3.34 19a10 10 0 1 1 17.32 0" />
-                  </svg>
+                  </svg> */}
+                  <RiPoliceBadgeFill  className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"/>
                   <div>
                     <p className="text-lg font-semibold text-gray-800 dark:text-neutral-200">	Premium Quality </p>
                     <p className="text-gray-700 dark:text-gray-300 mt-1">
@@ -228,7 +248,7 @@ export default function PartyFavours() {
               {/* Tab 3 */}
               <div className="p-4 md:px-5 md:py-3 rounded-xl hover:bg-gray-100 hover:bg-neutral-200">
                 <div className="flex gap-x-4">
-                  <svg
+                  {/* <svg
                     className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -241,7 +261,8 @@ export default function PartyFavours() {
                     <path d="M19 17v4" />
                     <path d="M3 5h4" />
                     <path d="M17 19h4" />
-                  </svg>
+                  </svg> */}
+                    <BsCartCheck  className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"/>
                   <div>
                     <p className="text-lg font-semibold text-gray-800 dark:text-neutral-200">	Bulk Orders </p>
                     <p className="text-gray-700 dark:text-gray-300 mt-1">
@@ -254,7 +275,7 @@ export default function PartyFavours() {
                   {/* Tab 4 */}
               <div className="p-4 md:px-5 md:py-3 rounded-xl hover:bg-gray-100 hover:bg-neutral-200">
                 <div className="flex gap-x-4">
-                  <svg
+                  {/* <svg
                     className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -267,7 +288,8 @@ export default function PartyFavours() {
                     <path d="M19 17v4" />
                     <path d="M3 5h4" />
                     <path d="M17 19h4" />
-                  </svg>
+                  </svg> */}
+                       <MdDeliveryDining  className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"/>
                   <div>
                     <p className="text-lg font-semibold text-gray-800 dark:text-neutral-200">	Delivery Locations </p>
                     <p className="text-gray-700 dark:text-gray-300 mt-1">
@@ -303,7 +325,7 @@ export default function PartyFavours() {
           <div className="relative w-full md:w-1/2 wedding-list">
             <Image
               className="w-full h-auto object-cover small-height"
-              src={"/shared/wedding/lets-make1.webp"}
+              src={"/shared/favours/lets-make-small1.webp"}
               width={400}
               height={250}
               priority
@@ -312,7 +334,7 @@ export default function PartyFavours() {
             <div className="overlay-img text-white">
               <Image
                 className="w-full h-auto object-cover small-height"
-                src={"/shared/wedding/lets-make2.webp"}
+                src={"/shared/favours/lets-make-small2.webp"}
                 width={400}
                 height={250}
                 priority
@@ -372,7 +394,7 @@ export default function PartyFavours() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/wedding/haldi.webp"}
+              src={"/shared/favours/bridal.webp"}
               width={400}
               height={200}
               priority
@@ -402,7 +424,7 @@ export default function PartyFavours() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/wedding/sangeet.webp"}
+              src={"/shared/favours/grrom.webp"}
               width={400}
               height={200}
               priority
@@ -416,7 +438,7 @@ export default function PartyFavours() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/wedding/wedding.webp"}
+              src={"/shared/favours/return.webp"}
               width={400}
               height={200}
               priority
@@ -453,11 +475,13 @@ export default function PartyFavours() {
       {/* Block 1 */}
       <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
         <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
-          <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <rect width="18" height="10" x="3" y="11" rx="2"/>
             <circle cx="12" cy="5" r="2"/>
             <path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/>
-          </svg>
+          </svg> */}
+          <IoGiftOutline className="shrink-0 size-7 text-white"/>
+
         </div>
         <div className="mt-3">
           <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
@@ -469,12 +493,13 @@ export default function PartyFavours() {
       {/* Block 2 */}
       <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
         <div className="flex justify-center items-center size-12 bg-gradient-to-br from-red-600 to-red-900 rounded-lg mx-auto">
-          <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path d="m7.5 4.27 9 5.15"/>
             <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
             <path d="m3.3 7 8.7 5 8.7-5"/>
             <path d="M12 22V12"/>
-          </svg>
+          </svg> */}
+           <GiFruitBowl className="shrink-0 size-7 text-white"/>
         </div>
         <div className="mt-3">
           <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
@@ -486,9 +511,10 @@ export default function PartyFavours() {
       {/* Block 3 */}
       <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
         <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
-          <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-          </svg>
+          </svg> */}
+           <FaPeopleCarryBox  className="shrink-0 size-7 text-white"/>
         </div>
         <div className="mt-3">
           <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
@@ -500,14 +526,15 @@ export default function PartyFavours() {
       {/* Block 4 */}
       <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
         <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
-          <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
             <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
             <path d="M4 22h16"/>
             <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
             <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
             <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-          </svg>
+          </svg> */}
+           <HiOutlineGiftTop className="shrink-0 size-7 text-white"/>
         </div>
         <div className="mt-3">
           <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
