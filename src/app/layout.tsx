@@ -8,7 +8,7 @@ import { headers } from 'next/headers'; // ✅ Server-only function
 
 const schemas = [
   {
-    "url": "/services/catering-service-for-conventions",
+    "url": "/services/corporate-catering-service",
     "local_schema": {
       "@context": "https://schema.org", "@type": "Restaurant", "name": "Catering Services for Corporate Events & Lunches | Tabla Catering", "image": "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp", "@id": "https://www.tablacatering.com/services/corporate-catering-service/#restaurant", "url": "https://www.tablacatering.com/services/corporate-catering-service/", "telephone": "+1-407-726-4020", "servesCuisine": ["Indian", "Thai", "Indo-Chinese"], "address": { "@type": "PostalAddress", "streetAddress": "5829 Grand National Dr, Ballroom Building", "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US" }, "sameAs": ["https://www.facebook.com/tablaindiancatering", "https://www.instagram.com/tablaindiancatering/"]
     }
