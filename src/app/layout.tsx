@@ -5,13 +5,27 @@ import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
 import { headers } from 'next/headers'; // ✅ Server-only function
 
-export default  async function Layout({ children }: { children: React.ReactNode }) {
-    
+
+const schemas = [
+  {
+    "url": "/services/catering-service-for-conventions",
+    "local_schema": {
+      "@context": "https://schema.org", "@type": "Restaurant", "name": "Catering Services for Corporate Events & Lunches | Tabla Catering", "image": "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp", "@id": "https://www.tablacatering.com/services/corporate-catering-service/#restaurant", "url": "https://www.tablacatering.com/services/corporate-catering-service/", "telephone": "+1-407-726-4020", "servesCuisine": ["Indian", "Thai", "Indo-Chinese"], "address": { "@type": "PostalAddress", "streetAddress": "5829 Grand National Dr, Ballroom Building", "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US" }, "sameAs": ["https://www.facebook.com/tablaindiancatering", "https://www.instagram.com/tablaindiancatering/"]
+    }
+  }
+]
+
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+
   const headersList = await headers(); // ✅ Correct
   const path = headersList.get('x-original-uri') || '/';
 
   console.log(path, "This is path ... dubdomain ...");
 
+  const matchedSchema = schemas.find(schema => schema.url === path);
+
+  console.log(matchedSchema, "This is schema . . . ");
 
   return (
     <html lang="en">
@@ -57,6 +71,16 @@ export default  async function Layout({ children }: { children: React.ReactNode 
             gtag('config', 'G-JHW6867LNN');
           `}
         </Script>
+
+        {matchedSchema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(matchedSchema.local_schema),
+            }}
+          />
+        )}
+
 
       </head>
 
