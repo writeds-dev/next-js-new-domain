@@ -33,6 +33,7 @@ const [menuOpen, setMenuOpen] = useState(false);
               </ul>
             </div>
             <Link href="/ballroom" className="font-bold hover:text-red-800  nav-link">Ballroom</Link>
+            <Link href="/party-favours" className="font-bold hover:text-red-800  nav-link">Party Favours</Link>
             <Link href="/pricing" className="font-bold hover:text-red-800  nav-link">Packages</Link>
             {/* <Link href="/party-favours" className="font-bold hover:text-red-800  nav-link">Party Favours</Link> */}
             <Link href="/blogs" className="font-bold hover:text-red-800  nav-link">Blogs</Link>
@@ -88,6 +89,7 @@ const [menuOpen, setMenuOpen] = useState(false);
               </ul>
             </div>
           <Link href="/ballroom" className="block font-bold nav-link">Ballroom</Link>
+            <Link href="/party-favours" className="block font-bold nav-link">Party Favours</Link>
           <Link href="/pricing" className="block font-bold nav-link">Packages</Link>
             {/* <Link href="/party-favours" className="font-bold hover:text-red-800  nav-link">Party Favours</Link> */}
            <Link href="/blogs" className="block font-bold nav-link">Blogs</Link>
