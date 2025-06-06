@@ -8,11 +8,9 @@ import { headers } from 'next/headers'; // ✅ Server-only function
 export default  async function Layout({ children }: { children: React.ReactNode }) {
     
   const headersList = await headers(); // ✅ Correct
-  const host = headersList.get('host'); // e.g., blog.example.com
+  const path = headersList.get('x-original-uri') || '/';
 
-  const subdomain = host?.split('.')[0]; // adjust as needed
-
-  console.log(subdomain, "This is dubdomain ...");
+  console.log(path, "This is path ... dubdomain ...");
 
 
   return (
