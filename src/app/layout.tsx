@@ -3,13 +3,23 @@ import { PostHogProvider } from "../components/PostHogProvider";
 import Script from "next/script";
 import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
+import { headers } from 'next/headers'; // ✅ Server-only function
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default  async function Layout({ children }: { children: React.ReactNode }) {
+    
+  const headersList = await headers(); // ✅ Correct
+  const host = headersList.get('host'); // e.g., blog.example.com
+
+  const subdomain = host?.split('.')[0]; // adjust as needed
+
+  console.log(subdomain, "This is dubdomain ...");
+
+
   return (
     <html lang="en">
 
-<head>
-          {/* Meta Pixel Base Code */}
+      <head>
+        {/* Meta Pixel Base Code */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -50,18 +60,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           `}
         </Script>
 
-</head>
+      </head>
 
       <body>
 
 
         <PixelScripts />
 
-      <Script
-        id="userway-widget"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
+        <Script
+          id="userway-widget"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
             (function(d){
               var s = d.createElement("script");
               s.setAttribute("data-account", "nJ3tnHyRSu");
@@ -69,12 +79,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               (d.body || d.head).appendChild(s);
             })(document);
           `,
-        }}
-      />
-      <noscript>
-        Please ensure Javascript is enabled for purposes of{' '}
-        <a href="https://userway.org">website accessibility</a>
-      </noscript>
+          }}
+        />
+        <noscript>
+          Please ensure Javascript is enabled for purposes of{' '}
+          <a href="https://userway.org">website accessibility</a>
+        </noscript>
 
         <PostHogProvider>
           {children}
