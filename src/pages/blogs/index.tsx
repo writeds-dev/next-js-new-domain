@@ -34,7 +34,7 @@ export default function Blog({ blogs }: { blogs: BlogPost[] }) {
         <meta name="description" content="Discover event planning tips, Indian catering trends, and food inspiration on the Tabla Catering blog. Stay informed and inspired for your next gathering." />
         <meta name="author" content="Tabla Catering" />
         <title>Catering Tips & Indian Cuisine Insights | Tabla Catering Blog</title>
-        {/* <link rel="canonical" href={url} /> */}
+        <link rel="canonical" href="https://www.tablacatering.com/blogs" /> 
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
@@ -48,6 +48,25 @@ export default function Blog({ blogs }: { blogs: BlogPost[] }) {
         <meta name="twitter:title" content="Tabla Catering Blogs | Tips & Insights on Catering Services" />
         <meta name="twitter:description" content="Discover event planning tips, Indian catering trends, and food inspiration on the Tabla Catering blog. Stay informed and inspired for your next gathering." />
         {/* <meta name="twitter:image" content={image} /> */}
+
+ <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Catering Tips & Indian Cuisine Insights | Tabla Catering Blog",
+    "alternateName": "Tabla Catering",
+    "url": "https://www.tablacatering.com/blogs",
+    "logo": "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp",
+    "sameAs": [
+      "https://m.facebook.com/tablaindiancatering",
+      "https://www.instagram.com/tablaindiancatering"
+    ]
+  }) }}
+    />
+
+
+
       </Head>
 
       <Layout>
