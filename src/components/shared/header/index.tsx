@@ -32,7 +32,7 @@ const [menuOpen, setMenuOpen] = useState(false);
                  <li><Link href="/services/wedding-catering-service" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100  nav-link">Wedding Catering </Link></li>
               </ul>
             </div>
-            <Link href="/ballroom" className="font-bold hover:text-red-800  nav-link">Ballroom</Link>
+            <Link href="/ballroom-venue-orlando" className="font-bold hover:text-red-800  nav-link">Ballroom</Link>
             <Link href="/wedding-party-favours " className="font-bold hover:text-red-800  nav-link">Party Favours</Link>
             <Link href="/pricing" className="font-bold hover:text-red-800  nav-link">Packages</Link>
             {/* <Link href="/wedding-party-favours " className="font-bold hover:text-red-800  nav-link">Party Favours</Link> */}
@@ -88,7 +88,7 @@ const [menuOpen, setMenuOpen] = useState(false);
                  <li><Link href="/services/wedding-catering-service" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100  nav-link">Wedding Catering</Link></li>
               </ul>
             </div>
-          <Link href="/ballroom" className="block font-bold nav-link">Ballroom</Link>
+          <Link href="/ballroom-venue-orlando" className="block font-bold nav-link">Ballroom</Link>
             <Link href="/wedding-party-favours " className="block font-bold nav-link">Party Favours</Link>
           <Link href="/pricing" className="block font-bold nav-link">Packages</Link>
             {/* <Link href="/wedding-party-favours " className="font-bold hover:text-red-800  nav-link">Party Favours</Link> */}

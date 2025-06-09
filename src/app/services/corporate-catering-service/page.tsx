@@ -125,12 +125,17 @@ export default function ServicesPage() {
               What We Do
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mt-2">
-            Elevate Your Corporate Events with Indian Flavors
+Corporate Catering Service with Authentic Indian Flavors
             </h2>
             <p className="text-gray-700 mt-4">
-            Make your next business gathering a memorable one with Tabla&apos;s professional <span className="font-bold">corporate catering</span> services. We provide expertly curated menus for all types of corporate functions—whether it’s a formal dinner, team celebration, seminar, or networking event. </p>
+                  
+          Make your next business gathering a memorable one with Tabla's professional <span className="font-bold">corporate event catering</span>. We offer expertly curated menus as part of our <span className="font-bold">catering for corporate events</span>, covering everything from formal dinners and team celebrations to seminars and networking meetups.
+</p>
+          
             <p className="text-gray-700 mt-4">
-            Our chefs specialize in authentic Indian cuisine, along with Indo-Chinese and Thai options, perfect for impressing your team and clients. Whether you&apos;re planning a full-course meal or light refreshments, we tailor our offerings to your event style and dietary needs.
+          
+          As part of our specialized  <span className="font-bold">catering services for offices,</span> our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai options—perfect for impressing your team and clients. Whether you're planning a full-course meal or light refreshments, we tailor our offerings to suit your event style and dietary needs.
+          
             </p>
           </div>
       </section>
@@ -201,11 +206,11 @@ export default function ServicesPage() {
             </div>
             <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
               <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
-              Corporate Dinners
+              Professional Corporate Dinner Catering
               </h2>
               <p className="text-white mt-3">
-              Set the tone for success with elegant plated meals or buffet spreads. Our catering for corporate events ensures every detail is handled with professionalism and finesse.
-              </p>
+Set the tone for success with our Corporate Dinner Catering services, featuring elegant plated meals or buffet spreads. Our catering for corporate events ensures every detail is handled with professionalism and finesse.          
+    </p>
             </div>
           </div>
 
@@ -213,7 +218,7 @@ export default function ServicesPage() {
           <div className="flex flex-col md:flex-row items-center service-items">
             <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
               <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
-              Team Celebrations & Office Parties
+              Lunch Catering for Office Parties
               </h2>
               <p className="text-white mt-3">
               Celebrate wins and build morale with our flavorful selections. Our corporate lunch catering and office lunch catering options are perfect for casual get-togethers or festive in-office celebrations.

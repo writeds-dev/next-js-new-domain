@@ -181,13 +181,7 @@ export default function Menu() {
                       INDO CHINESE
                     </h2>
                     <p className="mb-5">
-                      Indo-Chinese cuisine is a delicious mix of flavors with
-                      the adaptation of Chinese seasoning and cooking techniques
-                      to Indian tastes. This food is flavored with various
-                      spices also used in Indian Cuisines alongside sesame
-                      seeds, black pepper, and yogurt, which makes this food
-                      taste like many ethnic dishes in Southeast Asian
-                      countries.
+                      Indo-Chinese cuisine is a delicious mix of flavors with the adaptation of Chinese seasoning and cooking techniques to Indian tastes. This food is flavored with various spices also used in Indian Cuisines alongside sesame seeds and black pepper, which makes this food taste like many ethnic dishes in Southeast Asian countries.
                     </p>
                     <a
                       href="/shared/Indo-Chinese.pdf"

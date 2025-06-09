@@ -47,9 +47,9 @@ const schemas = [
   },
 
   {
-    url: "/ballroom",
-"local_schema": { "@context": "https://schema.org", "@type": "Restaurant", "name": "Elegant Ballroom Venue in Orlando, FL | Tabla Catering", "image": "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp", "@id": "https://www.tablacatering.com/ballroom/#restaurant", "url": "https://www.tablacatering.com/ballroom", "telephone": "+1-407-726-4020", "servesCuisine": ["Indian", "Thai", "Indo-Chinese"], "address": { "@type": "PostalAddress", "streetAddress": "5829 Grand National Dr, Ballroom Building", "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US" }, "sameAs": ["https://www.facebook.com/tablaindiancatering", "https://www.instagram.com/tablaindiancatering/"] } ,
-"organization_schema": { "@context": "https://schema.org", "@type": "Organization", "name": "Elegant Ballroom Venue in Orlando, FL | Tabla Catering", "alternateName": "Tabla Catering", "url": "https://www.tablacatering.com/ballroom", "logo": "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp", "sameAs": ["https://m.facebook.com/tablaindiancatering", "https://www.instagram.com/tablaindiancatering"] } 
+    url: "/ballroom-venue-orlando",
+"local_schema": { "@context": "https://schema.org", "@type": "Restaurant", "name": "Elegant Ballroom Venue in Orlando, FL | Tabla Catering", "image": "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp", "@id": " https://www.tablacatering.com/ballroom-venue-orlando/#localbusiness", "url": " https://www.tablacatering.com/ballroom-venue-orlando", "telephone": "+1-407-726-4020", "servesCuisine": ["Indian", "Thai", "Indo-Chinese"], "address": { "@type": "PostalAddress", "streetAddress": "5829 Grand National Dr, Ballroom Building", "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US" }, "sameAs": ["https://www.facebook.com/tablaindiancatering", "https://www.instagram.com/tablaindiancatering/"] },
+"organization_schema": { "@context": "https://schema.org", "@type": "Organization", "name": " Wedding Party Favors & Gift Box Services | Tabla Catering ", "alternateName": "Tabla Catering", "url": "  https://www.tablacatering.com/ballroom-venue-orlando", "logo": "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp", "sameAs": ["https://m.facebook.com/tablaindiancatering", "https://www.instagram.com/tablaindiancatering"] } 
 },
 
 {
