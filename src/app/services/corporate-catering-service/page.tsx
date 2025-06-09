@@ -129,12 +129,12 @@ Corporate Catering Service with Authentic Indian Flavors
             </h2>
             <p className="text-gray-700 mt-4">
                   
-          Make your next business gathering a memorable one with Tabla's professional <span className="font-bold">corporate event catering</span>. We offer expertly curated menus as part of our <span className="font-bold">catering for corporate events</span>, covering everything from formal dinners and team celebrations to seminars and networking meetups.
+          Make your next business gathering a memorable one with Tabla&apos;s professional <span className="font-bold">corporate event catering</span>. We offer expertly curated menus as part of our <span className="font-bold">catering for corporate events</span>, covering everything from formal dinners and team celebrations to seminars and networking meetups.
 </p>
           
             <p className="text-gray-700 mt-4">
           
-          As part of our specialized  <span className="font-bold">catering services for offices,</span> our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai options—perfect for impressing your team and clients. Whether you're planning a full-course meal or light refreshments, we tailor our offerings to suit your event style and dietary needs.
+          As part of our specialized  <span className="font-bold">catering services for offices,</span> our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai options—perfect for impressing your team and clients. Whether you&apos;re planning a full-course meal or light refreshments, we tailor our offerings to suit your event style and dietary needs.
           
             </p>
           </div>

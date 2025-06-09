@@ -4,8 +4,6 @@ import Script from "next/script";
 import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
 import { headers } from 'next/headers'; // ✅ Server-only function
-import { GoogleTagManager } from '@next/third-parties/google';
-
 
 const schemas = [
 
