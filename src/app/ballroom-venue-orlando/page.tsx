@@ -75,29 +75,23 @@ export default function Ballroom() {
               <div className="w-full flex-col justify-center items-start gap-8 flex">
                 <div className="w-full flex-col justify-start lg:items-start items-center gap-3 flex">
                   <h2 className="text-gray-900 text-2xl lg:text-3xl font-bold font-manrope leading-normal lg:text-start text-center">
-                    Grand Ballroom Venue- The Ideal Space for Every Occasion
+Tabla Ballroom Wedding & Event Venues in Orlando, FL
                   </h2>
                   <p className="text-gray-500 text-base font-normal leading-relaxed lg:text-start text-center">
-                    Located just a short walk from Universal Studios, Tabla
-                    Ballroom is the perfect venue for weddings, social events,
-                    corporate meetings, and convention center catering services.
-                    Our newly remodeled design blends modern elegance with
-                    functionality, making it suitable for everything from
-                    intimate gatherings to large event catering services.
+                 Tabla Ballroom Orlando is a few trips from Universal Studios, and stands among the top -ranked ball halls in FL. Whether you are planning a wedding, business meeting, birthday celebrations or social gathering, our new renovated location offers ideal surroundings. Designed with a mixture of modern elegance and functional layouts, Tabla is perfect for everything from intimate parties to large banquet halls in Orlando.
+
                   </p>
                   <p className="text-gray-500 text-base font-normal leading-relaxed lg:text-start text-center">
-                    At Tabla Ballroom, we&apos;re proud to offer a diverse culinary
-                    experience. In addition to Indian, Indo-Chinese, and Thai
-                    cuisines, we also provide International flavors including
-                    French, Italian, Mediterranean, Latin, Asian, Mexican, and
-                    American Regional dishes—ideal for guests with varied tastes
-                    and preferences.
+                  As one of the most reliable wedding places in the center of Florida, Tabla Ballroom offers a complete event experience - from website setup to Catering. Our internal catering services have a diverse menu, including Indian, Indo-Chinese and Thai. This makes us a top option for multicultural weddings and events at Ballroom Orlando.
+
                   </p>
+
+                  <p className="text-gray-700 text-base font-normal leading-relaxed lg:text-start text-center">
+                    Modern Alternative to Traditional Banquet Halls in Orlando
+</p>
+
                   <p className="text-gray-500 text-base font-normal leading-relaxed lg:text-start text-center">
-                    With every event, we tailor the menu to fit your theme,
-                    guest profile, and dietary needs. Whether you need on-site
-                    catering for conventions or custom corporate catering, we
-                    deliver a seamless experience from start to finish.
+                    Unlike traditional places, Tabla combines ballroom beauty attraction with full service functions. As one of the most reliable wedding places in the center of Florida, our location is fully adaptable for every occasion. From seating and lighting to stage layouts and catering, all details are designed to meet the needs of your event.
                   </p>
                 </div>
               </div>
