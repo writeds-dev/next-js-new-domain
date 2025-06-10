@@ -37,7 +37,7 @@ export default function PricingPage() {
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Pricing</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">Explore our Catering Packages and Offers</h1>
             <p className="text-gray-300 text-sm md:text-base">
               <span className="text-white">Home</span> / Explore our Catering Packages and Offers
             </p>

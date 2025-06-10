@@ -6,82 +6,82 @@ import { Metadata } from "next";
 
 export default function ServicesPage() {
 
-    const slides = ["/shared/corporate/lets-make-slide1.webp", "/shared/corporate/lets-make-slide2.webp", "/shared/corporate/lets-make-slide3.webp"];
+  const slides = ["/shared/corporate/lets-make-slide1.webp", "/shared/corporate/lets-make-slide2.webp", "/shared/corporate/lets-make-slide3.webp"];
 
-     const accordionData = [
-       {
-    question:
-      "Do you offer catering for corporate events of all sizes?",
-    answer:
-      "Yes, our corporate catering services are available for everything from small team meetings to large-scale conferences. We can scale our menu and setup to suit your event size and format.",
-  },
-  {
-    question:
-      "Can you handle last-minute office lunch catering requests?",
-    answer:
-      "We try our best to accommodate short-notice orders for office lunch catering. However, early booking is recommended to ensure menu flexibility and availability.",
-  },
-   {
-    question:
-      "What types of cuisines do you provide for corporate lunch catering?",
-    answer:
-      "Our corporate lunch catering includes a mix of Indian, Indo-Chinese, and Thai dishes. Whether you want a light meal or a full buffet, we can customize it to your team’s preferences.",
-  },
-   {
-    question:
-      "Do you offer vegetarian and vegan options for business lunch catering?",
-    answer:
-      "Absolutely! We have a wide range of vegetarian, vegan, and gluten-free items available for business lunch catering, so everyone on your team is included.",
-  },
-   {
-    question:
-      "Is breakfast catering available for morning corporate meetings?",
-    answer:
-      "Yes, we offer corporate breakfast catering with options like spiced tea, savory bites, and healthy alternatives to fuel a productive morning.",
-  },
-   {
-    question:
-      "Can you provide staffing for on-site service at our corporate event?",
-    answer:
-      "Yes, we offer full-service caterers for corporate events, including professional staff for setup, serving, and cleanup to ensure everything runs smoothly.",
-  },
-     ];
+  const accordionData = [
+    {
+      question:
+        "Do you offer catering for corporate events of all sizes?",
+      answer:
+        "Yes, our corporate catering services are available for everything from small team meetings to large-scale conferences. We can scale our menu and setup to suit your event size and format.",
+    },
+    {
+      question:
+        "Can you handle last-minute office lunch catering requests?",
+      answer:
+        "We try our best to accommodate short-notice orders for office lunch catering. However, early booking is recommended to ensure menu flexibility and availability.",
+    },
+    {
+      question:
+        "What types of cuisines do you provide for corporate lunch catering?",
+      answer:
+        "Our corporate lunch catering includes a mix of Indian, Indo-Chinese, and Thai dishes. Whether you want a light meal or a full buffet, we can customize it to your team’s preferences.",
+    },
+    {
+      question:
+        "Do you offer vegetarian and vegan options for business lunch catering?",
+      answer:
+        "Absolutely! We have a wide range of vegetarian, vegan, and gluten-free items available for business lunch catering, so everyone on your team is included.",
+    },
+    {
+      question:
+        "Is breakfast catering available for morning corporate meetings?",
+      answer:
+        "Yes, we offer corporate breakfast catering with options like spiced tea, savory bites, and healthy alternatives to fuel a productive morning.",
+    },
+    {
+      question:
+        "Can you provide staffing for on-site service at our corporate event?",
+      answer:
+        "Yes, we offer full-service caterers for corporate events, including professional staff for setup, serving, and cleanup to ensure everything runs smoothly.",
+    },
+  ];
 
   return (
     <Layout>
       {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-          {/* Mobile Image */}
-         <Image
-           className="w-full h-full object-cover block md:hidden"
-           src="/shared/corporate/banner-768-by-400.webp" // 768 × 400
-           fill
-           priority
-           alt="Mobile Sub Banner for Catering service for corporate"
-         />
-       
-         {/* Tablet Image */}
-         <Image
-           className="w-full h-full object-cover hidden md:block lg:hidden"
-           src="/shared/corporate/banner-1280-by-500.webp" // 1280 × 500
-           fill
-           priority
-           alt="Tablet Sub Banner for Catering service for corporate"
-         />
-       
-         {/* Desktop Image */}
-         <Image
-           className="w-full h-full object-cover hidden lg:block"
-           src="/shared/corporate/banner-1920-by-800.webp" // 1920 × 800
-           fill
-           priority
-           alt="Desktop Sub Banner for Catering service for corporate"
-         />
-       
-               {/* Overlay */}
+        {/* Mobile Image */}
+        <Image
+          className="w-full h-full object-cover block md:hidden"
+          src="/shared/corporate/banner-768-by-400.webp" // 768 × 400
+          fill
+          priority
+          alt="Mobile Sub Banner for Catering service for corporate"
+        />
+
+        {/* Tablet Image */}
+        <Image
+          className="w-full h-full object-cover hidden md:block lg:hidden"
+          src="/shared/corporate/banner-1280-by-500.webp" // 1280 × 500
+          fill
+          priority
+          alt="Tablet Sub Banner for Catering service for corporate"
+        />
+
+        {/* Desktop Image */}
+        <Image
+          className="w-full h-full object-cover hidden lg:block"
+          src="/shared/corporate/banner-1920-by-800.webp" // 1920 × 800
+          fill
+          priority
+          alt="Desktop Sub Banner for Catering service for corporate"
+        />
+
+        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Services</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">Corporate Event Catering</h1>
             <p className="text-gray-300 text-sm md:text-base">
               <span className="text-white">Home</span> / Corporate Event Catering Service
             </p>
@@ -91,53 +91,53 @@ export default function ServicesPage() {
 
       {/* About Section */}
       <section className="about-area max-w-6xl mx-auto px-6 py-16 flex flex-col lg:flex-row items-center justify-center">
-      <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
+        <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
+          <Image
+            className="w-50 h-100 object-cover rounded sm:rounded-[100px] about-long"
+            src={"/shared/corporate/what-we-do-large.webp"}
+            width={200}
+            height={600}
+            priority
+            alt={"Corporate-WhatweDo-1 Image Large"}
+          />
+          <div className="flex flex-row sm:flex-col gap-4 short-img">
             <Image
-              className="w-50 h-100 object-cover rounded sm:rounded-[100px] about-long"
-              src={"/shared/corporate/what-we-do-large.webp"}
+              className="w-50 h-50 object-cover short-one"
+              src={"/shared/corporate/what-we-do-small1.webp"}
               width={200}
-              height={600}
+              height={200}
               priority
-              alt={"Corporate-WhatweDo-1 Image Large"}
+              alt={"Corporate-WhatweDo-2 Image"}
             />
-            <div className="flex flex-row sm:flex-col gap-4 short-img">
-              <Image
-                className="w-50 h-50 object-cover short-one"
-                src={"/shared/corporate/what-we-do-small1.webp"}
-                width={200}
-                height={200}
-                priority
-                alt={"Corporate-WhatweDo-2 Image"}
-              />
-              <Image
-                className="w-50 h-50 object-cover short-two"
-                src={"/shared/corporate/what-we-do-small2.webp"}
-                width={200}
-                height={200}
-                priority
-                alt={"Corporate-WhatweDo-3 Image"}
-              />
-            </div>
+            <Image
+              className="w-50 h-50 object-cover short-two"
+              src={"/shared/corporate/what-we-do-small2.webp"}
+              width={200}
+              height={200}
+              priority
+              alt={"Corporate-WhatweDo-3 Image"}
+            />
           </div>
+        </div>
 
-          <div className="about-right w-full lg:w-1/2">
-            <div className="text-sm text-red-800 font-semibold uppercase">
-              What We Do
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold mt-2">
-Corporate Catering Service with Authentic Indian Flavors
-            </h2>
-            <p className="text-gray-700 mt-4">
-                  
-          Make your next business gathering a memorable one with Tabla&apos;s professional <span className="font-bold">corporate event catering</span>. We offer expertly curated menus as part of our <span className="font-bold">catering for corporate events</span>, covering everything from formal dinners and team celebrations to seminars and networking meetups.
-</p>
-          
-            <p className="text-gray-700 mt-4">
-          
-          As part of our specialized  <span className="font-bold">catering services for offices,</span> our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai options—perfect for impressing your team and clients. Whether you&apos;re planning a full-course meal or light refreshments, we tailor our offerings to suit your event style and dietary needs.
-          
-            </p>
+        <div className="about-right w-full lg:w-1/2">
+          <div className="text-sm text-red-800 font-semibold uppercase">
+            What We Do
           </div>
+          <h2 className="text-3xl md:text-4xl font-bold mt-2">
+            Corporate Catering Service with Authentic Indian Flavors
+          </h2>
+          <p className="text-gray-700 mt-4">
+
+            Make your next business gathering a memorable one with Tabla&apos;s professional <span className="font-bold">corporate event catering</span>. We offer expertly curated menus as part of our <span className="font-bold">catering for corporate events</span>, covering everything from formal dinners and team celebrations to seminars and networking meetups.
+          </p>
+
+          <p className="text-gray-700 mt-4">
+
+            As part of our specialized  <span className="font-bold">catering services for offices,</span> our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai options—perfect for impressing your team and clients. Whether you&apos;re planning a full-course meal or light refreshments, we tailor our offerings to suit your event style and dietary needs.
+
+          </p>
+        </div>
       </section>
 
       {/* Wedding Section */}
@@ -168,7 +168,7 @@ Corporate Catering Service with Authentic Indian Flavors
                   Whether it’s a large gathering or an intimate event...
                 </p> */}
                 <p className="text-sm md:text-base mt-3">
-                Whether you&apos;re hosting a boardroom lunch or a large conference, Tabla&apos;s team is ready to serve with excellence. Our <span className="font-bold">caterers for corporate events</span> will ensure your food service is seamless and stress-free.
+                  Whether you&apos;re hosting a boardroom lunch or a large conference, Tabla&apos;s team is ready to serve with excellence. Our <span className="font-bold">caterers for corporate events</span> will ensure your food service is seamless and stress-free.
                 </p>
               </div>
             </div>
@@ -183,103 +183,103 @@ Corporate Catering Service with Authentic Indian Flavors
       {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-15">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="text-sm text-red-800 font-semibold uppercase">
-              Our Services
-            </div>
-            <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="text-sm text-red-800 font-semibold uppercase">
+            Our Services
+          </div>
+          <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
             Our Corporate Event Catering Services
-            </h2>
-          </div>
+          </h2>
+        </div>
 
-          {/* Service 1 */}
-          <div className="flex flex-col md:flex-row items-center service-items">
-            <div className="w-full md:w-1/2 h-64 md:h-full service-img">
-              <Image
-                className="w-full object-cover"
-                src={"/shared/corporate/dinners.webp"}
-                width={400}
-                height={200}
-                priority
-                alt={"Corporate Dinners"}
-              />
-            </div>
-            <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-              <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+        {/* Service 1 */}
+        <div className="flex flex-col md:flex-row items-center service-items">
+          <div className="w-full md:w-1/2 h-64 md:h-full service-img">
+            <Image
+              className="w-full object-cover"
+              src={"/shared/corporate/dinners.webp"}
+              width={400}
+              height={200}
+              priority
+              alt={"Corporate Dinners"}
+            />
+          </div>
+          <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Professional Corporate Dinner Catering
-              </h2>
-              <p className="text-white mt-3">
-Set the tone for success with our Corporate Dinner Catering services, featuring elegant plated meals or buffet spreads. Our catering for corporate events ensures every detail is handled with professionalism and finesse.          
-    </p>
-            </div>
+            </h2>
+            <p className="text-white mt-3">
+              Set the tone for success with our Corporate Dinner Catering services, featuring elegant plated meals or buffet spreads. Our catering for corporate events ensures every detail is handled with professionalism and finesse.
+            </p>
           </div>
+        </div>
 
-          {/* Service 2 */}
-          <div className="flex flex-col md:flex-row items-center service-items">
-            <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-              <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+        {/* Service 2 */}
+        <div className="flex flex-col md:flex-row items-center service-items">
+          <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Lunch Catering for Office Parties
-              </h2>
-              <p className="text-white mt-3">
+            </h2>
+            <p className="text-white mt-3">
               Celebrate wins and build morale with our flavorful selections. Our corporate lunch catering and office lunch catering options are perfect for casual get-togethers or festive in-office celebrations.
-              </p>
-            </div>
-            <div className="w-full md:w-1/2 h-64 md:h-full service-img">
-              <Image
-                className="w-full object-cover"
-                src={"/shared/corporate/celebrate.webp"}
-                width={400}
-                height={200}
-                priority
-                alt={"Team Celebrations & Office Parties"}
-              />
-            </div>
+            </p>
           </div>
+          <div className="w-full md:w-1/2 h-64 md:h-full service-img">
+            <Image
+              className="w-full object-cover"
+              src={"/shared/corporate/celebrate.webp"}
+              width={400}
+              height={200}
+              priority
+              alt={"Team Celebrations & Office Parties"}
+            />
+          </div>
+        </div>
 
-          {/* Service 3 */}
-          <div className="flex flex-col md:flex-row items-center service-items">
-            <div className="w-full md:w-1/2 h-64 md:h-full service-img">
-              <Image
-                className="w-full object-cover"
-                src={"/shared/corporate/events.webp"}
-                width={400}
-                height={200}
-                priority
-                alt={"Networking Events"}
-              />
-            </div>
-            <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-              <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+        {/* Service 3 */}
+        <div className="flex flex-col md:flex-row items-center service-items">
+          <div className="w-full md:w-1/2 h-64 md:h-full service-img">
+            <Image
+              className="w-full object-cover"
+              src={"/shared/corporate/events.webp"}
+              width={400}
+              height={200}
+              priority
+              alt={"Networking Events"}
+            />
+          </div>
+          <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Networking Events
-              </h2>
-              <p className="text-white mt-3">
+            </h2>
+            <p className="text-white mt-3">
               Encourage conversation with a spread of light bites and finger foods. We offer business lunch catering that balances taste with convenience, ideal for keeping things flowing at mixers and networking events.
-              </p>
-            </div>
+            </p>
           </div>
+        </div>
 
-          {/* Service 4 */}
-          <div className="flex flex-col md:flex-row items-center service-items">
-            <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-              <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+        {/* Service 4 */}
+        <div className="flex flex-col md:flex-row items-center service-items">
+          <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Conferences & Seminars
-              </h2>
-              <p className="text-white mt-3">
+            </h2>
+            <p className="text-white mt-3">
               Keep your attendees focused and fueled with our flexible options—whether it&apos;s corporate breakfast catering, boxed lunches, or full buffet setups. We’re here to support your agenda.
-              </p>
-            </div>
-            <div className="w-full md:w-1/2 h-64 md:h-full service-img">
-              <Image
-                className="w-full object-cover"
-                src={"/shared/corporate/conference.webp"}
-                width={400}
-                height={200}
-                priority
-                alt={"Conferences & Seminars"}
-              />
-            </div>
+            </p>
           </div>
-        </section>
+          <div className="w-full md:w-1/2 h-64 md:h-full service-img">
+            <Image
+              className="w-full object-cover"
+              src={"/shared/corporate/conference.webp"}
+              width={400}
+              height={200}
+              priority
+              alt={"Conferences & Seminars"}
+            />
+          </div>
+        </div>
+      </section>
 
 
       {/* Contact Section */}
@@ -295,7 +295,7 @@ Set the tone for success with our Corporate Dinner Catering services, featuring 
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-             <a href="/contactus" className=" text-white bg-red-700 hover:bg-red-800   font-medium rounded-lg text-lg px-5 py-3 dark:bg-red-600 dark:hover:bg-red-700  inline-flex items-center flex">
+              <a href="/contactus" className=" text-white bg-red-700 hover:bg-red-800   font-medium rounded-lg text-lg px-5 py-3 dark:bg-red-600 dark:hover:bg-red-700  inline-flex items-center flex">
                 Contact Us
               </a>
             </div>

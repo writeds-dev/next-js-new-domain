@@ -215,7 +215,7 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
                     return (
                       <div id={elem.id} className="position-relative" key={elem.id}>
                         <caption dangerouslySetInnerHTML={{ __html: elem.data.caption || '' }} />
-                        <Image width={200} height={200} className="blog-image max-w-full rounded-lg mb-4" src={elem.data.file?.url || ''} alt="blog-img" />
+                        <Image width={500} height={500} className="blog-image max-w-full rounded-lg mb-4" src={elem.data.file?.url || ''} alt="blog-img" />
                       </div>
                     );
 
