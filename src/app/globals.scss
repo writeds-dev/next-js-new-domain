@@ -611,6 +611,13 @@ button:focus, a:focus {
   background-color:#a50d12;
 }
 
+a.bg-dark-pink {
+    transition: all 0.3s ease-in-out;
+}
+a.bg-dark-pink:hover {
+    background-color: #950c10;
+}
+
 @media (max-width: 1024px) {
   .bread-outer {
     margin-top: 5rem;
