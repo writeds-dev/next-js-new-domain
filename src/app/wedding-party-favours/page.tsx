@@ -108,16 +108,16 @@ export default function PartyFavours() {
             Are you searching for the best wedding gift box or engagement gift
             box or special bridal gift boxes available? Our company creates
             meticulously arranged gift packages for weddings along with
-            engagements and milestones to preserve your special moments.
+            engagements and milestones to preserve your special moments. <strong>Want personalized gifts?</strong>
           </p>
 
           <div className="mb-4">
             <a
-              aria-label="Contact Us To Personalize the Perfect Gift Box, opens in a new tab"
+              aria-label="Contact Us Now!, opens in a new tab"
               href="/contactus"
               className="text-center tracking-[.1em] uppercase text-[14px] btn-bg-dark-pink px-5 py-3 text-white inline-block rounded"
             >
-              Contact Us To Personalize the Perfect Gift Box
+              Contact Us Now! 
             </a>
           </div>
 
