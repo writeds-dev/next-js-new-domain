@@ -611,10 +611,11 @@ button:focus, a:focus {
   background-color:#a50d12;
 }
 
-a.bg-dark-pink {
+.btn-bg-dark-pink {
+   background-color:#a50d12;
     transition: all 0.3s ease-in-out;
 }
-a.bg-dark-pink:hover {
+.btn-bg-dark-pink:hover {
     background-color: #950c10;
 }
 

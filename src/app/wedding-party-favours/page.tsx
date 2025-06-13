@@ -116,7 +116,7 @@ export default function PartyFavours() {
               target="_blank"
               aria-label="Contact Us To Personalize the Perfect Gift Box, opens in a new tab"
               href="/"
-              className="text-center tracking-[.1em] uppercase text-[14px] bg-red-800 hover:bg-red-900 px-5 py-3 text-white inline-block rounded"
+              className="text-center tracking-[.1em] uppercase text-[14px] btn-bg-dark-pink px-5 py-3 text-white inline-block rounded"
             >
               Contact Us To Personalize the Perfect Gift Box
             </a>
@@ -157,7 +157,7 @@ export default function PartyFavours() {
             </div>
 
             {/* Experience Box */}
-            <div className="bg-red-900 text-white flex flex-col justify-center items-center rounded-lg p-6">
+            <div className="bg-dark-pink text-white flex flex-col justify-center items-center rounded-lg p-6">
               {/* <h4 className="text-4xl font-bold leading-none">09</h4> */}
               <h4 className="text-lg  font-semibold leading-8 text-center">
                 Wedding & Engagement Gift Boxes{" "}
@@ -469,7 +469,7 @@ export default function PartyFavours() {
               alt={"Haldi Ceremony"}
             />
           </div>
-          <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+          <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Bridal Gift Boxes
             </h2>
@@ -520,7 +520,7 @@ export default function PartyFavours() {
               alt={"Wedding Ceremony"}
             />
           </div>
-          <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+          <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Party Favors & Return Gifts
             </h2>

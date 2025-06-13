@@ -100,7 +100,7 @@ Tabla Ballroom Wedding & Event Venues in Orlando, FL
         </div>
       </section>
 
-      <section className="bg-red-800 why-choose">
+      <section className="bg-dark-pink why-choose">
         <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col lg:flex-row items-start gap-10 text-white">
           {/* Text Content */}
           <div className="lg:w-1/2">
@@ -367,7 +367,7 @@ Tabla Ballroom Wedding & Event Venues in Orlando, FL
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <button className=" text-white bg-red-800 hover:bg-red-900   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
+              <button className=" text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
                 Contact Us
               </button>
             </div>

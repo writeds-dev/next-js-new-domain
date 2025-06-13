@@ -101,7 +101,7 @@ export default function Faq() {
                 {item.answer}
                 {index === 0 && (
                   <div className="mt-2">
-                    <Link href="#home" className="px-3 py-2 bg-red-800 text-white rounded text-[14px] font-bold">
+                    <Link href="#home" className="px-3 py-2 btn-bg-dark-pink text-white rounded text-[14px] font-bold">
                       INQUIRE TODAY
                     </Link>
                   </div>
