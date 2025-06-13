@@ -109,7 +109,7 @@ export default function PartyFavours() {
         </p>
 
     <div className="mb-4">
-      <a target="_blank" aria-label="Contact Us Today to Personalize the Perfect Gift Box" href="/" className="text-center tracking-[.1em] uppercase text-[14px] bg-red-800 hover:bg-red-900 px-5 py-3 text-white inline-block rounded">Contact Us To Personalize the Perfect Gift Box</a>
+      <a target="_blank" aria-label="Contact Us To Personalize the Perfect Gift Box, opens in a new tab" href="/" className="text-center tracking-[.1em] uppercase text-[14px] bg-red-800 hover:bg-red-900 px-5 py-3 text-white inline-block rounded">Contact Us To Personalize the Perfect Gift Box</a>
     </div>
 
         <h3 className="font-semibold text-gray-900 mb-2 text-xl">Our Available Products :</h3>

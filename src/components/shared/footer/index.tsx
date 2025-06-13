@@ -147,7 +147,7 @@ export default function Footer() {
             <p>© 2025 Tabla Cuisine ®. All rights reserved</p>
             <div className="flex space-x-4">
               <Link target="_blank"   rel="noopener noreferrer"
-                      aria-label="Terms of Service, opens in a new tab" href="https://www.tablacuisine.com/terms-and-condition" className="cursor-pointer hover:text-white">
+                      aria-label="Terms of Services, opens in a new tab" href="https://www.tablacuisine.com/terms-and-condition" className="cursor-pointer hover:text-white">
                 Terms of Services
               </Link>
               <span>/</span>
