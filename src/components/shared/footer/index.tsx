@@ -59,6 +59,11 @@ export default function Footer() {
                    Ballroom
                   </Link>
                 </li>
+                  <li className='mb-2'>
+                  <Link  href="/wedding-party-favours" className="text-gray-400">
+                   Party Favours
+                  </Link>
+                </li>
                 <li className='mb-2'>
                   <Link  href="/pricing" className="text-gray-400">
                     Packages

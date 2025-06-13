@@ -322,20 +322,30 @@ button:focus, a:focus {
     bottom: -40px;
     left: auto;
   }
-  .hero-content {
-    order: 2;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 3rem;
-  }
-  .form-area {
-    order: 1;
-    margin-top: 9rem;
-    margin-bottom: 0;
-  }
+  // .hero-content {
+  //   // order: 2;
+  //   margin-top: 0 !important;
+  //   padding-top: 0 !important;
+  //   padding-bottom: 3rem;
+  // }
+  // .form-area {
+  //   // order: 1;
+  //   margin-top: 9rem;
+  //   margin-bottom: 0;
+  // }
 }
 
 @media (max-width: 767px) {
+  .banner-content-area{
+    gap: 0px;
+  }
+   .hero-content {
+    // order: 2;
+    margin-top: 0 !important;
+  }
+  .form-area {
+    margin-top: 0rem;
+  }
   .cat-left-onlyimg,
   .cat-right-onlyimg {
     display: none;

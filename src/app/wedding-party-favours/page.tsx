@@ -113,9 +113,8 @@ export default function PartyFavours() {
 
           <div className="mb-4">
             <a
-              target="_blank"
               aria-label="Contact Us To Personalize the Perfect Gift Box, opens in a new tab"
-              href="/"
+              href="/contactus"
               className="text-center tracking-[.1em] uppercase text-[14px] btn-bg-dark-pink px-5 py-3 text-white inline-block rounded"
             >
               Contact Us To Personalize the Perfect Gift Box
@@ -157,7 +156,7 @@ export default function PartyFavours() {
             </div>
 
             {/* Experience Box */}
-            <div className="bg-dark-pink text-white flex flex-col justify-center items-center rounded-lg p-6">
+            <div className="bg-gray-100 text-green-900 flex flex-col justify-center items-center rounded-lg p-6">
               {/* <h4 className="text-4xl font-bold leading-none">09</h4> */}
               <h4 className="text-lg  font-semibold leading-8 text-center">
                 Wedding & Engagement Gift Boxes{" "}
@@ -384,7 +383,7 @@ export default function PartyFavours() {
       </section>
 
       {/* Wedding Section */}
-      <section className="wedding-area pb-16">
+      <section className="wedding-area">
         <div className="flex flex-col md:flex-row w-full wedding-inner">
           <div className="relative w-full md:w-1/2 wedding-list">
             <Image
@@ -426,6 +425,93 @@ export default function PartyFavours() {
 
           <div className="w-full md:w-1/2 swiper-area">
             <Carousel slides={slides} />
+          </div>
+        </div>
+      </section>
+
+      
+      {/* Idea */}
+      <section className="bg-gray-100 mb-16">
+        <div className="max-w-6xl mx-auto px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div className="text-center mb-10">
+            <div className="text-sm text-red-800 font-semibold uppercase">
+              Ideas
+            </div>
+            <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
+              Top Gift Box Ideas
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {/* Block 1 */}
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+              <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
+                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <rect width="18" height="10" x="3" y="11" rx="2"/>
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/>
+          </svg> */}
+                <IoGiftOutline className="shrink-0 size-7 text-white" />
+              </div>
+              <div className="mt-3">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                  Sweet Celebration Box
+                </h3>
+              </div>
+            </div>
+
+            {/* Block 2 */}
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+              <div className="flex justify-center items-center size-12 bg-gradient-to-br from-red-600 to-red-900 rounded-lg mx-auto">
+                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path d="m7.5 4.27 9 5.15"/>
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg> */}
+                <GiFruitBowl className="shrink-0 size-7 text-white" />
+              </div>
+              <div className="mt-3">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                  Dry Fruit Elegance Box
+                </h3>
+              </div>
+            </div>
+
+            {/* Block 3 */}
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+              <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
+                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg> */}
+                <FaPeopleCarryBox className="shrink-0 size-7 text-white" />
+              </div>
+              <div className="mt-3">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                  Bride-To-Be Pamper Box
+                </h3>
+              </div>
+            </div>
+
+            {/* Block 4 */}
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+              <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
+                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg> */}
+                <HiOutlineGiftTop className="shrink-0 size-7 text-white" />
+              </div>
+              <div className="mt-3">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                  His & Hers Gift Box
+                </h3>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -536,87 +622,23 @@ export default function PartyFavours() {
         </div>
       </section>
 
-      {/* Idea */}
-      <section className="bg-gray-100">
-        <div className="max-w-6xl mx-auto px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <div className="text-center mb-10">
-            <div className="text-sm text-red-800 font-semibold uppercase">
-              Ideas
-            </div>
-            <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
-              Top Gift Box Ideas
-            </h2>
-          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {/* Block 1 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
-              <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
-                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <rect width="18" height="10" x="3" y="11" rx="2"/>
-            <circle cx="12" cy="5" r="2"/>
-            <path d="M12 7v4"/><line x1="8" x2="8" y1="16" y2="16"/><line x1="16" x2="16" y1="16" y2="16"/>
-          </svg> */}
-                <IoGiftOutline className="shrink-0 size-7 text-white" />
-              </div>
-              <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
-                  Sweet Celebration Box
-                </h3>
-              </div>
+   {/* Contact Section */}
+      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+        <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
+          <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
+            <div className="w-4/5 contact-left">
+              <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
+                Ready to plan Your Wedding Party Favours?
+              </h2>
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
+                Contact us today to request a quote or schedule a consultation.
+              </p>
             </div>
-
-            {/* Block 2 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
-              <div className="flex justify-center items-center size-12 bg-gradient-to-br from-red-600 to-red-900 rounded-lg mx-auto">
-                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path d="m7.5 4.27 9 5.15"/>
-            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-            <path d="m3.3 7 8.7 5 8.7-5"/>
-            <path d="M12 22V12"/>
-          </svg> */}
-                <GiFruitBowl className="shrink-0 size-7 text-white" />
-              </div>
-              <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
-                  Dry Fruit Elegance Box
-                </h3>
-              </div>
-            </div>
-
-            {/* Block 3 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
-              <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
-                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-          </svg> */}
-                <FaPeopleCarryBox className="shrink-0 size-7 text-white" />
-              </div>
-              <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
-                  Bride-To-Be Pamper Box
-                </h3>
-              </div>
-            </div>
-
-            {/* Block 4 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
-              <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
-                {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
-            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-            <path d="M4 22h16"/>
-            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-          </svg> */}
-                <HiOutlineGiftTop className="shrink-0 size-7 text-white" />
-              </div>
-              <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
-                  His & Hers Gift Box
-                </h3>
-              </div>
+            <div className="w-1/5 text-end contact-right">
+              <a href="/contactus" className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
+                Contact Us
+              </a>
             </div>
           </div>
         </div>
@@ -624,6 +646,9 @@ export default function PartyFavours() {
 
       {/* FAQ Section */}
       <AccordionList accordionData={accordionData} />
+
+      
+
     </Layout>
   );
 }

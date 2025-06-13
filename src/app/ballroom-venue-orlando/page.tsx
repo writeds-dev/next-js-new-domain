@@ -93,6 +93,9 @@ Tabla Ballroom Wedding & Event Venues in Orlando, FL
                   <p className="text-gray-500 text-base font-normal leading-relaxed lg:text-start text-center">
                     Unlike traditional places, Tabla combines ballroom beauty attraction with full service functions. As one of the most reliable wedding places in the center of Florida, our location is fully adaptable for every occasion. From seating and lighting to stage layouts and catering, all details are designed to meet the needs of your event.
                   </p>
+                   <a target="_blank"  href="/shared/Ballroom.pdf" className="text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
+               Explore Packages
+              </a>
                 </div>
               </div>
             </div>
@@ -367,9 +370,9 @@ Tabla Ballroom Wedding & Event Venues in Orlando, FL
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <button className=" text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
+              <a  href="/contactus" className="text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
                 Contact Us
-              </button>
+              </a>
             </div>
           </div>
         </div>

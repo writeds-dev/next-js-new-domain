@@ -3,6 +3,7 @@ import Layout from "@/components/shared/layout";
 import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 import Link from "next/link";
 import { Metadata } from "next";
+import Form from "@/shared/form";
 
 export default function Contactus() {
   return (
@@ -49,38 +50,9 @@ export default function Contactus() {
 
       {/* Contact Form Card */}
       {/* <section className="px-6">
-       <div className="contact-card-area max-w-4xl mx-auto mt-8 lg:mt-[-100px] mb-14 px-6 md:px-18 py-6 md:py-12 bg-white shadow-xl rounded-2xl relative z-10">
-        <h2 className="text-2xl font-bold text-center text-red-900 uppercase">Ready to Plan Your Event with Tabla Catering?</h2>
-        <div className="w-16 h-1 bg-red-900 mx-auto mb-4 mt-2"></div>
-        <p className="mt-4 mb-10 text-center text-[17px] leading-6 text-gray-500 text-center">We’re here to make your celebration unforgettable with our exquisite catering services. Get in touch now to discuss your requirements!</p>
-        <form className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <TextField fullWidth id="outlined-basic" label="First Name" variant="outlined" />
-            <div>
-            <TextField fullWidth id="outlined-basic" label="Last Name" variant="outlined" />
-            </div>
-            <div>
-            <TextField fullWidth id="outlined-basic" label="Email" variant="outlined" />
-            </div>
-            <div>
-            <TextField fullWidth id="outlined-basic" label="Phone Number" variant="outlined" />
-            </div>
-          </div>
-
-          <div>
-          <TextField fullWidth id="outlined-basic" label="Description" variant="outlined" />
-          </div>
-
-          <div className="text-center">
-            <button
-              type="submit"
-              className="w-full  text-white bg-red-800 hover:bg-red-900   font-medium rounded-lg text-lg px-5 py-3 me-2 mb-2   inline-flex items-center justify-center cursor-pointer uppercase"
-            >
-              Submit
-            </button>
-          </div>
-        </form>
-      </div>
+        <div className="contact-card-area max-w-4xl mx-auto mt-8 lg:mt-[-100px] mb-14 px-6 md:px-18 py-6 md:py-12 bg-white shadow-xl rounded-2xl relative z-10">
+          <Form></Form>
+        </div>
       </section> */}
 
       {/* Contact Detail Card */}
@@ -94,7 +66,9 @@ export default function Contactus() {
                 <FaMapMarkerAlt />
               </div>
               <h3 className="font-semibold text-gray-800">Address</h3>
-              <p className="text-sm text-gray-500">5847 Grand National Drive, Orlando, FL 32819</p>
+              <p className="text-sm text-gray-500">
+                5847 Grand National Drive, Orlando, FL 32819
+              </p>
             </div>
 
             {/* Contact */}
@@ -103,7 +77,11 @@ export default function Contactus() {
                 <FaPhone />
               </div>
               <h3 className="font-semibold text-gray-800">Contact</h3>
-              <Link target="_blank" href="tel:+14077264020" className="cursor-pointer underline text-sm text-gray-500">
+              <Link
+                target="_blank"
+                href="tel:+14077264020"
+                className="cursor-pointer underline text-sm text-gray-500"
+              >
                 +1 407-726-4020
               </Link>
             </div>
@@ -114,26 +92,31 @@ export default function Contactus() {
                 <FaEnvelope />
               </div>
               <h3 className="font-semibold text-gray-800">Email</h3>
-              <Link target="_blank" href="mailto:events@tablacuisine.com" className="cursor-pointer underline text-sm text-gray-500">
+              <Link
+                target="_blank"
+                href="mailto:events@tablacuisine.com"
+                className="cursor-pointer underline text-sm text-gray-500"
+              >
                 events@tablacuisine.com
               </Link>
             </div>
-
           </div>
         </div>
       </section>
-
     </Layout>
-
-  )
+  );
 }
 
-
 export const metadata: Metadata = {
-  title: 'Contact Tabla Catering Experts',
+  title: "Contact Tabla Catering Experts",
   description: `Have questions or want to book catering? Contact Tabla Catering today! Our team is ready to help plan your next event with delicious Indian cuisine.`,
-  keywords: ["catering service address", "Get in touch with Tabla Catering", "Tabla Catering contact information", "Tabla Catering service inquiry"],
-  authors: [{ name: 'Tabla', url: 'https://www.tablafranchise.com' }],
+  keywords: [
+    "catering service address",
+    "Get in touch with Tabla Catering",
+    "Tabla Catering contact information",
+    "Tabla Catering service inquiry",
+  ],
+  authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',
   //   description: 'This is a blog post about something awesome.',
