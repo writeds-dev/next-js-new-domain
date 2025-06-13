@@ -12,7 +12,7 @@ export default function Catering() {
             <Link
               href="#home"
               type="button"
-              className="catering-order  text-white bg-red-700 hover:bg-red-800   font-medium rounded-lg text-sm px-5 py-4 me-2 mb-2 dark:bg-red-600 dark:hover:bg-red-700  inline-flex items-center"
+              className="catering-order  text-white bg-red-800 hover:bg-red-900   font-medium rounded-lg text-sm px-5 py-4 me-2 mb-2   inline-flex items-center"
             >
               START YOUR CATERING ORDER
               <svg

@@ -238,7 +238,7 @@ export default function ServicesPage() {
               alt={"Haldi Ceremony"}
             />
           </div>
-          <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+          <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Haldi Ceremony
             </h2>
@@ -289,7 +289,7 @@ export default function ServicesPage() {
               alt={"Wedding Ceremony"}
             />
           </div>
-          <div className="bg-red-800 p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
+          <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
               Wedding Ceremony
             </h2>
@@ -349,7 +349,7 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a href="/contactus" className=" text-white bg-red-700 hover:bg-red-800   font-medium rounded-lg text-lg px-5 py-3 dark:bg-red-600 dark:hover:bg-red-700  inline-flex items-center flex">
+              <a href="/contactus" className=" text-white bg-red-800 hover:bg-red-900   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
                 Contact Us
               </a>
             </div>

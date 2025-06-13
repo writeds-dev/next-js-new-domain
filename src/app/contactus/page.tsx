@@ -74,7 +74,7 @@ export default function Contactus() {
           <div className="text-center">
             <button
               type="submit"
-              className="w-full  text-white bg-red-700 hover:bg-red-800   font-medium rounded-lg text-lg px-5 py-3 me-2 mb-2 dark:bg-red-600 dark:hover:bg-red-700  inline-flex items-center justify-center cursor-pointer uppercase"
+              className="w-full  text-white bg-red-800 hover:bg-red-900   font-medium rounded-lg text-lg px-5 py-3 me-2 mb-2   inline-flex items-center justify-center cursor-pointer uppercase"
             >
               Submit
             </button>
