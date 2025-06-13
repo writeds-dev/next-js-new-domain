@@ -104,30 +104,28 @@ export default function PartyFavours() {
             Grooms & Guests
           </h2>
 
-          <p className="text-gray-600 mb-4">
+          <p className="text-gray-600 mb-3">
             Are you searching for the best wedding gift box or engagement gift
             box or special bridal gift boxes available? Our company creates
             meticulously arranged gift packages for weddings along with
-            engagements and milestones to preserve your special moments. <strong>Want personalized gifts?</strong>
+            engagements and milestones to preserve your special moments. Want personalized gifts? These are our <strong>Available Products -</strong>
           </p>
+          <ul className="list-disc list-inside text-gray-700 space-y-2 mb-4">
+            <li> Assorted bengali sweets.</li>
+            <li> Jar with dry fruits (variety)</li>
+          </ul>
 
-          <div className="mb-4">
+          {/* <h4 className="font-semibold text-gray-900 mb-2 text-lg">Want personalized gifts?</h4> */}
+          <div className="mb-0">
             <a
               aria-label="Contact Us Now!, opens in a new tab"
               href="/contactus"
               className="text-center tracking-[.1em] uppercase text-[14px] btn-bg-dark-pink px-5 py-3 text-white inline-block rounded"
             >
-              Contact Us Now! 
+              Contact Us Now
             </a>
           </div>
 
-          <h3 className="font-semibold text-gray-900 mb-2 text-xl">
-            Our Available Products :
-          </h3>
-          <ul className="list-disc list-inside text-gray-700 space-y-2 mb-6">
-            <li> Assorted bengali sweets.</li>
-            <li> Jar with dry fruits (variety)</li>
-          </ul>
         </div>
 
         {/* Right Content */}
