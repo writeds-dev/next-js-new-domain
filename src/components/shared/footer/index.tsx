@@ -55,7 +55,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/ballroom" className="text-gray-400">
+                  <Link  href="/ballroom-venue-orlando" className="text-gray-400">
                    Ballroom
                   </Link>
                 </li>

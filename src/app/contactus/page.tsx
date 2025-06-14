@@ -3,6 +3,7 @@ import Layout from "@/components/shared/layout";
 import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 import Link from "next/link";
 import { Metadata } from "next";
+import Form from "@/shared/appForm";
 
 export default function Contactus() {
   return (
@@ -48,11 +49,11 @@ export default function Contactus() {
       </div>
 
       {/* Contact Form Card */}
-      {/* <section className="px-6">
+      <section className="px-6">
         <div className="contact-card-area max-w-4xl mx-auto mt-8 lg:mt-[-100px] mb-14 px-6 md:px-18 py-6 md:py-12 bg-white shadow-xl rounded-2xl relative z-10">
           <Form></Form>
         </div>
-      </section> */}
+      </section>
 
       {/* Contact Detail Card */}
 
