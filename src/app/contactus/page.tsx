@@ -3,7 +3,6 @@ import Layout from "@/components/shared/layout";
 import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 import Link from "next/link";
 import { Metadata } from "next";
-import Form from "@/shared/form";
 
 export default function Contactus() {
   return (
