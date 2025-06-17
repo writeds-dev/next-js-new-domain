@@ -42,8 +42,9 @@ export default function About() {
               Indian Catering Services for All Events & Occasions
               </h2>
               <p className="mt-3 text-[14px] leading-6">
-              Tabla Cuisine offers one of the best Indian catering services in USA. We are transforming your celebrations into unforgettable life experiences. Whether you need Indian catering near you for a wedding, anniversary, birthday party catering, or corporate event, we cater to all occasions with customizasble menus, including <span className="font-bold">Indian cuisine catering,</span> Indo-Chinese, Thai, and Asian Fusion. Remember Tabla for affordable catering services in Orlando.
+            Tabla Cuisine offers one of the best Indian catering services in the USA, transforming your celebrations into unforgettable life experiences. Whether you need Indian catering near you for a wedding, anniversary, birthday party, or corporate event, we cater to all occasions with customizable menus—including Indian cuisine, Indo-Chinese, Thai, and Asian Fusion.
               </p>
+                 <p className="mt-3 text-[14px] leading-6">Choose Tabla for affordable catering services in Orlando, Miami, Jacksonville, Gainesville, Daytona Beach, Kissimmee, Winter Park, Lake Nona, Oviedo, Clearwater Beach, Fort Lauderdale, and across the USA.</p>
               <p className="mt-3 text-[14px] leading-6">
               From breakfast catering to elaborate dinners, our passionate multicultural team ensures every detail is perfected for catering for small & large events. At Tabla Catering, our curated menu features regional Indian delicacies, bringing authentic flavors to your occasions and events.
               </p>

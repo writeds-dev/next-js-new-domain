@@ -35,7 +35,7 @@ export default function HeroBanner() {
             Looking for the Perfect Indian Food Catering to Elevate Your Special Occasion?
             </h1>
             <p className="mt-4 text-[18px] leading-8">
-            Whatever the occasion, wedding, birthday, or corporate event, our small party catering in Orlando will impress your guests. We offer gourmet, made-from-scratch meals with premium ingredients, customizable for dietary needs, including gluten-free and allergies. Whether you need breakfast catering in Orlando or a full-course meal, we ensure top-notch service and flawless organization.
+           Whatever the occasion—wedding, birthday, or corporate event—our small party catering in Orlando and across the USA is designed to impress your guests. We offer gourmet, made-from-scratch meals prepared with premium ingredients, and customizable menus to accommodate all dietary needs, including gluten-free and allergy-friendly options. Whether you're looking for breakfast catering in Orlando or a full-course meal at your event anywhere in the country, we deliver top-notch service and flawless organization that ensures every event is a memorable success.
             </p>
             {/* <a
               href="#quote"

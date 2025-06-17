@@ -18,7 +18,7 @@ export default function Video() {
               </h2>
               <div className="w-16 h-1 bg-white mr-auto mb-6 mt-2"></div>
               <p className="mb-8 text-[18px] leading-7">
-              Tabla Cuisine provides the best Indian catering services in Orlando, FL. We help to transform your celebrations into unforgettable life experiences.
+            Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.
               </p>
               {/* <a
                 href="javascript:;"
