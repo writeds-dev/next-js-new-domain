@@ -5,8 +5,11 @@ import Carousel from "../../../_components/carousel";
 import { Metadata } from "next";
 
 export default function ServicesPage() {
-
-  const slides = ["/shared/wedding/lets-make-slide1.webp", "/shared/wedding/lets-make-slide2.webp", "/shared/wedding/lets-make-slide3.webp"];
+  const slides = [
+    "/shared/wedding/lets-make-slide1.webp",
+    "/shared/wedding/lets-make-slide2.webp",
+    "/shared/wedding/lets-make-slide3.webp",
+  ];
 
   const accordionData = [
     {
@@ -22,20 +25,17 @@ export default function ServicesPage() {
         "Yes, we work closely with a network of trusted wedding vendors and Indian wedding planners to ensure your event is perfectly coordinated. We can help you connect with decorators, photographers, DJs, and more to match your theme and culture.",
     },
     {
-      question:
-        "Do you offer catering at Indian wedding venues?",
+      question: "Do you offer catering at Indian wedding venues?",
       answer:
         "Definitely. We are familiar with many popular Indian wedding venues in the area and can easily coordinate with them to provide seamless service. Whether your celebration is in a banquet hall or an outdoor setting, our team adapts to the venue layout for a perfect catering setup.",
     },
     {
-      question:
-        "Do you offer private event catering for smaller gatherings?",
+      question: "Do you offer private event catering for smaller gatherings?",
       answer:
         "Yes, we provide private event catering for engagement parties, mehndi nights, anniversaries, and more. Whether it’s an intimate family gathering or a lively pre-wedding bash, we’ll tailor the menu and service to fit your occasion.",
     },
     {
-      question:
-        "Are your wedding catering packages affordable?",
+      question: "Are your wedding catering packages affordable?",
       answer:
         "We offer affordable wedding catering options without compromising on quality. As affordable caterers for weddings, we design custom packages to fit different budgets, guest sizes, and menu preferences—always with premium ingredients and exceptional service.",
     },
@@ -46,14 +46,12 @@ export default function ServicesPage() {
         "Of course! We offer custom wedding menus that include a wide range of regional flavors—North Indian, South Indian, Gujarati, and more. You can also add halal wedding catering, vegan, or gluten-free options depending on your needs.",
     },
     {
-      question:
-        "What types of food do you serve for wedding receptions?",
+      question: "What types of food do you serve for wedding receptions?",
       answer:
         "For your wedding reception, we can create everything from traditional marriage food to modern fusion dishes. Think flavorful curries, Indo-Chinese starters, tandoori platters, desserts like Gulab Jamun—and even live cooking stations for added flair.",
     },
     {
-      question:
-        "Do you collaborate with other catering vendors?",
+      question: "Do you collaborate with other catering vendors?",
       answer:
         "Yes, if you're working with multiple catering vendors or need specific dietary services, we’re happy to coordinate. Our goal is to ensure your guests enjoy a unified and seamless food experience, no matter the size or scale of your event.",
     },
@@ -70,13 +68,11 @@ export default function ServicesPage() {
         "A: Yes! Tabla Catering proudly provides wedding catering services across many areas of Florida, including Miami, Jacksonville, Gainesville, Daytona Beach, Kissimmee, Winter Park, Lake Nona, Oviedo, Clearwater Beach, and Fort Lauderdale.",
     },
     {
-      question:
-        "How do we get started with planning our catering services?",
+      question: "How do we get started with planning our catering services?",
       answer:
         "It's easy! Just contact us with your event details. We’ll schedule a consultation to discuss your vision, budget, and food preferences. From there, we’ll craft a tailored plan to make your Indian wedding catering stress-free and delicious.",
     },
   ];
-
 
   return (
     <Layout>
@@ -112,66 +108,137 @@ export default function ServicesPage() {
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Wedding Catering</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">
+              Wedding Catering
+            </h1>
             <p className="text-gray-300 text-sm md:text-base">
-              <span className="text-white">Home</span> / Wedding Catering Service
+              <span className="text-white">Home</span> / Wedding Catering
+              Service
             </p>
           </div>
         </div>
       </div>
 
       {/* About Section */}
-      <section className="about-area max-w-6xl mx-auto px-6 py-16 flex flex-col lg:flex-row items-center justify-center">
-        <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
-          <Image
-            className="w-50 h-100 object-cover rounded sm:rounded-[100px] about-long"
-            src={"/shared/wedding/what-we-do-large.webp"}
-            width={200}
-            height={600}
-            priority
-            alt={"what-we-do-large-for-wedding"}
-          />
-          <div className="flex flex-row sm:flex-col gap-4 short-img">
-            <Image
-              className="w-50 h-50 object-cover short-one"
-              src={"/shared/wedding/what-we-do-1.webp"}
-              width={200}
-              height={200}
-              priority
-              alt={"what-we-do-small-for-wedding1"}
-            />
-            <Image
-              className="w-50 h-50 object-cover short-two"
-              src={"/shared/wedding/what-we-do-2.webp"}
-              width={200}
-              height={200}
-              priority
-              alt={"what-we-do-small-for-wedding2"}
-            />
+      <section className="about-area max-w-6xl mx-auto px-6 py-16">
+        <div className="flex flex-col md:flex-row items-start justify-between about-top-header md:gap-6 gap-6">
+          <div className="w-full md:w-1/2 relative mb-4">
+            {/* <div className="text-sm text-red-800 font-semibold uppercase">
+            What We Do
+          </div> */}
+            <h2 className="text-3xl font-bold mt-2">
+              Indian Wedding Catering for Your Special Day
+            </h2>
+
+            <p className="text-gray-700 mt-3">
+              At Tabla Catering, we bring over 15 years of hands-on experience
+              to every wedding we serve, offering a premium wedding catering
+              service that blends culinary excellence with personalized
+              attention.
+            </p>
+          </div>
+
+          <div className="w-full md:w-1/2 mb-4">
+            <p className="text-gray-700">
+              Our deep roots in Indian and multicultural cuisine ensure that
+              every dish we prepare carries authenticity, flavor, and meaning.
+            </p>
+            <p className="text-gray-700 mt-3">
+              From intimate pre-wedding events to lavish, multi-day wedding
+              celebrations, our expert team of chefs, planners, and service
+              professionals proudly caters weddings across Florida—including
+              Miami, Jacksonville, Gainesville, Daytona Beach, Kissimmee, Winter
+              Park, Lake Nona, Oviedo, Clearwater Beach, and Fort Lauderdale—and
+              we are honored to offer wedding catering services across the USA.
+            </p>
           </div>
         </div>
+        <div className="flex flex-col lg:flex-row items-center justify-center">
+          <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
+            <Image
+              className="w-50 h-100 object-cover rounded sm:rounded-[100px] about-long"
+              src={"/shared/wedding/what-we-do-large.webp"}
+              width={200}
+              height={600}
+              priority
+              alt={"what-we-do-large-for-wedding"}
+            />
+            <div className="flex flex-row sm:flex-col gap-4 short-img">
+              <Image
+                className="w-50 h-50 object-cover short-one"
+                src={"/shared/wedding/what-we-do-1.webp"}
+                width={200}
+                height={200}
+                priority
+                alt={"what-we-do-small-for-wedding1"}
+              />
+              <Image
+                className="w-50 h-50 object-cover short-two"
+                src={"/shared/wedding/what-we-do-2.webp"}
+                width={200}
+                height={200}
+                priority
+                alt={"what-we-do-small-for-wedding2"}
+              />
+            </div>
+          </div>
+
+          <div className="about-right w-full lg:w-1/2">
+            <p className="text-gray-700 mt-4">
+              We understand that your wedding day is one of the most important
+              milestones in your life. That’s why we prioritize trust,
+              communication, and excellence at every step. Our process begins
+              with understanding your unique cultural traditions, dietary
+              preferences, and event vision—and ends with a dining experience
+              your guests will remember long after the last course.
+            </p>
+            <p className="text-gray-700 mt-4">
+              Whether you’re looking for traditional Indian wedding catering, a
+              contemporary fusion menu, or elegant Western cuisine with a South
+              Asian twist, Tabla Catering offers fully customizable options.
+              From beautifully plated dinners to vibrant buffets and interactive
+              live stations, our private wedding catering service is designed to
+              delight your guests with every bite.
+            </p>
+            <p className="text-gray-700 mt-4">
+              Planning a large wedding reception catering event or a private
+              gathering for close friends and family? We bring the same care,
+              quality, and consistency to every celebration—backed by a track
+              record of trust from hundreds of couples across the country.
+            </p>
+          </div>
+        </div>
+      </section>
+
+{/* usa section */}
+
+   <section className="about-area max-w-6xl mx-auto px-6 py-16 flex flex-col lg:flex-row items-center justify-center md:gap-6 gap-6">
 
         <div className="about-right w-full lg:w-1/2">
           <div className="text-sm text-red-800 font-semibold uppercase">
-            What We Do
+           Why Tabla?
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2">
-            Indian Wedding Catering for Your Special Day
+          <h2 className="text-3xl font-bold mt-2">
+           Why Tabla Is Your Trusted Choice for Wedding Catering Across the USA
           </h2>
-          <p className="text-gray-700 mt-4">
-            At Tabla Catering, we bring the vibrant flavors of India to your
-            most cherished celebrations. Whether it’s an intimate private
-            event catering for your Haldi or a grand wedding reception, our
-            experienced team crafts unforgettable culinary experiences with
-            heart and tradition.
+          <p className="text-gray-700 mt-4">What sets Tabla Catering apart is our proven expertise in delivering high-quality, culturally rooted cuisine with impeccable service. Our chefs are seasoned professionals with deep knowledge of Indian, Indo-Chinese, and global cuisines—ensuring that your wedding menu is not only delicious but also meaningful.
           </p>
-          <p className="text-gray-700 mt-4">
-            With over 15 years of expertise in Indian wedding catering, we
-            understand that every detail matters. From custom wedding menus to
-            dietary preferences like halal wedding catering, we’re here to
-            deliver food that reflects your vision, culture, and taste.
+          <p className="text-gray-700 mt-4">We work closely with couples, wedding planners, and venues to maintain clear communication, on-time delivery, and elegant presentation. Our commitment to excellence and transparency has earned us the trust of clients nationwide.
+          </p>
+          <p className="text-gray-700 mt-4">Whether you’re planning a beachfront ceremony, a garden wedding, or a luxury ballroom event, Tabla Catering is your partner in creating a celebration filled with flavor, joy, and lasting memories—anywhere in the USA.
           </p>
         </div>
+        <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center  justify-center">
+          <Image
+            className="object-cover rounded-full"
+            src={"/shared/wedding/what-we-do-1.webp"}
+            width={500}
+            height={500}
+            priority
+            alt={"What-we-do-large-for-private"}
+          />
+        </div>
+
       </section>
 
       {/* Wedding Section */}
@@ -196,13 +263,16 @@ export default function ServicesPage() {
                 alt={"lets-make-for-wedding2"}
               />
               <div className="overlay-text">
-                <h2 className="text-2xl font-bold mb-2">Let’s Make Your Wedding Unforgettable</h2>
+                <h2 className="text-2xl font-bold mb-2">
+                  Let’s Make Your Wedding Unforgettable
+                </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 <p className="text-sm md:text-base mb-4">
                   Whether it’s a large gathering or an intimate event...
                 </p>
                 <p className="text-sm md:text-base">
-                  From the first bite to the final toast, we promise a catering experience your guests will rave about.
+                  From the first bite to the final toast, we promise a catering
+                  experience your guests will rave about.
                 </p>
               </div>
             </div>
@@ -261,8 +331,8 @@ export default function ServicesPage() {
             <p className="text-white mt-3">
               Make your Sangeet night a joyful feast! Whether you prefer
               authentic Indian cuisine or want to mix it up with Indo-Chinese
-              and fusion favorites, our culinary team will tailor a spread
-              that gets everyone dancing—and dining.
+              and fusion favorites, our culinary team will tailor a spread that
+              gets everyone dancing—and dining.
             </p>
           </div>
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
@@ -296,8 +366,8 @@ export default function ServicesPage() {
             <p className="text-white mt-3">
               Your big day deserves a menu as special as the occasion. From
               North Indian curries to South Indian specialties, we create
-              wedding food catering that matches your style. Choose from a
-              wide range of entrées, breads, sides, drinks, and desserts—all
+              wedding food catering that matches your style. Choose from a wide
+              range of entrées, breads, sides, drinks, and desserts—all
               customizable for your taste and guests.
             </p>
             <p className="text-white mt-3">
@@ -316,10 +386,10 @@ export default function ServicesPage() {
             </h2>
             <p className="text-white mt-3">
               Conclude your celebrations with an elegant reception catering
-              experience. Whether you prefer buffet-style spreads,
-              family-style servings, or plated dinners, we’ll make it
-              seamless. Delight guests with sweets like Kheer and Gulab Jamun
-              as the perfect finale.
+              experience. Whether you prefer buffet-style spreads, family-style
+              servings, or plated dinners, we’ll make it seamless. Delight
+              guests with sweets like Kheer and Gulab Jamun as the perfect
+              finale.
             </p>
           </div>
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
@@ -335,7 +405,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-
       {/* Contact Section */}
       <section className="contact-sec bg-gray-100 dark:bg-gray-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
@@ -349,7 +418,10 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a href="/contactus" className=" text-white btn-bg-dark-pink font-medium rounded-lg text-lg px-5 py-3 inline-flex items-center flex">
+              <a
+                href="/contactus"
+                className=" text-white btn-bg-dark-pink font-medium rounded-lg text-lg px-5 py-3 inline-flex items-center flex"
+              >
                 Contact Us
               </a>
             </div>
@@ -359,17 +431,28 @@ export default function ServicesPage() {
 
       {/* FAQ Section */}
       <AccordionList accordionData={accordionData} />
-
     </Layout>
   );
 }
 
-
 export const metadata: Metadata = {
-  title: 'Wedding Food Catering & Vendor Services | Tabla Catering',
+  title: "Wedding Food Catering & Vendor Services | Tabla Catering",
   description: `Make your big day unforgettable with Tabla Catering’s expert wedding food catering and trusted vendor services for every style and budget.`,
-  keywords: ["indian wedding catering", "wedding caterers", "indian wedding caterers", "wedding catering", "wedding food catering", "wedding catering services", "affordable wedding catering", "wedding bbq catering", "affordable caterers for weddings", "marriage food catering", "custom wedding menus", "reception catering"],
-  authors: [{ name: 'Tabla', url: 'https://www.tablafranchise.com' }],
+  keywords: [
+    "indian wedding catering",
+    "wedding caterers",
+    "indian wedding caterers",
+    "wedding catering",
+    "wedding food catering",
+    "wedding catering services",
+    "affordable wedding catering",
+    "wedding bbq catering",
+    "affordable caterers for weddings",
+    "marriage food catering",
+    "custom wedding menus",
+    "reception catering",
+  ],
+  authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',
   //   description: 'This is a blog post about something awesome.',
