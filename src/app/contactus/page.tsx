@@ -67,7 +67,7 @@ export default function Contactus() {
               </div>
               <h3 className="font-semibold text-gray-800">Address</h3>
               <p className="text-sm text-gray-500">
-                5847 Grand National Drive, Orlando, FL 32819
+                5829 Grand National Dr Suite C, Orlando, FL 32819, United States
               </p>
             </div>
 

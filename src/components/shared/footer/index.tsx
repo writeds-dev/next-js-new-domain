@@ -24,16 +24,14 @@ export default function Footer() {
               </a>
               <p className="mt-2 text-gray-400">
                 We’re Providing Everyday Fresh and Quality Products.
-
-
               </p>
               <div className="flex space-x-3 mt-4">
-                <Link target="_blank" href="https://www.instagram.com/tablaindiancatering"   rel="noopener noreferrer"
-                      aria-label="Footer Instagram, opens in a new tab" className="cursor-pointer footer-social w-8 h-8 flex items-center justify-center rounded-full text-white text-2xl transition-all duration-300 hover:scale-110">
+                <Link target="_blank" href="https://www.instagram.com/tablaindiancatering" rel="noopener noreferrer"
+                  aria-label="Footer Instagram, opens in a new tab" className="cursor-pointer footer-social w-8 h-8 flex items-center justify-center rounded-full text-white text-2xl transition-all duration-300 hover:scale-110">
                   <FaInstagram className='text-sm' />
                 </Link>
-                <Link target="_blank" href="https://m.facebook.com/tablaindiancatering"   rel="noopener noreferrer"
-                      aria-label="Footer Facebook, opens in a new tab" className="cursor-pointer footer-social w-8 h-8 flex items-center justify-center rounded-full text-white text-2xl transition-all duration-300 hover:scale-110">
+                <Link target="_blank" href="https://m.facebook.com/tablaindiancatering" rel="noopener noreferrer"
+                  aria-label="Footer Facebook, opens in a new tab" className="cursor-pointer footer-social w-8 h-8 flex items-center justify-center rounded-full text-white text-2xl transition-all duration-300 hover:scale-110">
                   <FaFacebook className='text-sm' />
                 </Link>
                 {/* <Link target="_blank" href="https://x.com/tablacuisine" aria-label="twitter" className="cursor-pointer footer-social w-8 h-8 flex items-center justify-center rounded-full text-white text-2xl transition-all duration-300 hover:scale-110">
@@ -50,60 +48,60 @@ export default function Footer() {
               <h3 className="text-xl font-semibold mb-4">Explore</h3>
               <ul className="space-y-2 footer-menu-links">
                 <li className='mb-2'>
-                  <Link  href="/" className="text-gray-400">
+                  <Link href="/" className="text-gray-400">
                     Home
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/ballroom-venue-orlando" className="text-gray-400">
-                   Ballroom
-                  </Link>
-                </li>
-                  <li className='mb-2'>
-                  <Link  href="/wedding-party-favours" className="text-gray-400">
-                   Party Favours
+                  <Link href="/ballroom-venue-orlando" className="text-gray-400">
+                    Ballroom
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/pricing" className="text-gray-400">
+                  <Link href="/wedding-party-favours" className="text-gray-400">
+                    Party Favours
+                  </Link>
+                </li>
+                <li className='mb-2'>
+                  <Link href="/pricing" className="text-gray-400">
                     Packages
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/blogs" className="text-gray-400">
+                  <Link href="/blogs" className="text-gray-400">
                     Blogs
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/contactus" className="text-gray-400">
+                  <Link href="/contactus" className="text-gray-400">
                     Contact Us
                   </Link>
                 </li>
               </ul>
             </div>
 
-              {/* Explore Links */}
+            {/* Explore Links */}
             <div>
               <h3 className="text-xl font-semibold mb-4">Services</h3>
               <ul className="space-y-2 footer-menu-links">
                 <li className='mb-2'>
-                  <Link  href="/services/catering-service-for-conventions" className="text-gray-400">
-                    Convention Events Catering 
+                  <Link href="/services/catering-service-for-conventions" className="text-gray-400">
+                    Convention Events Catering
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/services/corporate-catering-service" className="text-gray-400">
-                   Corporate Events Catering 
+                  <Link href="/services/corporate-catering-service" className="text-gray-400">
+                    Corporate Events Catering
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/services/private-catering-service" className="text-gray-400">
-                    Private Event Catering 
+                  <Link href="/services/private-catering-service" className="text-gray-400">
+                    Private Event Catering
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link  href="/services/wedding-catering-service" className="text-gray-400">
-                    Wedding Catering 
+                  <Link href="/services/wedding-catering-service" className="text-gray-400">
+                    Wedding Catering
                   </Link>
                 </li>
               </ul>
@@ -113,8 +111,7 @@ export default function Footer() {
             <div>
               <h3 className="text-xl font-semibold mb-4">Contact</h3>
               <p className="text-gray-400">
-                5829 Grand National Dr Ballroom Building, Orlando, FL 32819, United States
-
+                5829 Grand National Dr Suite C, Orlando, FL 32819, United States
 
               </p>
               <p className="mt-2 mb-3">
@@ -151,13 +148,13 @@ export default function Footer() {
           <div className="border-t border-gray-700 mt-8 pt-4 flex flex-col md:flex-row justify-between items-center text-gray-400">
             <p>© 2025 Tabla Cuisine ®. All rights reserved</p>
             <div className="flex space-x-4">
-              <Link target="_blank"   rel="noopener noreferrer"
-                      aria-label="Terms of Services, opens in a new tab" href="https://www.tablacuisine.com/terms-and-condition" className="cursor-pointer hover:text-white">
+              <Link target="_blank" rel="noopener noreferrer"
+                aria-label="Terms of Services, opens in a new tab" href="https://www.tablacuisine.com/terms-and-condition" className="cursor-pointer hover:text-white">
                 Terms of Services
               </Link>
               <span>/</span>
-              <Link target="_blank"   rel="noopener noreferrer"
-                      aria-label="Privacy Policy, opens in a new tab" href="https://www.tablacuisine.com/privacy-policy" className="cursor-pointer hover:text-white">
+              <Link target="_blank" rel="noopener noreferrer"
+                aria-label="Privacy Policy, opens in a new tab" href="https://www.tablacuisine.com/privacy-policy" className="cursor-pointer hover:text-white">
                 Privacy Policy
               </Link>
             </div>
