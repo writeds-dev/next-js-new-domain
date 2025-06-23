@@ -98,7 +98,7 @@ export default function ServicesPage() {
             width={200}
             height={600}
             priority
-            alt={"What-we-do-large-for-private"}
+            alt={"private event catering"}
           />
           <div className="flex flex-row sm:flex-col gap-4 short-img">
             <Image
@@ -107,7 +107,7 @@ export default function ServicesPage() {
               width={200}
               height={200}
               priority
-              alt={"What-we-do-small-for-private1"}
+              alt={"private party catering"}
             />
             <Image
               className="w-50 h-50 object-cover short-two"
@@ -115,7 +115,7 @@ export default function ServicesPage() {
               width={200}
               height={200}
               priority
-              alt={"What-we-do-small-for-private2"}
+              alt={"catering for private party"}
             />
           </div>
         </div>
@@ -127,14 +127,14 @@ export default function ServicesPage() {
           <h2 className="text-3xl md:text-4xl font-bold mt-2">
             Perfect Food for Your Private Celebrations
           </h2>
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 mt-4 dark:text-white">
             Choose Tabla Catering to elevate your special occasions—whether it’s a baby shower, birthday party, anniversary, or an intimate gathering with loved ones. We specialize in
             private event catering that combines rich Indian flavors with Indo-Chinese and Thai influences to deliver a culinary experience your guests will remember.
           </p>
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 mt-4 dark:text-white">
             Whether you’re planning private party catering for a casual get-together or need Indian food catering for a small party, our team is dedicated to creating a menu tailored to your tastes, dietary needs, and cultural preferences. From vibrant appetizers to flavorful main courses, refreshing beverages, and indulgent desserts, our chefs craft every dish with care and expertise.
           </p>
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 mt-4 dark:text-white">
             With over 15 years of experience, Tabla Catering has earned its reputation for delivering exceptional small events catering services that reflect authenticity and quality.
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function ServicesPage() {
               width={400}
               height={250}
               priority
-              alt={"lets-make-image-for-private"}
+              alt={"Private event catering"}
             />
             <div className="overlay-img text-white">
               <Image
@@ -159,7 +159,7 @@ export default function ServicesPage() {
                 width={400}
                 height={250}
                 priority
-                alt={"lets-make-image-for-private-2"}
+                alt={"Luxury private catering services"}
               />
               <div className="overlay-text">
                 <h2 className="text-2xl font-bold mb-2">Let’s Make Your Private Event Special</h2>
@@ -201,7 +201,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Baby Showers"}
+              alt={"Small event catering services"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -231,7 +231,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Birthday Parties"}
+              alt={"birhday party caterings service"}
             />
           </div>
         </div>
@@ -245,7 +245,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Anniversary Parties"}
+              alt={"anniversary catering service"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -275,7 +275,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Get-Togethers"}
+              alt={"indian private catering service"}
             />
           </div>
         </div>
@@ -283,14 +283,14 @@ export default function ServicesPage() {
 
 
       {/* Contact Section */}
-      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+      <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Private Event Special?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

@@ -628,6 +628,9 @@ button:focus, a:focus {
 .btn-bg-dark-pink:hover {
     background-color: #950c10;
 }
+.contact-card-area form {
+    max-width: 100%;
+}
 
 @media (max-width: 1024px) {
   .bread-outer {

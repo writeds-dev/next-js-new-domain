@@ -16,7 +16,7 @@ export default function HeroBanner() {
             src={'/shared/catering-hero.jpg'}
             fill
             priority
-            alt={'Hero Image'}
+            alt={'catering services'}
           />
 
         </div>

@@ -98,7 +98,7 @@ export default function ServicesPage() {
             width={200}
             height={600}
             priority
-            alt={"Corporate-WhatweDo-1 Image Large"}
+            alt={"catering for corporate events"}
           />
           <div className="flex flex-row sm:flex-col gap-4 short-img">
             <Image
@@ -107,7 +107,7 @@ export default function ServicesPage() {
               width={200}
               height={200}
               priority
-              alt={"Corporate-WhatweDo-2 Image"}
+              alt={"corporate lunch catering"}
             />
             <Image
               className="w-50 h-50 object-cover short-two"
@@ -115,7 +115,7 @@ export default function ServicesPage() {
               width={200}
               height={200}
               priority
-              alt={"Corporate-WhatweDo-3 Image"}
+              alt={"office lunch catering"}
             />
           </div>
         </div>
@@ -127,12 +127,12 @@ export default function ServicesPage() {
           <h2 className="text-3xl md:text-4xl font-bold mt-2">
             Corporate Catering Service with Authentic Indian Flavors
           </h2>
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 mt-4 dark:text-white">
 
             Make your next business gathering a memorable one with Tabla&apos;s professional <span className="font-bold">corporate event catering</span>. We offer expertly curated menus as part of our <span className="font-bold">catering for corporate events</span>, covering everything from formal dinners and team celebrations to seminars and networking meetups.
           </p>
 
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 mt-4 dark:text-white">
 
             As part of our specialized  <span className="font-bold">catering services for offices,</span> our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai options—perfect for impressing your team and clients. Whether you&apos;re planning a full-course meal or light refreshments, we tailor our offerings to suit your event style and dietary needs.
 
@@ -150,7 +150,7 @@ export default function ServicesPage() {
               width={400}
               height={250}
               priority
-              alt={"Lets Make Image"}
+              alt={"business lunch catering"}
             />
             <div className="overlay-img text-white">
               <Image
@@ -159,7 +159,7 @@ export default function ServicesPage() {
                 width={400}
                 height={250}
                 priority
-                alt={"Make Your Corporate Event Unforgettable Image for Corporate"}
+                alt={"corporate breakfast catering"}
               />
               <div className="overlay-text">
                 <h2 className="text-2xl font-bold mb-2">Let&apos;s Make Your Corporate Event Unforgettable</h2>
@@ -201,7 +201,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Corporate Dinners"}
+              alt={"caterers for corporate event"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -231,7 +231,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Team Celebrations & Office Parties"}
+              alt={"corporate lunch catering"}
             />
           </div>
         </div>
@@ -245,7 +245,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Networking Events"}
+              alt={"office lunch catering"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -275,7 +275,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Conferences & Seminars"}
+              alt={"best catering for corporate events"}
             />
           </div>
         </div>
@@ -283,14 +283,14 @@ export default function ServicesPage() {
 
 
       {/* Contact Section */}
-      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+      <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Corporate Catering Services?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

@@ -36,7 +36,7 @@ export default function Catering() {
               height={300}
               className=""
               src="/shared/cateringNationwide2.jpg"
-              alt="Start Catering Order"
+              alt="breakfast catering"
             />
           </div>
         </div>

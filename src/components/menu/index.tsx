@@ -20,7 +20,7 @@ export default function Menu() {
                     width={200}
                     height={100}
                     src="/shared/NORTH INDIAN 2.png"
-                    alt="NORTH INDIAN 2"
+                    alt="indian food caterers"
                   />
                   <div className="catering-menu_decs">
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
@@ -102,7 +102,7 @@ export default function Menu() {
                     width={200}
                     height={100}
                     src="/shared/SOUTH INDIAN 2.png"
-                    alt="SOUTH INDIAN 2"
+                    alt="lunch catering"
                   />
                 </div>
               </div>
@@ -119,7 +119,7 @@ export default function Menu() {
                     width={200}
                     height={100}
                     src="/shared/GUJARATI 2.png"
-                    alt="GUJARATI 2"
+                    alt="corporate lunch catering"
                   />
                   <div className="catering-menu_decs">
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
@@ -197,7 +197,7 @@ export default function Menu() {
                     width={200}
                     height={100}
                     src="/shared/INDO CHINESE 2.png"
-                    alt="INDO CHINESE 2"
+                    alt="party catering"
                   />
                 </div>
               </div>
@@ -214,7 +214,7 @@ export default function Menu() {
                     width={200}
                     height={100}
                     src="/shared/INTERNATIONAL FUSION 2.png"
-                    alt="INTERNATIONAL FUSION 2"
+                    alt="chinese food catering"
                   />
                   <div className="catering-menu_decs">
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">

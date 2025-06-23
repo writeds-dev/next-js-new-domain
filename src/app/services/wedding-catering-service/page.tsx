@@ -130,7 +130,7 @@ export default function ServicesPage() {
               Indian Wedding Catering for Your Special Day
             </h2>
 
-            <p className="text-gray-700 mt-3">
+            <p className="text-gray-700 mt-3 dark:text-white">
               At Tabla Catering, we bring over 15 years of hands-on experience
               to every wedding we serve, offering a premium wedding catering
               service that blends culinary excellence with personalized
@@ -139,11 +139,11 @@ export default function ServicesPage() {
           </div>
 
           <div className="w-full md:w-1/2 mb-4">
-            <p className="text-gray-700">
+            <p className="text-gray-700 dark:text-white">
               Our deep roots in Indian and multicultural cuisine ensure that
               every dish we prepare carries authenticity, flavor, and meaning.
             </p>
-            <p className="text-gray-700 mt-3">
+            <p className="text-gray-700 mt-3 dark:text-white">
               From intimate pre-wedding events to lavish, multi-day wedding
               celebrations, our expert team of chefs, planners, and service
               professionals proudly caters weddings across Florida—including
@@ -161,7 +161,7 @@ export default function ServicesPage() {
               width={200}
               height={600}
               priority
-              alt={"what-we-do-large-for-wedding"}
+              alt={"wedding caterers"}
             />
             <div className="flex flex-row sm:flex-col gap-4 short-img">
               <Image
@@ -170,7 +170,7 @@ export default function ServicesPage() {
                 width={200}
                 height={200}
                 priority
-                alt={"what-we-do-small-for-wedding1"}
+                alt={"wedding catering"}
               />
               <Image
                 className="w-50 h-50 object-cover short-two"
@@ -178,13 +178,13 @@ export default function ServicesPage() {
                 width={200}
                 height={200}
                 priority
-                alt={"what-we-do-small-for-wedding2"}
+                alt={"wedding catering services"}
               />
             </div>
           </div>
 
           <div className="about-right w-full lg:w-1/2">
-            <p className="text-gray-700 mt-4">
+            <p className="text-gray-700 mt-4 dark:text-white">
               We understand that your wedding day is one of the most important
               milestones in your life. That’s why we prioritize trust,
               communication, and excellence at every step. Our process begins
@@ -192,7 +192,7 @@ export default function ServicesPage() {
               preferences, and event vision—and ends with a dining experience
               your guests will remember long after the last course.
             </p>
-            <p className="text-gray-700 mt-4">
+            <p className="text-gray-700 mt-4 dark:text-white">
               Whether you’re looking for traditional Indian wedding catering, a
               contemporary fusion menu, or elegant Western cuisine with a South
               Asian twist, Tabla Catering offers fully customizable options.
@@ -200,7 +200,7 @@ export default function ServicesPage() {
               live stations, our private wedding catering service is designed to
               delight your guests with every bite.
             </p>
-            <p className="text-gray-700 mt-4">
+            <p className="text-gray-700 mt-4 dark:text-white">
               Planning a large wedding reception catering event or a private
               gathering for close friends and family? We bring the same care,
               quality, and consistency to every celebration—backed by a track
@@ -221,11 +221,11 @@ export default function ServicesPage() {
           <h2 className="text-3xl font-bold mt-2">
            Why Tabla Is Your Trusted Choice for Wedding Catering Across the USA
           </h2>
-          <p className="text-gray-700 mt-4">What sets Tabla Catering apart is our proven expertise in delivering high-quality, culturally rooted cuisine with impeccable service. Our chefs are seasoned professionals with deep knowledge of Indian, Indo-Chinese, and global cuisines—ensuring that your wedding menu is not only delicious but also meaningful.
+          <p className="text-gray-700 mt-4 dark:text-white">What sets Tabla Catering apart is our proven expertise in delivering high-quality, culturally rooted cuisine with impeccable service. Our chefs are seasoned professionals with deep knowledge of Indian, Indo-Chinese, and global cuisines—ensuring that your wedding menu is not only delicious but also meaningful.
           </p>
-          <p className="text-gray-700 mt-4">We work closely with couples, wedding planners, and venues to maintain clear communication, on-time delivery, and elegant presentation. Our commitment to excellence and transparency has earned us the trust of clients nationwide.
+          <p className="text-gray-700 mt-4 dark:text-white">We work closely with couples, wedding planners, and venues to maintain clear communication, on-time delivery, and elegant presentation. Our commitment to excellence and transparency has earned us the trust of clients nationwide.
           </p>
-          <p className="text-gray-700 mt-4">Whether you’re planning a beachfront ceremony, a garden wedding, or a luxury ballroom event, Tabla Catering is your partner in creating a celebration filled with flavor, joy, and lasting memories—anywhere in the USA.
+          <p className="text-gray-700 mt-4 dark:text-white">Whether you’re planning a beachfront ceremony, a garden wedding, or a luxury ballroom event, Tabla Catering is your partner in creating a celebration filled with flavor, joy, and lasting memories—anywhere in the USA.
           </p>
         </div>
         <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center  justify-center">
@@ -235,7 +235,7 @@ export default function ServicesPage() {
             width={500}
             height={500}
             priority
-            alt={"What-we-do-large-for-private"}
+            alt={"marriage food catering"}
           />
         </div>
 
@@ -260,7 +260,7 @@ export default function ServicesPage() {
                 width={400}
                 height={250}
                 priority
-                alt={"lets-make-for-wedding2"}
+                alt={"catering services for wedding"}
               />
               <div className="overlay-text">
                 <h2 className="text-2xl font-bold mb-2">
@@ -305,7 +305,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Haldi Ceremony"}
+              alt={"Haldi Ceremony Catering"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -342,7 +342,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Sangeet Night"}
+              alt={"catering for Sangeet Night"}
             />
           </div>
         </div>
@@ -356,7 +356,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Wedding Ceremony"}
+              alt={"catering for Wedding Ceremony"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -399,21 +399,21 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Wedding Reception"}
+              alt={"catering for Wedding Reception"}
             />
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+      <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan your dream wedding menu?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

@@ -91,15 +91,15 @@ export default function Blog({ blogs }: { blogs: BlogPost[] }) {
                       </Link>
 
                     </div>
-                    <div className="p-4 transition-all duration-300 rounded-b-2xl blog-content-card">
-                      <h4 className="text-gray-900 font-medium mb-4 line-clamp-2">
+                    <div className="p-4 transition-all duration-300 rounded-b-2xl blog-content-card hover:text-black">
+                      <h4 className="text-gray-900 dark:text-white font-medium mb-4 line-clamp-2">
                         <Link href={"/blogs/" + blog.urlSlug}
                           className="text-xl cursor-pointer leading-8 font-normal"
                         >
                           {blog?.title}
                         </Link>
                       </h4>
-                      <p className="text-gray-500 leading-6 mb-2 line-clamp-3">
+                      <p className="text-gray-500 dark:text-gray-500 leading-6 mb-2 line-clamp-3">
                         {blog?.shortDescription}
                       </p>
                     </div>

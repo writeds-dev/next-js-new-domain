@@ -33,7 +33,7 @@ export default function About() {
                   height={600}
                   className="pt-5 rounded-lg shadow-lg max-w-md"
                   src="/shared/cateringNationWide.jpg"
-                  alt="Indian Catering Services"
+                  alt="indian catering services"
                 />
               </div>
             </div>

@@ -46,7 +46,7 @@ export default function PricingPage() {
       </div>
 
       {/* Pricing Table */}
-      <section className="pricing-area bg-white dark:bg-gray-900">
+      <section className="pricing-area">
         <div className="py-8 px-4 mx-auto max-w-6xl lg:py-16 lg:px-6">
           <div className="text-center mb-8 lg:mb-12">
 
@@ -59,7 +59,7 @@ export default function PricingPage() {
           <div className="pricing-outer space-y-8 lg:grid lg:grid-cols-3 sm:gap-10 lg:space-y-0">
 
             {/* Pricing Card - Silver Package */}
-            <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
+            <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-zinc-800 dark:text-white">
               <div>
                 <h3 className="mb-0 text-2xl font-semibold">Silver Package</h3>
                 {/* <p className="font-light text-gray-500 sm:text-lg dark:text-gray-400">
@@ -94,7 +94,7 @@ export default function PricingPage() {
             </div>
 
             {/* Pricing Card - Gold Package */}
-            <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
+            <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-zinc-800 dark:text-white">
               <div>
                 <h3 className="mb-0 text-2xl font-semibold">Gold Package</h3>
                 {/* <p className="font-light text-gray-500 sm:text-lg dark:text-gray-400">
@@ -129,7 +129,7 @@ export default function PricingPage() {
             </div>
 
             {/* Pricing Card - Platinum Package */}
-            <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
+            <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-zinc-800 dark:text-white">
               <div>
                 <h3 className="mb-0 text-2xl font-semibold">Platinum Package</h3>
                 {/* <p className="font-light text-gray-500 sm:text-lg dark:text-gray-400">
@@ -172,7 +172,7 @@ export default function PricingPage() {
       <section className="max-w-6xl mx-auto px-6 pb-12">
         <h2 className="text-3xl font-bold text-center text-red-900 uppercase">Upgrades</h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-4 mt-2"></div>
-        <p className="max-w-4xl mx-auto mb-12 text-gray-600 font-light text-center sm:text-xl dark:text-gray-400">
+        <p className="max-w-4xl mx-auto mb-12 text-gray-700 font-light text-center sm:text-xl dark:text-white">
           Want to enhance your catering experience? Upgrade your catering with live food stations, ceremony drinks, fusion menus and more.
         </p>
 
@@ -316,14 +316,14 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+      <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to Elevate the Menu for your Event?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
                 Let’s discuss how we can help you improve your guests’ experiences. Contact us today and request a quote!
               </p>
             </div>

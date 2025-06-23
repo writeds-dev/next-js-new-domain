@@ -58,7 +58,7 @@ export default function ServicesPage() {
             width={200}
             height={600}
             priority
-            alt={"What-We-Do-Long"}
+            alt={"Convention Event Catering Services"}
           />
           <div className="flex flex-row sm:flex-col gap-4 short-img">
             <Image
@@ -87,12 +87,12 @@ export default function ServicesPage() {
           <h2 className="text-3xl md:text-4xl font-bold mt-2">
             A Hassle-free Catering Service for Conventions
           </h2>
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 dark:text-white mt-4">
             If you’re planning a convention or large-scale corporate event, let Tabla Catering take the stress off your plate. We specialize in convention center catering services with a menu tailored to fit the theme, size, and dietary preferences of your attendees.</p>
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 dark:text-white mt-4">
             Whether it’s a multi-day expo, business convention, or trade show, our team ensures a smooth and satisfying dining experience from start to finish.
           </p>
-          <p className="text-gray-700 mt-4">
+          <p className="text-gray-700 dark:text-white mt-4">
             All food is freshly prepared with on-site coordination to guarantee freshness, flavor, and presentation. With over 15 years of experience in large event catering services, we are trusted by event organizers for delivering high-quality, reliable service.
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function ServicesPage() {
               width={400}
               height={250}
               priority
-              alt={"Why Choose"}
+              alt={"Catering services for Beverage Services"}
             />
             <div className="overlay-img text-white">
               <Image
@@ -117,7 +117,7 @@ export default function ServicesPage() {
                 width={400}
                 height={250}
                 priority
-                alt={"Why Choose Tabla for Your Convention Catering?"}
+                alt={"best Convention Event Catering Services"}
               />
               <div className="overlay-text">
                 <h2 className="text-2xl font-bold mb-2">Why Choose Tabla for Your Convention Catering?</h2>
@@ -159,7 +159,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Buffet-Style Catering"}
+              alt={"Buffet-Style Catering service"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -203,7 +203,7 @@ export default function ServicesPage() {
               width={400}
               height={200}
               priority
-              alt={"Beverage Services"}
+              alt={"Beverage Catering Service"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -220,14 +220,14 @@ export default function ServicesPage() {
 
 
       {/* Contact Section */}
-      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+      <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Let us bring authentic taste and stress-free service to your convention!
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
                 Contact us today to request a quote for your upcoming event.
               </p>
             </div>

@@ -104,13 +104,13 @@ export default function PartyFavours() {
             Grooms & Guests
           </h2>
 
-          <p className="text-gray-600 mb-3">
+          <p className="text-gray-700 dark:text-white mb-3">
             Are you searching for the best wedding gift box or engagement gift
             box or special bridal gift boxes available? Our company creates
             meticulously arranged gift packages for weddings along with
             engagements and milestones to preserve your special moments. Want personalized gifts? These are our <strong>Available Products -</strong>
           </p>
-          <ul className="list-disc list-inside text-gray-700 space-y-2 mb-4">
+          <ul className="list-disc list-inside text-gray-700 dark:text-white space-y-2 mb-4">
             <li> Assorted bengali sweets.</li>
             <li> Jar with dry fruits (variety)</li>
           </ul>
@@ -134,7 +134,8 @@ export default function PartyFavours() {
           <div className="relative h-90 w-full">
             <Image
               src="/shared/favours/about-long.webp"
-              alt="People working"
+              alt="personalized wedding favor boxes
+"
               width={600}
               height={400}
               className="w-full h-full object-cover rounded-lg col-span-2"
@@ -146,7 +147,7 @@ export default function PartyFavours() {
             <div className="relative w-full h-55">
               <Image
                 src="/shared/favours/about-short.webp"
-                alt="Laptop with plant"
+                alt="wedding party gift boxes"
                 width={300}
                 height={200}
                 className="w-full h-full object-cover rounded-lg"
@@ -174,7 +175,7 @@ export default function PartyFavours() {
               <div className="relative">
                 <Image
                   src="/shared/favours/why-choose.webp"
-                  alt="Laptop with plant"
+                  alt="wedding vendors"
                   width={450}
                   height={560}
                   className="rounded-xl shadow-xl shadow-gray-200 dark:shadow-gray-900/20"
@@ -219,7 +220,7 @@ export default function PartyFavours() {
 
             {/* Content */}
             <div className="lg:col-span-6 lg:col-start-8 lg:order-2 mt-8 lg:mt-0">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-neutral-200">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white">
                 Why Choose Us?
               </h2>
 
@@ -241,9 +242,9 @@ export default function PartyFavours() {
                     <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z" />
                     <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
                   </svg> */}
-                    <FaLayerGroup className="shrink-0 size-6 md:size-7 text-red-900 mt-1" />
+                    <FaLayerGroup className="shrink-0 size-6 md:size-7 text-red-900  dark:text-red-500 mt-1" />
                     <div>
-                      <p className="text-lg font-semibold text-red-900">
+                      <p className="text-lg font-semibold text-red-900  dark:text-red-500">
                         {" "}
                         Custom Designs{" "}
                       </p>
@@ -255,10 +256,10 @@ export default function PartyFavours() {
                 </div>
 
                 {/* Tab 2 */}
-                <div className="p-4 md:px-5 md:py-3 rounded-xl hover:bg-gray-100 hover:bg-neutral-200">
+                <div className="p-4 md:px-5 md:py-3 rounded-xl">
                   <div className="flex gap-x-4">
                     {/* <svg
-                    className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"
+                    className="shrink-0 size-6 md:size-7 text-gray-800 mt-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -268,9 +269,9 @@ export default function PartyFavours() {
                     <path d="m12 14 4-4" />
                     <path d="M3.34 19a10 10 0 1 1 17.32 0" />
                   </svg> */}
-                    <RiPoliceBadgeFill className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1" />
+                    <RiPoliceBadgeFill className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
-                      <p className="text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                      <p className="text-lg font-semibold text-gray-800 dark:text-white">
                         {" "}
                         Premium Quality{" "}
                       </p>
@@ -282,10 +283,10 @@ export default function PartyFavours() {
                 </div>
 
                 {/* Tab 3 */}
-                <div className="p-4 md:px-5 md:py-3 rounded-xl hover:bg-gray-100 hover:bg-neutral-200">
+                <div className="p-4 md:px-5 md:py-3 rounded-xl">
                   <div className="flex gap-x-4">
                     {/* <svg
-                    className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"
+                    className="shrink-0 size-6 md:size-7 text-gray-800 mt-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -298,9 +299,9 @@ export default function PartyFavours() {
                     <path d="M3 5h4" />
                     <path d="M17 19h4" />
                   </svg> */}
-                    <BsCartCheck className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1" />
+                    <BsCartCheck className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
-                      <p className="text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                      <p className="text-lg font-semibold text-gray-800 dark:text-white">
                         {" "}
                         Bulk Orders{" "}
                       </p>
@@ -312,10 +313,10 @@ export default function PartyFavours() {
                 </div>
 
                 {/* Tab 4 */}
-                <div className="p-4 md:px-5 md:py-3 rounded-xl hover:bg-gray-100 hover:bg-neutral-200">
+                <div className="p-4 md:px-5 md:py-3 rounded-xl">
                   <div className="flex gap-x-4">
                     {/* <svg
-                    className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1"
+                    className="shrink-0 size-6 md:size-7 text-gray-800 mt-1"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -328,9 +329,9 @@ export default function PartyFavours() {
                     <path d="M3 5h4" />
                     <path d="M17 19h4" />
                   </svg> */}
-                    <MdDeliveryDining className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-neutral-200 mt-1" />
+                    <MdDeliveryDining className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
-                      <p className="text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                      <p className="text-lg font-semibold text-gray-800 dark:text-white">
                         {" "}
                         Delivery Locations{" "}
                       </p>
@@ -399,7 +400,7 @@ export default function PartyFavours() {
                 width={400}
                 height={250}
                 priority
-                alt={"lets-make-for-wedding2"}
+                alt={"wedding favors"}
               />
               <div className="overlay-text">
                 <h2 className="text-2xl font-bold mb-2">
@@ -429,7 +430,7 @@ export default function PartyFavours() {
 
       
       {/* Idea */}
-      <section className="bg-gray-100 mb-16">
+      <section className="bg-gray-100 dark:bg-zinc-900 mb-16">
         <div className="max-w-6xl mx-auto px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="text-center mb-10">
             <div className="text-sm text-red-800 font-semibold uppercase">
@@ -452,7 +453,7 @@ export default function PartyFavours() {
                 <IoGiftOutline className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
                   Sweet Celebration Box
                 </h3>
               </div>
@@ -470,7 +471,7 @@ export default function PartyFavours() {
                 <GiFruitBowl className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
                   Dry Fruit Elegance Box
                 </h3>
               </div>
@@ -485,7 +486,7 @@ export default function PartyFavours() {
                 <FaPeopleCarryBox className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
                   Bride-To-Be Pamper Box
                 </h3>
               </div>
@@ -505,7 +506,7 @@ export default function PartyFavours() {
                 <HiOutlineGiftTop className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
                   His & Hers Gift Box
                 </h3>
               </div>
@@ -529,7 +530,7 @@ export default function PartyFavours() {
           </div>
 
           {/* Right Content */}
-          <div className="lg:w-1/2 text-gray-600 text-base">
+          <div className="lg:w-1/2 text-gray-700 dark:text-white text-base">
             <p>
               Our engagement gift boxes acknowledge the happy occasion of saying
               “yes” in style. Each of your guests, or as I call them, family,
@@ -550,7 +551,7 @@ export default function PartyFavours() {
               width={400}
               height={200}
               priority
-              alt={"Haldi Ceremony"}
+              alt={"wedding favor ideas"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -587,7 +588,7 @@ export default function PartyFavours() {
               width={400}
               height={200}
               priority
-              alt={"Sangeet Night"}
+              alt={"wedding boxes"}
             />
           </div>
         </div>
@@ -601,7 +602,7 @@ export default function PartyFavours() {
               width={400}
               height={200}
               priority
-              alt={"Wedding Ceremony"}
+              alt={"Party favor"}
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
@@ -622,14 +623,14 @@ export default function PartyFavours() {
 
 
    {/* Contact Section */}
-      <section className="contact-sec bg-gray-100 dark:bg-gray-900">
+      <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Wedding Party Favours?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-400">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

@@ -74,7 +74,7 @@ export default function AccordionList({accordionData}:any) {
             <summary className="cursor-pointer font-semibold text-lg">
               {item.question}
             </summary>
-            <div className="mt-2 text-gray-700">{item.answer}</div>
+            <div className="mt-2 text-gray-700 dark:text-white">{item.answer}</div>
           </details>
         ))}
       </div>
