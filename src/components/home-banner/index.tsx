@@ -31,18 +31,18 @@ export default function HeroBanner() {
                 alt="logo icons"
               />
             </div>
-            {/* <h1 className="text-green text-4xl font-bold leading-12">
-            Looking for the Perfect Indian Food Catering to Elevate Your Special Occasion?
-            </h1> */}
-            <p className="text-[18px] leading-8">
+            <h1 className="text-green text-4xl font-bold leading-12">
+          Premium Indian Catering Services in USA
+            </h1>
+            <p className="text-[17px]">
           Tabla offers premium Indian catering services in Florida and across the USA, ideal for weddings, birthdays, corporate events, and private gatherings. We serve gourmet, made-from-scratch North Indian, South Indian, and Indo-Chinese and International fusions, with customizable menus to meet all dietary needs.
             </p>
-           <h1 className="my-4 text-[22px] font-bold text-green"> Choose Tabla Catering:</h1>
+           <h2 className="my-4 text-[22px] font-bold text-green"> Choose Tabla Catering:</h2>
             <ul className="banner-list">
-              <li className="mb-3"><strong>98% client satisfaction</strong> rate across all event types.</li>
-              <li className="mb-3">Serving 10,000+ guests monthly nationwide.</li>
-              <li className="mb-3">Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.</li>
-              <li className="mb-3">Suitable for small parties and large-scale events.</li>
+              <li className="mb-2"><strong>98% client satisfaction</strong> rate across all event types.</li>
+              <li className="mb-2">Serving 10,000+ guests monthly nationwide.</li>
+              <li className="mb-2">Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.</li>
+              <li className="mb-2">Suitable for small parties and large-scale events.</li>
             </ul>
             {/* <a
               href="#quote"
