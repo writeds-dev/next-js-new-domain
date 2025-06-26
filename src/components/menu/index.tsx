@@ -26,14 +26,13 @@ export default function Menu() {
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
                       NORTH INDIAN
                     </h2>
-                    <p className="mb-5">
-                      Indian cuisine is every bit as unique as the country and
-                      its people. Each region of India has its style of cooking
-                      and distinct flavors. The North region is known for its
-                      tandoori and korma dishes. Each dish is a statement of
-                      culinary excellence - something all our chefs take pride
-                      in.
-                    </p>
+                    <ul className="mb-5 menu-list">
+                      <li className="mb-2">Represents the rich culinary traditions of Northern India.</li>
+                      <li className="mb-2">Known for iconic tandoori and korma dishes.</li>
+                       <li className="mb-2">Bold, creamy, and spiced gravies with widespread use of dairy (cream, ghee, paneer).</li>
+                        <li className="mb-2">A signature of culinary excellence with every dish prepared by expert chefs.</li>
+                         <li><span className="font-semibold">Best dishes:</span> Butter Chicken, Paneer Tikka, Dal Makhani, Naan, Tandoori Roti.</li>
+                </ul>
                     <a
                       href="/shared/NORTH+INDIAN.pdf"
                       target="_blank"
@@ -79,15 +78,11 @@ export default function Menu() {
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
                       SOUTH INDIAN
                     </h2>
-                    <p className="mb-5">
-                      South Indian cuisine usually consists of dishes from the
-                      five southern states of India: Andhra Pradesh, Karnataka,
-                      Kerala, Tamil Nadu, and Telangana. This cuisine is famous
-                      for its various spices, spicy foods, and the significant
-                      use of coconut in its dishes. This includes dishes such as
-                      Dosa, Idli, Vadas, and Uttapams and is usually served with
-                      Sambar.
-                    </p>
+                      <ul className="mb-5 menu-list">
+                      <li className="mb-2">Originates from the southern states of Andhra Pradesh, Karnataka, Kerala, Tamil Nadu, and Telangana. </li>
+                      <li className="mb-2">Utilizes spices, tamarind, rice and coconut in several forms. Known for its fermented dishes, Dosa, Idli, Vada, Uttapam. </li>
+                       <li>Normally accompanied by Sambar, coconut and Tomato Chutney  and spicy powders. Balanced, tangy, spicy and savoury flavours.</li>
+                </ul>
                     <a
                       href="/shared/SOUTH+INDIAN.pdf"
                       target="_blank"
@@ -125,16 +120,13 @@ export default function Menu() {
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
                       GUJARATI
                     </h2>
-                    <p className="mb-5">
-                      Gujarati Cuisine usually refers to the cuisine of Gujarat,
-                      a state in Western India. Gujarati cuisine is primarily
-                      vegetarian, so its dishes emphasize its spices and rich
-                      flavors. A traditional, authentic Gujarati offering
-                      consists of Daal, Bhat (boiled rice), Shak, Rotli/Puri’s,
-                      and a small, sweet dish. When it comes to desserts, Keri
-                      no ras, Shrikhand, Gajar halwa, and Gulab jamun are
-                      amongst some of the favorites.
-                    </p>
+                    <ul className="mb-5 menu-list">
+                      <li className="mb-2">Mostly vegetarian, representing the food culture of Gujarat in Western India. </li>
+                      <li className="mb-2">Famous for its careful spice levels, and sweetness associated with almost all dishes. </li>
+                       <li className="mb-2">Typical thali consists of a meal including Daal, Bhat (rice), Shak (vegetables), Roti/Puri, and a dessert.</li>
+                        <li className="mb-2">Popular desserts include Keri no ras (A mango pulp), Shrikhand, Gajar Halwa, and Gulab Jamun.  </li>
+                       <li>Provides a nutritious, delicious experience at every meal.</li>
+                </ul>
                     <a
                       href="/shared/Gujarati.pdf"
                       target="_blank"
@@ -180,9 +172,12 @@ export default function Menu() {
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
                       INDO CHINESE
                     </h2>
-                    <p className="mb-5">
-                      Indo-Chinese cuisine is a delicious mix of flavors with the adaptation of Chinese seasoning and cooking techniques to Indian tastes. This food is flavored with various spices also used in Indian Cuisines alongside sesame seeds and black pepper, which makes this food taste like many ethnic dishes in Southeast Asian countries.
-                    </p>
+                   <ul className="mb-5 menu-list">
+                      <li className="mb-2">A combination of Indian and Chinese eating experiences and flavours.</li>
+                      <li className="mb-2">The ‘Indian Chinese’ flavors come from ingredients like soy sauce, garlic, ginger and chili, and are arranged in ways that can create greedy and tangy, spicy, and packed snacks and dishes, like Chili Paneer, Hakka Noodles Manchurian and fried rice.</li>
+                       <li className="mb-2">Very popular in street stall and party menu items due to its bold dark, salty flavours and quick cooking process. </li>
+                       <li>Helps to appeal to both Indian eating people and people inclined toward Southeast Asian flavours.</li>
+                </ul>
                     <a
                       href="/shared/Indo-Chinese.pdf"
                       target="_blank"
@@ -220,14 +215,13 @@ export default function Menu() {
                     <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
                       INTERNATIONAL FUSION
                     </h2>
-                    <p className="mb-5">
-                      International Fusion cuisine is known for its distinct
-                      flavors with a wide variety of ingredients. It is also
-                      known for its colorful and deep intense flavors. Modern
-                      Asian fusion cuisine incorporates ingredients that are
-                      more traditionally found in Asian dishes and blends them
-                      with other style dishes.
-                    </p>
+                    <ul className="mb-5 menu-list">
+                      <li className="mb-2">A hybrid of mixing worldwide ingredients with Indian/Asia, Thai and Mexican cooking styles.</li>
+                      <li className="mb-2">An innovative take on traditional flavours (from all over the globe!).</li>
+                       <li className="mb-2">Well recognised for their unique deep flavour, vibrancy of colour and artistic plate presentation.</li>
+                        <li className="mb-2">Can be overwhelmed and broadened, by fusing Asian aspects into Western, Mediterranean or Latin dishes.</li>
+                       <li>Perfect for occasions that require contemporary and culturally diverse menus.</li>
+                </ul>
                     <a
                       href="/shared/INTERNATIONAL+FUSION.pdf"
                       target="_blank"

@@ -85,13 +85,8 @@ export default function Footer() {
               <h3 className="text-xl font-semibold mb-4">Services</h3>
               <ul className="space-y-2 footer-menu-links">
                 <li className='mb-2'>
-                  <Link href="/services/catering-service-for-conventions" className="text-gray-400">
-                    Convention Events Catering
-                  </Link>
-                </li>
-                <li className='mb-2'>
-                  <Link href="/services/corporate-catering-service" className="text-gray-400">
-                    Corporate Events Catering
+                  <Link href="/services/wedding-catering-service" className="text-gray-400">
+                    Wedding Catering
                   </Link>
                 </li>
                 <li className='mb-2'>
@@ -100,8 +95,13 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li className='mb-2'>
-                  <Link href="/services/wedding-catering-service" className="text-gray-400">
-                    Wedding Catering
+                  <Link href="/services/corporate-catering-service" className="text-gray-400">
+                    Corporate Events Catering
+                  </Link>
+                </li>
+                <li className='mb-2'>
+                  <Link href="/services/catering-service-for-conventions" className="text-gray-400">
+                    Convention Events Catering
                   </Link>
                 </li>
               </ul>

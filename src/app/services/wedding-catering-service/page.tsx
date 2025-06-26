@@ -230,8 +230,8 @@ export default function ServicesPage() {
         </div>
         <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center  justify-center">
           <Image
-            className="object-cover rounded-full"
-            src={"/shared/wedding/what-we-do-1.webp"}
+            className="object-cover rounded-lg"
+            src={"/shared/wedding/Why-Tabla-Trusted-USA.webp"}
             width={500}
             height={500}
             priority

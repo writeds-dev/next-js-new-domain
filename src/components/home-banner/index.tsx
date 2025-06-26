@@ -31,12 +31,19 @@ export default function HeroBanner() {
                 alt="logo icons"
               />
             </div>
-            <h1 className="text-green text-4xl font-bold leading-12">
+            {/* <h1 className="text-green text-4xl font-bold leading-12">
             Looking for the Perfect Indian Food Catering to Elevate Your Special Occasion?
-            </h1>
-            <p className="mt-4 text-[18px] leading-8">
-           Whatever the occasion—wedding, birthday, or corporate event—our small party catering in Orlando and across the USA is designed to impress your guests. We offer gourmet, made-from-scratch meals prepared with premium ingredients, and customizable menus to accommodate all dietary needs, including gluten-free and allergy-friendly options. Whether you&apos;re looking for breakfast catering in Orlando or a full-course meal at your event anywhere in the country, we deliver top-notch service and flawless organization that ensures every event is a memorable success.
+            </h1> */}
+            <p className="text-[18px] leading-8">
+          Tabla offers premium Indian catering services in Florida and across the USA, ideal for weddings, birthdays, corporate events, and private gatherings. We serve gourmet, made-from-scratch North Indian, South Indian, and Indo-Chinese and International fusions, with customizable menus to meet all dietary needs.
             </p>
+           <h1 className="my-4 text-[22px] font-bold text-green"> Choose Tabla Catering:</h1>
+            <ul className="banner-list">
+              <li className="mb-3"><strong>98% client satisfaction</strong> rate across all event types.</li>
+              <li className="mb-3">Serving 10,000+ guests monthly nationwide.</li>
+              <li className="mb-3">Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.</li>
+              <li className="mb-3">Suitable for small parties and large-scale events.</li>
+            </ul>
             {/* <a
               href="#quote"
               className="mt-6 text-center tracking-[.15em] text-[14px] bg-red-800 hover:bg-red-900 px-6 py-3 text-white rounded-full inline-block"
