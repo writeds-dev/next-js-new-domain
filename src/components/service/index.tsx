@@ -12,9 +12,9 @@ export default function Service() {
           </h2>
           <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
 
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
             <div className="flex justify-center items-center  gap-x-4 gap-y-4 lg:gap-y-0 flex-wrap md:flex-wrap lg:flex-nowrap lg:flex-row lg:justify-between">
-              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 md:h-64 xl:p-5 xl:w-1/4 hover:bg-red-900">
+              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 h-full xl:p-5 xl:w-1/4 hover:bg-red-900">
                 <div className="flex justify-center items-center">
                   <div className="bg-red-50 rounded-md flex justify-center items-center mb-5 w-14 h-14 ">
                     <svg
@@ -36,14 +36,13 @@ export default function Service() {
                   Wedding Catering
                 </h3>
                 <p className="text-sm font-normal text-gray-700 transition-all duration-500 leading-5 group-hover:text-white">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry.
+                 Create your sweet day with custom menus, beautiful presentation and seamless service that showcases your love story.
                 </p>
                 <div className="mt-3 transition-all duration-500 text-gray-800 group-hover:text-white">
                   <Link className="flex items-center justify-center gap-2 relative see-link" href="/services/wedding-catering-service">See more <RxDoubleArrowRight  className="arrow"/> </Link>
                 </div>
               </div>
-              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 md:h-64 xl:p-5 xl:w-1/4 hover:bg-red-900">
+              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 h-full xl:p-5 xl:w-1/4 hover:bg-red-900">
                 <div className="flex justify-center items-center">
                   <div className="bg-red-50 rounded-md flex justify-center items-center mb-5 w-14 h-14 ">
                     <svg
@@ -67,14 +66,13 @@ export default function Service() {
                   Private Catering
                 </h3>
                 <p className="text-sm font-normal text-gray-700 transition-all duration-500 leading-5 group-hover:text-white">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry.
+                Celebrate your private event with intimate dining experiences. Take advantage of chef curated menus with an upscale dining experience with personalized service.
                 </p>
                 <div className="mt-3 transition-all duration-500 text-gray-800 group-hover:text-white">
                   <Link className="flex items-center justify-center gap-2 relative see-link" href="/services/private-catering-service">See more <RxDoubleArrowRight  className="arrow"/> </Link>
                 </div>
               </div>
-              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 md:h-64 xl:p-5 xl:w-1/4 hover:bg-red-900">
+              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 h-full xl:p-5 xl:w-1/4 hover:bg-red-900">
                 <div className="flex justify-center items-center">
                   <div className="bg-red-50 rounded-md flex justify-center items-center mb-5 w-14 h-14 ">
                     <svg
@@ -95,19 +93,18 @@ export default function Service() {
                   </div>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-3 capitalize transition-all duration-500 group-hover:text-white">
-                  Corporate Catering{" "}
+                  Corporate Catering
                 </h3>
                 <p className="text-sm font-normal text-gray-700 transition-all duration-500 leading-5 group-hover:text-white">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry.
+                 Energize your meetings, conferences or team lunch with professionally planned menus that are sure to delight teams and impress clients.
                 </p>
                 <div className="mt-3 transition-all duration-500 text-gray-800 group-hover:text-white">
                   <Link className="flex items-center justify-center gap-2 relative see-link" href="/services/corporate-catering-service">
-                    See more <RxDoubleArrowRight  className="arrow"/>{" "}
+                    See more <RxDoubleArrowRight  className="arrow"/>
                   </Link>
                 </div>
               </div>
-              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 md:h-64 xl:p-5 xl:w-1/4 hover:bg-red-900">
+              <div className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 h-full xl:p-5 xl:w-1/4 hover:bg-red-900">
                 <div className="flex justify-center items-center">
                   <div className="bg-red-50 rounded-md flex justify-center items-center mb-5 w-14 h-14 ">
                     <svg
@@ -131,17 +128,16 @@ export default function Service() {
                   Convention Catering
                 </h3>
                 <p className="text-sm font-normal text-gray-700 transition-all duration-500 leading-5 group-hover:text-white">
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry.
+                Be there as a full service caterer to large scale events or conventions. We provide efficient, high-volume catering while not sacrificing food quality or experience. 
                 </p>
                 <div className="mt-3 transition-all duration-500 text-gray-800 group-hover:text-white">
                   <Link className="flex items-center justify-center gap-2 relative see-link" href="/services/catering-service-for-conventions">
-                    See more <RxDoubleArrowRight  className="arrow"/>{" "}
+                    See more <RxDoubleArrowRight  className="arrow"/>
                   </Link>
                 </div>
               </div>
             </div>
-          </div>
+        
         </div>
       </section>
     </>
