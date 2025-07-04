@@ -1,46 +1,66 @@
 import Link from "next/link";
 import "./index.scss";
 import Image from "next/image";
+import React from "react";
 
-export default function Catering() {
+interface CateringData {
+  image: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+  };
+  link: {
+    href: string;
+    label: string;
+  };
+}
+
+interface CateringProps {
+  data: CateringData;
+}
+
+export default function Catering({ data }: CateringProps) {
+  const {
+    image: { src, alt, width = 900, height = 300 },
+    link: { href, label },
+  } = data;
+
   return (
-    <>
-      {/* Start Catering */}
-      <section id="order" className="catering-area pb-16 pt-6">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex items-center justify-end relative">
-            <Link
-              href="#home"
-              type="button"
-              className="catering-order  text-white bg-red-800 hover:bg-red-900   font-medium rounded-lg text-sm px-5 py-4 me-2 mb-2   inline-flex items-center"
+    <section id="order" className="catering-area pb-16 pt-6">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="flex items-center justify-end relative">
+          <Link
+            href={href}
+            className="catering-order text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-sm px-5 py-4 me-2 mb-2 inline-flex items-center"
+          >
+            {label}
+            <svg
+              className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 14 10"
             >
-              START YOUR CATERING ORDER
-              <svg
-                className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 14 10"
-              >
-                <path
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M1 5h12m0 0L9 1m4 4L9 9"
-                />
-              </svg>
-            </Link>
-            <Image
-              width={900}
-              height={300}
-              className=""
-              src="/shared/cateringNationwide2.jpg"
-              alt="breakfast catering"
-            />
-          </div>
+              <path
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M1 5h12m0 0L9 1m4 4L9 9"
+              />
+            </svg>
+          </Link>
+
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            className=""
+          />
         </div>
-      </section>
-    </>
-  )
+      </div>
+    </section>
+  );
 }
