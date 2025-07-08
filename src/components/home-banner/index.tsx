@@ -8,10 +8,11 @@ interface HeroBannerData {
   logoImage: string;
   heading: string;
   description: string;
-  subheading: string;
-  bulletPoints: string[]; // Can include HTML tags
+  subheading?: string;
+  bulletPoints?: string[]; // Can include HTML tags
   imageAlt?: string;
   logoAlt?: string;
+  plan?: string;
 }
 
 interface HeroBannerProps {
@@ -26,6 +27,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
     description,
     subheading,
     bulletPoints,
+    plan,
     imageAlt = "Hero background",
     logoAlt = "Logo icon",
   } = data;
@@ -61,14 +63,14 @@ export default function HeroBanner({ data }: HeroBannerProps) {
             {heading}
           </h1>
 
-          <p className="text-[17px]">{description}</p>
+          <p className="text-[17px] mt-2">{description}</p>
 
           <h2 className="my-4 text-[22px] font-bold text-green">
-            {subheading}
+            {subheading && subheading}
           </h2>
 
           <ul className="banner-list">
-            {bulletPoints.map((point, index) => (
+            {bulletPoints && bulletPoints.map((point, index) => (
               <li
                 key={index}
                 className="mb-2"
@@ -76,6 +78,8 @@ export default function HeroBanner({ data }: HeroBannerProps) {
               />
             ))}
           </ul>
+
+          <a href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{plan && plan}</a>
         </div>
 
         <div className="lg:max-h-[720px] form-area min text-white py-10 text-center text-5xl lg:mt-35 mb-15 px-5">

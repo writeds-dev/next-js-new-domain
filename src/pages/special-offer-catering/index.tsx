@@ -80,16 +80,17 @@ export default function Home() {
 const heroData = {
   backgroundImage: "/shared/catering-hero.jpg",
   logoImage: "/shared/svg.png",
-  heading: "Premium Indian Catering Services in USA",
+  heading: "From Mehndi to Reception! Memorable Indian Wedding Catering",
   description:
-    "Tabla offers premium Indian catering services in Florida and across the USA, ideal for weddings, birthdays, corporate events, and private gatherings. We serve gourmet, made-from-scratch North Indian, South Indian, and Indo-Chinese and International fusions, with customizable menus to meet all dietary needs.",
-  subheading: "Choose Tabla Catering:",
-  bulletPoints: [
-    "<strong>98% client satisfaction</strong> rate across all event types.",
-    "Serving 10,000+ guests monthly nationwide.",
-    "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
-    "Suitable for small parties and large-scale events.",
-  ],
+    "Indian weddings are bursting with color, music and, most importantly, amazing food. Tabla Catering combines tasty and fresh Indian food that will have all your guests smiling. Whether you have a small or large group, we will provide the food that works for you.",
+  subheading: "Want to know more?",
+  // bulletPoints: [
+  //   "<strong>98% client satisfaction</strong> rate across all event types.",
+  //   "Serving 10,000+ guests monthly nationwide.",
+  //   "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
+  //   "Suitable for small parties and large-scale events.",
+  // ],
+  plan: "Create a custom wedding food plan!",
   imageAlt: "catering services",
   logoAlt: "logo icons",
 };
