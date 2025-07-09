@@ -10,6 +10,7 @@ import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Head from "next/head";
+import Service from "@/components/service";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
 
       <Layout>
         <HeroBanner data={heroData}></HeroBanner>
+        <Service data={serviceData}></Service>
 
         <About data={aboutData}></About>
 
@@ -116,7 +118,7 @@ const aboutData = {
         "Live stations will provide a fun filled party and keep the food hot and fresh.",
       "Ideas for your sangeet or reception?"
 ],
-    expandableParagraphs: [ ],
+    expandableParagraphs: null,
     reception: "Speak to a professional for a custom wedding food plan!",
   },
 }
@@ -309,3 +311,27 @@ const faqData = [
     answer: "We recommend booking at least 4–6 weeks in advance for weddings and large events, while small gatherings can be arranged with 1–2 weeks’ notice.",
   },
 ];
+
+
+const serviceData = [
+  {
+    title: "Catering",
+    description: "Delicious meals served fresh",
+    link: { href: "/catering", label: "Explore Catering" },
+  },
+  {
+    title: "Event Planning",
+    description: "Organize events with ease",
+    link: { href: "/events", label: "Explore Events" },
+  },
+  {
+    title: "Custom Orders",
+    description: "Tailored to your taste",
+    link: { href: "/custom", label: "Customize Now" },
+  },
+  {
+    title: "Delivery",
+    description: "On-time, every time",
+    link: { href: "/delivery", label: "See Delivery Options" },
+  }
+]

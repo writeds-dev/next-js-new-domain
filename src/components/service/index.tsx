@@ -12,7 +12,7 @@ export interface ServiceData{
 }
 
 interface ServiceSectionProps {
-  data: ServiceData;
+  data: ServiceData [];
 }
 
 export default function Service({ data }: ServiceSectionProps) {

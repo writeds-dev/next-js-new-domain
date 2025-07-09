@@ -79,8 +79,10 @@ export default function HeroBanner({ data }: HeroBannerProps) {
             ))}
           </ul>
 
-          <a href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{plan && plan}</a>
-        </div>
+          {plan && <a href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{plan}</a>
+          }        
+          
+          </div>
 
         <div className="lg:max-h-[720px] form-area min text-white py-10 text-center text-5xl lg:mt-35 mb-15 px-5">
           <Form />

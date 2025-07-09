@@ -96,8 +96,7 @@ const heroData = {
   logoAlt: "logo icons",
 };
 
-const serviceData = {
-  [
+const serviceData = [
     {
       title: "Catering",
       description: "Delicious meals served fresh",
@@ -117,9 +116,8 @@ const serviceData = {
       title: "Delivery",
       description: "On-time, every time",
       link: { href: "/delivery", label: "See Delivery Options" },
-    },
+    }
   ]
-}
 
 const aboutData = {
   leftImage: {
