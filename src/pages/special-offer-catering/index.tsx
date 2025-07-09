@@ -276,21 +276,29 @@ const serviceData = [
   {
     title: "",
     description: "1,000+ couples in the USA trust us",
+      serviceImage: "/shared/Wedding-Catering.svg",
+      logoAlt: "Wedding-Catering",
     link: { href: "", label: "" },
   },
   {
     title: "",
     description: "Adored by USA top wedding caterers",
+      serviceImage: "/shared/Private-Catering.svg",
+      logoAlt: "Private-Catering",
     link: { href: "", label: "" },
   },
   {
     title: "",
     description: "Select from pre-set menus or design your own",
+      serviceImage: "/shared/Corporate-Catering.svg",
+      logoAlt: "Corporate-Catering",
     link: { href: "", label: "" },
   },
   {
     title: "",
     description: "Our inviting team prepares, serves and cleans.",
+      serviceImage: "/shared/Convention-Catering.svg",
+      logoAlt: "Convention-Catering",
     link: { href: "", label: "" },
   },
 ];
