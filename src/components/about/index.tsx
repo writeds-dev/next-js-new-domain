@@ -1,5 +1,6 @@
 import "./index.scss";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 interface AboutSectionData {
@@ -96,7 +97,7 @@ export default function About({ data }: AboutProps) {
                 </button>
               )}
 
-              {reception && <a href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{reception}</a>
+              {reception && <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{reception}</Link>
               }
             </div>
           </div>

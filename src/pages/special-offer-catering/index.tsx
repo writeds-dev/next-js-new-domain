@@ -118,7 +118,6 @@ const aboutData = {
         "Live stations will provide a fun filled party and keep the food hot and fresh.",
       "Ideas for your sangeet or reception?"
 ],
-    expandableParagraphs: null,
     reception: "Speak to a professional for a custom wedding food plan!",
   },
 }

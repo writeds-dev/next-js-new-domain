@@ -2,6 +2,7 @@ import Form from "@/shared/form";
 import "./index.scss";
 import Image from "next/image";
 import React from "react";
+import Link from "next/link";
 
 interface HeroBannerData {
   backgroundImage: string;
@@ -79,7 +80,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
             ))}
           </ul>
 
-          {plan && <a href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{plan}</a>
+          {plan && <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{plan}</Link>
           }        
           
           </div>
