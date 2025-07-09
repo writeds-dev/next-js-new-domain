@@ -110,10 +110,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 
         {/* Google Analytics */}
         <Script
-          strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" >
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
