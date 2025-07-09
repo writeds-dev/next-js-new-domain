@@ -17,6 +17,7 @@ interface AboutSectionData {
     heading: string;
     initialParagraphs: string[];
     expandableParagraphs?: string[];
+    reception?: string;
   };
 }
 
@@ -30,7 +31,7 @@ export default function About({ data }: AboutProps) {
   const {
     leftImage,
     centerImage,
-    rightContent: { heading, initialParagraphs, expandableParagraphs },
+    rightContent: { heading, initialParagraphs, expandableParagraphs, reception },
   } = data;
 
   return (
@@ -94,6 +95,9 @@ export default function About({ data }: AboutProps) {
                   {isExpanded ? "Show less" : "Read more..."}
                 </button>
               )}
+
+              <a href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{reception}</a>
+
             </div>
           </div>
         </div>

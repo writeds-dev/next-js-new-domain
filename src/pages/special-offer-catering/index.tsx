@@ -99,23 +99,25 @@ const aboutData = {
   leftImage: {
     src: "/shared/cateringNationwideLogo.jpg",
     alt: "Tray orders Image",
-    text: "Provide catering with the rich flavors of India for every occasion. Specializes in",
-    highlight: "Tray orders, Private events & large group gatherings.",
+    text: "We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.",
+    highlight: "",
   },
   centerImage: {
     src: "/shared/cateringNationWide.jpg",
     alt: "indian catering services",
   },
   rightContent: {
-    heading: "Indian Catering Services for All Events & Occasions",
+    heading: "Live Food Stations = Dinner and a Show",
     initialParagraphs: [
-      "Tabla Cuisine offers one of the best Indian catering services in the USA, transforming your celebrations into unforgettable life experiences. Whether you need Indian catering near you for a wedding, anniversary, birthday party, or corporate event, we cater to all occasions with customizable menus—including Indian cuisine, Indo-Chinese, Thai, and Asian Fusion.",
-      "Choose Tabla for affordable catering services in Orlando, Miami, Jacksonville, Gainesville, Daytona Beach, Kissimmee, Winter Park, Lake Nona, Oviedo, Clearwater Beach, Fort Lauderdale, and across the USA.",
-    ],
-    expandableParagraphs: [
-      "From breakfast catering to elaborate dinners, our passionate multicultural team ensures every detail is perfected for catering for small & large events. At Tabla Catering, our curated menu features regional Indian delicacies, bringing authentic flavors to your occasions and events.",
-      "Looking for top-tier event catering services? Contact us today to make your next gathering a culinary success—we’d love to share our delicious food with your guests!",
-    ],
+  "Tandoori Grill",
+  "Chaat and Dosa Station",
+    "Kulfi and Indian Desserts",
+      "Indo‑Chinese Stir‑Fry",
+        "Live stations will provide a fun filled party and keep the food hot and fresh.",
+      "Ideas for your sangeet or reception?"
+],
+    expandableParagraphs: [ ],
+    reception: "Speak to a professional for a custom wedding food plan!",
   },
 }
 
@@ -132,16 +134,21 @@ const cateringData = {
 }
 
 const menuData = [
+//   {
+// subHeading: "No two weddings are the same, and that’s why Tabla Catering can provide different wedding menus that represent all flavors and traditions. Designed for any palate. Inspired by every Region.",
+//   },
   {
     title: "NORTH INDIAN",
     description: [
-      "Represents the rich culinary traditions of Northern India.",
-      "Known for iconic tandoori and korma dishes.",
-      "Bold, creamy, and spiced gravies with widespread use of dairy (cream, ghee, paneer).",
-      "A signature of culinary excellence with every dish prepared by expert chefs.",
-      "Best dishes: Butter Chicken, Paneer Tikka, Dal Makhani, Naan, Tandoori Roti.",
+     "Butter Chicken",
+      "Dal Makhani",
+       "Paneer Tikka",
+        "Naan",
+         "Pulao",
+          "Chaat Bar",
     ],
     bgClass: "pink-area",
+    bgBoxClass: "cat-left-img",
     pdfUrl: "/shared/NORTH+INDIAN.pdf",
     ariaLabel: "North View menu, opens in a new tab",
     leftImage: {
@@ -155,12 +162,14 @@ const menuData = [
   },
   {
     title: "SOUTH INDIAN",
-    description: [
-      "Originates from the southern states of Andhra Pradesh, Karnataka, Kerala, Tamil Nadu, and Telangana.",
-      "Utilizes spices, tamarind, rice and coconut in several forms. Known for its fermented dishes, Dosa, Idli, Vada, Uttapam.",
-      "Normally accompanied by Sambar, coconut and Tomato Chutney and spicy powders. Balanced, tangy, spicy and savoury flavours.",
+     description: [
+    "Masala Dosa Live Station",
+    "Sambar",
+    "Coconut Chutney",
+    "Curd Rice",
     ],
     bgClass: "green-area",
+     bgBoxClass: "cat-right-img",
     pdfUrl: "/shared/SOUTH+INDIAN.pdf",
     ariaLabel: "South View menu, opens in a new tab",
     leftImage: {
@@ -175,13 +184,14 @@ const menuData = [
   {
     title: "GUJARATI",
     description: [
-      "Mostly vegetarian, representing the food culture of Gujarat in Western India.",
-      "Famous for its careful spice levels, and sweetness associated with almost all dishes.",
-      "Typical thali consists of a meal including Daal, Bhat (rice), Shak (vegetables), Roti/Puri, and a dessert.",
-      "Popular desserts include Keri no ras (A mango pulp), Shrikhand, Gajar Halwa, and Gulab Jamun.",
-      "Provides a nutritious, delicious experience at every meal.",
+     "Undhiyu",
+      "Fafda",
+       "Handvo",
+        "Dhokla",
+         "Sweet Station with Mohanthal and Shrikhand",
     ],
     bgClass: "pink-area",
+     bgBoxClass: "cat-left-img",
     pdfUrl: "/shared/Gujarati.pdf",
     ariaLabel: "Gujarati View menu, opens in a new tab",
     leftImage: {
@@ -196,12 +206,14 @@ const menuData = [
   {
     title: "INDO CHINESE",
     description: [
-      "A combination of Indian and Chinese eating experiences and flavours.",
-      "The ‘Indian Chinese’ flavors come from ingredients like soy sauce, garlic, ginger and chili, and are arranged in ways that can create greedy and tangy, spicy, and packed snacks and dishes, like Chili Paneer, Hakka Noodles Manchurian and fried rice.",
-      "Very popular in street stall and party menu items due to its bold dark, salty flavours and quick cooking process.",
-      "Helps to appeal to both Indian eating people and people inclined toward Southeast Asian flavours.",
+    "Hakka Noodles",
+     "Manchurian",
+      "Spring Rolls",
+       "Chilli Paneer",
+        "Schezwan Rice",
     ],
     bgClass: "green-area",
+     bgBoxClass: "cat-right-img",
     pdfUrl: "/shared/Indo-Chinese.pdf",
     ariaLabel: "Indo Chinese View menu, opens in a new tab",
     leftImage: {
@@ -216,13 +228,13 @@ const menuData = [
   {
     title: "INTERNATIONAL FUSION",
     description: [
-      "A hybrid of mixing worldwide ingredients with Indian/Asia, Thai and Mexican cooking styles.",
-      "An innovative take on traditional flavours (from all over the globe!).",
-      "Well recognised for their unique deep flavour, vibrancy of colour and artistic plate presentation.",
-      "Can be overwhelmed and broadened, by fusing Asian aspects into Western, Mediterranean or Latin dishes.",
-      "Perfect for occasions that require contemporary and culturally diverse menus.",
+  "Indian Mexico Tacos",
+  "Desi Pasta",
+  "Thai Curry",
+  "Live Wok or Pasta stations",
     ],
     bgClass: "pink-area",
+     bgBoxClass: "cat-left-img",
     pdfUrl: "/shared/INTERNATIONAL+FUSION.pdf",
     ariaLabel: "International-fusion View menu, opens in a new tab",
     leftImage: {
@@ -240,9 +252,9 @@ const menuData = [
 
 const videoSectionData = {
   videoId: "LqR2FOGMmcA",
-  title: "Tabla Catering Nationwide",
+  title: "Make Your Wedding Feast Extra Special",
   description:
-    "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
+    "Flowers may be forgotten, but people always remember the food! The Indian wedding catering team will help you select the starters, mains and sweets that everyone will love.",
 };
 
 

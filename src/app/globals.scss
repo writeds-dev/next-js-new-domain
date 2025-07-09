@@ -116,8 +116,10 @@ button:focus, a:focus {
   }
   .cat-right-img {
     background-color: #4D5C0A;
+        justify-content: space-around;
     img {
       object-fit: contain;
+          order: 2;
     }
   }
   .catering-menu_decs {

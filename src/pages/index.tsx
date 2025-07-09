@@ -23,7 +23,7 @@ export default function Home() {
       <Layout>
         <HeroBanner data={heroData}></HeroBanner>
 
-        <Service></Service>
+        <Service data={serviceData}></Service>
 
         <About data={aboutData}></About>
 
@@ -96,6 +96,31 @@ const heroData = {
   logoAlt: "logo icons",
 };
 
+const serviceData = {
+  [
+    {
+      title: "Catering",
+      description: "Delicious meals served fresh",
+      link: { href: "/catering", label: "Explore Catering" },
+    },
+    {
+      title: "Event Planning",
+      description: "Organize events with ease",
+      link: { href: "/events", label: "Explore Events" },
+    },
+    {
+      title: "Custom Orders",
+      description: "Tailored to your taste",
+      link: { href: "/custom", label: "Customize Now" },
+    },
+    {
+      title: "Delivery",
+      description: "On-time, every time",
+      link: { href: "/delivery", label: "See Delivery Options" },
+    },
+  ]
+}
+
 const aboutData = {
   leftImage: {
     src: "/shared/cateringNationwideLogo.jpg",
@@ -143,6 +168,7 @@ const menuData = [
       "Best dishes: Butter Chicken, Paneer Tikka, Dal Makhani, Naan, Tandoori Roti.",
     ],
     bgClass: "pink-area",
+     bgBoxClass: "cat-left-img",
     pdfUrl: "/shared/NORTH+INDIAN.pdf",
     ariaLabel: "North View menu, opens in a new tab",
     leftImage: {
@@ -162,6 +188,7 @@ const menuData = [
       "Normally accompanied by Sambar, coconut and Tomato Chutney and spicy powders. Balanced, tangy, spicy and savoury flavours.",
     ],
     bgClass: "green-area",
+     bgBoxClass: "cat-right-img",
     pdfUrl: "/shared/SOUTH+INDIAN.pdf",
     ariaLabel: "South View menu, opens in a new tab",
     leftImage: {
@@ -183,6 +210,7 @@ const menuData = [
       "Provides a nutritious, delicious experience at every meal.",
     ],
     bgClass: "pink-area",
+     bgBoxClass: "cat-left-img",
     pdfUrl: "/shared/Gujarati.pdf",
     ariaLabel: "Gujarati View menu, opens in a new tab",
     leftImage: {
@@ -203,6 +231,7 @@ const menuData = [
       "Helps to appeal to both Indian eating people and people inclined toward Southeast Asian flavours.",
     ],
     bgClass: "green-area",
+     bgBoxClass: "cat-right-img",
     pdfUrl: "/shared/Indo-Chinese.pdf",
     ariaLabel: "Indo Chinese View menu, opens in a new tab",
     leftImage: {
@@ -224,6 +253,7 @@ const menuData = [
       "Perfect for occasions that require contemporary and culturally diverse menus.",
     ],
     bgClass: "pink-area",
+     bgBoxClass: "cat-left-img",
     pdfUrl: "/shared/INTERNATIONAL+FUSION.pdf",
     ariaLabel: "International-fusion View menu, opens in a new tab",
     leftImage: {

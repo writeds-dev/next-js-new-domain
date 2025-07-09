@@ -6,6 +6,7 @@ interface MenuSection {
   title: string;
   description: string[];
   bgClass: string; // e.g. "pink-area", "green-area"
+  bgBoxClass: string;  // e.g. "box-pink-area", "box-green-area"
   pdfUrl: string;
   ariaLabel: string;
   leftImage: {
@@ -20,9 +21,10 @@ interface MenuSection {
 
 interface MenuProps {
   sections: MenuSection[];
+  subHeading?: string;
 }
 
-export default function Menu({ sections }: MenuProps) {
+export default function Menu({ sections, subHeading }: MenuProps) {
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
@@ -30,6 +32,7 @@ export default function Menu({ sections }: MenuProps) {
           MENU
         </h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-12 mt-2"></div>
+        <h3 className="text-xl">{subHeading}</h3>
       </div>
 
       {sections.map((section, index) => (
@@ -51,7 +54,7 @@ export default function Menu({ sections }: MenuProps) {
               )}
 
               <div className="text-area-width">
-                <div className="cat-left-img bg-red flex text-white">
+                <div className={`${section.bgBoxClass} bg-red flex text-white`}>
                   <Image
                     src={section.leftImage.src}
                     alt={section.leftImage.alt}
