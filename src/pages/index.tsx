@@ -42,7 +42,7 @@ export default function Home() {
             { src: "/shared/9.png", alt: "Recognized-Award 9" },
           ]}></Recognized>
 
-        <Menu sections={menuData.records}></Menu>
+        <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
 
         <Video {...videoSectionData}></Video>
 

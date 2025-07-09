@@ -22,7 +22,7 @@ interface MenuSection {
 interface MenuProps {
   sections: MenuSection[];
   subHeading?: string;
-     conventionPlan: {
+     conventionPlan?: {
     href: string;
     label?: string;
     innerText?: string;

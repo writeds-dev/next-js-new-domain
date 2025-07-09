@@ -1,6 +1,7 @@
 // components/Video/index.tsx
 import YouTubeEmbed from "@/shared/youtube";
 import "./index.scss";
+import Link from "next/link";
 
 export interface VideoSectionProps {
   videoId: string;
@@ -26,14 +27,14 @@ export default function Video({
             <div className="w-16 h-1 bg-white mr-auto mb-6 mt-2"></div>
             <p className="mb-3 text-[18px] leading-7">{description}</p>
 {FreeConsult &&
-            <a
+            <Link
               href="/"
               rel="noopener noreferrer"
               className="bg-white rounded py-2 px-6 text-green-800 inline-block text-center"
               aria-label=""
             >
               {FreeConsult}
-            </a>
+            </Link>
             }
           </div>
         </div>
