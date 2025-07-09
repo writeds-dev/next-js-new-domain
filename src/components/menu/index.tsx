@@ -22,9 +22,14 @@ interface MenuSection {
 interface MenuProps {
   sections: MenuSection[];
   subHeading?: string;
+     conventionPlan: {
+    href: string;
+    label?: string;
+    innerText?: string;
+  };
 }
 
-export default function Menu({ sections, subHeading }: MenuProps) {
+export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
@@ -32,7 +37,7 @@ export default function Menu({ sections, subHeading }: MenuProps) {
           MENU
         </h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-12 mt-2"></div>
-        <h3 className="text-xl">{subHeading}</h3>
+      { subHeading &&  <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">{subHeading}</h3>}
       </div>
 
       {sections.map((section, index) => (
@@ -101,6 +106,8 @@ export default function Menu({ sections, subHeading }: MenuProps) {
           </div>
         </article>
       ))}
+
+    { conventionPlan && <div className="text-white p-4 rounded-xl dark:text-white max-w-5xl mx-auto bg-red-800 flex items-center justify-between gap-4 mt-0"><span className="text-2xl">{conventionPlan.innerText}</span>  <a className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center" href={conventionPlan.href}>{conventionPlan.label}</a></div> }
     </section>
   );
 }

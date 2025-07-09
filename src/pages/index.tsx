@@ -42,7 +42,7 @@ export default function Home() {
             { src: "/shared/9.png", alt: "Recognized-Award 9" },
           ]}></Recognized>
 
-        <Menu sections={menuData}></Menu>
+        <Menu sections={menuData.records}></Menu>
 
         <Video {...videoSectionData}></Video>
 
@@ -98,24 +98,24 @@ const heroData = {
 
 const serviceData = [
     {
-      title: "Catering",
-      description: "Delicious meals served fresh",
-      link: { href: "/catering", label: "Explore Catering" },
+      title: "Wedding Catering",
+      description: "Create your sweet day with custom menus, beautiful presentation and seamless service that showcases your love story.",
+      link: { href: "/services/wedding-catering-service", label: "Explore Catering" },
     },
     {
-      title: "Event Planning",
-      description: "Organize events with ease",
-      link: { href: "/events", label: "Explore Events" },
+      title: "Private Catering",
+      description: "Celebrate your private event with intimate dining experiences. Take advantage of chef curated menus with an upscale dining experience with personalized service.",
+      link: { href: "/services/private-catering-service", label: "Explore Catering" },
     },
     {
-      title: "Custom Orders",
-      description: "Tailored to your taste",
-      link: { href: "/custom", label: "Customize Now" },
+      title: "Corporate Catering",
+      description: "Energize your meetings, conferences or team lunch with professionally planned menus that are sure to delight teams and impress clients.",
+      link: { href: "/services/corporate-catering-service", label: "Explore Catering" },
     },
     {
-      title: "Delivery",
-      description: "On-time, every time",
-      link: { href: "/delivery", label: "See Delivery Options" },
+      title: "Convention Catering",
+      description: "Be there as a full service caterer to large scale events or conventions. We provide efficient, high-volume catering while not sacrificing food quality or experience.",
+      link: { href: "/services/catering-service-for-conventions", label: "Explore Catering" },
     }
   ]
 
@@ -155,7 +155,8 @@ const cateringData = {
   },
 }
 
-const menuData = [
+const menuData ={
+ records:[
   {
     title: "NORTH INDIAN",
     description: [
@@ -263,7 +264,8 @@ const menuData = [
       alt: "INTERNATIONAL FUSION",
     },
   },
-];
+],
+}
 
 
 const videoSectionData = {

@@ -633,6 +633,12 @@ button:focus, a:focus {
 .contact-card-area form {
     max-width: 100%;
 }
+#menu article:last-child {
+    margin-bottom: 0 !important;
+}
+.video-description-red{
+   background-color:#a50d12;
+}
 
 @media (max-width: 1024px) {
   .bread-outer {

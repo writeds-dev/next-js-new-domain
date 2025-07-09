@@ -1,13 +1,12 @@
 import "./index.scss";
 import Link from "next/link";
-import { RxDoubleArrowRight  } from "react-icons/rx";
 
 export interface ServiceData{
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
    link: {
     href: string;
-    label: string;
+    label?: string;
   };
 }
 
@@ -27,11 +26,12 @@ export default function Service({ data }: ServiceSectionProps) {
           <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
 
         
-            <div className="flex justify-center items-center  gap-x-4 gap-y-4 lg:gap-y-0 flex-wrap md:flex-wrap lg:flex-nowrap lg:flex-row lg:justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {data.map((item, index) => (
-              <div key={index} className="group relative w-full text-center rounded-md p-4 transition-all duration-500 max-md:max-w-md max-md:mx-auto md:w-2/5 h-full xl:p-5 xl:w-1/4 hover:bg-red-900">
-                <div className="flex justify-center items-center">
-                  <div className="bg-red-50 rounded-md flex justify-center items-center mb-5 w-14 h-14 ">
+              <div key={index} className="bg-card rounded-xl hover:scale-105 border border-gray-100 p-4 hover:shadow-lg transition duration-200 flex justify-between flex-col">
+               <div>
+                <div className="flex justify-between items-start">
+                  <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center mb-4">
                     <svg
                       width="30"
                       height="30"
@@ -47,15 +47,17 @@ export default function Service({ data }: ServiceSectionProps) {
                     </svg>
                   </div>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3 capitalize transition-all duration-500 group-hover:text-white">
+              {item.title &&  <h3 className="text-xl font-semibold text-foreground mb-3">
                  {item.title}
                 </h3>
-                <p className="text-sm font-normal text-gray-700 transition-all duration-500 leading-5 group-hover:text-white">
+}
+              {item.description &&   <p className="text-sm leading-relaxed">
               {item.description}
                 </p>
-                <div className="mt-3 transition-all duration-500 text-gray-800 group-hover:text-white">
-                  <Link className="flex items-center justify-center gap-2 relative see-link" href={item.link.href}>{item.link.label} <RxDoubleArrowRight  className="arrow"/> </Link>
+}
                 </div>
+               {item.link.label &&     <Link className="w-full text-center block bg-red-800 mt-6 text-white py-2.5 px-4 rounded font-medium hover:bg-red-800 transition-colors duration-200" href={item.link.href}>{item.link.label} </Link>
+}
               </div>
                 ))}
             </div>

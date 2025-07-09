@@ -97,7 +97,7 @@ export default function About({ data }: AboutProps) {
                 </button>
               )}
 
-              {reception && <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{reception}</Link>
+              {reception && <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4">{reception}</Link>
               }
             </div>
           </div>
