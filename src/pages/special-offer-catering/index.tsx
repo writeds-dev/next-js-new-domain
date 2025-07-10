@@ -12,10 +12,14 @@ import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Service from "@/components/service";
+import Head from "next/head";
 
 export default function Home() {
   return (
     <>
+   <Head>
+        <meta name="robots" content="noindex, nofollow" />
+      </Head>
 
       <StructuredData />
       <SEO />
