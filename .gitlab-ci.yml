@@ -70,7 +70,7 @@ build_and_deploy_stag:
         docker rm tablacatering-stag || true
 
         echo 'Running new container...'
-        docker run -d --name tablacatering-stag -p 3100:3101 $IMAGE_TAG
+        docker run -d --restart=always --name tablacatering-stag -p 3101:3011 $IMAGE_TAG
       "
   only:
     - stag
