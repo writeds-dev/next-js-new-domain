@@ -34,7 +34,6 @@ build_main:
     - ssh -i $PRIVATE_KEY ubuntu@$SERVER_IP  'cd /home/ubuntu/tablacatering/website; npm i; pm2 reload 9;'
   only: ["main"]
 
-# STAG BRANCH - Docker based
 build_and_deploy_stag:
   stage: deploy
   script:
@@ -42,14 +41,17 @@ build_and_deploy_stag:
     - docker build -t $IMAGE_TAG .
     - docker push $IMAGE_TAG
 
-    - apk add --no-cache openssh-client
+    # Consistent SSH setup (same as main)
+    - "which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )"
+    - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
-    - echo "$PRIVATE_KEY" > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
+    - chmod 700 ~/.ssh
+    - chmod 400 $PRIVATE_KEY
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
 
+    # SSH into server and run Docker deploy commands
     - |
-      ssh -i ~/.ssh/id_rsa ubuntu@$SERVER_IP '
+      ssh -i $PRIVATE_KEY ubuntu@$SERVER_IP '
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com &&
         docker pull $IMAGE_TAG &&
         docker stop tablacatering-stag || true &&
