@@ -9,7 +9,7 @@ stages:
 
 variables:
   DOCKER_TLS_CERTDIR: ""
-  IMAGE_TAG: "registry.gitlab.com/yourgroup/yourproject/tablacatering-stag:latest"
+  IMAGE_TAG: "registry.gitlab.com/taabla-catering/frontend:stag"
 
 # MAIN BRANCH - untouched
 build_main:
@@ -48,12 +48,13 @@ build_and_deploy_stag:
     - chmod 600 ~/.ssh/id_rsa
     - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
 
-    - ssh -i ~/.ssh/id_rsa ubuntu@$SERVER_IP << EOF
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
-        docker pull $IMAGE_TAG
-        docker stop tablacatering-stag || true
-        docker rm tablacatering-stag || true
+    - |
+      ssh -i ~/.ssh/id_rsa ubuntu@$SERVER_IP '
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com &&
+        docker pull $IMAGE_TAG &&
+        docker stop tablacatering-stag || true &&
+        docker rm tablacatering-stag || true &&
         docker run -d --name tablacatering-stag -p 3100:3101 $IMAGE_TAG
-    EOF
+      '
   only:
     - stag
