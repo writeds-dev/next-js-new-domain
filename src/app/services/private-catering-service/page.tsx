@@ -3,6 +3,7 @@ import Layout from "@/components/shared/layout";
 import AccordionList from "../../../_components/accordionList";
 import Carousel from "../../../_components/carousel";
 import { Metadata } from "next";
+import { BsTelephoneInbound } from "react-icons/bs";
 
 export default function ServicesPage() {
 
@@ -79,9 +80,9 @@ export default function ServicesPage() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Private Event Catering</h1>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">Private Event Catering</h1>
             <p className="text-gray-300 text-sm md:text-base">
               <span className="text-white">Home</span> / Private Event Catering Service
             </p>
@@ -124,7 +125,7 @@ export default function ServicesPage() {
           <div className="text-sm text-red-800 font-semibold uppercase">
             What We Do
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2">
+          <h2 className="text-2xl md:text-4xl font-bold mt-2">
             Perfect Food for Your Private Celebrations
           </h2>
           <p className="text-gray-700 mt-4 dark:text-white">
@@ -162,7 +163,7 @@ export default function ServicesPage() {
                 alt={"Luxury private catering services"}
               />
               <div className="overlay-text">
-                <h2 className="text-2xl font-bold mb-2">Let’s Make Your Private Event Special</h2>
+                <h2 className="text-xl md:text-2xl font-bold mb-2">Let’s Make Your Private Event Special</h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 {/* <p className="text-sm md:text-base mb-4">
                   Whether it’s a large gathering or an intimate event...
@@ -182,12 +183,12 @@ export default function ServicesPage() {
 
       {/* Services Area */}
 
-      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-15">
+      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-4xl mx-auto text-center">
           <div className="text-sm text-red-800 font-semibold uppercase">
             Our Services
           </div>
-          <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
+          <h2 className="text-2xl md:text-4xl font-bold mt-2">
             Our Private Event Catering Services
           </h2>
         </div>
@@ -205,7 +206,7 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Baby Showers
             </h2>
             <p className="text-white mt-3">
@@ -217,7 +218,7 @@ export default function ServicesPage() {
         {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Birthday Parties
             </h2>
             <p className="text-white mt-3">
@@ -249,7 +250,7 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Anniversary Parties
             </h2>
             <p className="text-white mt-3">
@@ -261,7 +262,7 @@ export default function ServicesPage() {
         {/* Service 4 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Get-Togethers
             </h2>
             <p className="text-white mt-3">
@@ -287,7 +288,7 @@ export default function ServicesPage() {
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
-              <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
+              <h2 className="mb-3 text-2xl md:text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Private Event Special?
               </h2>
               <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
@@ -296,7 +297,7 @@ export default function ServicesPage() {
             </div>
             <div className="w-1/5 text-end contact-right">
               <a href="/contactus" className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-                Contact Us
+               <BsTelephoneInbound  className="me-2" /> Contact Us
               </a>
             </div>
           </div>

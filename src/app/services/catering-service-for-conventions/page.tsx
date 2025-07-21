@@ -2,6 +2,7 @@ import Image from "next/image";
 import Layout from "@/components/shared/layout";
 import Carousel from "../../../_components/carousel";
 import { Metadata } from 'next';
+import { BsTelephoneInbound } from "react-icons/bs";
 
 export default function ServicesPage() {
 
@@ -39,9 +40,9 @@ export default function ServicesPage() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Convention Events Catering</h1>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">Convention Events Catering</h1>
             <p className="text-gray-300 text-sm md:text-base">
               <span className="text-white">Home</span> / Convention Events Catering Service
             </p>
@@ -84,7 +85,7 @@ export default function ServicesPage() {
           <div className="text-sm text-red-800 font-semibold uppercase">
             What We Do
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mt-2">
+          <h2 className="text-2xl md:text-4xl font-bold mt-2">
             A Hassle-free Catering Service for Conventions
           </h2>
           <p className="text-gray-700 dark:text-white mt-4">
@@ -120,7 +121,7 @@ export default function ServicesPage() {
                 alt={"best Convention Event Catering Services"}
               />
               <div className="overlay-text">
-                <h2 className="text-2xl font-bold mb-2">Why Choose Tabla for Your Convention Catering?</h2>
+                <h2 className="text-xl md:text-2xl font-bold mb-2">Why Choose Tabla for Your Convention Catering?</h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 <p className="text-sm md:text-base mt-3">
                   We provide on-site catering for conventions with a commitment to quality and professionalism. From executive meetings to full-scale conventions, we handle every aspect of the catering so you can focus on delivering a successful event.
@@ -140,12 +141,12 @@ export default function ServicesPage() {
 
       {/* Services Area */}
 
-      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-15">
+      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-4xl mx-auto text-center">
           <div className="text-sm text-red-800 font-semibold uppercase">
             Our Services
           </div>
-          <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
+          <h2 className="text-2xl md:text-4xl font-bold mt-2">
             Our Convention Event Catering Services
           </h2>
         </div>
@@ -163,7 +164,7 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Buffet-Style Catering
             </h2>
             <p className="text-white mt-3">
@@ -175,7 +176,7 @@ export default function ServicesPage() {
         {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Boxed Lunches
             </h2>
             <p className="text-white mt-3">
@@ -207,7 +208,7 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Beverage Services
             </h2>
             <p className="text-white mt-3">
@@ -233,7 +234,7 @@ export default function ServicesPage() {
             </div>
             <div className="w-1/5 text-end contact-right">
               <a href="/contactus" className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-                Contact Us
+              <BsTelephoneInbound  className="me-2" />  Contact Us
               </a>
             </div>
           </div>

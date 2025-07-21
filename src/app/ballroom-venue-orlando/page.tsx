@@ -2,6 +2,9 @@ import Image from "next/image";
 import Layout from "@/components/shared/layout";
 import { FaCheck } from "react-icons/fa";
 import { Metadata } from "next";
+import {  BsTelephoneInbound } from "react-icons/bs";
+import { AiOutlineFileSearch } from "react-icons/ai";
+
 
 export default function Ballroom() {
   return (
@@ -36,9 +39,9 @@ export default function Ballroom() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Ballroom</h1>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">Ballroom</h1>
             <p className="text-gray-300 text-sm md:text-base">
               <span className="text-white">Home</span> / Ballroom
             </p>
@@ -94,7 +97,7 @@ export default function Ballroom() {
                     Unlike traditional places, Tabla combines ballroom beauty attraction with full service functions. As one of the most reliable wedding places in the center of Florida, our location is fully adaptable for every occasion. From seating and lighting to stage layouts and catering, all details are designed to meet the needs of your event.
                   </p>
                   <a target="_blank" href="/shared/Ballroom.pdf" className="text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-                    Explore Packages
+                   <AiOutlineFileSearch className="me-2" /> Explore Packages
                   </a>
                 </div>
               </div>
@@ -371,7 +374,7 @@ export default function Ballroom() {
             </div>
             <div className="w-1/5 text-end contact-right">
               <a href="/contactus" className="text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-                Contact Us
+              <BsTelephoneInbound  className="me-2" />  Contact Us
               </a>
             </div>
           </div>

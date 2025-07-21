@@ -639,6 +639,52 @@ button:focus, a:focus {
 .video-description-red{
    background-color:#a50d12;
 }
+.home-video-outer {
+    background-color: #f1f7d7;
+}
+.home-video-outer  .video-description {
+    background-color: #4d5c0a;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 600px;
+    left: auto;
+    right: 0;
+}
+.home-video-outer iframe{
+  border-radius: 2rem;
+}
+.about-list .one {
+    border-left: 5px solid #a50d12;
+        background-color: #fff7f8;
+}
+.about-list .two {
+    border-left: 5px solid #4d5c0a;
+    background-color: #faffe1;
+}
+.about-list .three {
+    border-left: 5px solid #047481;
+    background-color: #fafeff;
+}
+
+#faq li {
+    position: relative;
+    padding-left: 1rem;
+    margin: 5px 0px;
+    &:before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: #ff898d;
+    display: inline-block;
+    border-radius: 50%;
+    left: 0;
+    position: absolute;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+}
 
 @media (max-width: 1024px) {
   .bread-outer {

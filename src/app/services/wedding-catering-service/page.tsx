@@ -3,6 +3,7 @@ import Layout from "@/components/shared/layout";
 import AccordionList from "../../../_components/accordionList";
 import Carousel from "../../../_components/carousel";
 import { Metadata } from "next";
+import { BsTelephoneInbound } from "react-icons/bs";
 
 export default function ServicesPage() {
   const slides = [
@@ -106,9 +107,9 @@ export default function ServicesPage() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Wedding Catering
             </h1>
             <p className="text-gray-300 text-sm md:text-base">
@@ -120,13 +121,13 @@ export default function ServicesPage() {
       </div>
 
       {/* About Section */}
-      <section className="about-area max-w-6xl mx-auto px-6 py-16">
+      <section className="about-area max-w-6xl mx-auto px-6 pt-8 pb-0 md:pt-16 md:pb-8">
         <div className="flex flex-col md:flex-row items-start justify-between about-top-header md:gap-6 gap-6">
-          <div className="w-full md:w-1/2 relative mb-4">
+          <div className="w-full md:w-1/2 relative">
             {/* <div className="text-sm text-red-800 font-semibold uppercase">
             What We Do
           </div> */}
-            <h2 className="text-3xl font-bold mt-2">
+            <h2 className="text-2xl md:text-3xl font-bold mt-2">
               Indian Wedding Catering for Your Special Day
             </h2>
 
@@ -218,7 +219,7 @@ export default function ServicesPage() {
           <div className="text-sm text-red-800 font-semibold uppercase">
            Why Tabla?
           </div>
-          <h2 className="text-3xl font-bold mt-2">
+          <h2 className="text-2xl md:text-3xl font-bold mt-2">
            Why Tabla Is Your Trusted Choice for Wedding Catering Across the USA
           </h2>
           <p className="text-gray-700 mt-4 dark:text-white">What sets Tabla Catering apart is our proven expertise in delivering high-quality, culturally rooted cuisine with impeccable service. Our chefs are seasoned professionals with deep knowledge of Indian, Indo-Chinese, and global cuisines—ensuring that your wedding menu is not only delicious but also meaningful.
@@ -263,7 +264,7 @@ export default function ServicesPage() {
                 alt={"catering services for wedding"}
               />
               <div className="overlay-text">
-                <h2 className="text-2xl font-bold mb-2">
+                <h2 className="text-xl md:text-2xl font-bold mb-2">
                   Let’s Make Your Wedding Unforgettable
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
@@ -286,12 +287,12 @@ export default function ServicesPage() {
 
       {/* Services Area */}
 
-      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-15">
+      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-4xl mx-auto text-center">
           <div className="text-sm text-red-800 font-semibold uppercase">
             Our Services
           </div>
-          <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
+          <h2 className="text-2xl md:text-4xl font-bold mt-2">
             Wedding Catering for Every Ceremony & Celebration
           </h2>
         </div>
@@ -309,7 +310,7 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Haldi Ceremony
             </h2>
             <p className="text-white mt-3">
@@ -325,7 +326,7 @@ export default function ServicesPage() {
         {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Sangeet Night
             </h2>
             <p className="text-white mt-3">
@@ -360,7 +361,7 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Wedding Ceremony
             </h2>
             <p className="text-white mt-3">
@@ -381,7 +382,7 @@ export default function ServicesPage() {
         {/* Service 4 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Wedding Reception
             </h2>
             <p className="text-white mt-3">
@@ -410,7 +411,7 @@ export default function ServicesPage() {
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
-              <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
+              <h2 className="mb-3 text-2xl md:text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan your dream wedding menu?
               </h2>
               <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
@@ -422,7 +423,7 @@ export default function ServicesPage() {
                 href="/contactus"
                 className=" text-white btn-bg-dark-pink font-medium rounded-lg text-lg px-5 py-3 inline-flex items-center flex"
               >
-                Contact Us
+              <BsTelephoneInbound  className="me-2" />  Contact Us
               </a>
             </div>
           </div>
