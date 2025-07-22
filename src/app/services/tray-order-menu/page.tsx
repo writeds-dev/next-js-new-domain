@@ -5,6 +5,7 @@ import { Metadata } from "next";
 import AccordionList from "@/_components/accordionList";
 import { BsDownload, BsTelephoneInbound } from "react-icons/bs";
 import { IoArrowForwardOutline } from "react-icons/io5";
+import Link from "next/link";
 
 export default function ServicesPage() {
   const slides = [
@@ -135,7 +136,7 @@ export default function ServicesPage() {
           <p className="text-gray-700 dark:text-white mt-4">
             Choose from a variety of Indian, Indo-Chinese and Thai inspired
             dishes crafted with the same care, quality and attention to detail
-            we bring to every experience. We've got appetizers, entrees,
+            we bring to every experience. We&apos;ve got appetizers, entrees,
             desserts, and much more using authentic ingredients and recipes that
             reflect the rich culinary traditions of India and beyond. Every tray
             is made to serve, share, and satisfy.
@@ -145,12 +146,12 @@ export default function ServicesPage() {
             every tray we prepare. Make your next get-together feel a little
             more special with Tabla on the table.
           </p>
-          <a
+          <Link
             href="/"
             className="text-white btn-bg-dark-pink  font-medium rounded-lg text-[16px] md:text-lg px-5 py-3   inline-flex items-center flex"
           >
             <BsDownload className="me-3" /> Download Tray Order Menu
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -223,8 +224,8 @@ export default function ServicesPage() {
                   We step in with ready-to-serve flavor packed trays that take
                   the stress out of feeding a crowd. With different tray sizes
                   that cater to our guests, hosting your next gathering just got
-                  a lot easier. Just place your order and we'll take care of the
-                  rest. You create memories, and we'll handle the meal.
+                  a lot easier. Just place your order and we&apos;ll take care of the
+                  rest. You create memories, and we&apos;ll handle the meal.
                 </p>
               </div>
             </div>
@@ -249,12 +250,12 @@ export default function ServicesPage() {
                 Our Tray Orders Services
               </h2>
             </div>
-            <a
+            <Link
               href="/contactus"
               className="text-[#a50d12] border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
             >
               Request a Callback <IoArrowForwardOutline className="ms-3" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -345,12 +346,12 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a
+              <Link
                 href="/contactus"
                 className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
               >
                <BsTelephoneInbound  className="me-2" /> Contact Us
-              </a>
+              </Link>
             </div>
           </div>
         </div>

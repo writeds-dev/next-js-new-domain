@@ -12,7 +12,6 @@ import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Service from "@/components/service";
-import HomeVideo from "@/components/home-video";
 
 export default function Home() {
   return (
