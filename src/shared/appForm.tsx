@@ -28,11 +28,7 @@ export default function Form() {
 
     const router = useRouter();
 
-    const pathname = usePathname();
-    const searchParams = useSearchParams();
-    const currentUrl = `${pathname}?${searchParams?.toString()}`;
-
-
+    const currentUrl = sessionStorage.getItem('initial_url');
 
     const formik = useFormik({
         initialValues: {
