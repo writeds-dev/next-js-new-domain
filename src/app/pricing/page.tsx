@@ -2,6 +2,7 @@ import Image from "next/image";
 import Layout from "@/components/shared/layout";
 import { FaCheck, FaCheckCircle } from "react-icons/fa";
 import { Metadata } from "next";
+import { BsTelephoneInbound } from "react-icons/bs";
 
 export default function PricingPage() {
   return (
@@ -35,11 +36,11 @@ export default function PricingPage() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Explore our Catering Packages and Offers</h1>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">Catering Packages and Offers</h1>
             <p className="text-gray-300 text-sm md:text-base">
-              <span className="text-white">Home</span> / Explore our Catering Packages and Offers
+              <span className="text-white">Home</span> / Catering Packages and Offers
             </p>
           </div>
         </div>
@@ -329,7 +330,7 @@ export default function PricingPage() {
             </div>
             <div className="w-1/5 text-end contact-right">
               <a href="/contactus" className=" text-white btn-bg-dark-pink font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-                Contact Us
+               <BsTelephoneInbound  className="me-2" /> Contact Us
               </a>
             </div>
           </div>

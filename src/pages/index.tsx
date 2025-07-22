@@ -6,12 +6,12 @@ import Menu from "@/components/menu";
 import Recognized from "@/components/recognized";
 import { SEO } from "@/components/shared/seo";
 import { StructuredData } from "@/components/shared/structuredData";
-import Video from "@/components/video";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Service from "@/components/service";
+import HomeVideo from "@/components/home-video";
 
 export default function Home() {
   return (
@@ -44,7 +44,9 @@ export default function Home() {
 
         <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
 
-        <Video {...videoSectionData}></Video>
+        {/* <Video {...videoSectionData}></Video> */}
+
+         <HomeVideo></HomeVideo>
 
         <Faq items={faqData} ></Faq>
 
@@ -276,18 +278,18 @@ const menuData ={
 }
 
 
-const videoSectionData = {
-  videoId: "LqR2FOGMmcA",
-  title: "Tabla Catering Nationwide",
-  description:
-    "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
-};
+// const videoSectionData = {
+//   videoId: "59w-EuS2lVA",
+//   title: "Tabla Catering Nationwide",
+//   description:
+//     "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
+// };
 
 const faqData = [
   {
     question: "What types of events do you cover under Indian Catering Services?",
     answer: "We cater to private events such as birthday parties, baby showers, and anniversaries, as well as wedding ceremonies like haldi, sangeet, and reception, corporate events, and conventions.",
-    cta: { label: "INQUIRE TODAY", href: "#home" },
+    // cta: { label: "INQUIRE TODAY", href: "#home" },
   },
   {
     question: "Where can I find Corporate Catering in Usa for business events?",

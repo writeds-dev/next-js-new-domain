@@ -30,6 +30,8 @@ const [menuOpen, setMenuOpen] = useState(false);
                 <li><Link href="/services/private-catering-service" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Private Event Catering </Link></li>
                 <li><Link href="/services/corporate-catering-service" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Corporate Events Catering </Link></li>
                 <li><Link href="/services/catering-service-for-conventions" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Convention Events Catering </Link></li>
+                <li><Link href="/services/tray-order-menu" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Tray Order Menu </Link></li>
+                 <li><Link href="/services/restaurant-buyout" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Restaurant Buyout </Link></li>
               </ul>
             </div>
             <Link href="/ballroom-venue-orlando" className="font-bold hover:text-red-800 dark:text-gray-800  nav-link">Ballroom</Link>
@@ -86,6 +88,8 @@ const [menuOpen, setMenuOpen] = useState(false);
                 <li><Link href="/services/private-catering-service" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Private Event Catering</Link></li>
                 <li><Link href="/services/corporate-catering-service" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Corporate Events Catering</Link></li>
                 <li><Link href="/services/catering-service-for-conventions" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Convention Events Catering</Link></li>
+                <li><Link href="/services/tray-order-menu" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Tray Order Menu </Link></li>
+                 <li><Link href="/services/restaurant-buyout" className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link">Restaurant Buyout </Link></li>
               </ul>
             </div>
           <Link href="/ballroom-venue-orlando" className="block font-bold nav-link dark:text-gray-800">Ballroom</Link>

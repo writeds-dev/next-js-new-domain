@@ -104,6 +104,16 @@ export default function Footer() {
                     Convention Events Catering
                   </Link>
                 </li>
+                  <li className='mb-2'>
+                  <Link href="/services/tray-order-menu" className="text-gray-400">
+                    Tray Order Menu
+                  </Link>
+                </li>
+                  <li className='mb-2'>
+                  <Link href="/services/restaurant-buyout" className="text-gray-400">
+                    Restaurant Buyout
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -145,7 +155,7 @@ export default function Footer() {
 
 
           {/* Bottom Bar */}
-          <div className="border-t border-gray-700 mt-8 pt-4 flex flex-col md:flex-row justify-between items-center text-gray-400">
+          <div className="border-t border-gray-700 mt-8 pt-4 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
             <p>© 2025 Tabla Cuisine ®. All rights reserved</p>
             <div className="flex space-x-4">
               <Link target="_blank" rel="noopener noreferrer"

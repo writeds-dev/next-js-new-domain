@@ -4,7 +4,7 @@ import AccordionList from "../../_components/accordionList";
 import Carousel from "../../_components/carousel";
 import { FaLayerGroup } from "react-icons/fa";
 import { RiPoliceBadgeFill } from "react-icons/ri";
-import { BsCartCheck } from "react-icons/bs";
+import { BsCartCheck, BsTelephoneInbound } from "react-icons/bs";
 import { MdDeliveryDining } from "react-icons/md";
 import { IoGiftOutline } from "react-icons/io5";
 import { GiFruitBowl } from "react-icons/gi";
@@ -78,9 +78,9 @@ export default function PartyFavours() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-8 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Wedding Party Favours{" "}
             </h1>
             <p className="text-gray-300 text-sm md:text-base">
@@ -99,7 +99,7 @@ export default function PartyFavours() {
           <div className="text-sm text-red-800 font-semibold uppercase">
             Best Gifts
           </div>
-          <h2 className="text-3xl font-bold mt-2 mb-5">
+          <h2 className="text-2xl md:text-3xl font-bold mt-2 mb-5">
             Best, Beautiful & Personal Gift& Customizable Gift Boxes for Brides,
             Grooms & Guests
           </h2>
@@ -116,13 +116,13 @@ export default function PartyFavours() {
           </ul>
 
           {/* <h4 className="font-semibold text-gray-900 mb-2 text-lg">Want personalized gifts?</h4> */}
-          <div className="mb-0">
+          <div className="mb-4">
             <a
               aria-label="Contact Us Now!, opens in a new tab"
               href="/contactus"
               className="text-center tracking-[.1em] uppercase text-[14px] btn-bg-dark-pink px-5 py-3 text-white inline-block rounded"
             >
-              Contact Us Now
+             Contact Us Now
             </a>
           </div>
 
@@ -403,7 +403,7 @@ export default function PartyFavours() {
                 alt={"wedding favors"}
               />
               <div className="overlay-text">
-                <h2 className="text-2xl font-bold mb-2">
+                <h2 className="text-xl md:text-2xl font-bold mb-2">
                   Let&apos;s Make Your Celebration Extra Special
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
@@ -436,14 +436,14 @@ export default function PartyFavours() {
             <div className="text-sm text-red-800 font-semibold uppercase">
               Ideas
             </div>
-            <h2 className="text-2xl text-3xl md:text-4xl font-bold mt-2">
+            <h2 className="text-2xl md:text-4xl font-bold mt-2">
               Top Gift Box Ideas
             </h2>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {/* Block 1 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
                 {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <rect width="18" height="10" x="3" y="11" rx="2"/>
@@ -460,7 +460,7 @@ export default function PartyFavours() {
             </div>
 
             {/* Block 2 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br from-red-600 to-red-900 rounded-lg mx-auto">
                 {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path d="m7.5 4.27 9 5.15"/>
@@ -478,7 +478,7 @@ export default function PartyFavours() {
             </div>
 
             {/* Block 3 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
                 {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
@@ -493,7 +493,7 @@ export default function PartyFavours() {
             </div>
 
             {/* Block 4 */}
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-4 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
                 {/* <svg className="shrink-0 size-7 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
@@ -517,7 +517,7 @@ export default function PartyFavours() {
 
       {/* Services Area */}
 
-      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-15">
+      <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-6xl mx-auto flex flex-col justify-center lg:flex-row lg:items-start lg:justify-between gap-8">
           {/* Left Content */}
           <div className="lg:w-1/2">
@@ -555,7 +555,7 @@ export default function PartyFavours() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Bridal Gift Boxes
             </h2>
             <p className="text-white mt-3">
@@ -571,7 +571,7 @@ export default function PartyFavours() {
         {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Bride & Groom Gift Box
             </h2>
             <p className="text-white mt-3">
@@ -606,7 +606,7 @@ export default function PartyFavours() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[24px] sm:text-[28px] font-bold mb-2">
+            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Party Favors & Return Gifts
             </h2>
             <p className="text-white mt-3">
@@ -627,7 +627,7 @@ export default function PartyFavours() {
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
-              <h2 className="mb-3 text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
+              <h2 className="mb-3 text-2xl md:text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Wedding Party Favours?
               </h2>
               <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
@@ -636,7 +636,7 @@ export default function PartyFavours() {
             </div>
             <div className="w-1/5 text-end contact-right">
               <a href="/contactus" className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-                Contact Us
+                <BsTelephoneInbound  className="me-2" /> Contact Us
               </a>
             </div>
           </div>
