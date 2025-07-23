@@ -34,6 +34,13 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         window.fbq("track", "PageView");
 
       }
+        // Only run on the client
+          const hasInitialUrl = sessionStorage.getItem('initial_url');
+          if (!hasInitialUrl) {
+            const initialUrl = window.location.href;
+            sessionStorage.setItem('initial_url', initialUrl);
+            console.log('Initial URL stored:', initialUrl);
+          }
     }
   }, []);
 

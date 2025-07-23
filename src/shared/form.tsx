@@ -12,7 +12,6 @@ import axios from 'axios';
 import { PhoneNumberUtil } from "google-libphonenumber";
 import { useRouter } from "next/router";
 import SnackbarAlert from "@/shared/alert";
-import { usePathname, useSearchParams } from 'next/navigation'; // for App Router
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
@@ -29,11 +28,7 @@ export default function Form() {
 
     const router = useRouter();
 
-      const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const currentUrl = `${pathname}?${searchParams?.toString()}`;
-
-
+  const currentUrl = sessionStorage.getItem('initial_url');
 
     const formik = useFormik({
         initialValues: {
