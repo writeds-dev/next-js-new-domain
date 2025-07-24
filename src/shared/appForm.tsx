@@ -4,7 +4,7 @@ import { Box, Button, TextField } from '@mui/material';
 import dayjs, { Dayjs } from "dayjs"; // For date formatting
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
 import axios from 'axios';
@@ -12,7 +12,6 @@ import axios from 'axios';
 import { PhoneNumberUtil } from "google-libphonenumber";
 import { useRouter } from "next/navigation";
 import SnackbarAlert from "@/shared/alert";
-import { usePathname, useSearchParams } from 'next/navigation'; // for App Router
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
@@ -27,8 +26,15 @@ export default function Form() {
     const [showSnackbar, setShowSnackbar] = useState(false);
 
     const router = useRouter();
+    const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
-    const currentUrl = sessionStorage.getItem('initial_url');
+
+    useEffect(() => {
+        // This runs only on the client
+        const url = sessionStorage.getItem('initial_url');
+        setCurrentUrl(url);
+      }, []);
+
 
     const formik = useFormik({
         initialValues: {

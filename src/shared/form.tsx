@@ -4,7 +4,7 @@ import { Box, Button, TextField } from '@mui/material';
 import dayjs, { Dayjs } from "dayjs"; // For date formatting
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
 import axios from 'axios';
@@ -26,9 +26,16 @@ export default function Form() {
 
     const [showSnackbar, setShowSnackbar] = useState(false);
 
+    const [currentUrl, setCurrentUrl] = useState<string | null>(null);
+
     const router = useRouter();
 
-  const currentUrl = sessionStorage.getItem('initial_url');
+    useEffect(() => {
+        // This runs only on the client
+        const url = sessionStorage.getItem('initial_url');
+        setCurrentUrl(url);
+      }, []);
+
 
     const formik = useFormik({
         initialValues: {
