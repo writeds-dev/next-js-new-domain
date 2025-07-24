@@ -128,7 +128,21 @@ const serviceData = [
         serviceImage: "/shared/Convention-Catering.svg",
       logoAlt: "Convention-Catering",
       link: { href: "/services/catering-service-for-conventions", label: "Explore Catering" },
-    }
+    },
+       {
+      title: "Tray Order Menu",
+      description: "Spend quality time with your loved ones while we do the heavy lifting with our elaborate party tray menu available in sizes ranging from small, medium and large.",
+        serviceImage: "/shared/Convention-Catering.svg",
+      logoAlt: "Convention-Catering",
+      link: { href: "/services/tray-order-menu", label: "Explore Catering" },
+    },
+       {
+      title: "Restaurant Buyout",
+      description: "Celebrate your next event with Tabla's restaurant buyout options for the moments that deserve more than a table. Tabla brings you room to gather, laugh, and make memories over unforgettable and delicious meals.",
+        serviceImage: "/shared/Convention-Catering.svg",
+      logoAlt: "Convention-Catering",
+      link: { href: "/services/restaurant-buyout", label: "Explore Catering" },
+    },
   ]
 
 const aboutData = {

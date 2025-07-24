@@ -9,9 +9,9 @@ import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Head from "next/head";
-import Service from "@/components/service";
 import GetFree from "@/components/get-free";
 import Ready from "@/components/ready";
+import ServiceSpecialOfferWeddingIndian from "@/components/service-special-offer-wedding-indian";
 
 export default function Home() {
   return (
@@ -23,7 +23,8 @@ export default function Home() {
 
       <Layout>
         <HeroBanner data={heroData}></HeroBanner>
-        <Service data={serviceData}></Service>
+        {/* <Service data={serviceData}></Service> */}
+        <ServiceSpecialOfferWeddingIndian></ServiceSpecialOfferWeddingIndian>
         <GetFree></GetFree>
         <About data={aboutData}></About>
 
@@ -272,33 +273,33 @@ const videoSectionData = {
     FreeConsult: "Free consultation for a custom wedding food plan!"
 };
 
-const serviceData = [
-  {
-    title: "",
-    description: "1,000+ couples in the USA trust us",
-      serviceImage: "/shared/Wedding-Catering.svg",
-      logoAlt: "Wedding-Catering",
-    link: { href: "", label: "" },
-  },
-  {
-    title: "",
-    description: "Adored by USA top wedding caterers",
-      serviceImage: "/shared/Private-Catering.svg",
-      logoAlt: "Private-Catering",
-    link: { href: "", label: "" },
-  },
-  {
-    title: "",
-    description: "Select from pre-set menus or design your own",
-      serviceImage: "/shared/Corporate-Catering.svg",
-      logoAlt: "Corporate-Catering",
-    link: { href: "", label: "" },
-  },
-  {
-    title: "",
-    description: "Our inviting team prepares, serves and cleans.",
-      serviceImage: "/shared/Convention-Catering.svg",
-      logoAlt: "Convention-Catering",
-    link: { href: "", label: "" },
-  },
-];
+// const serviceData = [
+//   {
+//     title: "",
+//     description: "1,000+ couples in the USA trust us",
+//       serviceImage: "/shared/Wedding-Catering.svg",
+//       logoAlt: "Wedding-Catering",
+//     link: { href: "", label: "" },
+//   },
+//   {
+//     title: "",
+//     description: "Adored by USA top wedding caterers",
+//       serviceImage: "/shared/Private-Catering.svg",
+//       logoAlt: "Private-Catering",
+//     link: { href: "", label: "" },
+//   },
+//   {
+//     title: "",
+//     description: "Select from pre-set menus or design your own",
+//       serviceImage: "/shared/Corporate-Catering.svg",
+//       logoAlt: "Corporate-Catering",
+//     link: { href: "", label: "" },
+//   },
+//   {
+//     title: "",
+//     description: "Our inviting team prepares, serves and cleans.",
+//       serviceImage: "/shared/Convention-Catering.svg",
+//       logoAlt: "Convention-Catering",
+//     link: { href: "", label: "" },
+//   },
+// ];
