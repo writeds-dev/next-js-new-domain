@@ -437,22 +437,9 @@ export default function ServicesPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Wedding Food Catering & Vendor Services | Tabla Catering",
-  description: `Make your big day unforgettable with Tabla Catering’s expert wedding food catering and trusted vendor services for every style and budget.`,
-  keywords: [
-    "indian wedding catering",
-    "wedding caterers",
-    "indian wedding caterers",
-    "wedding catering",
-    "wedding food catering",
-    "wedding catering services",
-    "affordable wedding catering",
-    "wedding bbq catering",
-    "affordable caterers for weddings",
-    "marriage food catering",
-    "custom wedding menus",
-    "reception catering",
-  ],
+  title: "Wedding Catering in Florida, USA | Tabla Catering",
+  description: `Professional wedding catering services in Florida. Tabla Catering offers custom menus, expert service, and unforgettable flavor for your big day.`,
+  keywords: ["indian wedding catering","wedding caterers","indian wedding caterers","wedding catering","wedding food catering","wedding catering services","affordable wedding catering","wedding bbq catering","affordable caterers for weddings","marriage food catering","custom wedding menus","reception catering"],
   authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',
