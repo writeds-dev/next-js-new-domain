@@ -364,16 +364,9 @@ export default function ServicesPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Convention Catering Services | Tabla Catering",
-  description: `Make your convention unforgettable with Tabla Catering's professional services. Flavorful Indian cuisine, seamless service, and custom menus for any size event.`,
-  keywords: [
-    "Convention catering services",
-    "Corporate event catering",
-    "Conference catering solutions",
-    "Professional catering for conventions",
-    "Convention center catering",
-    "Custom catering for conventions",
-  ],
+  title: "Catering Tray Menu in Florida, USA | Tabla Catering",
+  description: `Explore Tabla Catering's tray order menu in Florida, USA. Perfect for parties, weddings, and events. Delicious Indian food delivered fresh and ready to serve.`,
+  keywords: [ "catering tray menu", "party tray menu", "Indian food tray order", "food trays for events", "tray order menu", "tray menu", "tray food menu "],
   authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',
