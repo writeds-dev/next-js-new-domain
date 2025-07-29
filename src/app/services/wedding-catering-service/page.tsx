@@ -4,6 +4,8 @@ import AccordionList from "../../../_components/accordionList";
 import Carousel from "../../../_components/carousel";
 import { Metadata } from "next";
 import { BsTelephoneInbound } from "react-icons/bs";
+import Link from "next/link";
+import { IoArrowForwardOutline } from "react-icons/io5";
 
 export default function ServicesPage() {
   const slides = [
@@ -288,13 +290,24 @@ export default function ServicesPage() {
       {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="text-sm text-red-800 font-semibold uppercase">
-            Our Services
+
+   <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center flex-col md:flex-row md:justify-between gap-2">
+            <div className="text-center md:text-start">
+              <div className="text-sm text-red-800 font-semibold uppercase">
+                 Our Services
+              </div>
+              <h2 className="text-2xl md:text-4xl font-bold mt-2">
+                Wedding Catering for Every Ceremony & Celebration
+              </h2>
+            </div>
+            <Link
+              href="/contactus"
+              className="text-[#a50d12] text-nowrap border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
+            >
+              Request a Callback <IoArrowForwardOutline className="ms-3" />
+            </Link>
           </div>
-          <h2 className="text-2xl md:text-4xl font-bold mt-2">
-            Wedding Catering for Every Ceremony & Celebration
-          </h2>
         </div>
 
         {/* Service 1 */}
@@ -310,9 +323,9 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Haldi Ceremony
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Celebrate your Haldi with color, music—and of course, delicious
               food! Our team curates dishes that match the festive vibe, from
@@ -326,9 +339,9 @@ export default function ServicesPage() {
         {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Sangeet Night
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Make your Sangeet night a joyful feast! Whether you prefer
               authentic Indian cuisine or want to mix it up with Indo-Chinese
@@ -361,9 +374,9 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Wedding Ceremony
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Your big day deserves a menu as special as the occasion. From
               North Indian curries to South Indian specialties, we create
@@ -382,9 +395,9 @@ export default function ServicesPage() {
         {/* Service 4 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Wedding Reception
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Conclude your celebrations with an elegant reception catering
               experience. Whether you prefer buffet-style spreads, family-style

@@ -23,50 +23,63 @@ export default function GetFree() {
           </Link>
         </div>
       </section> */}
+{/* bg-[#e06145] */}
+      <section className="get-free max-w-6xl mx-auto mt-6 mb-18">
+        <div className="relative bg-[#4e5d0e] get-free-area p-10 lg:p-16 flex flex-col lg:flex-row items-center justify-between">
+          {/* Text + Input Section */}
+          <div className="text-white z-10">
+            <p className="text-sm font-medium mb-2 uppercase tracking-widest">
+              Why Choose
+            </p>
+            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
+           Tabla for Your Wedding Catering?
+            </h2>
+            <ul className="get-list mb-4">
+        <li>1,000+ couples in the USA trust us</li>
+        <li>Adored by USA top wedding caterers</li>
+        <li>Select from pre-set menus or design your own</li>
+        <li>Our inviting team prepares, serves and cleans.</li>
+            </ul>
+            <p className="text-xl mb-6">
+              If you are searching for Indian catering near me, or looking
+              <br></br>
+              for live food stations, you're in the right place.
+            </p>
+            <Link
+              href="/"
+              className="bg-white rounded py-3 px-6 text-[#4e5d0e] font-semibold inline-block text-center"
+            >
+              Get A Free Tasting For Your Next Convention!
+            </Link>
+          </div>
 
-<section className="get-free max-w-6xl mx-auto">
-      <div className="relative bg-[#e06145] get-free-area p-10 lg:p-16 flex flex-col lg:flex-row items-center justify-between">
-        {/* Text + Input Section */}
-        <div className="text-white z-10">
-          <p className="text-sm font-medium mb-2 uppercase tracking-widest">
-            Plan
-          </p>
-          <h2 className="text-3xl lg:text-5xl font-bold mb-6">
-          Plan your wedding <br></br> event today!
-          </h2>
-        <p className="text-xl mb-6">If you are searching for Indian catering near me, or looking <br></br>
-for live food stations, you're in the right place.
-</p>
-<Link href="/" className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center">Get A Free Tasting For Your Next Convention!</Link>
+          {/* Bowl Image */}
+          <Image
+            width={400}
+            height={400}
+            className="absolute top-[-40px] right-[0px] w-[250px] lg:w-[300px] z-0"
+            src="/shared/INDO CHINESE 2.png"
+            alt=""
+          />
+
+          {/* Decorative Dots & Veggies */}
+          <div className="absolute bottom-8 left-1/3 w-5 h-5 bg-yellow-400 rounded-full"></div>
+          {/* <div className="absolute bottom-12 right-10 w-3 h-3 bg-red-400 rounded-full"></div> */}
+          <Image
+            src="/shared/onion.svg"
+            width={250}
+            height={250}
+            alt="onion"
+            className="absolute bottom-[-60px] left-[55%] w-60 opacity-80"
+          />
+          <Image
+            src="/shared/lec.svg"
+            width={250}
+            height={250}
+            alt="lettuce"
+            className="absolute bottom-[-60px] right-0 w-60"
+          />
         </div>
-
-        {/* Bowl Image */}
-        <Image
-          width={400}
-          height={400}
-          className="absolute top-[-40px] right-[-60px] w-[250px] lg:w-[300px] z-0"
-          src="/shared/INDO CHINESE 2.png"
-          alt=""
-        />
-
-        {/* Decorative Dots & Veggies */}
-        <div className="absolute bottom-8 left-1/3 w-5 h-5 bg-yellow-400 rounded-full"></div>
-        <div className="absolute bottom-12 right-10 w-3 h-3 bg-blue-500 rounded-full"></div>
-        <Image
-          src="/shared/onion.svg"
-          width={150}
-          height={150}
-          alt="onion"
-          className="absolute bottom-0 left-[55%] w-14 opacity-80"
-        />
-        <Image
-          src="/shared/iec.svg"
-          width={150}
-          height={150}
-          alt="lettuce"
-          className="absolute top-1/2 right-0 w-14"
-        />
-      </div>
       </section>
     </>
   );

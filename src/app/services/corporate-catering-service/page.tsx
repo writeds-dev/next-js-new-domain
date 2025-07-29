@@ -4,6 +4,8 @@ import AccordionList from "../../../_components/accordionList";
 import Carousel from "../../../_components/carousel";
 import { Metadata } from "next";
 import { BsTelephoneInbound } from "react-icons/bs";
+import Link from "next/link";
+import { IoArrowForwardOutline } from "react-icons/io5";
 
 export default function ServicesPage() {
 
@@ -184,14 +186,24 @@ export default function ServicesPage() {
       {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="text-sm text-red-800 font-semibold uppercase">
-            Our Services
+          <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center flex-col md:flex-row md:justify-between gap-2">
+            <div className="text-center md:text-start">
+              <div className="text-sm text-red-800 font-semibold uppercase">
+                 Our Services
+              </div>
+              <h2 className="text-2xl md:text-4xl font-bold mt-2">
+                Our Corporate Event Catering Services
+              </h2>
+            </div>
+            <Link
+              href="/contactus"
+              className="text-[#a50d12] text-nowrap border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
+            >
+              Request a Callback <IoArrowForwardOutline className="ms-3" />
+            </Link>
           </div>
-          <h2 className="text-2xl md:text-4xl font-bold mt-2">
-            Our Corporate Event Catering Services
-          </h2>
-        </div>
+        </div>      
 
         {/* Service 1 */}
         <div className="flex flex-col md:flex-row items-center service-items">
@@ -206,9 +218,9 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Professional Corporate Dinner Catering
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Set the tone for success with our Corporate Dinner Catering services, featuring elegant plated meals or buffet spreads. Our catering for corporate events ensures every detail is handled with professionalism and finesse.
             </p>
@@ -218,9 +230,9 @@ export default function ServicesPage() {
         {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Lunch Catering for Office Parties
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Celebrate wins and build morale with our flavorful selections. Our corporate lunch catering and office lunch catering options are perfect for casual get-togethers or festive in-office celebrations.
             </p>
@@ -250,9 +262,9 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Networking Events
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Encourage conversation with a spread of light bites and finger foods. We offer business lunch catering that balances taste with convenience, ideal for keeping things flowing at mixers and networking events.
             </p>
@@ -262,9 +274,9 @@ export default function ServicesPage() {
         {/* Service 4 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Conferences & Seminars
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Keep your attendees focused and fueled with our flexible options—whether it&apos;s corporate breakfast catering, boxed lunches, or full buffet setups. We’re here to support your agenda.
             </p>

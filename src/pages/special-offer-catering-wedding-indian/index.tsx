@@ -24,12 +24,12 @@ export default function Home() {
       <Layout>
         <HeroBanner data={heroData}></HeroBanner>
         {/* <Service data={serviceData}></Service> */}
-        <ServiceSpecialOfferWeddingIndian></ServiceSpecialOfferWeddingIndian>
-        <GetFree></GetFree>
+        {/* <ServiceSpecialOfferWeddingIndian></ServiceSpecialOfferWeddingIndian> */}
+    
         <About data={aboutData}></About>
 
         <Catering data={cateringData}></Catering>
-
+    <GetFree></GetFree>
         <Recognized
           title="Recognized By"
           images={[

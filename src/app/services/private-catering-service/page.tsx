@@ -4,6 +4,8 @@ import AccordionList from "../../../_components/accordionList";
 import Carousel from "../../../_components/carousel";
 import { Metadata } from "next";
 import { BsTelephoneInbound } from "react-icons/bs";
+import Link from "next/link";
+import { IoArrowForwardOutline } from "react-icons/io5";
 
 export default function ServicesPage() {
 
@@ -184,14 +186,26 @@ export default function ServicesPage() {
       {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="text-sm text-red-800 font-semibold uppercase">
-            Our Services
+         <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center flex-col md:flex-row md:justify-between gap-2">
+            <div className="text-center md:text-start">
+              <div className="text-sm text-red-800 font-semibold uppercase">
+                 Our Services
+              </div>
+              <h2 className="text-2xl md:text-4xl font-bold mt-2">
+               Our Private Event Catering Services
+              </h2>
+            </div>
+            <Link
+              href="/contactus"
+              className="text-[#a50d12] text-nowrap border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
+            >
+              Request a Callback <IoArrowForwardOutline className="ms-3" />
+            </Link>
           </div>
-          <h2 className="text-2xl md:text-4xl font-bold mt-2">
-            Our Private Event Catering Services
-          </h2>
         </div>
+
+       
 
         {/* Service 1 */}
         <div className="flex flex-col md:flex-row items-center service-items">
@@ -206,9 +220,9 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Baby Showers
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Welcome your little one with a curated menu featuring light bites, refreshing drinks, and sweet treats—perfect for joyful moments shared with close friends and family.
             </p>
@@ -218,9 +232,9 @@ export default function ServicesPage() {
         {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Birthday Parties
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Celebrate with our birthday catering services designed to impress guests of all ages. From spicy starters to sweet endings, we offer full-service catering for birthday party events, including birthday food catering options kids and adults will both enjoy.
             </p>
@@ -250,9 +264,9 @@ export default function ServicesPage() {
             />
           </div>
           <div className="bg-dark-pink p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Anniversary Parties
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Let us help you mark life’s milestones with elegance. Whether you prefer a plated dinner or a relaxed buffet, we’ll deliver a dining experience that captures your story.
             </p>
@@ -262,9 +276,9 @@ export default function ServicesPage() {
         {/* Service 4 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
-            <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
+            <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
               Get-Togethers
-            </h2>
+            </h3>
             <p className="text-white mt-3">
               Host your next gathering with ease and confidence. Our chefs blend tradition and creativity to bring you dishes that work perfectly for catering services for birthday party celebrations or even catering for kiddies parties.
             </p>
