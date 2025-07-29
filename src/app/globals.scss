@@ -686,6 +686,10 @@ button:focus, a:focus {
 }
 }
 
+.get-free-area {
+    border-radius: 30px 400px 30px 30px;
+}
+
 @media (max-width: 1024px) {
   .bread-outer {
     margin-top: 5rem;
