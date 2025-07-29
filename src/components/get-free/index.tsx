@@ -43,7 +43,7 @@ export default function GetFree() {
             <p className="text-xl mb-6">
               If you are searching for Indian catering near me, or looking
               <br></br>
-              for live food stations, you're in the right place.
+              for live food stations, you&apos;re in the right place.
             </p>
             <Link
               href="/"
