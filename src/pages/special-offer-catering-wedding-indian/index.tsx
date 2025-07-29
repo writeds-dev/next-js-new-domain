@@ -11,7 +11,6 @@ import Link from "next/link";
 import Head from "next/head";
 import GetFree from "@/components/get-free";
 import Ready from "@/components/ready";
-import ServiceSpecialOfferWeddingIndian from "@/components/service-special-offer-wedding-indian";
 
 export default function Home() {
   return (
