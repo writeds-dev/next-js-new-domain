@@ -8,9 +8,9 @@ import { BsTelephoneInbound } from "react-icons/bs";
 
 export default function ServicesPage() {
   const slides = [
-    "/shared/convention/why-choose-slide1.webp",
-    "/shared/convention/why-choose-slide2.webp",
-    "/shared/convention/why-choose-slide3.webp",
+    "/shared/buyout/lets-make-slide1.webp",
+    "/shared/buyout/lets-make-slide2.webp",
+    "/shared/buyout/lets-make-slide3.webp",
   ];
 
   const accordionData = [
@@ -50,7 +50,7 @@ export default function ServicesPage() {
         {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
-          src="/shared/convention/banner-768-by-400.webp" // 768 × 400
+          src="/shared/buyout/banner-768-by-400.webp" // 768 × 400
           fill
           priority
           alt="Mobile Sub Banner for Catering service for convention"
@@ -59,7 +59,7 @@ export default function ServicesPage() {
         {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
-          src="/shared/convention/banner-1280-by-500.webp" // 1280 × 500
+          src="/shared/buyout/banner-1280-by-500.webp" // 1280 × 500
           fill
           priority
           alt="Tablet Sub Banner for Catering service for convention"
@@ -68,7 +68,7 @@ export default function ServicesPage() {
         {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
-          src="/shared/convention/banner-1920-by-800.webp" // 1920 × 800
+          src="/shared/buyout/banner-1920-by-800.webp" // 1920 × 800
           fill
           priority
           alt="Desktop Sub Banner for Catering service for convention"
@@ -92,7 +92,7 @@ export default function ServicesPage() {
         <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
           <Image
             className="w-50 h-100 object-cover rounded sm:rounded-[100px] about-long"
-            src={"/shared/convention/what-we-do-large.webp"}
+            src={"/shared/buyout/what-we-do-large.webp"}
             width={200}
             height={600}
             priority
@@ -101,7 +101,7 @@ export default function ServicesPage() {
           <div className="flex flex-row sm:flex-col gap-4 short-img">
             <Image
               className="w-50 h-50 object-cover short-one"
-              src={"/shared/convention/what-we-do-small1.webp"}
+              src={"/shared/buyout/what-we-do-1.webp"}
               width={200}
               height={200}
               priority
@@ -109,7 +109,7 @@ export default function ServicesPage() {
             />
             <Image
               className="w-50 h-50 object-cover short-two"
-              src={"/shared/convention/what-we-do-small2.webp"}
+              src={"/shared/buyout/what-we-do-2.webp"}
               width={200}
               height={200}
               priority
@@ -155,7 +155,7 @@ export default function ServicesPage() {
           <div className="relative w-full md:w-1/2 wedding-list">
             <Image
               className="w-full h-auto object-cover small-height"
-              src={"/shared/convention/why-choose1.webp"}
+              src={"/shared/buyout/lets-make1.webp"}
               width={400}
               height={250}
               priority
@@ -164,7 +164,7 @@ export default function ServicesPage() {
             <div className="overlay-img text-white">
               <Image
                 className="w-full h-auto object-cover small-height"
-                src={"/shared/convention/why-choose2.webp"}
+                src={"/shared/buyout/lets-make2.webp"}
                 width={400}
                 height={250}
                 priority
@@ -219,7 +219,7 @@ export default function ServicesPage() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/convention/buffet.webp"}
+              src={"/shared/buyout/corporate.webp"}
               width={400}
               height={200}
               priority
@@ -251,7 +251,7 @@ export default function ServicesPage() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/convention/lunch-box.webp"}
+              src={"/shared/buyout/birthday.webp"}
               width={400}
               height={200}
               priority
@@ -265,7 +265,7 @@ export default function ServicesPage() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/convention/beverages.webp"}
+              src={"/shared/buyout/anniversary.webp"}
               width={400}
               height={200}
               priority
@@ -298,7 +298,7 @@ export default function ServicesPage() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/convention/lunch-box.webp"}
+              src={"/shared/buyout/get-together.webp"}
               width={400}
               height={200}
               priority

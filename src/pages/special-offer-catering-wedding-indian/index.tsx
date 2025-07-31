@@ -103,7 +103,7 @@ const heroData = {
   //   "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
   //   "Suitable for small parties and large-scale events.",
   // ],
-  plan: "Create a custom wedding food plan!",
+  plan: "Create A Custom Wedding Food Plan!",
   imageAlt: "catering services",
   logoAlt: "logo icons",
 };
@@ -122,14 +122,14 @@ const aboutData = {
   rightContent: {
     heading: "Live Food Stations = Dinner and a Show",
     initialParagraphs: [
-      "Tandoori Grill",
-      "Chaat and Dosa Station",
-      "Kulfi and Indian Desserts",
-      "Indo‑Chinese Stir‑Fry",
-      "Live stations will provide a fun filled party and keep the food hot and fresh.",
-      "Ideas for your sangeet or reception?",
+      "- Tandoori Grill",
+      "- Chaat and Dosa Station",
+      "- Kulfi and Indian Desserts",
+      "- Indo‑Chinese Stir‑Fry",
+      "- Live stations will provide a fun filled party and keep the food hot and fresh.",
+      "- Ideas for your sangeet or reception?",
     ],
-    reception: "Speak to a professional for a custom wedding food plan!",
+    reception: "Speak To A Professional For A Custom Wedding Food Plan!",
   },
 };
 
