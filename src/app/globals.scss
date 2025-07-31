@@ -715,6 +715,10 @@ button:focus, a:focus {
     border-radius: 50%;
 }
 
+.MuiTypography-root, .MuiInputBase-input {
+    font-family: Geist !important;
+}
+
 @media (max-width: 1024px) {
   .bread-outer {
     margin-top: 5rem;
