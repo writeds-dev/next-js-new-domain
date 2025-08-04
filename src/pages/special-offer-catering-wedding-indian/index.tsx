@@ -1,4 +1,3 @@
-import About from "@/components/about";
 import Catering from "@/components/catering";
 import HeroBanner from "@/components/home-banner";
 import Menu from "@/components/menu";
@@ -11,6 +10,7 @@ import Link from "next/link";
 import Head from "next/head";
 import GetFree from "@/components/get-free";
 import Ready from "@/components/ready";
+import AboutSpecialWeddingIndian from "@/components/about-special-wedding-indian";
 
 export default function Home() {
   return (
@@ -22,10 +22,7 @@ export default function Home() {
 
       <Layout>
         <HeroBanner data={heroData}></HeroBanner>
-        {/* <Service data={serviceData}></Service> */}
-        {/* <ServiceSpecialOfferWeddingIndian></ServiceSpecialOfferWeddingIndian> */}
-    
-        <About data={aboutData}></About>
+        <AboutSpecialWeddingIndian></AboutSpecialWeddingIndian>
 
         <Catering data={cateringData}></Catering>
     <GetFree></GetFree>

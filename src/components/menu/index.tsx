@@ -13,6 +13,8 @@ import {
   IconButton,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { IoCheckmarkDoneOutline } from "react-icons/io5";
+import { MdOutlineMenuBook } from "react-icons/md";
 interface MenuSection {
   title: string;
   description: string[];
@@ -148,31 +150,19 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
    
    
  {/* Email Form Modal */}
-      <Dialog open={formModalOpen} onClose={handleCloseForm} maxWidth="md" fullWidth>
+      <Dialog open={formModalOpen} onClose={handleCloseForm} maxWidth="xs" fullWidth>
         <Box>
-          <div className="flex justify-between items-stretch">
-            <div className="w-1/2">
-            <Image
-                         className="object-cover h-100"
-                         src={"/shared/cateringNationWide.jpg"}
-                         width={800}
-                         height={800}
-                         priority
-                         alt=""
-                       />
-            </div>
-            <div className="w-1/2">
-              <Box display="flex" justifyContent="space-between" alignItems="start" gap={3} px={2} pt={2}>
+              <Box display="flex" justifyContent="space-between" alignItems="center" className="bg-[#a50d12] text-white" gap={3} px={2} pt={1.2} pb={1}>
                 <div>
-                <DialogTitle sx={{ p: 0 }}>Menu Details</DialogTitle>
-                <p className="text-gray-700">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center"><MdOutlineMenuBook className="me-1" /> Download Menu</DialogTitle>
+                {/* <p className="text-gray-700">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p> */}
                 </div>
                 <IconButton onClick={handleCloseForm}>
-                  <CloseIcon />
+                  <CloseIcon className="text-white" />
                 </IconButton>
               </Box>
               <DialogContent sx={{ pb: 1 }}>
-                <div className="flex gap-4">
+                <div className="">
                  <div className="mb-4">
                 <Typography variant="body2" mb={1}>
                Full Name
@@ -211,13 +201,12 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                 </div>
               </DialogContent>
               <DialogActions sx={{ px: 3, pb: 2 }}>
-                <Button color="error" onClick={handleCloseForm}>Cancel</Button>
-                <Button color="success" variant="contained" onClick={handleSubmit} disabled={!email.trim()}>
+                {/* <Button color="error" onClick={handleCloseForm}>Cancel</Button> */}
+                <Button color="success" variant="contained" className="w-full" onClick={handleSubmit} disabled={!email.trim()}>
                   Submit
                 </Button>
               </DialogActions>
-            </div>
-          </div>
+        
         </Box>
       </Dialog>
 
@@ -225,12 +214,18 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       <Dialog open={thankYouModalOpen} onClose={handleCloseThankYou} maxWidth="xs" fullWidth>
         <Box textAlign="center" p={4}>
           <Typography variant="h5" gutterBottom>
-            🎉 Thank You!
+             <div className="flex justify-center mb-4">
+      <div className="bg-green-100 text-green-600 p-5 rounded-full">
+       <IoCheckmarkDoneOutline className="text-4xl"  />
+      </div>
+    </div>
+    
+      <h4 className="text-center font-semibold">Thank You!</h4>
           </Typography>
           <Typography variant="body1" mb={3}>
-            We've received your email. We'll be in touch soon.
+            We&apos;ve just sent the link to your inbox. Please check your email.
           </Typography>
-          <Button variant="contained" onClick={handleCloseThankYou}>
+          <Button color="success" variant="contained" onClick={handleCloseThankYou}>
             Close
           </Button>
         </Box>

@@ -1,0 +1,53 @@
+import "./index.scss";
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+
+
+export default function AboutSpecialWeddingIndian() {
+
+  return (
+    <section id="about" className="about-area py-16">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="about-inner flex gap-14 items-center">
+
+          {/* Right */}
+          <div className="w-1/2 flex justify-center">
+            <div className="relative center-img mb-6">
+              <Image
+                width={400}
+                height={400}
+                className="pt-5 rounded-lg shadow-lg max-w-md"
+                src="/shared/cateringNationWide.jpg"
+                alt="About Wedding Indian"
+              />
+            </div>
+          </div>
+
+          {/* Left */}
+          <div className="w-1/2 tabla-about-catering">
+             <p className="text-sm font-medium mb-2 uppercase text-gray-700 tracking-widest">
+              About Us
+            </p>
+            <h2 className="text-red-800 text-3xl lg:text-4xl font-bold">
+             Live Food Stations = Dinner and a Show
+            </h2>
+            <div className="mt-3 text-[14px] leading-6 text-gray-700">
+             <p className="mt-3 text-[16px]">We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.</p>
+             <ul className="my-4 menu-list">
+    <li className="mb-2 text-[16px]">Tandoori Grill</li>
+     <li className="mb-2 text-[16px]">Chaat and Dosa Station</li>
+      <li className="mb-2 text-[16px]">Kulfi and Indian Desserts</li>
+       <li className="mb-2 text-[16px]">Indo‑Chinese Stir‑Fry</li>
+             </ul>
+             <p className="mt-3 text-[16px]">Live stations will provide a fun filled party and keep the food hot and fresh.</p>
+             <p className="mt-3 text-xl">Ideas for your Sangeet or Reception?</p>
+             <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4">Speak To A Professional For A Custom Wedding Food Plan!</Link>
+            </div>
+          </div>
+       
+        </div>
+      </div>
+    </section>
+  );
+}

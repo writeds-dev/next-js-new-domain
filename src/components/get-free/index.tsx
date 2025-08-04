@@ -40,16 +40,17 @@ export default function GetFree() {
         <li>Select from pre-set menus or design your own</li>
         <li>Our inviting team prepares, serves and cleans.</li>
             </ul>
-            <p className="text-xl mb-6">
-              If you are searching for Indian catering near me, or looking
+            <p className="text-[18px] mb-4">
+              If you are searching for Indian Wedding Catering near you, or looking
               <br></br>
               for live food stations, you&apos;re in the right place.
             </p>
+            <p className="text-xl mb-4">Plan your dream wedding today!</p>
             <Link
-              href="/"
+              href="https://www.tablacatering.com/contactus" target="_blank"
               className="bg-white rounded py-3 px-6 text-[#4e5d0e] font-semibold inline-block text-center"
             >
-              Get A Free Tasting For Your Next Convention!
+             Get A Free Tasting For Your Special Celebration!
             </Link>
           </div>
 

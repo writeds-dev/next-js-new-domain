@@ -719,6 +719,13 @@ button:focus, a:focus {
     font-family: Geist !important;
 }
 
+.css-113d811-MuiFormLabel-root-MuiInputLabel-root.Mui-focused {
+    color: #a50d12 !important;
+}
+.css-1blp12k-MuiInputBase-root-MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #a50d12 !important;
+}
+
 @media (max-width: 1024px) {
   .bread-outer {
     margin-top: 5rem;
