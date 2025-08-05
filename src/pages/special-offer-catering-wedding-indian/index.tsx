@@ -105,30 +105,30 @@ const heroData = {
   logoAlt: "logo icons",
 };
 
-const aboutData = {
-  leftImage: {
-    src: "/shared/cateringNationwideLogo.jpg",
-    alt: "Tray orders Image",
-    text: "We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.",
-    highlight: "",
-  },
-  centerImage: {
-    src: "/shared/cateringNationWide.jpg",
-    alt: "indian catering services",
-  },
-  rightContent: {
-    heading: "Live Food Stations = Dinner and a Show",
-    initialParagraphs: [
-      "- Tandoori Grill",
-      "- Chaat and Dosa Station",
-      "- Kulfi and Indian Desserts",
-      "- Indo‑Chinese Stir‑Fry",
-      "- Live stations will provide a fun filled party and keep the food hot and fresh.",
-      "- Ideas for your sangeet or reception?",
-    ],
-    reception: "Speak To A Professional For A Custom Wedding Food Plan!",
-  },
-};
+// const aboutData = {
+//   leftImage: {
+//     src: "/shared/cateringNationwideLogo.jpg",
+//     alt: "Tray orders Image",
+//     text: "We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.",
+//     highlight: "",
+//   },
+//   centerImage: {
+//     src: "/shared/cateringNationWide.jpg",
+//     alt: "indian catering services",
+//   },
+//   rightContent: {
+//     heading: "Live Food Stations = Dinner and a Show",
+//     initialParagraphs: [
+//       "- Tandoori Grill",
+//       "- Chaat and Dosa Station",
+//       "- Kulfi and Indian Desserts",
+//       "- Indo‑Chinese Stir‑Fry",
+//       "- Live stations will provide a fun filled party and keep the food hot and fresh.",
+//       "- Ideas for your sangeet or reception?",
+//     ],
+//     reception: "Speak To A Professional For A Custom Wedding Food Plan!",
+//   },
+// };
 
 const cateringData = {
   image: {
