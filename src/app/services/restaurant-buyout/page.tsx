@@ -333,6 +333,145 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Parties */}
+
+      {/* <section className="parties-area my-18">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="shadow-warm border-0 bg-gradient-to-br from-cream to-card overflow-hidden">
+            <div className="text-center bg-gradient-to-r from-warm-gold/10 to-deep-terracotta/10 border-b border-warm-gold/20">
+              <div className="text-3xl font-bold text-deep-terracotta mb-2">
+                Lunch Parties
+              </div>
+              <p className="text-muted-foreground">
+                Restaurant Buy Out Experience
+              </p>
+              <div className="mx-auto text-sage-green border-sage-green/30">
+                <div className="w-4 h-4 mr-1 user" />
+                For 25-50 guests
+              </div>
+            </div>
+
+            <div className="p-8">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="text-xl font-semibold text-deep-terracotta mb-4 flex items-center gap-2">
+                    <span className="w-2 h-2 bg-warm-gold rounded-full"></span>
+                    What's Included
+                  </h3>
+                  <ul className="space-y-2">
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">Tables & Chairs</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">Setup & Cleanup</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">
+                        Buffet Setup or Family Style (Additional Charge)
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">China, Silverware</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">2 Veg. Appetizers</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">
+                        1 Non-Veg. Appetizer
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">2 Veg. Entrees</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">1 Non-Veg. Entree</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">1 Daal</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">
+                        Rice, Naan, Raita, Pappaad, Pickle, Salad, Chutneys
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">1 Dessert</span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm">
+                      <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-foreground">
+                        Water, Soda, Iced Tea
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="bg-gradient-to-br from-warm-gold/5 to-deep-terracotta/5 p-6 rounded-xl border border-warm-gold/20">
+                    <div className="text-center">
+                      <div className="flex items-center justify-center gap-2 mb-2">
+                        <div className="w-5 h-5 text-deep-terracotta dollar" />
+                        <span className="text-3xl font-bold text-deep-terracotta">
+                          $40
+                        </span>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-1">
+                        per person
+                      </p>
+                      <p className="text-xs text-spice-red font-medium">
+                        + tax + 20% gratuity
+                      </p>
+                      <p className="text-xs text-sage-green mt-2 font-medium">
+                        (Deposit required)
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-warm-gold/30 separator" />
+
+                  <div className="bg-muted/30 p-4 rounded-lg">
+                    <div className="flex items-start gap-2 mb-3">
+                      <div className="w-4 h-4 text-deep-terracotta mt-0.5 flex-shrink-0 info" />
+                      <h4 className="font-medium text-deep-terracotta">
+                        Additional Information
+                      </h4>
+                    </div>
+                    <div className="space-y-2 text-xs text-muted-foreground">
+                      <p>
+                        <span className="font-medium">Private Events:</span>{" "}
+                        $500 upcharge to make your event private. Guest count
+                        minimum 75.
+                      </p>
+                      <div className="flex items-center gap-1 mt-2">
+                        <div className="w-3 h-3 clock" />
+                        <span>
+                          Includes 4 hour event time: 11am-3pm or 12pm-4pm
+                        </span>
+                      </div>
+                      <p className="text-spice-red">
+                        Additional charges will apply by 30 min increments
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> */}
+
       {/* FAQ Section */}
       <AccordionList accordionData={accordionData} />
     </Layout>
@@ -343,7 +482,12 @@ export const metadata: Metadata = {
   title: "Full Restaurant Buyout in Florida, USA | Tabla Catering",
   description: `Host your private event with a full restaurant buyout at Tabla Catering. Perfect for weddings, parties, or corporate events in Florida, USA. Reserve your space today!`,
   keywords: [
-    "full restaurant buyout", "restaurant event space", "restaurant party buyout", "small restaurant buyout", "restaurant buyout for corporate events"],
+    "full restaurant buyout",
+    "restaurant event space",
+    "restaurant party buyout",
+    "small restaurant buyout",
+    "restaurant buyout for corporate events",
+  ],
   authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',

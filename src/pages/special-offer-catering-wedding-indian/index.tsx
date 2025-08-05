@@ -100,35 +100,35 @@ const heroData = {
   //   "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
   //   "Suitable for small parties and large-scale events.",
   // ],
-  plan: "Create A Custom Wedding Food Plan!",
+  plan: " Explore Wedding Catering Options!",
   imageAlt: "catering services",
   logoAlt: "logo icons",
 };
 
-const aboutData = {
-  leftImage: {
-    src: "/shared/cateringNationwideLogo.jpg",
-    alt: "Tray orders Image",
-    text: "We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.",
-    highlight: "",
-  },
-  centerImage: {
-    src: "/shared/cateringNationWide.jpg",
-    alt: "indian catering services",
-  },
-  rightContent: {
-    heading: "Live Food Stations = Dinner and a Show",
-    initialParagraphs: [
-      "- Tandoori Grill",
-      "- Chaat and Dosa Station",
-      "- Kulfi and Indian Desserts",
-      "- Indo‑Chinese Stir‑Fry",
-      "- Live stations will provide a fun filled party and keep the food hot and fresh.",
-      "- Ideas for your sangeet or reception?",
-    ],
-    reception: "Speak To A Professional For A Custom Wedding Food Plan!",
-  },
-};
+// const aboutData = {
+//   leftImage: {
+//     src: "/shared/cateringNationwideLogo.jpg",
+//     alt: "Tray orders Image",
+//     text: "We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.",
+//     highlight: "",
+//   },
+//   centerImage: {
+//     src: "/shared/cateringNationWide.jpg",
+//     alt: "indian catering services",
+//   },
+//   rightContent: {
+//     heading: "Live Food Stations = Dinner and a Show",
+//     initialParagraphs: [
+//       "- Tandoori Grill",
+//       "- Chaat and Dosa Station",
+//       "- Kulfi and Indian Desserts",
+//       "- Indo‑Chinese Stir‑Fry",
+//       "- Live stations will provide a fun filled party and keep the food hot and fresh.",
+//       "- Ideas for your sangeet or reception?",
+//     ],
+//     reception: "Speak To A Professional For A Custom Wedding Food Plan!",
+//   },
+// };
 
 const cateringData = {
   image: {
@@ -266,7 +266,7 @@ const videoSectionData = {
   title: "Make Your Wedding Feast Extra Special",
   description:
     "Flowers may be forgotten, but people always remember the food! The Indian wedding catering team will help you select the starters, mains and sweets that everyone will love.",
-    FreeConsult: "Free consultation for a custom wedding food plan!"
+    FreeConsult: "Book a Free Consultation!"
 };
 
 // const serviceData = [
