@@ -17,6 +17,7 @@ import { IoCheckmarkDoneOutline } from "react-icons/io5";
 import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form, Field } from 'formik';
 import * as Yup from 'yup';
+import { downloadCatering } from "@/shared/emailTemplate/downloadCatering";
 
 interface MenuSection {
   title: string;
@@ -69,8 +70,14 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
 
   const handleSubmit = (values: any) => {
     if (values.email.trim() !== "") {
-      setFormModalOpen(false);
-      setThankYouModalOpen(true);
+
+      console.log(values, "This is the values");
+
+      const emailTemplate = downloadCatering(values.fullName, values.email);
+      console.log(emailTemplate, "This is the email template");
+
+      // setFormModalOpen(false);
+      // setThankYouModalOpen(true);
     }
   };
 
@@ -230,7 +237,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!isValid || !dirty}
                   >
                     Submit
                   </Button>
@@ -256,7 +262,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           <Typography variant="body1" mb={3}>
             We&apos;ve just sent the link to your inbox. Please check your email.
           </Typography>
-          <Button color="success" variant="contained" onClick={handleCloseThankYou}>
+          <Button type="button" color="success" variant="contained" onClick={handleCloseThankYou}>
             Close
           </Button>
         </Box>

@@ -1,4 +1,5 @@
-
+export const downloadCatering = (name: string, pdfUrl: string) => {
+  return `
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,7 +24,7 @@
                                 <tr>
                                     <td>
                                         <div style="margin: 0 0 20px 0; font-size: 20px;">
-                                            Hi <strong style="color: #a50d12;">Sangeeta KC</strong>,
+                                            Hi <strong style="color: #a50d12;">${name}</strong>,
                                         </div>
                                         <p style="margin: 0 0 20px 0; font-size: 17px;">
                                             Thanks for your interest in <strong>Tabla
@@ -56,9 +57,9 @@
                             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0px 30px 0px;">
                                 <tr>
                                     <td style="text-align: center;">
-                                        <a href="https://www.tablacatering.com"
+                                        <a href="${pdfUrl}"
                                             style="display: inline-block; background: linear-gradient(135deg, #a50d12 0%, #dc2626 100%); color: #ffffff; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: bold; font-size: 18px; box-shadow: 0 2px 10px rgba(234, 88, 12, 0.3);">
-                                            Your Tabla Catering Tray Menu is Ready!
+                                            Your Tabla Catering Tray Menu is Ready to Download!
                                         </a>
                                     </td>
                                 </tr>
@@ -95,3 +96,5 @@
 </body>
 
 </html>
+  `;
+};
