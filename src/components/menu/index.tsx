@@ -125,16 +125,13 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href={section.pdfUrl}
+                    <span
                       onClick={handleOpenForm}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >
                       View menu
-                    </a>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -182,7 +179,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           <Formik
             initialValues={{
               fullName: '',
-              phone: '',
               email: '',
             }}
             validationSchema={validationSchema}
@@ -206,24 +202,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       onBlur={handleBlur}
                       error={touched.fullName && Boolean(errors.fullName)}
                       helperText={touched.fullName && errors.fullName}
-                    />
-                  </div>
-
-                  <div className="mb-4">
-                    <Typography variant="body2" mb={1}>
-                      Phone No.
-                    </Typography>
-                    <TextField
-                      label="Enter your Phone No."
-                      type="text"
-                      fullWidth
-                      variant="outlined"
-                      name="phone"
-                      value={values.phone}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      error={touched.phone && Boolean(errors.phone)}
-                      helperText={touched.phone && errors.phone}
                     />
                   </div>
 
