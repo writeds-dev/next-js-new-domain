@@ -127,7 +127,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     </ul>
                     <a
                       href={section.pdfUrl}
-                      onClick={handleOpenForm}
+                       onClick={handleOpenForm}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
