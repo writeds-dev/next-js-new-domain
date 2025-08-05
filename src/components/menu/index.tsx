@@ -15,14 +15,22 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { IoCheckmarkDoneOutline } from "react-icons/io5";
 import { MdOutlineMenuBook } from "react-icons/md";
-import { Formik, Form, Field } from 'formik';
-import * as Yup from 'yup';
+import { Formik, Form } from "formik";
+import * as Yup from "yup";
+import { downloadCatering } from "@/shared/emailTemplate/downloadCatering";
+
+// Form validation schema using Yup
+const validationSchema = Yup.object({
+  fullName: Yup.string().required("Full Name is required"),
+  phone: Yup.string().required("Phone No. is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
+});
 
 interface MenuSection {
   title: string;
   description: string[];
-  bgClass: string; // e.g. "pink-area", "green-area"
-  bgBoxClass: string;  // e.g. "box-pink-area", "box-green-area" pdfUrl: string;
+  bgClass: string;
+  bgBoxClass: string;
   ariaLabel: string;
   leftImage: {
     src: string;
@@ -44,12 +52,6 @@ interface MenuProps {
   };
 }
 
-const validationSchema = Yup.object({
-  fullName: Yup.string().required('Full Name is required'),
-  phone: Yup.string().required('Phone No. is required'),
-  email: Yup.string().email('Invalid email format').required('Email is required'),
-});
-
 export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
   const [formModalOpen, setFormModalOpen] = useState(false);
   const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
@@ -59,16 +61,23 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
     setFormModalOpen(true);
   };
 
+  // Close the form modal
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
 
+  // Close the thank you modal
   const handleCloseThankYou = () => {
     setThankYouModalOpen(false);
   };
 
+  // Handle form submission
   const handleSubmit = (values: any) => {
+    console.log("Form submitted with values:", values);
+
     if (values.email.trim() !== "") {
+      const emailTemplate = downloadCatering(values.fullName, values.email);
+      console.log("Email template generated:", emailTemplate);
       setFormModalOpen(false);
       setThankYouModalOpen(true);
     }
@@ -77,14 +86,10 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">
-          MENU
-        </h2>
+        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">MENU</h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-12 mt-2"></div>
         {subHeading && (
-          <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">
-            {subHeading}
-          </h3>
+          <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">{subHeading}</h3>
         )}
       </div>
 
@@ -112,12 +117,9 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     src={section.leftImage.src}
                     alt={section.leftImage.alt}
                     width={200}
-                    height={100}
-                  />
+                    height={100} />
                   <div className="catering-menu_decs">
-                    <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
-                      {section.title}
-                    </h2>
+                    <h2 className="catering-menu_heading text-[28px] font-bold mb-2">{section.title}</h2>
                     <ul className="mb-5 menu-list">
                       {section.description.map((point, idx) => (
                         <li key={idx} className="mb-2">
@@ -125,16 +127,13 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href={section.pdfUrl}
-                       onClick={handleOpenForm}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <span
+                      onClick={handleOpenForm}
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >
                       View menu
-                    </a>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -181,14 +180,14 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
 
           <Formik
             initialValues={{
-              fullName: '',
-              phone: '',
-              email: '',
+              fullName: "",
+              email: "",
+              phone: "",
             }}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur, isValid, dirty }) => (
+            {({ values, errors, touched, handleChange, handleBlur }) => (
               <Form>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
@@ -252,7 +251,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!isValid || !dirty}
+                    disabled={!values.fullName || !values.email || !values.phone}
                   >
                     Submit
                   </Button>
@@ -278,7 +277,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           <Typography variant="body1" mb={3}>
             We&apos;ve just sent the link to your inbox. Please check your email.
           </Typography>
-          <Button color="success" variant="contained" onClick={handleCloseThankYou}>
+          <Button type="button" color="success" variant="contained" onClick={handleCloseThankYou}>
             Close
           </Button>
         </Box>
