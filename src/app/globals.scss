@@ -72,7 +72,7 @@ button:focus, a:focus {
     width: 58.33333333%;
   }
   .image-area-width {
-    flex: 0 0 auto;
+    flex: 0 41.66666667%;
     width: 41.66666667%;
   }
   .cat-left-img {
@@ -111,7 +111,7 @@ button:focus, a:focus {
     width: 58.33333333%;
   }
   .image-area-width {
-    flex: 0 0 auto;
+    flex: 0 41.66666667%;
     width: 41.66666667%;
   }
   .cat-right-img {
@@ -694,6 +694,9 @@ button:focus, a:focus {
 }
 .get-list{
   column-count: 2;
+  @media(max-width: 1199px){
+    column-count: 1;
+  }
 }
 .get-list li {
     position: relative;
