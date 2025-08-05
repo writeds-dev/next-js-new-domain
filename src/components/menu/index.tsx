@@ -2,7 +2,7 @@ import "./index.scss";
 import Image from "next/image";
 import React, { useState } from "react";
 import {
-   Dialog,
+  Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
@@ -15,12 +15,14 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { IoCheckmarkDoneOutline } from "react-icons/io5";
 import { MdOutlineMenuBook } from "react-icons/md";
+import { Formik, Form, Field } from 'formik';
+import * as Yup from 'yup';
+
 interface MenuSection {
   title: string;
   description: string[];
   bgClass: string; // e.g. "pink-area", "green-area"
-  bgBoxClass: string;  // e.g. "box-pink-area", "box-green-area"
-  pdfUrl: string;
+  bgBoxClass: string;  // e.g. "box-pink-area", "box-green-area" pdfUrl: string;
   ariaLabel: string;
   leftImage: {
     src: string;
@@ -35,19 +37,24 @@ interface MenuSection {
 interface MenuProps {
   sections: MenuSection[];
   subHeading?: string;
-     conventionPlan?: {
+  conventionPlan?: {
     href: string;
     label?: string;
     innerText?: string;
   };
 }
 
+const validationSchema = Yup.object({
+  fullName: Yup.string().required('Full Name is required'),
+  phone: Yup.string().required('Phone No. is required'),
+  email: Yup.string().email('Invalid email format').required('Email is required'),
+});
+
 export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
-   const [email, setEmail] = useState("");
   const [formModalOpen, setFormModalOpen] = useState(false);
   const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
 
-  const handleOpenForm = (e : any) => {
+  const handleOpenForm = (e: any) => {
     e.preventDefault();
     setFormModalOpen(true);
   };
@@ -56,16 +63,15 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
     setFormModalOpen(false);
   };
 
-  const handleSubmit = () => {
-    if (email.trim() !== "") {
+  const handleCloseThankYou = () => {
+    setThankYouModalOpen(false);
+  };
+
+  const handleSubmit = (values: any) => {
+    if (values.email.trim() !== "") {
       setFormModalOpen(false);
       setThankYouModalOpen(true);
     }
-  };
-
-  const handleCloseThankYou = () => {
-    setThankYouModalOpen(false);
-    setEmail(""); // clear input
   };
 
   return (
@@ -75,7 +81,11 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           MENU
         </h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-12 mt-2"></div>
-      { subHeading &&  <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">{subHeading}</h3>}
+        {subHeading && (
+          <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">
+            {subHeading}
+          </h3>
+        )}
       </div>
 
       {sections.map((section, index) => (
@@ -117,7 +127,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     </ul>
                     <a
                       href={section.pdfUrl}
-                       onClick={handleOpenForm}
+                      onClick={handleOpenForm}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
@@ -146,67 +156,110 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         </article>
       ))}
 
-    { conventionPlan && <div className="text-white p-4 rounded-xl dark:text-white max-w-5xl mx-auto bg-red-800 flex items-center justify-between gap-4 mt-0"><span className="text-2xl">{conventionPlan.innerText}</span>  <a className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center" href={conventionPlan.href}>{conventionPlan.label}</a></div> }
-   
-   
- {/* Email Form Modal */}
+      {conventionPlan && (
+        <div className="text-white p-4 rounded-xl dark:text-white max-w-5xl mx-auto bg-red-800 flex items-center justify-between gap-4 mt-0">
+          <span className="text-2xl">{conventionPlan.innerText}</span>
+          <a className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center" href={conventionPlan.href}>
+            {conventionPlan.label}
+          </a>
+        </div>
+      )}
+
+      {/* Email Form Modal */}
       <Dialog open={formModalOpen} onClose={handleCloseForm} maxWidth="xs" fullWidth>
         <Box>
-              <Box display="flex" justifyContent="space-between" alignItems="center" className="bg-[#a50d12] text-white" gap={3} px={2} pt={1.2} pb={1}>
-                <div>
-                <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center"><MdOutlineMenuBook className="me-1" /> Download Menu</DialogTitle>
-                {/* <p className="text-gray-700">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p> */}
-                </div>
-                <IconButton onClick={handleCloseForm}>
-                  <CloseIcon className="text-white" />
-                </IconButton>
-              </Box>
-              <DialogContent sx={{ pb: 1 }}>
-                <div className="">
-                 <div className="mb-4">
-                <Typography variant="body2" mb={1}>
-               Full Name
-                </Typography>
-                <TextField
-                  label="Enter your Name"
-                  type="name"
-                  fullWidth
-                  variant="outlined"
-                />
-                </div>
-                 <div className="mb-4">
-                <Typography variant="body2" mb={1}>
-               Phone No.
-                </Typography>
-                <TextField
-                  label="Enter your Phone No."
-                  type="phone"
-                  fullWidth
-                  variant="outlined"
-                />
-                </div>
-                </div>
-                <div className="mb-4">
-                <Typography variant="body2" mb={1}>
-             Email ID
-                </Typography>
-                <TextField
-                  label="Enter your Email ID"
-                  type="email"
-                  fullWidth
-                  variant="outlined"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                </div>
-              </DialogContent>
-              <DialogActions sx={{ px: 3, pb: 2 }}>
-                {/* <Button color="error" onClick={handleCloseForm}>Cancel</Button> */}
-                <Button color="success" variant="contained" className="w-full" onClick={handleSubmit} disabled={!email.trim()}>
-                  Submit
-                </Button>
-              </DialogActions>
-        
+          <Box display="flex" justifyContent="space-between" alignItems="center" className="bg-[#a50d12] text-white" gap={3} px={2} pt={1.2} pb={1}>
+            <div>
+              <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+                <MdOutlineMenuBook className="me-1" /> Download Menu
+              </DialogTitle>
+            </div>
+            <IconButton onClick={handleCloseForm}>
+              <CloseIcon className="text-white" />
+            </IconButton>
+          </Box>
+
+          <Formik
+            initialValues={{
+              fullName: '',
+              phone: '',
+              email: '',
+            }}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit}
+          >
+            {({ values, errors, touched, handleChange, handleBlur, isValid, dirty }) => (
+              <Form>
+                <DialogContent sx={{ pb: 1 }}>
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Full Name
+                    </Typography>
+                    <TextField
+                      label="Enter your Name"
+                      type="text"
+                      fullWidth
+                      variant="outlined"
+                      name="fullName"
+                      value={values.fullName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.fullName && Boolean(errors.fullName)}
+                      helperText={touched.fullName && errors.fullName}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Phone No.
+                    </Typography>
+                    <TextField
+                      label="Enter your Phone No."
+                      type="text"
+                      fullWidth
+                      variant="outlined"
+                      name="phone"
+                      value={values.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.phone && Boolean(errors.phone)}
+                      helperText={touched.phone && errors.phone}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Email ID
+                    </Typography>
+                    <TextField
+                      label="Enter your Email ID"
+                      type="email"
+                      fullWidth
+                      variant="outlined"
+                      name="email"
+                      value={values.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.email && Boolean(errors.email)}
+                      helperText={touched.email && errors.email}
+                    />
+                  </div>
+                </DialogContent>
+
+                <DialogActions sx={{ px: 3, pb: 2 }}>
+                  <Button
+                    color="success"
+                    variant="contained"
+                    className="w-full"
+                    type="submit"
+                    disabled={!isValid || !dirty}
+                  >
+                    Submit
+                  </Button>
+                </DialogActions>
+              </Form>
+            )}
+          </Formik>
         </Box>
       </Dialog>
 
@@ -214,13 +267,13 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       <Dialog open={thankYouModalOpen} onClose={handleCloseThankYou} maxWidth="xs" fullWidth>
         <Box textAlign="center" p={4}>
           <Typography variant="h5" gutterBottom>
-             <div className="flex justify-center mb-4">
-      <div className="bg-green-100 text-green-600 p-5 rounded-full">
-       <IoCheckmarkDoneOutline className="text-4xl"  />
-      </div>
-    </div>
-    
-      <h4 className="text-center font-semibold">Thank You!</h4>
+            <div className="flex justify-center mb-4">
+              <div className="bg-green-100 text-green-600 p-5 rounded-full">
+                <IoCheckmarkDoneOutline className="text-4xl" />
+              </div>
+            </div>
+
+            <h4 className="text-center font-semibold">Thank You!</h4>
           </Typography>
           <Typography variant="body1" mb={3}>
             We&apos;ve just sent the link to your inbox. Please check your email.
@@ -230,8 +283,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           </Button>
         </Box>
       </Dialog>
-
     </section>
-
   );
 }

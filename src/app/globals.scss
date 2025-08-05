@@ -694,6 +694,9 @@ button:focus, a:focus {
 }
 .get-list{
   column-count: 2;
+  @media(max-width: 1199px){
+    column-count: 1;
+  }
 }
 .get-list li {
     position: relative;

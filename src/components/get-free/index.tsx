@@ -24,7 +24,7 @@ export default function GetFree() {
         </div>
       </section> */}
 {/* bg-[#e06145] */}
-      <section className="get-free max-w-6xl mx-auto mt-6 mb-18">
+      <section className="get-free max-w-6xl mx-auto mt-6 mb-18 px-4">
         <div className="relative bg-[#4e5d0e] get-free-area p-10 lg:p-16 flex flex-col lg:flex-row items-center justify-between">
           {/* Text + Input Section */}
           <div className="text-white z-10">
