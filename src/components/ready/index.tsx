@@ -22,7 +22,7 @@ export default function Ready() {
               className="bg-white rounded py-2 px-6 text-red-900 inline-block text-center"
               aria-label=""
             >
-              Create a custom wedding food plan!
+              Get Personalized Catering Suggestions!
             </Link>
           </div>
           <div className="w-1/2">

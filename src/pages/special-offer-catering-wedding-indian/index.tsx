@@ -100,7 +100,7 @@ const heroData = {
   //   "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
   //   "Suitable for small parties and large-scale events.",
   // ],
-  plan: "Create A Custom Wedding Food Plan!",
+  plan: " Explore Wedding Catering Options!",
   imageAlt: "catering services",
   logoAlt: "logo icons",
 };
@@ -266,7 +266,7 @@ const videoSectionData = {
   title: "Make Your Wedding Feast Extra Special",
   description:
     "Flowers may be forgotten, but people always remember the food! The Indian wedding catering team will help you select the starters, mains and sweets that everyone will love.",
-    FreeConsult: "Free consultation for a custom wedding food plan!"
+    FreeConsult: "Book a Free Consultation!"
 };
 
 // const serviceData = [

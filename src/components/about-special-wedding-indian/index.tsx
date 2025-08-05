@@ -12,7 +12,8 @@ export default function AboutSpecialWeddingIndian() {
         <div className="about-inner flex gap-14 items-center">
 
           {/* Right */}
-          <div className="w-1/2 flex justify-center">
+          <div className="w-1/2">
+          <div className=" flex justify-center">
             <div className="relative center-img mb-6">
               <Image
                 width={400}
@@ -21,6 +22,7 @@ export default function AboutSpecialWeddingIndian() {
                 src="/shared/cateringNationWide.jpg"
                 alt="About Wedding Indian"
               />
+            </div>
             </div>
           </div>
 
@@ -41,8 +43,8 @@ export default function AboutSpecialWeddingIndian() {
        <li className="mb-2 text-[16px]">Indo‑Chinese Stir‑Fry</li>
              </ul>
              <p className="mt-3 text-[16px]">Live stations will provide a fun filled party and keep the food hot and fresh.</p>
-             <p className="mt-3 text-xl">Ideas for your Sangeet or Reception?</p>
-             <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4">Speak To A Professional For A Custom Wedding Food Plan!</Link>
+             <p className="mt-3 text-xl">Want to discuss ideas for your sangeet or reception?</p>
+             <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4">Speak to a Professional for Custom Catering Ideas!</Link>
             </div>
           </div>
        
