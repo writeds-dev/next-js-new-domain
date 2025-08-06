@@ -11,14 +11,13 @@ export default function AboutSpecialWeddingIndian() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="about-inner flex gap-14 items-center">
 
-          {/* Right */}
           <div className="w-1/2">
-          <div className=" flex justify-center">
+          <div className="about-img">
             <div className="relative center-img mb-6">
               <Image
                 width={400}
                 height={400}
-                className="pt-5 rounded-lg shadow-lg max-w-md"
+                className="rounded-lg shadow-lg max-w-md"
                 src="/shared/cateringNationWide.jpg"
                 alt="About Wedding Indian"
               />
@@ -26,11 +25,10 @@ export default function AboutSpecialWeddingIndian() {
             </div>
           </div>
 
-          {/* Left */}
           <div className="w-1/2 tabla-about-catering">
-             <p className="text-sm font-medium mb-2 uppercase text-gray-700 tracking-widest">
+             {/* <p className="text-sm font-medium mb-2 uppercase text-gray-700 tracking-widest">
               About Us
-            </p>
+            </p> */}
             <h2 className="text-red-800 text-3xl lg:text-4xl font-bold">
              Live Food Stations = Dinner and a Show
             </h2>

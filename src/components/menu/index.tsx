@@ -104,7 +104,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     <Image
                       src={section.rightImage.src}
                       alt={section.rightImage.alt}
-                      width={400}
+                      width={550}
                       height={370}
                     />
                   </div>
@@ -132,7 +132,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >
-                      View menu
+                      View Menu
                     </span>
                   </div>
                 </div>
@@ -144,7 +144,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     <Image
                       src={section.rightImage.src}
                       alt={section.rightImage.alt}
-                      width={400}
+                      width={550}
                       height={370}
                     />
                   </div>
