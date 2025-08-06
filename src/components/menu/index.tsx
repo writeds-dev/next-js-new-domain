@@ -18,15 +18,16 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { downloadCatering } from "@/shared/emailTemplate/downloadCatering";
+import axios from 'axios';
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
-  phone: Yup.string().required("Phone No. is required"),
   email: Yup.string().email("Invalid email format").required("Email is required"),
 });
 
 interface MenuSection {
+  pdfUrl: any;
   title: string;
   description: string[];
   bgClass: string;
@@ -54,10 +55,14 @@ interface MenuProps {
 
 export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
   const [formModalOpen, setFormModalOpen] = useState(false);
+
+  const [pdfUrl, setPdfUrl] = useState("");
+
   const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
 
-  const handleOpenForm = (e: any) => {
+  const handleOpenForm = (e: any, pdfUrl: any) => {
     e.preventDefault();
+    setPdfUrl(pdfUrl);
     setFormModalOpen(true);
   };
 
@@ -72,12 +77,41 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
   };
 
   // Handle form submission
-  const handleSubmit = (values: any) => {
-    console.log("Form submitted with values:", values);
+  const handleSubmit = async (values: any) => {
 
     if (values.email.trim() !== "") {
-      const emailTemplate = downloadCatering(values.fullName, values.email);
+      
+      const emailTemplate = downloadCatering(values.fullName, pdfUrl);
       console.log("Email template generated:", emailTemplate);
+
+      const goatResponse = await axios.post(
+        "https://api.goatcampaign.com/v1/access-token",
+        {
+            tenantId: "63cd8baecbab01ef459c147c",
+            secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba"
+        }
+    );
+
+    const token = goatResponse.data?.['data']?.['tenantToken'];
+
+
+    await axios.post(
+        "https://api.goatcampaign.com/v1/mail/send",
+        {
+            from: "info@tablacuisine.com",
+            to: values.email.trim(),
+            subject: "Tabla Cuisine - Download Menu",
+            html: emailTemplate,
+        },
+        {
+            headers: {
+                Authorization:
+                    `Bearer ${token}`,
+                "Content-Type": "application/json",
+            }
+        }
+    );
+
       setFormModalOpen(false);
       setThankYouModalOpen(true);
     }
@@ -128,8 +162,8 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       ))}
                     </ul>
                     <span
-                      onClick={handleOpenForm}
-                      className="catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
+                      onClick={ (e) => handleOpenForm(e, section.pdfUrl)}
+                      className="cursor-pointer catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >
                       View Menu
@@ -182,7 +216,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
             initialValues={{
               fullName: "",
               email: "",
-              phone: "",
             }}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
@@ -205,24 +238,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       onBlur={handleBlur}
                       error={touched.fullName && Boolean(errors.fullName)}
                       helperText={touched.fullName && errors.fullName}
-                    />
-                  </div>
-
-                  <div className="mb-4">
-                    <Typography variant="body2" mb={1}>
-                      Phone No.
-                    </Typography>
-                    <TextField
-                      label="Enter your Phone No."
-                      type="text"
-                      fullWidth
-                      variant="outlined"
-                      name="phone"
-                      value={values.phone}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      error={touched.phone && Boolean(errors.phone)}
-                      helperText={touched.phone && errors.phone}
                     />
                   </div>
 
@@ -251,7 +266,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email || !values.phone}
+                    disabled={!values.fullName || !values.email}
                   >
                     Submit
                   </Button>
