@@ -88,7 +88,7 @@ export default function Home() {
 }
 
 const heroData = {
-  backgroundImage: "/shared/catering-hero.jpg",
+  backgroundImage: "/shared/indian/banner.webp",
   logoImage: "/shared/svg.png",
   heading: "From Mehndi to Reception! Memorable Indian Wedding Catering",
   description:
@@ -132,7 +132,7 @@ const heroData = {
 
 const cateringData = {
   image: {
-    src: "/shared/cateringNationwide2.jpg",
+    src: "/shared/indian/order.webp",
     alt: "breakfast catering",
   },
   link: {

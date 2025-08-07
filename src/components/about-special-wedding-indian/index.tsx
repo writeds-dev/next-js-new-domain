@@ -18,7 +18,7 @@ export default function AboutSpecialWeddingIndian() {
                 width={400}
                 height={400}
                 className="rounded-lg shadow-lg max-w-md"
-                src="/shared/cateringNationWide.jpg"
+                src="/shared/indian/about.webp"
                 alt="About Wedding Indian"
               />
             </div>
