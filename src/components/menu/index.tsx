@@ -166,7 +166,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       className="cursor-pointer catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >
-                      View Menu
+                      View Full Menu
                     </span>
                   </div>
                 </div>
@@ -190,12 +190,34 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       ))}
 
       {conventionPlan && (
-        <div className="text-white p-4 rounded-xl dark:text-white max-w-5xl mx-auto bg-red-800 flex items-center justify-between gap-4 mt-0">
-          <span className="text-2xl">{conventionPlan.innerText}</span>
-          <a className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center" href={conventionPlan.href}>
-            {conventionPlan.label}
-          </a>
-        </div>
+         <div className="relative py-10 px-6">
+      <Image
+        src="/shared/indian/download.webp" 
+        alt="Wedding Catering"
+        fill
+        className="object-cover object-center -z-10"
+        priority
+      />     
+      <div className="absolute inset-0 bg-red-900/30 -z-10"></div>
+      <div className="max-w-xl mx-auto bg-red-50/20 backdrop-blur-sm rounded-2xl py-8 px-4 text-center shadow-lg">
+        <h2 className="text-white text-2xl md:text-3xl font-semibold mb-6">
+         {conventionPlan.innerText}
+        </h2>
+        <a
+          href={conventionPlan.href}
+          className="inline-flex items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
+        >
+          {conventionPlan.label}
+        </a>
+      </div>
+    </div>
+
+        // <div className="text-white p-8 rounded-xl dark:text-white max-w-5xl mx-auto bg-[#a50d12] flex items-center flex-col justify-between gap-4 mt-0">
+        //   <span className="text-2xl">{conventionPlan.innerText}</span>
+        //   <a className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center" href={conventionPlan.href}>
+        //     {conventionPlan.label}
+        //   </a>
+        // </div>
       )}
 
       {/* Email Form Modal */}

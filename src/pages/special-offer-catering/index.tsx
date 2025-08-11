@@ -177,7 +177,7 @@ const cateringData = {
   },
   link: {
     href: "#home",
-    label: "START YOUR CATERING ORDER",
+    label: "Start Your Catering Order",
   },
 }
 

@@ -56,12 +56,12 @@ export default function About({ data }: AboutProps) {
           </div>
 
           {/* Center */}
-          <div className="w-1/3 flex justify-center">
+          <div className="w-1/3">
             <div className="relative center-img mb-6">
               <Image
                 width={400}
                 height={600}
-                className="pt-5 rounded-lg shadow-lg max-w-md"
+                className="rounded-lg shadow-lg max-w-md"
                 src={centerImage.src}
                 alt={centerImage.alt}
               />

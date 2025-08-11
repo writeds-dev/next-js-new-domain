@@ -25,7 +25,7 @@ export default function GetFree() {
       </section> */}
 {/* bg-[#e06145] */}
       <section className="get-free max-w-6xl mx-auto mt-6 mb-18 px-4">
-        <div className="relative bg-[#4e5d0e] get-free-area p-10 lg:p-16 flex flex-col lg:flex-row items-center justify-between">
+        <div className="relative bg-[#4e5d0e] get-free-area p-10 lg:p-16 flex flex-col lg:flex-row items-start justify-between">
           {/* Text + Input Section */}
           <div className="text-white z-10">
             <p className="text-sm font-medium mb-2 uppercase tracking-widest">
@@ -58,7 +58,7 @@ export default function GetFree() {
           <Image
             width={400}
             height={400}
-            className="absolute top-[-40px] right-[0px] w-[250px] lg:w-[300px] z-0"
+            className="absolute top-[-40px] bowl-img right-[0px] w-[250px] lg:w-[300px] z-0"
             src="/shared/INDO CHINESE 2.png"
             alt=""
           />

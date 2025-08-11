@@ -409,7 +409,7 @@ export default function ServicesPage() {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/wedding/reception.webp"}
+              src={"/shared/wedding/reception-area.webp"}
               width={400}
               height={200}
               priority
