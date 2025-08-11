@@ -100,7 +100,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         {
             from: "info@tablacuisine.com",
             to: values.email.trim(),
-            subject: "Tabla Cuisine - Download Menu",
+            subject: "Your Tabla Catering Tray Order Menu 🍽️",
             html: emailTemplate,
         },
         {
