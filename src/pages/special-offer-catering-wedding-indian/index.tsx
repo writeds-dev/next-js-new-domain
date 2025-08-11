@@ -2,7 +2,6 @@ import Catering from "@/components/catering";
 import HeroBanner from "@/components/home-banner";
 import Menu from "@/components/menu";
 import Recognized from "@/components/recognized";
-import Video from "@/components/video";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
@@ -11,6 +10,7 @@ import Head from "next/head";
 import GetFree from "@/components/get-free";
 import Ready from "@/components/ready";
 import AboutSpecialWeddingIndian from "@/components/about-special-wedding-indian";
+import VideoSpecialOfferCateringIndian from "@/components/video-special-offer-catering-indian";
 
 export default function Home() {
   return (
@@ -43,7 +43,7 @@ export default function Home() {
 
         <Menu subHeading={menuData.subHeading} conventionPlan={menuData.conventionPlan} sections={menuData.records}></Menu>
 
-        <Video {...videoSectionData}></Video>
+        <VideoSpecialOfferCateringIndian></VideoSpecialOfferCateringIndian>
         <Ready></Ready>
 
         <div className="back-button">
@@ -137,7 +137,7 @@ const cateringData = {
   },
   link: {
     href: "#home",
-    label: "START YOUR CATERING ORDER",
+    label: "Start Your Catering Order",
   },
 };
 
@@ -257,17 +257,17 @@ const menuData = {
   conventionPlan: {
     innerText: "Interested to know what is possible?",
     href: "#home",
-    label: "Download Our Wedding Menu PDF.",
+    label: "Download Our Wedding Menu PDF",
   },
 };
 
-const videoSectionData = {
-  videoId: "LqR2FOGMmcA",
-  title: "Make Your Wedding Feast Extra Special",
-  description:
-    "Flowers may be forgotten, but people always remember the food! The Indian wedding catering team will help you select the starters, mains and sweets that everyone will love.",
-    FreeConsult: "Book a Free Consultation!"
-};
+// const videoSectionData = {
+//   videoId: "LqR2FOGMmcA",
+//   title: "Make Your Wedding Feast Extra Special",
+//   description:
+//     "Flowers may be forgotten, but people always remember the food! The Indian wedding catering team will help you select the starters, mains and sweets that everyone will love.",
+//     FreeConsult: "Book a Free Consultation!"
+// };
 
 // const serviceData = [
 //   {

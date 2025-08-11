@@ -42,7 +42,7 @@ export default function AboutSpecialWeddingIndian() {
              </ul>
              <p className="mt-3 text-[16px]">Live stations will provide a fun filled party and keep the food hot and fresh.</p>
              <p className="mt-3 text-xl">Want to discuss ideas for your sangeet or reception?</p>
-             <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4">Speak to a Professional for Custom Catering Ideas!</Link>
+             <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4">Speak To A Professional For Custom Catering Ideas!</Link>
             </div>
           </div>
        
