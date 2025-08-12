@@ -19,6 +19,7 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { downloadCatering } from "@/shared/emailTemplate/downloadCatering";
 import axios from "axios";
+import { useRouter } from "next/router";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
@@ -64,7 +65,9 @@ export default function Menu({
 
   const [pdfUrl, setPdfUrl] = useState("");
 
-  const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
+  // const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
+
+    const router = useRouter();
 
   const handleOpenForm = (e: any, pdfUrl: any) => {
     e.preventDefault();
@@ -78,9 +81,9 @@ export default function Menu({
   };
 
   // Close the thank you modal
-  const handleCloseThankYou = () => {
-    setThankYouModalOpen(false);
-  };
+  // const handleCloseThankYou = () => {
+  //   setThankYouModalOpen(false);
+  // };
 
   // Handle form submission
   const handleSubmit = async (values: any) => {
@@ -115,7 +118,8 @@ export default function Menu({
       );
 
       setFormModalOpen(false);
-      setThankYouModalOpen(true);
+      // setThankYouModalOpen(true);
+         router.push("/thankyou");
     }
   };
 
@@ -322,7 +326,7 @@ export default function Menu({
       </Dialog>
 
       {/* Thank You Modal */}
-      <Dialog
+      {/* <Dialog
         open={thankYouModalOpen}
         onClose={handleCloseThankYou}
         maxWidth="xs"
@@ -351,7 +355,7 @@ export default function Menu({
             Close
           </Button>
         </Box>
-      </Dialog>
+      </Dialog> */}
     </section>
   );
 }
