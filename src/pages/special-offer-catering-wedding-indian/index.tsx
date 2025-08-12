@@ -92,15 +92,13 @@ const heroData = {
   logoImage: "/shared/svg.png",
   heading: "From Mehndi to Reception! Memorable Indian Wedding Catering",
   description:
-    "Indian weddings are bursting with color, music and, most importantly, amazing food. Tabla Catering combines tasty and fresh Indian food that will have all your guests smiling. Whether you have a small or large group, we will provide the food that works for you.",
-  subheading: "Want to know more?",
+    "Indian weddings are bursting with color, music and, most importantly, amazing food. Tabla Catering combines tasty and fresh Indian food that will have all your guests smiling. Whether you have a small or large group, we will provide the food that works for you.", 
+  subheading: "Your dream wedding menu is just a step away! Fill out the form, and we’ll get in touch to create a perfect catering plan! ",
   // bulletPoints: [
-  //   "<strong>98% client satisfaction</strong> rate across all event types.",
-  //   "Serving 10,000+ guests monthly nationwide.",
-  //   "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
-  //   "Suitable for small parties and large-scale events.",
+  //   "Your dream wedding menu is just a step away! ",
+  //   " Fill out the form, and we’ll get in touch to create a perfect catering plan!",
   // ],
-  plan: " Explore Wedding Catering Options!",
+  // plan: " Explore Wedding Catering Options!",
   imageAlt: "catering services",
   logoAlt: "logo icons",
 };

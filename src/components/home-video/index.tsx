@@ -33,7 +33,7 @@ export default function HomeVideo() {
              <Link
               href="/"
               rel="noopener noreferrer"
-              className="bg-white rounded py-2 px-6 text-green-800 inline-block text-center"
+              className="bg-white rounded py-2 px-6 text-green-800 font-semibold inline-block text-center"
               aria-label=""
             >
               Inquire Today

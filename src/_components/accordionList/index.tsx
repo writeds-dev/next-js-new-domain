@@ -72,7 +72,9 @@ export default function AccordionList({accordionData}:any) {
         {accordionData.map((item: any) => (
           <details key={item.question} className="mb-4 border border-gray-200 rounded-lg p-4">
             <summary className="cursor-pointer font-semibold text-lg">
+              <h3 className="inline">
               {item.question}
+              </h3>
             </summary>
             <div className="mt-2 text-gray-700 dark:text-white" dangerouslySetInnerHTML={{ __html: item.answer }}></div>
           </details>

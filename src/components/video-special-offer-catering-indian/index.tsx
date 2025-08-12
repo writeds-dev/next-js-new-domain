@@ -23,9 +23,9 @@ export default function VideoSpecialOfferCateringIndian() {
             Flowers may be forgotten, but people always remember the food! The Indian wedding catering team will help you select the starters, mains and sweets that everyone will love.
             </p>
             <Link
-              href="/"
+              href="#home"
               rel="noopener noreferrer"
-              className="bg-white rounded py-2 px-6 text-green-800 inline-block text-center"
+              className="bg-white rounded py-2 px-6 text-green-800 font-semibold inline-block text-center"
               aria-label=""
             >
               Book a Free Consultation!

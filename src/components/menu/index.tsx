@@ -18,12 +18,14 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { downloadCatering } from "@/shared/emailTemplate/downloadCatering";
-import axios from 'axios';
+import axios from "axios";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
-  email: Yup.string().email("Invalid email format").required("Email is required"),
+  email: Yup.string()
+    .email("Invalid email format")
+    .required("Email is required"),
 });
 
 interface MenuSection {
@@ -53,7 +55,11 @@ interface MenuProps {
   };
 }
 
-export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
+export default function Menu({
+  sections,
+  subHeading,
+  conventionPlan,
+}: MenuProps) {
   const [formModalOpen, setFormModalOpen] = useState(false);
 
   const [pdfUrl, setPdfUrl] = useState("");
@@ -78,39 +84,35 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
 
   // Handle form submission
   const handleSubmit = async (values: any) => {
-
     if (values.email.trim() !== "") {
-      
       const emailTemplate = downloadCatering(values.fullName, pdfUrl);
       console.log("Email template generated:", emailTemplate);
 
       const goatResponse = await axios.post(
         "https://api.goatcampaign.com/v1/access-token",
         {
-            tenantId: "63cd8baecbab01ef459c147c",
-            secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba"
+          tenantId: "63cd8baecbab01ef459c147c",
+          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
         }
-    );
+      );
 
-    const token = goatResponse.data?.['data']?.['tenantToken'];
+      const token = goatResponse.data?.["data"]?.["tenantToken"];
 
-
-    await axios.post(
+      await axios.post(
         "https://api.goatcampaign.com/v1/mail/send",
         {
-            from: "info@tablacuisine.com",
-            to: values.email.trim(),
-            subject: "Your Tabla Catering Tray Order Menu 🍽️",
-            html: emailTemplate,
+          from: "info@tablacuisine.com",
+          to: values.email.trim(),
+          subject: "Your Tabla Catering Tray Order Menu 🍽️",
+          html: emailTemplate,
         },
         {
-            headers: {
-                Authorization:
-                    `Bearer ${token}`,
-                "Content-Type": "application/json",
-            }
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         }
-    );
+      );
 
       setFormModalOpen(false);
       setThankYouModalOpen(true);
@@ -120,10 +122,14 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">MENU</h2>
+        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">
+          MENU
+        </h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-12 mt-2"></div>
         {subHeading && (
-          <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">{subHeading}</h3>
+          <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">
+            {subHeading}
+          </h3>
         )}
       </div>
 
@@ -151,9 +157,12 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     src={section.leftImage.src}
                     alt={section.leftImage.alt}
                     width={200}
-                    height={100} />
+                    height={100}
+                  />
                   <div className="catering-menu_decs">
-                    <h2 className="catering-menu_heading text-[28px] font-bold mb-2">{section.title}</h2>
+                    <h2 className="catering-menu_heading text-[28px] font-bold mb-2">
+                      {section.title}
+                    </h2>
                     <ul className="mb-5 menu-list">
                       {section.description.map((point, idx) => (
                         <li key={idx} className="mb-2">
@@ -162,8 +171,8 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       ))}
                     </ul>
                     <span
-                      onClick={ (e) => handleOpenForm(e, section.pdfUrl)}
-                      className="cursor-pointer catering-menu_start-button bg-white rounded py-2 px-3 text-red-900"
+                      onClick={(e) => handleOpenForm(e, section.pdfUrl)}
+                      className="cursor-pointer catering-menu_start-button bg-white font-semibold rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >
                       View Full Menu
@@ -171,7 +180,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                   </div>
                 </div>
               </div>
-
               {index % 2 === 0 && (
                 <div className="image-area-width">
                   <div className="cat-right-onlyimg">
@@ -190,27 +198,27 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       ))}
 
       {conventionPlan && (
-         <div className="relative py-10 px-6">
-      <Image
-        src="/shared/indian/download.webp" 
-        alt="Wedding Catering"
-        fill
-        className="object-cover object-center -z-10"
-        priority
-      />     
-      <div className="absolute inset-0 bg-red-900/30 -z-10"></div>
-      <div className="max-w-xl mx-auto bg-red-50/20 backdrop-blur-sm rounded-2xl py-8 px-4 text-center shadow-lg">
-        <h2 className="text-white text-2xl md:text-3xl font-semibold mb-6">
-         {conventionPlan.innerText}
-        </h2>
-        <a
-          href={conventionPlan.href}
-          className="inline-flex items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
-        >
-          {conventionPlan.label}
-        </a>
-      </div>
-    </div>
+        <div className="relative py-10 px-6">
+          <Image
+            src="/shared/indian/download.webp"
+            alt="Wedding Catering"
+            fill
+            className="object-cover object-center -z-10"
+            priority
+          />
+          <div className="absolute inset-0 bg-red-900/30 -z-10"></div>
+          <div className="max-w-xl mx-auto bg-red-50/20 backdrop-blur-sm rounded-2xl py-8 px-4 text-center shadow-lg">
+            <h2 className="text-white text-2xl md:text-3xl font-semibold mb-6">
+              {conventionPlan.innerText}
+            </h2>
+            <a
+              href={conventionPlan.href}
+              className="inline-flex items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
+            >
+              {conventionPlan.label}
+            </a>
+          </div>
+        </div>
 
         // <div className="text-white p-8 rounded-xl dark:text-white max-w-5xl mx-auto bg-[#a50d12] flex items-center flex-col justify-between gap-4 mt-0">
         //   <span className="text-2xl">{conventionPlan.innerText}</span>
@@ -221,9 +229,23 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       )}
 
       {/* Email Form Modal */}
-      <Dialog open={formModalOpen} onClose={handleCloseForm} maxWidth="xs" fullWidth>
+      <Dialog
+        open={formModalOpen}
+        onClose={handleCloseForm}
+        maxWidth="xs"
+        fullWidth
+      >
         <Box>
-          <Box display="flex" justifyContent="space-between" alignItems="center" className="bg-[#a50d12] text-white" gap={3} px={2} pt={1.2} pb={1}>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            className="bg-[#a50d12] text-white"
+            gap={3}
+            px={2}
+            pt={1.2}
+            pb={1}
+          >
             <div>
               <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
                 <MdOutlineMenuBook className="me-1" /> Download Menu
@@ -300,7 +322,12 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       </Dialog>
 
       {/* Thank You Modal */}
-      <Dialog open={thankYouModalOpen} onClose={handleCloseThankYou} maxWidth="xs" fullWidth>
+      <Dialog
+        open={thankYouModalOpen}
+        onClose={handleCloseThankYou}
+        maxWidth="xs"
+        fullWidth
+      >
         <Box textAlign="center" p={4}>
           <Typography variant="h5" gutterBottom>
             <div className="flex justify-center mb-4">
@@ -312,9 +339,15 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
             <h4 className="text-center font-semibold">Thank You!</h4>
           </Typography>
           <Typography variant="body1" mb={3}>
-            We&apos;ve just sent the link to your inbox. Please check your email.
+            We&apos;ve just sent the link to your inbox. Please check your
+            email.
           </Typography>
-          <Button type="button" color="success" variant="contained" onClick={handleCloseThankYou}>
+          <Button
+            type="button"
+            color="success"
+            variant="contained"
+            onClick={handleCloseThankYou}
+          >
             Close
           </Button>
         </Box>

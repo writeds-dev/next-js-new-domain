@@ -32,7 +32,7 @@ export default function Catering({ data }: CateringProps) {
         <div className="flex items-center justify-end relative">
           <Link
             href={href}
-            className="catering-order text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-md px-5 py-4 me-2 mb-2 inline-flex items-center"
+            className="catering-order text-white bg-red-800 hover:bg-red-900 font-semibold rounded-lg text-md px-5 py-4 me-2 mb-2 inline-flex items-center"
           >
             {label}
             <svg

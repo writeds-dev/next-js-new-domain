@@ -47,7 +47,7 @@ export default function GetFree() {
             </p>
             <p className="text-xl mb-4">Plan your dream wedding today!</p>
             <Link
-              href="https://www.tablacatering.com/contactus" target="_blank"
+              href="#home"
               className="bg-white rounded py-3 px-6 text-[#4e5d0e] font-semibold inline-block text-center"
             >
              Get A Free Tasting For Your Special Celebration!

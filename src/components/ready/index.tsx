@@ -17,9 +17,9 @@ export default function Ready() {
               versions of weddings.
             </p>
             <Link
-              href="/"
+              href="#home"
               rel="noopener noreferrer"
-              className="bg-white rounded py-2 px-6 text-red-900 inline-block text-center"
+              className="bg-white rounded py-2 px-6 text-red-900 font-semibold inline-block text-center"
               aria-label=""
             >
               Get Personalized Catering Suggestions!
