@@ -93,11 +93,11 @@ const heroData = {
   heading: "From Mehndi to Reception! Memorable Indian Wedding Catering",
   description:
     "Indian weddings are bursting with color, music and, most importantly, amazing food. Tabla Catering combines tasty and fresh Indian food that will have all your guests smiling. Whether you have a small or large group, we will provide the food that works for you.", 
-  subheading: "Your dream wedding menu is just a step away! Fill out the form, and we’ll get in touch to create a perfect catering plan! ",
-  // bulletPoints: [
-  //   "Your dream wedding menu is just a step away! ",
-  //   " Fill out the form, and we’ll get in touch to create a perfect catering plan!",
-  // ],
+  // subheading: "Your dream wedding menu is just a step away! Fill out the form, and we’ll get in touch to create a perfect catering plan! ",
+  bulletPoints: [
+    "Your dream wedding menu is just a step away! ",
+    " Fill out the form, and we’ll get in touch to create a perfect catering plan!",
+  ],
   // plan: " Explore Wedding Catering Options!",
   imageAlt: "catering services",
   logoAlt: "logo icons",
