@@ -33,9 +33,9 @@ export default function Home() {
             { src: "/shared/2.png", alt: "Recognized-Award 2" },
             { src: "/shared/3.png", alt: "Recognized-Award 3" },
             { src: "/shared/4.png", alt: "Recognized-Award 4" },
-            { src: "/shared/5.png", alt: "Recognized-Award 5" },
-            { src: "/shared/6.png", alt: "Recognized-Award 6" },
-            { src: "/shared/7.png", alt: "Recognized-Award 7" },
+            { src: "/shared/5.webp", alt: "Recognized-Award 5" },
+            { src: "/shared/6.webp", alt: "Recognized-Award 6" },
+            { src: "/shared/7.webp", alt: "Recognized-Award 7" },
             { src: "/shared/8.png", alt: "Recognized-Award 8" },
             { src: "/shared/9.png", alt: "Recognized-Award 9" },
           ]}
