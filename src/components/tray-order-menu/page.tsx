@@ -23,7 +23,7 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
-import { downloadCatering } from "@/shared/emailTemplate/downloadCatering";
+import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 import Carousel from "@/_components/carousel";
 
 // Form validation schema using Yup
@@ -97,7 +97,7 @@ export default function ServicesPage() {
     // Handle form submission
     const handleSubmit = async (values: any) => {
       if (values.email.trim() !== "") {
-        const emailTemplate = downloadCatering(values.fullName, pdfUrl);
+        const emailTemplate = downloadTrayMenu(values.fullName, pdfUrl);
         console.log("Email template generated:", emailTemplate);
               console.log(pdfUrl)
 

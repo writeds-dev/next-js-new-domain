@@ -16,9 +16,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import { downloadCatering } from "@/shared/emailTemplate/downloadCatering";
 import axios from "axios";
 import { useRouter } from "next/router";
+import { downloadHomeMenu } from "@/shared/emailTemplate/homeMenu";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
@@ -62,15 +62,15 @@ export default function Menu({
 }: MenuProps) {
   const [formModalOpen, setFormModalOpen] = useState(false);
 
-  const [pdfUrl, setPdfUrl] = useState("");
+  const [selectedMenu, setSelectedMenu] = useState({});
 
   // const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
 
     const router = useRouter();
 
-  const handleOpenForm = (e: any, pdfUrl: any) => {
+  const handleOpenForm = (e: any, selectedMenu: any) => {
     e.preventDefault();
-    setPdfUrl(pdfUrl);
+    setSelectedMenu(selectedMenu);
     setFormModalOpen(true);
   };
 
@@ -87,7 +87,8 @@ export default function Menu({
   // Handle form submission
   const handleSubmit = async (values: any) => {
     if (values.email.trim() !== "") {
-      const emailTemplate = downloadCatering(values.fullName, pdfUrl);
+      // Ensure selectedMenu is typed and has pdfUrl
+      const emailTemplate = downloadHomeMenu(values.fullName, selectedMenu);
       console.log("Email template generated:", emailTemplate);
 
       const goatResponse = await axios.post(
@@ -174,7 +175,7 @@ export default function Menu({
                       ))}
                     </ul>
                     <span
-                      onClick={(e) => handleOpenForm(e, section.pdfUrl)}
+                      onClick={(e) => handleOpenForm(e, section)}
                       className="cursor-pointer catering-menu_start-button bg-white font-semibold rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >

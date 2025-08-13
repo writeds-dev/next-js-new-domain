@@ -1,4 +1,4 @@
-export const downloadCatering = (name: string, pdfUrl: string) => {
+export const downloadTrayMenu = (name: string, pdfUrl: string) => {
   return `
 <!DOCTYPE html>
 <html lang="en">
