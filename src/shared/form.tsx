@@ -169,6 +169,34 @@ export default function Form() {
                 );
 
 
+                await axios.post(
+                    "https://api.goatcampaign.com/v1/mail/send",
+                    {
+                        from: "info@tablacuisine.com",
+                        to: "s.singh@stealthmanage.com",
+                        subject: "Tabla Cuisine - Catering Form",
+                        html: `
+            </br></br>
+            <p>Name: ${values?.name}</p></br>
+            <p>Email ID: ${values?.email}</p></br>
+            <p>Phone Number: ${values?.phone}</p></br>
+            <p>Event Date: ${values?.eventDate}</p></br>
+            <p>Event Location: ${values?.location}</p></br>
+            <p>Type Of Event: ${values?.eventType}</p></br>
+            <p>Number Of Guests: ${values?.guests}</p></br>
+            <p>URL: ${currentUrl}</p></br>
+          `,
+                    },
+                    {
+                        headers: {
+                            Authorization:
+                                `Bearer ${token}`,
+                            "Content-Type": "application/json",
+                        }
+                    }
+                );
+
+
                 if (response) {
                     setShowSnackbar(true);
                     form.resetForm();
