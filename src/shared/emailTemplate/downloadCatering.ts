@@ -57,8 +57,7 @@ export const downloadCatering = (name: string, pdfUrl: string) => {
                             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0px 30px 0px;">
                                 <tr>
                                     <td style="text-align: center;">
-                                        <a href="${pdfUrl}"
-                                            style="display: inline-block; background-color: #a50d12; color: #ffffff; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: bold; font-size: 18px; box-shadow: 0 2px 10px rgba(234, 88, 12, 0.3);">
+                                      <a href="${pdfUrl}" style="display: inline-block; padding: 15px 40px; background-color: #a50d12; color: #fff; font-size: 18px; font-weight: bold; text-decoration: none; text-align: center;">
                                             Your Tabla Catering Tray Menu is Ready to Download!
                                         </a>
                                     </td>
