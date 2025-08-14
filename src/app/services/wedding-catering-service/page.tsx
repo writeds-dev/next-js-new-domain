@@ -437,29 +437,8 @@ export default function ServicesPage() {
 }
 
 export const metadata: Metadata = {
-  title: "Wedding Catering in Florida, USA | Tabla Catering",
-  description: `Professional wedding catering services in Florida. Tabla Catering offers custom menus, expert service, and unforgettable flavor for your big day.`,
-  keywords: ["indian wedding catering","wedding caterers","indian wedding caterers","wedding catering","wedding food catering","wedding catering services","affordable wedding catering","wedding bbq catering","affordable caterers for weddings","marriage food catering","custom wedding menus","reception catering"],
-  authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
-  // openGraph: {
-  //   title: 'Convention Catering Services | Tabla Catering',
-  //   description: 'This is a blog post about something awesome.',
-  //   url: 'https://example.com/blog/slug',
-  //   siteName: 'My Awesome Blog',
-  //   images: [
-  //     {
-  //       url: 'https://example.com/og-image.jpg',
-  //       width: 1200,
-  //       height: 630,
-  //     },
-  //   ],
-  //   locale: 'en_US',
-  //   type: 'article',
-  // },
-  // twitter: {
-  //   card: 'summary_large_image',
-  //   title: 'Awesome Blog Post Title',
-  //   description: 'This is a blog post about something awesome.',
-  //   images: ['https://example.com/og-image.jpg'],
-  // },
+  title: "Indian Wedding Catering & Trusted Wedding Vendors | Tabla Catering USA",
+  description: `Tabla Catering offers Indian wedding catering services with trusted wedding vendors across the USA. Authentic flavors, elegant presentation, flawless service.`,
+  keywords: ["Indian wedding catering", "wedding caterers", "indian wedding services", "best wedding catering in usa", "Indian wedding vendors"],
+  authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }]
 };
