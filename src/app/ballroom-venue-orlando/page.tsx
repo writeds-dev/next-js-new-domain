@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Tabla', url: 'https://www.tablafranchise.com' }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',
-  //   description: 'This is a blog post about something awesome.',
+  //   description: 'This is a blog post about something awesome.',  
   //   url: 'https://example.com/blog/slug',
   //   siteName: 'My Awesome Blog',
   //   images: [
