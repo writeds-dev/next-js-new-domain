@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function HomeVideo() {
   return (
-    <section className="video-area home-video-outer py-16 mb-16">
+    <section className="video-area home-video-outer py-16 mb-16 bg-gray-50 dark:bg-[#0a0a0a]">
       <div className="max-w-6xl mx-auto px-6">
          <h2 className="text-3xl font-bold text-center text-red-900 uppercase">
             Tabla Catering Video

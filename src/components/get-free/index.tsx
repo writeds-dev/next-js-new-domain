@@ -25,13 +25,13 @@ export default function GetFree() {
       </section> */}
 {/* bg-[#e06145] */}
       <section className="get-free max-w-6xl mx-auto mt-6 mb-18 px-4">
-        <div className="relative bg-[#4e5d0e] get-free-area p-10 lg:p-16 flex flex-col lg:flex-row items-start justify-between">
+        <div className="relative bg-[#4e5d0e] get-free-area p-6 md:p-10 lg:p-16 flex flex-col lg:flex-row items-start justify-between">
           {/* Text + Input Section */}
           <div className="text-white z-10">
             <p className="text-sm font-medium mb-2 uppercase tracking-widest">
               Why Choose
             </p>
-            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6">
            Tabla for Your Wedding Catering?
             </h2>
             <ul className="get-list mb-4">

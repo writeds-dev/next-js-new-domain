@@ -15,7 +15,7 @@ export default function VideoSpecialOfferCateringIndian() {
             ></iframe>
           </div>
           <div className="w-1/2 text-white video-description px-10 py-14">
-            <h2 className="text-3xl font-bold text-white uppercase">
+            <h2 className="text-2xl md:text-3xl font-bold text-white uppercase">
               Make Your Wedding Feast Extra Special
             </h2>
             <div className="w-16 h-1 bg-white mr-auto mb-6 mt-2"></div>
@@ -25,7 +25,7 @@ export default function VideoSpecialOfferCateringIndian() {
             <Link
               href="#home"
               rel="noopener noreferrer"
-              className="bg-white rounded py-2 px-6 text-green-800 font-semibold inline-block text-center"
+              className="bg-white rounded py-2 px-4 text-green-800 font-semibold inline-block text-center"
               aria-label=""
             >
               Book a Free Consultation!

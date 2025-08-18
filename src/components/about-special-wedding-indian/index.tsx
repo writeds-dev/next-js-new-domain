@@ -7,7 +7,7 @@ import React from "react";
 export default function AboutSpecialWeddingIndian() {
 
   return (
-    <section id="about" className="about-area py-16">
+    <section id="about" className="about-area pt-16 pb-10 md:py-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="about-inner flex gap-14 items-center">
 
@@ -29,10 +29,10 @@ export default function AboutSpecialWeddingIndian() {
              {/* <p className="text-sm font-medium mb-2 uppercase text-gray-700 tracking-widest">
               About Us
             </p> */}
-            <h2 className="text-red-800 text-3xl lg:text-4xl font-bold">
+            <h2 className="text-red-800 dark:text-red-600 text-3xl lg:text-4xl font-bold">
              Live Food Stations = Dinner and a Show
             </h2>
-            <div className="mt-3 text-[14px] leading-6 text-gray-700">
+            <div className="mt-3 text-[14px] leading-6 text-gray-700 dark:text-white">
              <p className="mt-3 text-[16px]">We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.</p>
              <ul className="my-4 menu-list">
     <li className="mb-2 text-[16px]">Tandoori Grill</li>

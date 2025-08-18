@@ -252,20 +252,20 @@ export default function ServicesPage() {
               </h2>
             </div>
             <ul className="about-list mt-4 flex gap-4 flex-col sm:flex-row justify-center lg:justify-end w-full lg:w-1/2">
-              <li className="text-[#a50d12] dark:text-white shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded one">
+              <li className="text-[#a50d12] shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded one">
                 <span className="block text-sm text-gray-700 font-normal">
                   (serves 10-15 people)
                 </span>
                 Small
               </li>
-              <li className="text-[#4d5c0a] dark:text-white shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded two">
+              <li className="text-[#4d5c0a] shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded two">
                 {" "}
                 <span className="block text-sm text-gray-700 font-normal">
                   (serves 20-25 people)
                 </span>
                 Medium
               </li>
-              <li className="text-[#047481] dark:text-white shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded three">
+              <li className="text-[#047481] shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded three">
                 {" "}
                 <span className="block text-sm text-gray-700 font-normal">
                   (serves 40-45 people)

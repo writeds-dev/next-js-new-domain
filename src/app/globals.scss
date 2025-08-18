@@ -54,7 +54,7 @@ button:focus, a:focus {
 }
 .catering-order {
   position: absolute;
-  left: 50px;
+  left: 10px;
   cursor: pointer;
 }
 
@@ -84,7 +84,7 @@ button:focus, a:focus {
     }
   }
   .catering-menu_decs {
-    padding: 2rem 9rem 2rem 0rem;
+    padding: 2rem 6rem 2rem 0rem;
   }
   .cat-right-onlyimg {
     img {
@@ -127,7 +127,7 @@ button:focus, a:focus {
     }
   }
   .catering-menu_decs {
-    padding: 2rem 0rem 2rem 9rem;
+    padding: 2rem 0rem 2rem 6rem;
     text-align: right;
   }
   .cat-left-onlyimg {
@@ -286,6 +286,26 @@ button:focus, a:focus {
 }
 
 @media (max-width: 991px) {
+  .ready-going-img img {
+    height: 100%;
+}
+.video-area .video-description{
+  padding: 2rem 1rem;
+}
+  .pink-area .catering-menu_decs{
+    padding-right: 2rem;
+  }
+  .green-area .cat-right-img{
+    justify-content: flex-start;
+  }
+.green-area .catering-menu_decs {
+        padding-left: 0;
+        padding-right: 2rem;
+        order: 2;
+    }
+    .green-area .cat-right-img img{
+      order: 1;
+    }
   .header-inner {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
@@ -382,11 +402,12 @@ button:focus, a:focus {
     margin-top: 3rem;
   }
   .catering-area img {
-    display: none;
+   min-height: 150px;
+   object-fit: cover;
   }
   .catering-order {
     width: 100%;
-    max-width: 300px;
+    max-width: 250px;
   }
   // .hero-area{
   //   background-position: 38% 0%;
@@ -648,7 +669,7 @@ button:focus, a:focus {
    background-color:#a50d12 !important;
 }
 .home-video-outer {
-    background-color: #f1f7d7;
+    // background-color: #f1f7d7;
     @media(max-width: 991px)  {
       .home-video-area{
           max-width: 100% !important;
@@ -780,6 +801,16 @@ button:focus, a:focus {
 }
 
 @media (max-width: 1023px) {
+  .catering-area img{
+    width: 100%;
+  }
+  .catering-order {
+    position: absolute;
+    left: 50%;
+    cursor: pointer;
+    transform: translateX(-50%);
+    margin-right: 0;
+}
   .about-right {
     margin-top: 2rem;
   }
