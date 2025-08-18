@@ -442,9 +442,11 @@ button:focus, a:focus {
   .pink-area .catering-menu_decs,
   .green-area .catering-menu_decs {
     padding: 2rem 1rem !important;
+            width: 100%;
+        text-align: left !important;
   }
   .green-area .catering-menu_decs {
-    text-align: center !important;
+    // text-align: center !important;
     order: 2;
   }
   .awards-img {

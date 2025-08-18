@@ -30,6 +30,6 @@ export const metadata: Metadata = {
   // },
 };
 
-export default function (){
+export default function BallroomVenueOrlando(){
   return <Ballroom/>
 }

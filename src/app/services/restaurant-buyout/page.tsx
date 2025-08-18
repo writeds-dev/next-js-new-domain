@@ -36,6 +36,6 @@ export const metadata: Metadata = {
 };
 
 
-export default function (){
+export default function RestaurantBuyout(){
   return <ServicesPage/>
 }

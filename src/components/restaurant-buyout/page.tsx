@@ -32,7 +32,7 @@ const validationSchema = Yup.object({
     .required("Email is required"),
 });
 
-export default function ServicesPage() {
+const ServicesPage = ()=> {
   const slides = [
     "/shared/buyout/lets-make-slide1.webp",
     "/shared/buyout/lets-make-slide2.webp",
@@ -649,3 +649,5 @@ export default function ServicesPage() {
     </Layout>
   );
 }
+
+export default ServicesPage;

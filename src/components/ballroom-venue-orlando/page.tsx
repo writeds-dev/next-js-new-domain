@@ -31,7 +31,7 @@ const validationSchema = Yup.object({
     .required("Email is required"),
 });
 
-export default function Ballroom() {
+const Ballroom = ()=> {
 
      const [formModalOpen, setFormModalOpen] = useState(false);
   
@@ -556,3 +556,5 @@ export default function Ballroom() {
     </Layout>
   );
 }
+
+export default Ballroom;

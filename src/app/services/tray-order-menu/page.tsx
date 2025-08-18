@@ -31,6 +31,6 @@ export const metadata: Metadata = {
 };
 
 
-export default function (){
+export default function TrayOrderMenu(){
   return <ServicesPage/>
 }

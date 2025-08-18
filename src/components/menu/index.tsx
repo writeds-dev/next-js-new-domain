@@ -106,7 +106,7 @@ export default function Menu({
         {
           from: "info@tablacuisine.com",
           to: values.email.trim(),
-          subject: "Your Tabla Catering Tray Order Menu 🍽️",
+          subject: "Your Requested Tabla Catering Menu",
           html: emailTemplate,
         },
         {
@@ -141,7 +141,6 @@ export default function Menu({
         <article key={index} className={`${section.bgClass} mb-20`}>
           <div className="max-w-6xl mx-auto px-6">
             <div className="flex flex-wrap items-center justify-center relative">
-              {/* Alternate layout by index */}
               {index % 2 === 1 && (
                 <div className="image-area-width">
                   <div className="cat-left-onlyimg">

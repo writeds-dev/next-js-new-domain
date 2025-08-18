@@ -35,7 +35,7 @@ const validationSchema = Yup.object({
 });
 
 
-export default function ServicesPage() {
+const ServicesPage = ()=> {
   const slides = [
     "/shared/tray/why-choose-slide1.webp",
     "/shared/tray/why-choose-slide2.webp",
@@ -539,3 +539,5 @@ export default function ServicesPage() {
     </Layout>
   );
 }
+
+export default ServicesPage;
