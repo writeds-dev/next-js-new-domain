@@ -1,38 +1,39 @@
-"use client";
+// "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+// { useState } 
+import React from "react";
 import Layout from "@/components/shared/layout";
 import AccordionList from "@/_components/accordionList";
 import { BsDownload, BsTelephoneInbound } from "react-icons/bs";
 import { IoArrowForwardOutline } from "react-icons/io5";
 import Link from "next/link";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
-  Button,
-  Typography,
-  Box,
-  IconButton,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
-import { MdOutlineMenuBook } from "react-icons/md";
-import { Formik, Form } from "formik";
-import * as Yup from "yup";
-import axios from "axios";
-import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
+// import {
+//   Dialog,
+//   DialogTitle,
+//   DialogContent,
+//   DialogActions,
+//   TextField,
+//   Button,
+//   Typography,
+//   Box,
+//   IconButton,
+// } from "@mui/material";
+// import CloseIcon from "@mui/icons-material/Close";
+// import { MdOutlineMenuBook } from "react-icons/md";
+// import { Formik, Form } from "formik";
+// import * as Yup from "yup";
+// import axios from "axios";
+// import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 import Carousel from "@/_components/carousel";
 
 // Form validation schema using Yup
-const validationSchema = Yup.object({
-  fullName: Yup.string().required("Full Name is required"),
-  email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
-});
+// const validationSchema = Yup.object({
+//   fullName: Yup.string().required("Full Name is required"),
+//   email: Yup.string()
+//     .email("Invalid email format")
+//     .required("Email is required"),
+// });
 
 
 const ServicesPage = ()=> {
@@ -79,59 +80,59 @@ const ServicesPage = ()=> {
     },
   ];
 
-   const [formModalOpen, setFormModalOpen] = useState(false);
+  //  const [formModalOpen, setFormModalOpen] = useState(false);
 
-    const [pdfUrl, setPdfUrl] = useState("");
+  //   const [pdfUrl, setPdfUrl] = useState("");
 
-   const handleOpenForm = (e: any, pdfUrl: any) => {
-    e.preventDefault();
-    setPdfUrl(pdfUrl);
-    setFormModalOpen(true);
-  };
+  //  const handleOpenForm = (e: any, pdfUrl: any) => {
+  //   e.preventDefault();
+  //   setPdfUrl(pdfUrl);
+  //   setFormModalOpen(true);
+  // };
 
     // Close the form modal
-  const handleCloseForm = () => {
-    setFormModalOpen(false);
-  };
+  // const handleCloseForm = () => {
+  //   setFormModalOpen(false);
+  // };
 
     // Handle form submission
-    const handleSubmit = async (values: any) => {
-      if (values.email.trim() !== "") {
-        const emailTemplate = downloadTrayMenu(values.fullName, pdfUrl);
-        console.log("Email template generated:", emailTemplate);
-              console.log(pdfUrl)
+    // const handleSubmit = async (values: any) => {
+    //   if (values.email.trim() !== "") {
+    //     const emailTemplate = downloadTrayMenu(values.fullName, pdfUrl);
+    //     console.log("Email template generated:", emailTemplate);
+    //           console.log(pdfUrl)
 
-        const goatResponse = await axios.post(
-          "https://api.goatcampaign.com/v1/access-token",
-          {
-            tenantId: "63cd8baecbab01ef459c147c",
-            secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-          }
-        );
+    //     const goatResponse = await axios.post(
+    //       "https://api.goatcampaign.com/v1/access-token",
+    //       {
+    //         tenantId: "63cd8baecbab01ef459c147c",
+    //         secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
+    //       }
+    //     );
   
-        const token = goatResponse.data?.["data"]?.["tenantToken"];
+    //     const token = goatResponse.data?.["data"]?.["tenantToken"];
   
-        await axios.post(
-          "https://api.goatcampaign.com/v1/mail/send",
-          {
-            from: "info@tablacuisine.com",
-            to: values.email.trim(),
-            subject: "Your Tabla Catering Tray Order Menu 🍽️",
-            html: emailTemplate,
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
+    //     await axios.post(
+    //       "https://api.goatcampaign.com/v1/mail/send",
+    //       {
+    //         from: "info@tablacuisine.com",
+    //         to: values.email.trim(),
+    //         subject: "Your Tabla Catering Tray Order Menu 🍽️",
+    //         html: emailTemplate,
+    //       },
+    //       {
+    //         headers: {
+    //           Authorization: `Bearer ${token}`,
+    //           "Content-Type": "application/json",
+    //         },
+    //       }
+    //     );
   
-        setFormModalOpen(false);
-        // setThankYouModalOpen(true);
-           window.location.href = "/thankyou";
-      }
-    };
+    //     setFormModalOpen(false);
+    //     // setThankYouModalOpen(true);
+    //        window.location.href = "/thankyou";
+    //   }
+    // };
 
 
   return (
@@ -450,7 +451,7 @@ const ServicesPage = ()=> {
       <AccordionList accordionData={accordionData} />
 
 
-         <Dialog
+         {/* <Dialog
               open={formModalOpen}
               onClose={handleCloseForm}
               maxWidth="xs"
@@ -540,7 +541,7 @@ const ServicesPage = ()=> {
                   )}
                 </Formik>
               </Box>
-            </Dialog>
+            </Dialog> */}
 
     </Layout>
   );
