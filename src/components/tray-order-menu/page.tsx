@@ -229,12 +229,18 @@ const ServicesPage = ()=> {
             every tray we prepare. Make your next get-together feel a little
             more special with Tabla on the table.
           </p>
-          <button
+           <Link href="/shared/TrayOrder.pdf" target="_blank"
+            className="text-white btn-bg-dark-pink  cursor-pointer font-medium rounded-lg text-[16px] md:text-lg px-5 py-3   inline-flex items-center flex"
+          >
+            <BsDownload className="me-3" /> Download Tray Order Menu
+          </Link>
+
+          {/* <button
            onClick={(e) => handleOpenForm(e, pdfUrl)}
             className="text-white btn-bg-dark-pink  cursor-pointer font-medium rounded-lg text-[16px] md:text-lg px-5 py-3   inline-flex items-center flex"
           >
             <BsDownload className="me-3" /> Download Tray Order Menu
-          </button>
+          </button> */}
         </div>
       </section>
 

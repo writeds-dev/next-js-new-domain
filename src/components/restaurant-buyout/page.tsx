@@ -23,6 +23,7 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import { restaurantBuyoutMenu } from "@/shared/emailTemplate/restaurantbuyout";
+import Link from "next/link";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
@@ -220,12 +221,18 @@ const ServicesPage = ()=> {
             No matter the size of your event, Tabla delivers flavorful food,
             warm hospitality, and a setting tailored to your special moments.
           </p>
-          <button
+        
+          <Link href="/shared/RestaurantBuyout.pdf" target="_blank"
+            className="cursor-pointer text-white btn-bg-dark-pink  font-medium rounded-lg text-[16px] md:text-lg px-5 py-3 inline-flex items-center flex"
+          >
+            Book Your Space
+          </Link>
+           {/* <button
             onClick={(e) => handleOpenForm(e, pdfUrl)}
             className="cursor-pointer text-white btn-bg-dark-pink  font-medium rounded-lg text-[16px] md:text-lg px-5 py-3 inline-flex items-center flex"
           >
             Book Your Space
-          </button>
+          </button> */}
         </div>
       </section>
 
