@@ -21,7 +21,7 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
-import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
+import { downloadBallroomMenu } from "@/shared/emailTemplate/ballroom";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
@@ -35,7 +35,7 @@ const Ballroom = ()=> {
 
      const [formModalOpen, setFormModalOpen] = useState(false);
   
-      const [pdfUrl, setPdfUrl] = useState("");
+      const [pdfUrl, setPdfUrl] = useState("https://www.tablacatering.com/shared/Ballroom.pdf");
   
      const handleOpenForm = (e: any, pdfUrl: any) => {
       e.preventDefault();
@@ -51,7 +51,7 @@ const Ballroom = ()=> {
       // Handle form submission
       const handleSubmit = async (values: any) => {
         if (values.email.trim() !== "") {
-          const emailTemplate = downloadTrayMenu(values.fullName, pdfUrl);
+          const emailTemplate = downloadBallroomMenu(values.fullName, pdfUrl);
           console.log("Email template generated:", emailTemplate);
                 console.log(pdfUrl)
   
@@ -70,7 +70,7 @@ const Ballroom = ()=> {
             {
               from: "info@tablacuisine.com",
               to: values.email.trim(),
-              subject: "Your Tabla Catering Tray Order Menu 🍽️",
+              subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
               html: emailTemplate,
             },
             {

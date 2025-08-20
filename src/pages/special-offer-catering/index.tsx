@@ -194,7 +194,7 @@ const menuData ={
     ],
     bgClass: "pink-area",
      bgBoxClass: "cat-left-img",
-    pdfUrl: "/shared/NORTH+INDIAN.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/NORTH+INDIAN.pdf",
     ariaLabel: "North View menu, opens in a new tab",
     leftImage: {
       src: "/shared/NORTH INDIAN 2.png",
@@ -214,7 +214,7 @@ const menuData ={
     ],
     bgClass: "green-area",
      bgBoxClass: "cat-right-img",
-    pdfUrl: "/shared/SOUTH+INDIAN.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/SOUTH+INDIAN.pdf",
     ariaLabel: "South View menu, opens in a new tab",
     leftImage: {
       src: "/shared/SOUTH INDIAN 2.png",
@@ -236,7 +236,7 @@ const menuData ={
     ],
     bgClass: "pink-area",
      bgBoxClass: "cat-left-img",
-    pdfUrl: "/shared/Gujarati.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/Gujarati.pdf",
     ariaLabel: "Gujarati View menu, opens in a new tab",
     leftImage: {
       src: "/shared/GUJARATI 2.png",
@@ -257,7 +257,7 @@ const menuData ={
     ],
     bgClass: "green-area",
      bgBoxClass: "cat-right-img",
-    pdfUrl: "/shared/Indo-Chinese.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/Indo-Chinese.pdf",
     ariaLabel: "Indo Chinese View menu, opens in a new tab",
     leftImage: {
       src: "/shared/INDO CHINESE 2.png",
@@ -279,7 +279,7 @@ const menuData ={
     ],
     bgClass: "pink-area",
      bgBoxClass: "cat-left-img",
-    pdfUrl: "/shared/INTERNATIONAL+FUSION.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/INTERNATIONAL+FUSION.pdf",
     ariaLabel: "International-fusion View menu, opens in a new tab",
     leftImage: {
       src: "/shared/INTERNATIONAL FUSION 2.png",

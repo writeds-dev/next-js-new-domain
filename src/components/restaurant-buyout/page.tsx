@@ -22,7 +22,7 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
-import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
+import { restaurantBuyoutMenu } from "@/shared/emailTemplate/restaurantbuyout";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
@@ -71,7 +71,7 @@ const ServicesPage = ()=> {
 
      const [formModalOpen, setFormModalOpen] = useState(false);
   
-      const [pdfUrl, setPdfUrl] = useState("");
+      const [pdfUrl, setPdfUrl] = useState("https://www.tablacatering.com/shared/RestaurantBuyout.pdf");
   
      const handleOpenForm = (e: any, pdfUrl: any) => {
       e.preventDefault();
@@ -87,7 +87,7 @@ const ServicesPage = ()=> {
       // Handle form submission
       const handleSubmit = async (values: any) => {
         if (values.email.trim() !== "") {
-          const emailTemplate = downloadTrayMenu(values.fullName, pdfUrl);
+          const emailTemplate = restaurantBuyoutMenu(values.fullName, pdfUrl);
           console.log("Email template generated:", emailTemplate);
                 console.log(pdfUrl)
   
@@ -106,7 +106,7 @@ const ServicesPage = ()=> {
             {
               from: "info@tablacuisine.com",
               to: values.email.trim(),
-              subject: "Your Tabla Catering Tray Order Menu 🍽️",
+              subject: "Your Tabla Restaurant Buyout",
               html: emailTemplate,
             },
             {
