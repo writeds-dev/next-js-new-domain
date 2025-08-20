@@ -800,6 +800,9 @@ button:focus, a:focus {
   #blog {
     margin-top: 5rem;
   }
+  .ready-going-img img {
+    height: 100%;
+}
 }
 
 @media (max-width: 1023px) {
@@ -947,6 +950,16 @@ button:focus, a:focus {
       }
     }
   }
+  .ready-going-area .video-inner {
+    display: flex !important;
+    flex-direction: column;
+    .video-description {
+    order: 2;
+}
+.ready-going-img {
+    order: 1;
+}
+}
 }
 
 @media (max-width: 639px) {
