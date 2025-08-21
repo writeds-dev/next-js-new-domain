@@ -42,7 +42,7 @@ return `
                            <tr>
                               <td style="text-align: center;">
                                  <a href="${content?.pdfUrl}"
-                                    style="display: inline-block; background: linear-gradient(135deg, #a50d12 0%, #dc2626 100%); color: #ffffff; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: bold; font-size: 18px; box-shadow: 0 2px 10px rgba(234, 88, 12, 0.3);">
+                                    style="display: inline-block; background-color: #a50d12; color: #ffffff; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: bold; font-size: 18px;">
                                  Download Menu PDF
                                  </a>
                                  <small style="display: block; text-align: center; margin-top: 4px;">(or attach the PDF if you prefer)</small>
