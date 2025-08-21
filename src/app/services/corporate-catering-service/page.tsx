@@ -8,19 +8,20 @@ import Link from "next/link";
 import { IoArrowForwardOutline } from "react-icons/io5";
 
 export default function ServicesPage() {
-
-  const slides = ["/shared/corporate/lets-make-slide1.webp", "/shared/corporate/lets-make-slide2.webp", "/shared/corporate/lets-make-slide3.webp"];
+  const slides = [
+    "/shared/corporate/lets-make-slide1.webp",
+    "/shared/corporate/lets-make-slide2.webp",
+    "/shared/corporate/lets-make-slide3.webp",
+  ];
 
   const accordionData = [
     {
-      question:
-        "Do you offer catering for corporate events of all sizes?",
+      question: "Do you offer catering for corporate events of all sizes?",
       answer:
         "Yes, our corporate catering services are available for everything from small team meetings to large-scale conferences. We can scale our menu and setup to suit your event size and format.",
     },
     {
-      question:
-        "Can you handle last-minute office lunch catering requests?",
+      question: "Can you handle last-minute office lunch catering requests?",
       answer:
         "We try our best to accommodate short-notice orders for office lunch catering. However, early booking is recommended to ensure menu flexibility and availability.",
     },
@@ -84,9 +85,12 @@ export default function ServicesPage() {
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-2xl md:text-4xl font-bold mb-2">Corporate Event Catering</h1>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">
+              Corporate Event Catering
+            </h1>
             <p className="text-gray-300 text-sm md:text-base">
-              <span className="text-white">Home</span> / Corporate Event Catering Service
+              <span className="text-white">Home</span> / Corporate Event
+              Catering Service
             </p>
           </div>
         </div>
@@ -131,15 +135,29 @@ export default function ServicesPage() {
             Corporate Catering Service with Authentic Indian Flavors
           </h2>
           <p className="text-gray-700 mt-4 dark:text-white">
-
-            Make your next business gathering a memorable one with Tabla&apos;s professional <span className="font-bold">corporate event catering</span>. We offer expertly curated menus as part of our <span className="font-bold">catering for corporate events</span>, covering everything from formal dinners and team celebrations to seminars and networking meetups.
+            Make your next business gathering a memorable one with Tabla&apos;s
+            professional{" "}
+            <span className="font-bold">corporate event catering</span>. We
+            offer expertly curated menus as part of our{" "}
+            <span className="font-bold">catering for corporate events</span>,
+            covering everything from formal dinners and team celebrations to
+            seminars and networking meetups.
           </p>
 
           <p className="text-gray-700 mt-4 dark:text-white">
-
-            As part of our specialized  <span className="font-bold">catering services for offices,</span> our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai options—perfect for impressing your team and clients. Whether you&apos;re planning a full-course meal or light refreshments, we tailor our offerings to suit your event style and dietary needs.
-
+            As part of our specialized{" "}
+            <span className="font-bold">catering services for offices,</span>{" "}
+            our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai
+            options—perfect for impressing your team and clients. Whether
+            you&apos;re planning a full-course meal or light refreshments, we
+            tailor our offerings to suit your event style and dietary needs.
           </p>
+          <Link
+            href="/contactus"
+            className="cursor-pointer text-white mt-4 border border-[#a50d12] bg-[#a50d12] hover:bg-white hover:text-[#a50d12] transition font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+          >
+            Inquire Now
+          </Link>
         </div>
       </section>
 
@@ -165,13 +183,21 @@ export default function ServicesPage() {
                 alt={"corporate breakfast catering"}
               />
               <div className="overlay-text">
-                <h2 className="text-xl md:text-2xl font-bold mb-2">Let&apos;s Make Your Corporate Event Unforgettable</h2>
+                <h2 className="text-xl md:text-2xl font-bold mb-2">
+                  Let&apos;s Make Your Corporate Event Unforgettable
+                </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 {/* <p className="text-sm md:text-base mb-4">
                   Whether it’s a large gathering or an intimate event...
                 </p> */}
                 <p className="text-sm md:text-base mt-3">
-                  Whether you&apos;re hosting a boardroom lunch or a large conference, Tabla&apos;s team is ready to serve with excellence. Our <span className="font-bold">caterers for corporate events</span> will ensure your food service is seamless and stress-free.
+                  Whether you&apos;re hosting a boardroom lunch or a large
+                  conference, Tabla&apos;s team is ready to serve with
+                  excellence. Our{" "}
+                  <span className="font-bold">
+                    caterers for corporate events
+                  </span>{" "}
+                  will ensure your food service is seamless and stress-free.
                 </p>
               </div>
             </div>
@@ -186,11 +212,11 @@ export default function ServicesPage() {
       {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
-          <div className="max-w-6xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center flex-col md:flex-row md:justify-between gap-2">
             <div className="text-center md:text-start">
               <div className="text-sm text-red-800 font-semibold uppercase">
-                 Our Services
+                Our Services
               </div>
               <h2 className="text-2xl md:text-4xl font-bold mt-2">
                 Our Corporate Event Catering Services
@@ -203,7 +229,7 @@ export default function ServicesPage() {
               Request a Callback <IoArrowForwardOutline className="ms-3" />
             </Link>
           </div>
-        </div>      
+        </div>
 
         {/* Service 1 */}
         <div className="flex flex-col md:flex-row items-center service-items">
@@ -222,7 +248,10 @@ export default function ServicesPage() {
               Professional Corporate Dinner Catering
             </h3>
             <p className="text-white mt-3">
-              Set the tone for success with our Corporate Dinner Catering services, featuring elegant plated meals or buffet spreads. Our catering for corporate events ensures every detail is handled with professionalism and finesse.
+              Set the tone for success with our Corporate Dinner Catering
+              services, featuring elegant plated meals or buffet spreads. Our
+              catering for corporate events ensures every detail is handled with
+              professionalism and finesse.
             </p>
           </div>
         </div>
@@ -234,7 +263,10 @@ export default function ServicesPage() {
               Lunch Catering for Office Parties
             </h3>
             <p className="text-white mt-3">
-              Celebrate wins and build morale with our flavorful selections. Our corporate lunch catering and office lunch catering options are perfect for casual get-togethers or festive in-office celebrations.
+              Celebrate wins and build morale with our flavorful selections. Our
+              corporate lunch catering and office lunch catering options are
+              perfect for casual get-togethers or festive in-office
+              celebrations.
             </p>
           </div>
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
@@ -266,7 +298,10 @@ export default function ServicesPage() {
               Networking Events
             </h3>
             <p className="text-white mt-3">
-              Encourage conversation with a spread of light bites and finger foods. We offer business lunch catering that balances taste with convenience, ideal for keeping things flowing at mixers and networking events.
+              Encourage conversation with a spread of light bites and finger
+              foods. We offer business lunch catering that balances taste with
+              convenience, ideal for keeping things flowing at mixers and
+              networking events.
             </p>
           </div>
         </div>
@@ -278,7 +313,9 @@ export default function ServicesPage() {
               Conferences & Seminars
             </h3>
             <p className="text-white mt-3">
-              Keep your attendees focused and fueled with our flexible options—whether it&apos;s corporate breakfast catering, boxed lunches, or full buffet setups. We’re here to support your agenda.
+              Keep your attendees focused and fueled with our flexible
+              options—whether it&apos;s corporate breakfast catering, boxed
+              lunches, or full buffet setups. We’re here to support your agenda.
             </p>
           </div>
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
@@ -294,7 +331,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-
       {/* Contact Section */}
       <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
@@ -308,8 +344,11 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a href="/contactus" className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-               <BsTelephoneInbound  className="me-2" /> Contact Us
+              <a
+                href="/contactus"
+                className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+              >
+                <BsTelephoneInbound className="me-2" /> Contact Us
               </a>
             </div>
           </div>
@@ -323,10 +362,19 @@ export default function ServicesPage() {
 }
 
 export const metadata: Metadata = {
-  title: 'Catering Services for Corporate Events & Lunches | Tabla Catering',
+  title: "Catering Services for Corporate Events & Lunches | Tabla Catering",
   description: `Tabla Catering offers professional catering services for corporate events, office lunches, and meetings with delicious menus and reliable service.`,
-  keywords: ["catering for corporate events", "corporate lunch catering", "office lunch catering", "business lunch catering", "corporate breakfast catering", "caterers for corporate event", "corporate lunch catering", "office lunch catering"],
-  authors: [{ name: 'Tabla', url: 'https://www.tablafranchise.com' }],
+  keywords: [
+    "catering for corporate events",
+    "corporate lunch catering",
+    "office lunch catering",
+    "business lunch catering",
+    "corporate breakfast catering",
+    "caterers for corporate event",
+    "corporate lunch catering",
+    "office lunch catering",
+  ],
+  authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',
   //   description: 'This is a blog post about something awesome.',

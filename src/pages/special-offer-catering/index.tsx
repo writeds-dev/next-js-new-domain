@@ -6,13 +6,13 @@ import Menu from "@/components/menu";
 import Recognized from "@/components/recognized";
 import { SEO } from "@/components/shared/seo";
 import { StructuredData } from "@/components/shared/structuredData";
-import Video from "@/components/video";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Service from "@/components/service";
 import Head from "next/head";
+import HomeVideo from "@/components/home-video";
 
 export default function Home() {
   return (
@@ -35,20 +35,21 @@ export default function Home() {
 
         <Recognized title="Recognized By"
           images={[
-            { src: "/shared/1.png", alt: "Recognized-Award 1" },
+            { src: "/shared/5.webp", alt: "Recognized-Award 5" },
+            { src: "/shared/7.webp", alt: "Recognized-Award 7" },
+            { src: "/shared/6.webp", alt: "Recognized-Award 6" },
             { src: "/shared/2.png", alt: "Recognized-Award 2" },
             { src: "/shared/3.png", alt: "Recognized-Award 3" },
             { src: "/shared/4.png", alt: "Recognized-Award 4" },
-            { src: "/shared/5.webp", alt: "Recognized-Award 5" },
-            { src: "/shared/6.webp", alt: "Recognized-Award 6" },
-            { src: "/shared/7.webp", alt: "Recognized-Award 7" },
+            { src: "/shared/1.png", alt: "Recognized-Award 1" },
             { src: "/shared/8.png", alt: "Recognized-Award 8" },
             { src: "/shared/9.png", alt: "Recognized-Award 9" },
           ]}></Recognized>
 
         <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
 
-        <Video {...videoSectionData}></Video>
+        {/* <Video {...videoSectionData}></Video> */}
+        <HomeVideo></HomeVideo>
 
         <Faq items={faqData} ></Faq>
 
@@ -294,12 +295,12 @@ const menuData ={
 }
 
 
-const videoSectionData = {
-  videoId: "LqR2FOGMmcA",
-  title: "Tabla Catering Nationwide",
-  description:
-    "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
-};
+// const videoSectionData = {
+//   videoId: "LqR2FOGMmcA",
+//   title: "Tabla Catering Nationwide",
+//   description:
+//     "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
+// };
 
 const faqData = [
   {

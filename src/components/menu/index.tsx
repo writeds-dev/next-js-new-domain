@@ -49,7 +49,7 @@ interface MenuProps {
   sections: MenuSection[];
   subHeading?: string;
   conventionPlan?: {
-    href: string;
+    pdfUrl: any;
     label?: string;
     innerText?: string;
   };
@@ -214,12 +214,11 @@ export default function Menu({
             <h2 className="text-white text-2xl md:text-3xl font-semibold mb-6">
               {conventionPlan.innerText}
             </h2>
-            <a
-              href={conventionPlan.href}
-              className="inline-flex items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
+            <span onClick={(e) => handleOpenForm(e, conventionPlan)}
+              className="inline-flex cursor-pointer items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
             >
               {conventionPlan.label}
-            </a>
+            </span>
           </div>
         </div>
 

@@ -23,6 +23,8 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import { restaurantBuyoutMenu } from "@/shared/emailTemplate/restaurantbuyout";
+import { AiOutlineFileSearch } from "react-icons/ai";
+import Link from "next/link";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
@@ -32,7 +34,7 @@ const validationSchema = Yup.object({
     .required("Email is required"),
 });
 
-const ServicesPage = ()=> {
+const ServicesPage = () => {
   const slides = [
     "/shared/buyout/lets-make-slide1.webp",
     "/shared/buyout/lets-make-slide2.webp",
@@ -69,59 +71,61 @@ const ServicesPage = ()=> {
     },
   ];
 
-     const [formModalOpen, setFormModalOpen] = useState(false);
-  
-      const [pdfUrl, setPdfUrl] = useState("https://stag.tablacatering.com/shared/RestaurantBuyout.pdf");
-  
-     const handleOpenForm = (e: any, pdfUrl: any) => {
-      e.preventDefault();
-      setPdfUrl(pdfUrl);
-      setFormModalOpen(true);
-    };
-  
-      // Close the form modal
-    const handleCloseForm = () => {
-      setFormModalOpen(false);
-    };
-  
-      // Handle form submission
-      const handleSubmit = async (values: any) => {
-        if (values.email.trim() !== "") {
-          const emailTemplate = restaurantBuyoutMenu(values.fullName, pdfUrl);
-          console.log("Email template generated:", emailTemplate);
-                console.log(pdfUrl)
-  
-          const goatResponse = await axios.post(
-            "https://api.goatcampaign.com/v1/access-token",
-            {
-              tenantId: "63cd8baecbab01ef459c147c",
-              secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-            }
-          );
-    
-          const token = goatResponse.data?.["data"]?.["tenantToken"];
-    
-          await axios.post(
-            "https://api.goatcampaign.com/v1/mail/send",
-            {
-              from: "info@tablacuisine.com",
-              to: values.email.trim(),
-              subject: "Your Tabla Restaurant Buyout",
-              html: emailTemplate,
-            },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-              },
-            }
-          );
-    
-          setFormModalOpen(false);
-          // setThankYouModalOpen(true);
-             window.location.href = "/thankyou";
+  const [formModalOpen, setFormModalOpen] = useState(false);
+
+  const [pdfUrl, setPdfUrl] = useState(
+    "https://stag.tablacatering.com/shared/RestaurantBuyout.pdf"
+  );
+
+  const handleOpenForm = (e: any, pdfUrl: any) => {
+    e.preventDefault();
+    setPdfUrl(pdfUrl);
+    setFormModalOpen(true);
+  };
+
+  // Close the form modal
+  const handleCloseForm = () => {
+    setFormModalOpen(false);
+  };
+
+  // Handle form submission
+  const handleSubmit = async (values: any) => {
+    if (values.email.trim() !== "") {
+      const emailTemplate = restaurantBuyoutMenu(values.fullName, pdfUrl);
+      console.log("Email template generated:", emailTemplate);
+      console.log(pdfUrl);
+
+      const goatResponse = await axios.post(
+        "https://api.goatcampaign.com/v1/access-token",
+        {
+          tenantId: "63cd8baecbab01ef459c147c",
+          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
         }
-      };
+      );
+
+      const token = goatResponse.data?.["data"]?.["tenantToken"];
+
+      await axios.post(
+        "https://api.goatcampaign.com/v1/mail/send",
+        {
+          from: "info@tablacuisine.com",
+          to: values.email.trim(),
+          subject: "Your Tabla Restaurant Buyout",
+          html: emailTemplate,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      setFormModalOpen(false);
+      // setThankYouModalOpen(true);
+      window.location.href = "/thankyou";
+    }
+  };
 
   return (
     <Layout>
@@ -220,12 +224,21 @@ const ServicesPage = ()=> {
             No matter the size of your event, Tabla delivers flavorful food,
             warm hospitality, and a setting tailored to your special moments.
           </p>
-          <button
-            onClick={(e) => handleOpenForm(e, pdfUrl)}
-            className="cursor-pointer text-white btn-bg-dark-pink  font-medium rounded-lg text-[16px] md:text-lg px-5 py-3 inline-flex items-center flex"
-          >
-            Book Your Space
-          </button>
+          <div className="flex gap-2 mt-4">
+            <button
+              onClick={(e) => handleOpenForm(e, pdfUrl)}
+              className="cursor-pointer text-white border border-[#a50d12] bg-[#a50d12] hover:bg-white hover:text-[#a50d12] transition font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+            >
+              <AiOutlineFileSearch className="me-2" /> Explore Packages
+            </button>
+
+            <Link
+              href="/contactus"
+              className="text-[#a50d12] border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
+            >
+              Book Your Space
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -554,100 +567,99 @@ const ServicesPage = ()=> {
       {/* FAQ Section */}
       <AccordionList accordionData={accordionData} />
 
-         <Dialog
-                    open={formModalOpen}
-                    onClose={handleCloseForm}
-                    maxWidth="xs"
-                    fullWidth
-                  >
-                    <Box>
-                      <Box
-                        display="flex"
-                        justifyContent="space-between"
-                        alignItems="center"
-                        className="bg-[#a50d12] text-white"
-                        gap={3}
-                        px={2}
-                        pt={1.2}
-                        pb={1}
-                      >
-                        <div>
-                          <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
-                            <MdOutlineMenuBook className="me-1" /> Download Menu
-                          </DialogTitle>
-                        </div>
-                        <IconButton onClick={handleCloseForm}>
-                          <CloseIcon className="text-white" />
-                        </IconButton>
-                      </Box>
-            
-                      <Formik
-                        initialValues={{
-                          fullName: "",
-                          email: "",
-                        }}
-                        validationSchema={validationSchema}
-                        onSubmit={handleSubmit}
-                      >
-                        {({ values, errors, touched, handleChange, handleBlur }) => (
-                          <Form>
-                            <DialogContent sx={{ pb: 1 }}>
-                              <div className="mb-4">
-                                <Typography variant="body2" mb={1}>
-                                  Full Name
-                                </Typography>
-                                <TextField
-                                  label="Enter your Name"
-                                  type="text"
-                                  fullWidth
-                                  variant="outlined"
-                                  name="fullName"
-                                  value={values.fullName}
-                                  onChange={handleChange}
-                                  onBlur={handleBlur}
-                                  error={touched.fullName && Boolean(errors.fullName)}
-                                  helperText={touched.fullName && errors.fullName}
-                                />
-                              </div>
-            
-                              <div className="mb-4">
-                                <Typography variant="body2" mb={1}>
-                                  Email ID
-                                </Typography>
-                                <TextField
-                                  label="Enter your Email ID"
-                                  type="email"
-                                  fullWidth
-                                  variant="outlined"
-                                  name="email"
-                                  value={values.email}
-                                  onChange={handleChange}
-                                  onBlur={handleBlur}
-                                  error={touched.email && Boolean(errors.email)}
-                                  helperText={touched.email && errors.email}
-                                />
-                              </div>
-                            </DialogContent>
-            
-                            <DialogActions sx={{ px: 3, pb: 2 }}>
-                              <Button
-                                color="success"
-                                variant="contained"
-                                className="w-full"
-                                type="submit"
-                                disabled={!values.fullName || !values.email}
-                              >
-                                Submit
-                              </Button>
-                            </DialogActions>
-                          </Form>
-                        )}
-                      </Formik>
-                    </Box>
-                  </Dialog>
+      <Dialog
+        open={formModalOpen}
+        onClose={handleCloseForm}
+        maxWidth="xs"
+        fullWidth
+      >
+        <Box>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            className="bg-[#a50d12] text-white"
+            gap={3}
+            px={2}
+            pt={1.2}
+            pb={1}
+          >
+            <div>
+              <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+                <MdOutlineMenuBook className="me-1" /> Download Menu
+              </DialogTitle>
+            </div>
+            <IconButton onClick={handleCloseForm}>
+              <CloseIcon className="text-white" />
+            </IconButton>
+          </Box>
 
+          <Formik
+            initialValues={{
+              fullName: "",
+              email: "",
+            }}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit}
+          >
+            {({ values, errors, touched, handleChange, handleBlur }) => (
+              <Form>
+                <DialogContent sx={{ pb: 1 }}>
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Full Name
+                    </Typography>
+                    <TextField
+                      label="Enter your Name"
+                      type="text"
+                      fullWidth
+                      variant="outlined"
+                      name="fullName"
+                      value={values.fullName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.fullName && Boolean(errors.fullName)}
+                      helperText={touched.fullName && errors.fullName}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Email ID
+                    </Typography>
+                    <TextField
+                      label="Enter your Email ID"
+                      type="email"
+                      fullWidth
+                      variant="outlined"
+                      name="email"
+                      value={values.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.email && Boolean(errors.email)}
+                      helperText={touched.email && errors.email}
+                    />
+                  </div>
+                </DialogContent>
+
+                <DialogActions sx={{ px: 3, pb: 2 }}>
+                  <Button
+                    color="success"
+                    variant="contained"
+                    className="w-full"
+                    type="submit"
+                    disabled={!values.fullName || !values.email}
+                  >
+                    Submit
+                  </Button>
+                </DialogActions>
+              </Form>
+            )}
+          </Formik>
+        </Box>
+      </Dialog>
     </Layout>
   );
-}
+};
 
 export default ServicesPage;

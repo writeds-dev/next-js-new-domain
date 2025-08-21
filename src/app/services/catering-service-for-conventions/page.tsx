@@ -1,14 +1,17 @@
 import Image from "next/image";
 import Layout from "@/components/shared/layout";
 import Carousel from "../../../_components/carousel";
-import { Metadata } from 'next';
+import { Metadata } from "next";
 import { BsTelephoneInbound } from "react-icons/bs";
 import Link from "next/link";
 import { IoArrowForwardOutline } from "react-icons/io5";
 
 export default function ServicesPage() {
-
-  const slides = ["/shared/convention/why-choose-slide1.webp", "/shared/convention/why-choose-slide2.webp", "/shared/convention/why-choose-slide3.webp"];
+  const slides = [
+    "/shared/convention/why-choose-slide1.webp",
+    "/shared/convention/why-choose-slide2.webp",
+    "/shared/convention/why-choose-slide3.webp",
+  ];
 
   return (
     <Layout>
@@ -44,9 +47,12 @@ export default function ServicesPage() {
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-2xl md:text-4xl font-bold mb-2">Convention Events Catering</h1>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2">
+              Convention Events Catering
+            </h1>
             <p className="text-gray-300 text-sm md:text-base">
-              <span className="text-white">Home</span> / Convention Events Catering Service
+              <span className="text-white">Home</span> / Convention Events
+              Catering Service
             </p>
           </div>
         </div>
@@ -91,13 +97,28 @@ export default function ServicesPage() {
             A Hassle-free Catering Service for Conventions
           </h2>
           <p className="text-gray-700 dark:text-white mt-4">
-            If you’re planning a convention or large-scale corporate event, let Tabla Catering take the stress off your plate. We specialize in convention center catering services with a menu tailored to fit the theme, size, and dietary preferences of your attendees.</p>
-          <p className="text-gray-700 dark:text-white mt-4">
-            Whether it’s a multi-day expo, business convention, or trade show, our team ensures a smooth and satisfying dining experience from start to finish.
+            If you’re planning a convention or large-scale corporate event, let
+            Tabla Catering take the stress off your plate. We specialize in
+            convention center catering services with a menu tailored to fit the
+            theme, size, and dietary preferences of your attendees.
           </p>
           <p className="text-gray-700 dark:text-white mt-4">
-            All food is freshly prepared with on-site coordination to guarantee freshness, flavor, and presentation. With over 15 years of experience in large event catering services, we are trusted by event organizers for delivering high-quality, reliable service.
+            Whether it’s a multi-day expo, business convention, or trade show,
+            our team ensures a smooth and satisfying dining experience from
+            start to finish.
           </p>
+          <p className="text-gray-700 dark:text-white mt-4">
+            All food is freshly prepared with on-site coordination to guarantee
+            freshness, flavor, and presentation. With over 15 years of
+            experience in large event catering services, we are trusted by event
+            organizers for delivering high-quality, reliable service.
+          </p>
+          <Link
+            href="/contactus"
+            className="cursor-pointer text-white mt-4 border border-[#a50d12] bg-[#a50d12] hover:bg-white hover:text-[#a50d12] transition font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+          >
+            Inquire Now
+          </Link>
         </div>
       </section>
 
@@ -123,13 +144,20 @@ export default function ServicesPage() {
                 alt={"best Convention Event Catering Services"}
               />
               <div className="overlay-text">
-                <h2 className="text-xl md:text-2xl font-bold mb-2">Why Choose Tabla for Your Convention Catering?</h2>
+                <h2 className="text-xl md:text-2xl font-bold mb-2">
+                  Why Choose Tabla for Your Convention Catering?
+                </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 <p className="text-sm md:text-base mt-3">
-                  We provide on-site catering for conventions with a commitment to quality and professionalism. From executive meetings to full-scale conventions, we handle every aspect of the catering so you can focus on delivering a successful event.
+                  We provide on-site catering for conventions with a commitment
+                  to quality and professionalism. From executive meetings to
+                  full-scale conventions, we handle every aspect of the catering
+                  so you can focus on delivering a successful event.
                 </p>
                 <p className="text-sm md:text-base mt-3">
-                  Looking for convention catering services that are both flavorful and dependable? We’re here to help you make your event unforgettable.
+                  Looking for convention catering services that are both
+                  flavorful and dependable? We’re here to help you make your
+                  event unforgettable.
                 </p>
               </div>
             </div>
@@ -144,14 +172,14 @@ export default function ServicesPage() {
       {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
-           <div className="max-w-6xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center flex-col md:flex-row md:justify-between gap-2">
             <div className="text-center md:text-start">
               <div className="text-sm text-red-800 font-semibold uppercase">
-                 Our Services
+                Our Services
               </div>
               <h2 className="text-2xl md:text-4xl font-bold mt-2">
-               Our Convention Event Catering Services
+                Our Convention Event Catering Services
               </h2>
             </div>
             <Link
@@ -180,7 +208,10 @@ export default function ServicesPage() {
               Buffet-Style Catering
             </h3>
             <p className="text-white mt-3">
-              Perfect for large gatherings, our buffet-style setup includes a variety of Indian, Indo-Chinese, and fusion dishes. This format offers flexibility for guests and allows everyone to explore different flavors at their own pace.
+              Perfect for large gatherings, our buffet-style setup includes a
+              variety of Indian, Indo-Chinese, and fusion dishes. This format
+              offers flexibility for guests and allows everyone to explore
+              different flavors at their own pace.
             </p>
           </div>
         </div>
@@ -192,7 +223,10 @@ export default function ServicesPage() {
               Boxed Lunches
             </h3>
             <p className="text-white mt-3">
-              Ideal for conferences and conventions with tight schedules, our boxed lunches are thoughtfully curated with a main entrée, side, and dessert. They’re easy to distribute and mess-free—great for focused, productive events.
+              Ideal for conferences and conventions with tight schedules, our
+              boxed lunches are thoughtfully curated with a main entrée, side,
+              and dessert. They’re easy to distribute and mess-free—great for
+              focused, productive events.
             </p>
           </div>
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
@@ -224,13 +258,13 @@ export default function ServicesPage() {
               Beverage Services
             </h3>
             <p className="text-white mt-3">
-              Our beverage stations—featuring freshly brewed chai, coffee, and seasonal mocktails—keep your guests refreshed and energized throughout the day.
+              Our beverage stations—featuring freshly brewed chai, coffee, and
+              seasonal mocktails—keep your guests refreshed and energized
+              throughout the day.
             </p>
           </div>
         </div>
-
       </section>
-
 
       {/* Contact Section */}
       <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
@@ -238,32 +272,40 @@ export default function ServicesPage() {
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
             <div className="w-4/5 contact-left">
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
-                Let us bring authentic taste and stress-free service to your convention!
+                Let us bring authentic taste and stress-free service to your
+                convention!
               </h2>
               <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
                 Contact us today to request a quote for your upcoming event.
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a href="/contactus" className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex">
-              <BsTelephoneInbound  className="me-2" />  Contact Us
+              <a
+                href="/contactus"
+                className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+              >
+                <BsTelephoneInbound className="me-2" /> Contact Us
               </a>
             </div>
           </div>
         </div>
       </section>
-
     </Layout>
   );
 }
 
-
-
 export const metadata: Metadata = {
-  title: 'Convention Catering Services | Tabla Catering',
+  title: "Convention Catering Services | Tabla Catering",
   description: `Make your convention unforgettable with Tabla Catering's professional services. Flavorful Indian cuisine, seamless service, and custom menus for any size event.`,
-  keywords: ["Convention catering services", "Corporate event catering", "Conference catering solutions", "Professional catering for conventions", "Convention center catering", "Custom catering for conventions"],
-  authors: [{ name: 'Tabla', url: 'https://www.tablafranchise.com' }],
+  keywords: [
+    "Convention catering services",
+    "Corporate event catering",
+    "Conference catering solutions",
+    "Professional catering for conventions",
+    "Convention center catering",
+    "Custom catering for conventions",
+  ],
+  authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
   // openGraph: {
   //   title: 'Convention Catering Services | Tabla Catering',
   //   description: 'This is a blog post about something awesome.',
