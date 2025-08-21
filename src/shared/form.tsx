@@ -173,7 +173,7 @@ export default function Form() {
                     "https://api.goatcampaign.com/v1/mail/send",
                     {
                         from: "info@tablacuisine.com",
-                        to: "s.singh@stealthmanage.com",
+                        to: "a.rastogi@stealthmanage.com",
                         subject: "Tabla Cuisine - Catering Form",
                         html: `
             </br></br>
