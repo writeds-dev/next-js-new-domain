@@ -23,26 +23,26 @@ export default function GetFree() {
           </Link>
         </div>
       </section> */}
-{/* bg-[#e06145] */}
+      {/* bg-[#e06145] */}
       <section className="get-free max-w-6xl mx-auto mt-6 mb-18 px-4">
         <div className="relative bg-[#4e5d0e] get-free-area p-6 md:p-10 lg:p-16 flex flex-col lg:flex-row items-start justify-between">
           {/* Text + Input Section */}
-          <div className="text-white z-10">
+          <div className="text-white z-10 get-free-content">
             <p className="text-sm font-medium mb-2 uppercase tracking-widest">
               Why Choose
             </p>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6">
-           Tabla for Your Wedding Catering?
+              Tabla for Your Wedding Catering?
             </h2>
             <ul className="get-list mb-4">
-        <li>1,000+ couples in the USA trust us</li>
-        <li>Adored by USA top wedding caterers</li>
-        <li>Select from pre-set menus or design your own</li>
-        <li>Our inviting team prepares, serves and cleans.</li>
+              <li>1,000+ couples in the USA trust us</li>
+              <li>Recommended by leading wedding planners and venues</li>
+              <li>Select from pre-set menus or design your own</li>
+              <li>Our professional team prepares, serves and cleans</li>
             </ul>
             <p className="text-[18px] mb-4">
-              If you are searching for Indian Wedding Catering near you, or looking
-              <br></br>
+              If you are searching for Indian Wedding Catering near you, or
+              looking
               for live food stations, you&apos;re in the right place.
             </p>
             <p className="text-xl mb-4">Plan your dream wedding today!</p>
@@ -50,7 +50,7 @@ export default function GetFree() {
               href="#home"
               className="bg-white rounded py-3 px-6 text-[#4e5d0e] font-semibold inline-block text-center"
             >
-             Get A Free Tasting For Your Special Celebration!
+              Get A Free Tasting For Your Special Celebration!
             </Link>
           </div>
 
