@@ -4,7 +4,7 @@ import { Box, Button, TextField } from '@mui/material';
 import dayjs, { Dayjs } from "dayjs"; // For date formatting
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
 import axios from 'axios';
@@ -12,7 +12,6 @@ import axios from 'axios';
 import { PhoneNumberUtil } from "google-libphonenumber";
 import { useRouter } from "next/router";
 import SnackbarAlert from "@/shared/alert";
-import { usePathname, useSearchParams } from 'next/navigation'; // for App Router
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
@@ -27,12 +26,15 @@ export default function Form() {
 
     const [showSnackbar, setShowSnackbar] = useState(false);
 
+    const [currentUrl, setCurrentUrl] = useState<string | null>(null);
+
     const router = useRouter();
 
-      const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const currentUrl = `${pathname}?${searchParams?.toString()}`;
-
+    useEffect(() => {
+        // This runs only on the client
+        const url = sessionStorage.getItem('initial_url');
+        setCurrentUrl(url);
+      }, []);
 
 
     const formik = useFormik({
@@ -144,6 +146,34 @@ export default function Form() {
                     {
                         from: "info@tablacuisine.com",
                         to: "events@tablacuisine.com",
+                        subject: "Tabla Cuisine - Catering Form",
+                        html: `
+            </br></br>
+            <p>Name: ${values?.name}</p></br>
+            <p>Email ID: ${values?.email}</p></br>
+            <p>Phone Number: ${values?.phone}</p></br>
+            <p>Event Date: ${values?.eventDate}</p></br>
+            <p>Event Location: ${values?.location}</p></br>
+            <p>Type Of Event: ${values?.eventType}</p></br>
+            <p>Number Of Guests: ${values?.guests}</p></br>
+            <p>URL: ${currentUrl}</p></br>
+          `,
+                    },
+                    {
+                        headers: {
+                            Authorization:
+                                `Bearer ${token}`,
+                            "Content-Type": "application/json",
+                        }
+                    }
+                );
+
+
+                await axios.post(
+                    "https://api.goatcampaign.com/v1/mail/send",
+                    {
+                        from: "info@tablacuisine.com",
+                        to: "a.rastogi@stealthmanage.com",
                         subject: "Tabla Cuisine - Catering Form",
                         html: `
             </br></br>

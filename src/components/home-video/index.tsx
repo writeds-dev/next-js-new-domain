@@ -8,7 +8,6 @@ export default function HomeVideo() {
             Tabla Catering Video
           </h2>
           <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
-
         <div className="video-inner relative">
           <div className="home-video-area h-[550px] max-w-[600px] rounded-2xl">
             <iframe
