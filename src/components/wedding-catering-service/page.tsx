@@ -419,7 +419,7 @@ const ServicesPage = () => {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/wedding/haldi.webp"}
+              src={"/shared/wedding/haldi-ceremony.webp"}
               width={400}
               height={200}
               priority
@@ -456,7 +456,7 @@ const ServicesPage = () => {
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
               className="w-full object-cover"
-              src={"/shared/wedding/sangeet.webp"}
+              src={"/shared/wedding/sangeet-night.webp"}
               width={400}
               height={200}
               priority

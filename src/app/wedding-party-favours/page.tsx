@@ -14,9 +14,9 @@ import { Metadata } from "next";
 
 export default function PartyFavours() {
   const slides = [
-    "/shared/favours/lets-make-large1.webp",
-    "/shared/favours/lets-make-large2.webp",
-    "/shared/favours/lets-make-large3.webp",
+    "/shared/favours/lets-make-large-1.webp",
+    "/shared/favours/lets-make-large-2.webp",
+    "/shared/favours/lets-make-large-3.webp",
   ];
 
   const accordionData = [
@@ -387,7 +387,7 @@ export default function PartyFavours() {
           <div className="relative w-full md:w-1/2 wedding-list">
             <Image
               className="w-full h-auto object-cover small-height"
-              src={"/shared/favours/lets-make-small1.webp"}
+              src={"/shared/favours/lets-make-small-1.webp"}
               width={400}
               height={250}
               priority
@@ -396,7 +396,7 @@ export default function PartyFavours() {
             <div className="overlay-img text-white">
               <Image
                 className="w-full h-auto object-cover small-height"
-                src={"/shared/favours/lets-make-small2.webp"}
+                src={"/shared/favours/lets-make-small-2.webp"}
                 width={400}
                 height={250}
                 priority

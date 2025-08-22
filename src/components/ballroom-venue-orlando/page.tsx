@@ -139,7 +139,7 @@ const Ballroom = () => {
               <div className="about-ballroom-outer pt-28 lg:justify-center sm:justify-end justify-start items-start gap-2.5 flex">
                 <Image
                   className="rounded-xl object-cover"
-                  src={"/shared/ballroom/about1.webp"}
+                  src={"/shared/ballroom/aboutus-1.webp"}
                   width={600}
                   height={600}
                   priority
@@ -149,7 +149,7 @@ const Ballroom = () => {
 
               <Image
                 className="rounded-xl object-cover other-img "
-                src={"/shared/ballroom/about2.webp"}
+                src={"/shared/ballroom/aboutus-2.webp"}
                 width={600}
                 height={400}
                 priority
@@ -335,7 +335,7 @@ const Ballroom = () => {
           <div className="img-part">
             <Image
               className="rounded-xl object-cover"
-              src={"/shared/ballroom/perfects.webp"}
+              src={"/shared/ballroom/perfects-ocassions.webp"}
               width={700}
               height={400}
               priority
@@ -469,7 +469,7 @@ const Ballroom = () => {
           <div className="order-1 md:order-2 img-part">
             <Image
               className="rounded-xl w-100 object-cover my-4"
-              src={"/shared/ballroom/rentals.webp"}
+              src={"/shared/ballroom/ballroom-rentals.webp"}
               width={700}
               height={300}
               priority
@@ -482,7 +482,7 @@ const Ballroom = () => {
           <div className="img-part">
             <Image
               className="rounded-xl object-cover"
-              src={"/shared/ballroom/packages.webp"}
+              src={"/shared/ballroom/ballroom-packages.webp"}
               width={700}
               height={300}
               priority

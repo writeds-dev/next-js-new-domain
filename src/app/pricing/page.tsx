@@ -11,7 +11,7 @@ export default function PricingPage() {
         {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
-          src="/shared/pricing/banner-768-by-400.webp" // 768 × 400
+          src="/shared/pricing/homebanner-768-by-400.webp" // 768 × 400
           fill
           priority
           alt="Mobile Sub Banner for Catering service for pricing"
@@ -20,7 +20,7 @@ export default function PricingPage() {
         {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
-          src="/shared/pricing/banner-1280-by-500.webp" // 1280 × 500
+          src="/shared/pricing/homebanner-1280-by-500.webp" // 1280 × 500
           fill
           priority
           alt="Tablet Sub Banner for Catering service for pricing"
@@ -29,7 +29,7 @@ export default function PricingPage() {
         {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
-          src="/shared/pricing/banner-1920-by-800.webp" // 1920 × 800
+          src="/shared/pricing/homebanner-1920-by-800.webp" // 1920 × 800
           fill
           priority
           alt="Desktop Sub Banner for Catering service for pricing"
