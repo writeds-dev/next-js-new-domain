@@ -26,14 +26,14 @@ export default function Service({ data }: ServiceSectionProps) {
             Services
           </h2>
           <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.map((item, index) => (
               <div
                 key={index}
-                className="bg-card rounded-xl hover:scale-105 border border-gray-100 p-4 hover:shadow-lg transition duration-200 flex justify-between flex-col"
+                className="bg-card rounded-xl hover:scale-105 border border-gray-100 p-4 hover:shadow-lg transition duration-200 flex justify-between flex-col items-center"
               >
-                <div>
-                  <div className="flex justify-between items-start">
+                <div className="text-center">
+                  <div className="flex justify-center items-start">
                     <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center mb-4">
                       <Image
                         width={30}

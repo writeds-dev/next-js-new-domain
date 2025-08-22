@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export default function HomeVideo() {
   return (
-    <section className="video-area home-video-outer py-16 mb-16">
+    <section className="video-area home-video-outer py-16 mb-16 bg-gray-50 dark:bg-[#0a0a0a]">
       <div className="max-w-6xl mx-auto px-6">
          <h2 className="text-3xl font-bold text-center text-red-900 uppercase">
-            Tabla Catering Video
+            Taste, Toast, Tabla Hosts
           </h2>
           <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
         <div className="video-inner relative">
@@ -32,7 +32,7 @@ export default function HomeVideo() {
              <Link
               href="/"
               rel="noopener noreferrer"
-              className="bg-white rounded py-2 px-6 text-green-800 inline-block text-center"
+              className="bg-white rounded py-2 px-6 text-green-800 font-semibold inline-block text-center"
               aria-label=""
             >
               Inquire Today

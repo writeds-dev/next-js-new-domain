@@ -22,17 +22,17 @@ interface CateringProps {
 
 export default function Catering({ data }: CateringProps) {
   const {
-    image: { src, alt, width = 900, height = 300 },
+    image: { src, alt, width = 950, height = 300 },
     link: { href, label },
   } = data;
 
   return (
-    <section id="order" className="catering-area pb-16 pt-6">
+    <section id="order" className="catering-area pb-10 md:pb-16 pt-6">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-end relative">
           <Link
             href={href}
-            className="catering-order text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-sm px-5 py-4 me-2 mb-2 inline-flex items-center"
+            className="catering-order text-white bg-red-800 hover:bg-red-900 font-semibold rounded-lg text-[14px] md:text-md  px-4 md:px-5 py-4 me-2 inline-flex items-center justify-center text-center"
           >
             {label}
             <svg

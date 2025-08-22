@@ -6,12 +6,12 @@ import Menu from "@/components/menu";
 import Recognized from "@/components/recognized";
 import { SEO } from "@/components/shared/seo";
 import { StructuredData } from "@/components/shared/structuredData";
-import Video from "@/components/video";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import "@/app/globals.scss"; // Global styles
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Service from "@/components/service";
+import HomeVideo from "@/components/home-video";
 
 export default function Home() {
   return (
@@ -31,22 +31,22 @@ export default function Home() {
 
         <Recognized title="Recognized By"
           images={[
-            { src: "/shared/1.png", alt: "Recognized-Award 1" },
+            { src: "/shared/5.webp", alt: "Recognized-Award 5" },
+            { src: "/shared/7.webp", alt: "Recognized-Award 7" },
+            { src: "/shared/6.webp", alt: "Recognized-Award 6" },
             { src: "/shared/2.png", alt: "Recognized-Award 2" },
             { src: "/shared/3.png", alt: "Recognized-Award 3" },
             { src: "/shared/4.png", alt: "Recognized-Award 4" },
-            { src: "/shared/5.png", alt: "Recognized-Award 5" },
-            { src: "/shared/6.png", alt: "Recognized-Award 6" },
-            { src: "/shared/7.png", alt: "Recognized-Award 7" },
+            { src: "/shared/1.png", alt: "Recognized-Award 1" },
             { src: "/shared/8.png", alt: "Recognized-Award 8" },
             { src: "/shared/9.png", alt: "Recognized-Award 9" },
           ]}></Recognized>
 
         <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
 
-        <Video {...videoSectionData}></Video>
+        {/* <Video {...videoSectionData}></Video> */}
 
-         {/* <HomeVideo></HomeVideo> */}
+         <HomeVideo></HomeVideo>
 
         <Faq items={faqData} ></Faq>
 
@@ -126,7 +126,21 @@ const serviceData = [
         serviceImage: "/shared/Convention-Catering.svg",
       logoAlt: "Convention-Catering",
       link: { href: "/services/catering-service-for-conventions", label: "Explore Catering" },
-    }
+    },
+       {
+      title: "Tray Order Menu",
+      description: "Spend quality time with your loved ones while we do the heavy lifting with our elaborate party tray menu available in sizes ranging from small, medium and large.",
+        serviceImage: "/shared/Convention-Catering.svg",
+      logoAlt: "Convention-Catering",
+      link: { href: "/services/tray-order-menu", label: "Explore Catering" },
+    },
+       {
+      title: "Restaurant Buyout",
+      description: "Celebrate your next event with Tabla's restaurant buyout options for the moments that deserve more than a table. Tabla brings you room to gather, laugh, and make memories over unforgettable and delicious meals.",
+        serviceImage: "/shared/Convention-Catering.svg",
+      logoAlt: "Convention-Catering",
+      link: { href: "/services/restaurant-buyout", label: "Explore Catering" },
+    },
   ]
 
 const aboutData = {
@@ -161,7 +175,7 @@ const cateringData = {
   },
   link: {
     href: "#home",
-    label: "START YOUR CATERING ORDER",
+    label: "Start Your Catering Order",
   },
 }
 
@@ -178,7 +192,7 @@ const menuData ={
     ],
     bgClass: "pink-area",
      bgBoxClass: "cat-left-img",
-    pdfUrl: "/shared/NORTH+INDIAN.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/NORTH+INDIAN.pdf",
     ariaLabel: "North View menu, opens in a new tab",
     leftImage: {
       src: "/shared/NORTH INDIAN 2.png",
@@ -198,7 +212,7 @@ const menuData ={
     ],
     bgClass: "green-area",
      bgBoxClass: "cat-right-img",
-    pdfUrl: "/shared/SOUTH+INDIAN.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/SOUTH+INDIAN.pdf",
     ariaLabel: "South View menu, opens in a new tab",
     leftImage: {
       src: "/shared/SOUTH INDIAN 2.png",
@@ -220,7 +234,7 @@ const menuData ={
     ],
     bgClass: "pink-area",
      bgBoxClass: "cat-left-img",
-    pdfUrl: "/shared/Gujarati.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/Gujarati.pdf",
     ariaLabel: "Gujarati View menu, opens in a new tab",
     leftImage: {
       src: "/shared/GUJARATI 2.png",
@@ -241,7 +255,7 @@ const menuData ={
     ],
     bgClass: "green-area",
      bgBoxClass: "cat-right-img",
-    pdfUrl: "/shared/Indo-Chinese.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/Indo-Chinese.pdf",
     ariaLabel: "Indo Chinese View menu, opens in a new tab",
     leftImage: {
       src: "/shared/INDO CHINESE 2.png",
@@ -263,7 +277,7 @@ const menuData ={
     ],
     bgClass: "pink-area",
      bgBoxClass: "cat-left-img",
-    pdfUrl: "/shared/INTERNATIONAL+FUSION.pdf",
+    pdfUrl: "https://www.tablacatering.com/shared/INTERNATIONAL+FUSION.pdf",
     ariaLabel: "International-fusion View menu, opens in a new tab",
     leftImage: {
       src: "/shared/INTERNATIONAL FUSION 2.png",
@@ -278,12 +292,12 @@ const menuData ={
 }
 
 
-const videoSectionData = {
-  videoId: "59w-EuS2lVA",
-  title: "Tabla Catering Nationwide",
-  description:
-    "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
-};
+// const videoSectionData = {
+//   videoId: "59w-EuS2lVA",
+//   title: "Tabla Catering Nationwide",
+//   description:
+//     "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
+// };
 
 const faqData = [
   {

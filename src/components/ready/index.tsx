@@ -1,12 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Ready() {
   return (
-    <section className="video-area pb-16">
+    <section className="video-area pb-16 ready-going-area">
       <div className="max-w-6xl mx-auto px-6">
         <div className="video-inner flex items-stretch">
-          <div className="w-1/2 text-white video-description-red px-10 py-14">
-            <h2 className="text-3xl font-bold text-white uppercase">
+          <div className="w-1/2 text-white video-description video-description-red px-10 py-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-white uppercase">
               Ready to get going?
             </h2>
             <div className="w-16 h-1 bg-white mr-auto mb-6 mt-2"></div>
@@ -17,22 +18,23 @@ export default function Ready() {
               versions of weddings.
             </p>
             <Link
-              href="/"
+              href="#home"
               rel="noopener noreferrer"
-              className="bg-white rounded py-2 px-6 text-red-900 inline-block text-center"
+              className="bg-white rounded py-2 px-4 text-red-900 font-semibold inline-block text-center"
               aria-label=""
             >
-              Create a custom wedding food plan!
+              Get Personalized Catering Suggestions!
             </Link>
           </div>
-          <div className="w-1/2">
-            <iframe
-              width="560"
-              height="315"
-              src="https://www.youtube.com/embed/LqR2FOGMmcA?si=CRnlieaEf-WbEUvM"
-              title="YouTube video player"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            ></iframe>
+          <div className="w-1/2 ready-going-img">
+            <Image
+                        className="w-full object-cover h-90"
+                        src={"/shared/indian/ready.webp"}
+                        width={400}
+                        height={200}
+                        priority
+                        alt={"Ready to get going"}
+                      />
           </div>
         </div>
       </div>
