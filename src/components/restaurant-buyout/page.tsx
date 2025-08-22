@@ -224,17 +224,17 @@ const ServicesPage = () => {
             No matter the size of your event, Tabla delivers flavorful food,
             warm hospitality, and a setting tailored to your special moments.
           </p>
-          <div className="flex gap-2 mt-4">
+          <div className="flex gap-2 mt-4 two-btn">
             <button
               onClick={(e) => handleOpenForm(e, pdfUrl)}
-              className="cursor-pointer text-white border border-[#a50d12] bg-[#a50d12] hover:bg-white hover:text-[#a50d12] transition font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+              className="cursor-pointer text-white border border-[#a50d12] bg-[#a50d12] hover:bg-white hover:text-[#a50d12] transition font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex justify-center"
             >
               <AiOutlineFileSearch className="me-2" /> Explore Packages
             </button>
 
             <Link
               href="/contactus"
-              className="text-[#a50d12] border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
+              className="text-[#a50d12] border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex justify-center"
             >
               Book Your Space
             </Link>

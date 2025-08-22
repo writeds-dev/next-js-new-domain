@@ -1053,3 +1053,9 @@ button:focus, a:focus {
     border-right: none;
   }
 }
+
+@media(max-width: 479px){
+  .two-btn {
+    flex-direction: column;
+}
+}

@@ -25,6 +25,7 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
+import Sangeet from "../sangeet";
 
 // Form validation schema using Yup
 const validationSchema = Yup.object({
@@ -34,7 +35,7 @@ const validationSchema = Yup.object({
     .required("Email is required"),
 });
 
-const ServicesPage = ()=> {
+const ServicesPage = () => {
   const slides = [
     "/shared/wedding/lets-make-slide1.webp",
     "/shared/wedding/lets-make-slide2.webp",
@@ -104,59 +105,61 @@ const ServicesPage = ()=> {
     },
   ];
 
- const [formModalOpen, setFormModalOpen] = useState(false);
-  
-      const [pdfUrl, setPdfUrl] = useState("https://stag.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf");
-  
-     const handleOpenForm = (e: any, pdfUrl: any) => {
-      e.preventDefault();
-      setPdfUrl(pdfUrl);
-      setFormModalOpen(true);
-    };
-  
-      // Close the form modal
-    const handleCloseForm = () => {
-      setFormModalOpen(false);
-    };
-  
-      // Handle form submission
-      const handleSubmit = async (values: any) => {
-        if (values.email.trim() !== "") {
-          const emailTemplate = downloadWeddingPrivateMenu(values.fullName, pdfUrl);
-          console.log("Email template generated:", emailTemplate);
-                console.log(pdfUrl)
-  
-          const goatResponse = await axios.post(
-            "https://api.goatcampaign.com/v1/access-token",
-            {
-              tenantId: "63cd8baecbab01ef459c147c",
-              secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-            }
-          );
-    
-          const token = goatResponse.data?.["data"]?.["tenantToken"];
-    
-          await axios.post(
-            "https://api.goatcampaign.com/v1/mail/send",
-            {
-              from: "info@tablacuisine.com",
-              to: values.email.trim(),
-              subject: "Your Tabla Wedding and Private Event",
-              html: emailTemplate,
-            },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-              },
-            }
-          );
-    
-          setFormModalOpen(false);
-          // setThankYouModalOpen(true);
-             window.location.href = "/thankyou";
+  const [formModalOpen, setFormModalOpen] = useState(false);
+
+  const [pdfUrl, setPdfUrl] = useState(
+    "https://stag.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
+  );
+
+  const handleOpenForm = (e: any, pdfUrl: any) => {
+    e.preventDefault();
+    setPdfUrl(pdfUrl);
+    setFormModalOpen(true);
+  };
+
+  // Close the form modal
+  const handleCloseForm = () => {
+    setFormModalOpen(false);
+  };
+
+  // Handle form submission
+  const handleSubmit = async (values: any) => {
+    if (values.email.trim() !== "") {
+      const emailTemplate = downloadWeddingPrivateMenu(values.fullName, pdfUrl);
+      console.log("Email template generated:", emailTemplate);
+      console.log(pdfUrl);
+
+      const goatResponse = await axios.post(
+        "https://api.goatcampaign.com/v1/access-token",
+        {
+          tenantId: "63cd8baecbab01ef459c147c",
+          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
         }
-      };
+      );
+
+      const token = goatResponse.data?.["data"]?.["tenantToken"];
+
+      await axios.post(
+        "https://api.goatcampaign.com/v1/mail/send",
+        {
+          from: "info@tablacuisine.com",
+          to: values.email.trim(),
+          subject: "Your Tabla Wedding and Private Event",
+          html: emailTemplate,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      setFormModalOpen(false);
+      // setThankYouModalOpen(true);
+      window.location.href = "/thankyou";
+    }
+  };
 
   return (
     <Layout>
@@ -299,6 +302,10 @@ const ServicesPage = ()=> {
           </div>
         </div>
       </section>
+
+      {/* Sangeet Section */}
+
+      <Sangeet></Sangeet>
 
       {/* usa section */}
 
@@ -636,6 +643,6 @@ const ServicesPage = ()=> {
       </Dialog>
     </Layout>
   );
-}
+};
 
 export default ServicesPage;
