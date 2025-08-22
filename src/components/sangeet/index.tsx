@@ -92,7 +92,7 @@ return (
     
         <div className="relative w-full">
           <Image 
-            src="/shared/wedding/banner-1280-by-500.webp" 
+            src="/shared/wedding/sangeet-area.webp" 
             width={1200} 
             height={700}
             alt="Sangeet"
