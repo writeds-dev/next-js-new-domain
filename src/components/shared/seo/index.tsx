@@ -9,8 +9,8 @@ interface SEOProps {
 }
 
 export const SEO = ({
-  title = "Tabla Catering - Indian Catering Services for All Events & Occasions",
-  description = "Tabla Catering offers authentic Indian catering services for weddings, parties, and corporate events. Flavorful menus tailored for every occasion.",
+  title = "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+  description = "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
   keywords = "catering services, breakfast catering, indian food caterers, indian caterers, lunch catering, brunch catering, corporate lunch catering, party catering, boxed lunch catering, chinese food catering, halal catering",
   image = "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
   url = "https://www.tablacatering.com/",

@@ -3,11 +3,11 @@ import React from "react";
 export const StructuredData = () => {
   const restaurantSchema = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
-    name: "Indian Food Caterers | Catering Services in Orlando, FL",
+    "@type": ["LocalBusiness", "FoodEstablishment"],
+    name: "Tabla Catering",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "5829 Grand National Dr Ballroom Building",
+      streetAddress: "5829 Grand National Dr Suite C",
       addressLocality: "Orlando",
       addressRegion: "FL",
       postalCode: "32819",
