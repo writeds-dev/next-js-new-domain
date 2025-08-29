@@ -92,9 +92,7 @@ const Ballroom = () => {
 
   return (
     <Layout>
-      {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-        {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
           src="/shared/ballroom/banner-768-by-400.webp" // 768 × 400
@@ -102,8 +100,6 @@ const Ballroom = () => {
           priority
           alt="Mobile Sub Banner for Catering service for ballroom"
         />
-
-        {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
           src="/shared/ballroom/banner-1280-by-500.webp" // 1280 × 500
@@ -111,8 +107,6 @@ const Ballroom = () => {
           priority
           alt="Tablet Sub Banner for Catering service for ballroom"
         />
-
-        {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
           src="/shared/ballroom/banner-1920-by-800.webp" // 1920 × 800
@@ -120,8 +114,6 @@ const Ballroom = () => {
           priority
           alt="Desktop Sub Banner for Catering service for ballroom"
         />
-
-        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">Ballroom</h1>
@@ -202,8 +194,6 @@ const Ballroom = () => {
                   >
                     {expanded ? "Show less" : "Read more..."}
                   </button>
-
-                  {/*  href="/shared/Ballroom.pdf" */}
                   <button
                     onClick={(e) => handleOpenForm(e, pdfUrl)}
                     className="cursor-pointer text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
@@ -219,14 +209,11 @@ const Ballroom = () => {
 
       <section className="bg-dark-pink why-choose">
         <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col lg:flex-row items-start gap-10 text-white">
-          {/* Text Content */}
           <div className="lg:w-1/2">
-            {/* <p className="text-sm text-white font-semibold mb-2">Why Us?</p> */}
             <h2 className="text-2xl lg:text-3xl font-bold mb-3 leading-tight">
               Why Choose <span className="text-white">Tabla Ballroom? </span>
             </h2>
             <div className="w-16 h-1 bg-white me-auto mb-6"></div>
-            {/* Plan 1 */}
             <div className="flex items-start gap-4 mb-4 border-b border-dashed border-gray-400 pb-4">
               <div className="w-10 min-w-10 h-10 bg-white text-red-800 rounded-full flex items-center justify-center font-bold text-lg">
                 1
@@ -244,8 +231,6 @@ const Ballroom = () => {
                 </p>
               </div>
             </div>
-
-            {/* Plan 2 */}
             <div className="flex items-start gap-4 mb-4 border-b border-dashed border-gray-400 pb-4">
               <div className="w-10 min-w-10 h-10 bg-white text-red-800 rounded-full flex items-center justify-center font-bold text-lg">
                 2
@@ -263,8 +248,6 @@ const Ballroom = () => {
                 </p>
               </div>
             </div>
-
-            {/* Plan 3 */}
             <div className="flex items-start gap-4 mb-4 border-b border-dashed border-gray-400 pb-4">
               <div className="w-10 min-w-10 h-10 bg-white text-red-800 rounded-full flex items-center justify-center font-bold text-lg">
                 3
@@ -280,8 +263,6 @@ const Ballroom = () => {
                 </p>
               </div>
             </div>
-
-            {/* Plan 4 */}
             <div className="flex items-start gap-4 mb-4 border-b border-dashed border-gray-400 pb-4">
               <div className="w-10 min-w-10 h-10 bg-white text-red-800 rounded-full flex items-center justify-center font-bold text-lg">
                 4
@@ -297,8 +278,6 @@ const Ballroom = () => {
                 </p>
               </div>
             </div>
-
-            {/* Plan 5 */}
             <div className="flex items-start gap-4">
               <div className="w-10 min-w-10 h-10 bg-white text-red-800 rounded-full flex items-center justify-center font-bold text-lg">
                 5
@@ -314,8 +293,6 @@ const Ballroom = () => {
               </div>
             </div>
           </div>
-
-          {/* Image Content */}
           <div className="lg:w-1/2 why-choose-img">
             <Image
               className="rounded-xl object-cover"
@@ -330,7 +307,6 @@ const Ballroom = () => {
       </section>
 
       <section className="ballroom-sec max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-12">
-        {/* Block 1 - Image Left, Text Right */}
         <div className="ballroom-list">
           <div className="img-part">
             <Image
@@ -394,15 +370,11 @@ const Ballroom = () => {
             </p>
           </div>
         </div>
-        {/* Block 2 - Text Left, Image Right */}
         <div className="ballroom-list">
           <div className="flex flex-col justify-center order-2 md:order-1 desc-part">
             <h3 className="text-xl font-semibold mb-4">
               What&apos;s Included with the Ballroom Rental?
             </h3>
-            {/* <p className="text-gray-700 mb-4">
-          Deliver great service experiences fast – without the complexity of traditional ITSM solutions.
-        </p> */}
             <ul className="space-y-2 text-sm text-gray-700 dark:text-white">
               <li className="flex items-start text-[15px]">
                 <span className="text-red-800 mr-2 dark:text-white">
@@ -477,7 +449,6 @@ const Ballroom = () => {
             />
           </div>
         </div>
-        {/* Block 3 - Image Left, Text Right */}
         <div className="ballroom-list">
           <div className="img-part">
             <Image

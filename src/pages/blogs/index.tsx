@@ -112,12 +112,7 @@ export default function Blog({ blogs }: { blogs: BlogPost[] }) {
       </Layout>
     </>
   );
-} {/* <a
-  href="javascript:;"
-  className="cursor-pointer text-lg text-red-800 font-normal"
->
-  Read more..
-</a> */}
+}
 
 
 

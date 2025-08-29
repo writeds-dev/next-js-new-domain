@@ -73,9 +73,6 @@ export default function Home() {
             aria-label="Facebook, opens in a new window" href="https://m.facebook.com/tablaindiancatering" className="fixed-facebook">
               <FaFacebook className='text-md' /> <span>Facebook</span></Link>
           </div>
-          {/* <div>
-            <a href="https://x.com/i/flow/login?redirect_after_login=%2Ftablacuisine" aria-label="twitter" className="fixed-twitter" target="_blank"> <FaTwitter className='text-md' /> <span>Twitter</span></a>
-          </div> */}
         </div>
       </Layout>
     </>

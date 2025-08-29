@@ -32,14 +32,18 @@ export default function About({ data }: AboutProps) {
   const {
     leftImage,
     centerImage,
-    rightContent: { heading, initialParagraphs, expandableParagraphs, reception },
+    rightContent: {
+      heading,
+      initialParagraphs,
+      expandableParagraphs,
+      reception,
+    },
   } = data;
 
   return (
     <section id="about" className="about-area py-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="about-inner flex gap-14 items-center">
-          {/* Left */}
           <div className="w-1/3">
             <div className="flex items-center justify-center">
               <Image
@@ -54,8 +58,6 @@ export default function About({ data }: AboutProps) {
               <span className="font-semibold">{leftImage.highlight}</span>
             </p>
           </div>
-
-          {/* Center */}
           <div className="w-1/3">
             <div className="relative center-img mb-6">
               <Image
@@ -67,8 +69,6 @@ export default function About({ data }: AboutProps) {
               />
             </div>
           </div>
-
-          {/* Right */}
           <div className="w-1/3 tabla-about-catering">
             <h2 className="text-red-800 text-2xl font-bold leading-8">
               {heading}
@@ -97,8 +97,14 @@ export default function About({ data }: AboutProps) {
                 </button>
               )}
 
-              {reception && <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4">{reception}</Link>
-              }
+              {reception && (
+                <Link
+                  href="/"
+                  className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4 mt-4"
+                >
+                  {reception}
+                </Link>
+              )}
             </div>
           </div>
         </div>

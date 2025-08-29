@@ -163,9 +163,7 @@ const ServicesPage = () => {
 
   return (
     <Layout>
-      {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-        {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
           src="/shared/wedding/banner-768-by-400.webp" // 768 × 400
@@ -173,8 +171,6 @@ const ServicesPage = () => {
           priority
           alt="Mobile Sub Banner for Catering service for wedding"
         />
-
-        {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
           src="/shared/wedding/banner-1280-by-500.webp" // 1280 × 500
@@ -182,8 +178,6 @@ const ServicesPage = () => {
           priority
           alt="Tablet Sub Banner for Catering service for wedding"
         />
-
-        {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
           src="/shared/wedding/banner-1920-by-800.webp" // 1920 × 800
@@ -191,8 +185,6 @@ const ServicesPage = () => {
           priority
           alt="Desktop Sub Banner for Catering service for wedding"
         />
-
-        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
@@ -206,13 +198,9 @@ const ServicesPage = () => {
         </div>
       </div>
 
-      {/* About Section */}
       <section className="about-area max-w-6xl mx-auto px-6 pt-8 pb-0 md:pt-16 md:pb-8">
         <div className="flex flex-col md:flex-row items-start justify-between about-top-header md:gap-6 gap-6">
           <div className="w-full md:w-1/2 relative">
-            {/* <div className="text-sm text-red-800 font-semibold uppercase">
-            What We Do
-          </div> */}
             <h2 className="text-2xl md:text-3xl font-bold mt-2">
               Indian Wedding Catering for Your Special Day
             </h2>
@@ -303,11 +291,7 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      {/* Sangeet Section */}
-
       <Sangeet></Sangeet>
-
-      {/* usa section */}
 
       <section className="about-area max-w-6xl mx-auto px-6 py-16 flex flex-col lg:flex-row items-center justify-center md:gap-6 gap-6">
         <div className="about-right w-full lg:w-1/2">
@@ -349,7 +333,6 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      {/* Wedding Section */}
       <section className="wedding-area pb-16">
         <div className="flex flex-col md:flex-row w-full wedding-inner">
           <div className="relative w-full md:w-1/2 wedding-list">
@@ -392,8 +375,6 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      {/* Services Area */}
-
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center flex-col md:flex-row md:justify-between gap-2">
@@ -414,7 +395,6 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        {/* Service 1 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
@@ -440,7 +420,6 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
@@ -465,7 +444,6 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        {/* Service 3 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
@@ -496,7 +474,6 @@ const ServicesPage = () => {
           </div>
         </div>
 
-        {/* Service 4 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
@@ -523,7 +500,6 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      {/* Contact Section */}
       <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
@@ -547,7 +523,6 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      {/* FAQ Section */}
       <AccordionList accordionData={accordionData} />
 
       <Dialog

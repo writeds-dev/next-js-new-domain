@@ -8,9 +8,7 @@ import Form from "@/shared/appForm";
 export default function Contactus() {
   return (
     <Layout>
-      {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-        {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
           src="/shared/contact/banner-768-by-400.webp" // 768 × 400
@@ -18,8 +16,6 @@ export default function Contactus() {
           priority
           alt="Mobile Sub Banner for Catering service for contact"
         />
-
-        {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
           src="/shared/contact/banner-1280-by-500.webp" // 1280 × 500
@@ -27,8 +23,6 @@ export default function Contactus() {
           priority
           alt="Tablet Sub Banner for Catering service for contact"
         />
-
-        {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
           src="/shared/contact/banner-1920-by-800.webp" // 1920 × 800
@@ -36,31 +30,22 @@ export default function Contactus() {
           priority
           alt="Desktop Sub Banner for Catering service for contact"
         />
-
-        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex lg:items-center items-end lg:pb-0 pb-16 px-8 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-3xl md:text-4xl font-bold mb-0">Contact Us</h1>
-            {/* <p className="text-gray-300 text-sm md:text-base">
-              <span className="text-white">Home</span> / Private Event Catering Service
-            </p> */}
           </div>
         </div>
       </div>
 
-      {/* Contact Form Card */}
       <section className="px-6">
         <div className="contact-card-area max-w-4xl mx-auto mt-8 lg:mt-[-100px] mb-14 px-6 md:px-18 py-6 md:py-12 bg-white shadow-xl rounded-2xl relative z-10">
           <Form></Form>
         </div>
       </section>
 
-      {/* Contact Detail Card */}
-
       <section className="px-6 pt-8">
         <div className="max-w-4xl mx-auto mb-10 p-6 bg-white rounded-2xl border border-gray-200">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            {/* Address */}
             <div className="space-y-2">
               <div className="w-12 h-12 mx-auto flex items-center justify-center bg-orange-100 text-orange-500 rounded-xl text-xl">
                 <FaMapMarkerAlt />
@@ -71,7 +56,6 @@ export default function Contactus() {
               </p>
             </div>
 
-            {/* Contact */}
             <div className="space-y-2">
               <div className="w-12 h-12 mx-auto flex items-center justify-center bg-cyan-100 text-cyan-500 rounded-xl text-xl">
                 <FaPhone />
@@ -86,7 +70,6 @@ export default function Contactus() {
               </Link>
             </div>
 
-            {/* Email */}
             <div className="space-y-2">
               <div className="w-12 h-12 mx-auto flex items-center justify-center bg-green-100 text-green-500 rounded-xl text-xl">
                 <FaEnvelope />

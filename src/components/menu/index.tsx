@@ -66,7 +66,7 @@ export default function Menu({
 
   // const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
 
-    const router = useRouter();
+  const router = useRouter();
 
   const handleOpenForm = (e: any, selectedMenu: any) => {
     e.preventDefault();
@@ -78,11 +78,6 @@ export default function Menu({
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-
-  // Close the thank you modal
-  // const handleCloseThankYou = () => {
-  //   setThankYouModalOpen(false);
-  // };
 
   // Handle form submission
   const handleSubmit = async (values: any) => {
@@ -119,7 +114,7 @@ export default function Menu({
 
       setFormModalOpen(false);
       // setThankYouModalOpen(true);
-         router.push("/thankyou");
+      router.push("/thankyou");
     }
   };
 
@@ -214,23 +209,16 @@ export default function Menu({
             <h2 className="text-white text-2xl md:text-3xl font-semibold mb-6">
               {conventionPlan.innerText}
             </h2>
-            <button onClick={(e) => handleOpenForm(e, conventionPlan)}
+            <button
+              onClick={(e) => handleOpenForm(e, conventionPlan)}
               className="inline-flex cursor-pointer items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
             >
               {conventionPlan.label}
             </button>
           </div>
         </div>
-
-        // <div className="text-white p-8 rounded-xl dark:text-white max-w-5xl mx-auto bg-[#a50d12] flex items-center flex-col justify-between gap-4 mt-0">
-        //   <span className="text-2xl">{conventionPlan.innerText}</span>
-        //   <a className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center" href={conventionPlan.href}>
-        //     {conventionPlan.label}
-        //   </a>
-        // </div>
       )}
 
-      {/* Email Form Modal */}
       <Dialog
         open={formModalOpen}
         onClose={handleCloseForm}
@@ -322,38 +310,6 @@ export default function Menu({
           </Formik>
         </Box>
       </Dialog>
-
-      {/* Thank You Modal */}
-      {/* <Dialog
-        open={thankYouModalOpen}
-        onClose={handleCloseThankYou}
-        maxWidth="xs"
-        fullWidth
-      >
-        <Box textAlign="center" p={4}>
-          <Typography variant="h5" gutterBottom>
-            <div className="flex justify-center mb-4">
-              <div className="bg-green-100 text-green-600 p-5 rounded-full">
-                <IoCheckmarkDoneOutline className="text-4xl" />
-              </div>
-            </div>
-
-            <h4 className="text-center font-semibold">Thank You!</h4>
-          </Typography>
-          <Typography variant="body1" mb={3}>
-            We&apos;ve just sent the link to your inbox. Please check your
-            email.
-          </Typography>
-          <Button
-            type="button"
-            color="success"
-            variant="contained"
-            onClick={handleCloseThankYou}
-          >
-            Close
-          </Button>
-        </Box>
-      </Dialog> */}
     </section>
   );
 }

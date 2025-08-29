@@ -34,7 +34,7 @@ const validationSchema = Yup.object({
     .required("Email is required"),
 });
 
-const ServicesPage = ()=> {
+const ServicesPage = () => {
   const slides = [
     "/shared/corporate/lets-make-slide1.webp",
     "/shared/corporate/lets-make-slide2.webp",
@@ -78,65 +78,68 @@ const ServicesPage = ()=> {
     },
   ];
 
-   const [formModalOpen, setFormModalOpen] = useState(false);
-  
-      const [pdfUrl, setPdfUrl] = useState("https://tablacatering.com/shared/Tabla-Convention-Corporate.pdf");
-  
-     const handleOpenForm = (e: any, pdfUrl: any) => {
-      e.preventDefault();
-      setPdfUrl(pdfUrl);
-      setFormModalOpen(true);
-    };
-  
-      // Close the form modal
-    const handleCloseForm = () => {
-      setFormModalOpen(false);
-    };
-  
-      // Handle form submission
-      const handleSubmit = async (values: any) => {
-        if (values.email.trim() !== "") {
-          const emailTemplate = downloadWCorporateConventionMenu(values.fullName, pdfUrl);
-          console.log("Email template generated:", emailTemplate);
-                console.log(pdfUrl)
-  
-          const goatResponse = await axios.post(
-            "https://api.goatcampaign.com/v1/access-token",
-            {
-              tenantId: "63cd8baecbab01ef459c147c",
-              secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-            }
-          );
-    
-          const token = goatResponse.data?.["data"]?.["tenantToken"];
-    
-          await axios.post(
-            "https://api.goatcampaign.com/v1/mail/send",
-            {
-              from: "info@tablacuisine.com",
-              to: values.email.trim(),
-              subject: "Tabla’s Corporate & Convention Events",
-              html: emailTemplate,
-            },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-              },
-            }
-          );
-    
-          setFormModalOpen(false);
-          // setThankYouModalOpen(true);
-             window.location.href = "/thankyou";
+  const [formModalOpen, setFormModalOpen] = useState(false);
+
+  const [pdfUrl, setPdfUrl] = useState(
+    "https://tablacatering.com/shared/Tabla-Convention-Corporate.pdf"
+  );
+
+  const handleOpenForm = (e: any, pdfUrl: any) => {
+    e.preventDefault();
+    setPdfUrl(pdfUrl);
+    setFormModalOpen(true);
+  };
+
+  // Close the form modal
+  const handleCloseForm = () => {
+    setFormModalOpen(false);
+  };
+
+  // Handle form submission
+  const handleSubmit = async (values: any) => {
+    if (values.email.trim() !== "") {
+      const emailTemplate = downloadWCorporateConventionMenu(
+        values.fullName,
+        pdfUrl
+      );
+      console.log("Email template generated:", emailTemplate);
+      console.log(pdfUrl);
+
+      const goatResponse = await axios.post(
+        "https://api.goatcampaign.com/v1/access-token",
+        {
+          tenantId: "63cd8baecbab01ef459c147c",
+          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
         }
-      };
+      );
+
+      const token = goatResponse.data?.["data"]?.["tenantToken"];
+
+      await axios.post(
+        "https://api.goatcampaign.com/v1/mail/send",
+        {
+          from: "info@tablacuisine.com",
+          to: values.email.trim(),
+          subject: "Tabla’s Corporate & Convention Events",
+          html: emailTemplate,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      setFormModalOpen(false);
+      // setThankYouModalOpen(true);
+      window.location.href = "/thankyou";
+    }
+  };
 
   return (
     <Layout>
-      {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-        {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
           src="/shared/corporate/banner-768-by-400.webp" // 768 × 400
@@ -144,8 +147,6 @@ const ServicesPage = ()=> {
           priority
           alt="Mobile Sub Banner for Catering service for corporate"
         />
-
-        {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
           src="/shared/corporate/banner-1280-by-500.webp" // 1280 × 500
@@ -153,8 +154,6 @@ const ServicesPage = ()=> {
           priority
           alt="Tablet Sub Banner for Catering service for corporate"
         />
-
-        {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
           src="/shared/corporate/banner-1920-by-800.webp" // 1920 × 800
@@ -162,8 +161,6 @@ const ServicesPage = ()=> {
           priority
           alt="Desktop Sub Banner for Catering service for corporate"
         />
-
-        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
@@ -177,7 +174,6 @@ const ServicesPage = ()=> {
         </div>
       </div>
 
-      {/* About Section */}
       <section className="about-area max-w-6xl mx-auto px-6 py-16 flex flex-col lg:flex-row items-center justify-center">
         <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
           <Image
@@ -251,7 +247,6 @@ const ServicesPage = ()=> {
         </div>
       </section>
 
-      {/* Wedding Section */}
       <section className="wedding-area pb-16">
         <div className="flex flex-col md:flex-row w-full wedding-inner">
           <div className="relative w-full md:w-1/2 wedding-list">
@@ -277,9 +272,6 @@ const ServicesPage = ()=> {
                   Let&apos;s Make Your Corporate Event Unforgettable
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
-                {/* <p className="text-sm md:text-base mb-4">
-                  Whether it’s a large gathering or an intimate event...
-                </p> */}
                 <p className="text-sm md:text-base mt-3">
                   Whether you&apos;re hosting a boardroom lunch or a large
                   conference, Tabla&apos;s team is ready to serve with
@@ -298,8 +290,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
       </section>
-
-      {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-6xl mx-auto text-center">
@@ -321,7 +311,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
 
-        {/* Service 1 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
@@ -346,7 +335,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
 
-        {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
@@ -371,7 +359,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
 
-        {/* Service 3 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
@@ -396,7 +383,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
 
-        {/* Service 4 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h3 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
@@ -421,7 +407,6 @@ const ServicesPage = ()=> {
         </div>
       </section>
 
-      {/* Contact Section */}
       <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
@@ -445,10 +430,9 @@ const ServicesPage = ()=> {
         </div>
       </section>
 
-      {/* FAQ Section */}
       <AccordionList accordionData={accordionData} />
 
-         <Dialog
+      <Dialog
         open={formModalOpen}
         onClose={handleCloseForm}
         maxWidth="xs"
@@ -539,9 +523,8 @@ const ServicesPage = ()=> {
           </Formik>
         </Box>
       </Dialog>
-
     </Layout>
   );
-}
+};
 
 export default ServicesPage;

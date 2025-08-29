@@ -34,8 +34,7 @@ const validationSchema = Yup.object({
     .required("Email is required"),
 });
 
-
-const ServicesPage = ()=> {
+const ServicesPage = () => {
   const slides = [
     "/shared/tray/why-choose-slide1.webp",
     "/shared/tray/why-choose-slide2.webp",
@@ -79,66 +78,65 @@ const ServicesPage = ()=> {
     },
   ];
 
-   const [formModalOpen, setFormModalOpen] = useState(false);
+  const [formModalOpen, setFormModalOpen] = useState(false);
 
-    const [pdfUrl, setPdfUrl] = useState("https://tablacatering.com/shared/TrayOrder.pdf");
+  const [pdfUrl, setPdfUrl] = useState(
+    "https://tablacatering.com/shared/TrayOrder.pdf"
+  );
 
-   const handleOpenForm = (e: any, pdfUrl: any) => {
+  const handleOpenForm = (e: any, pdfUrl: any) => {
     e.preventDefault();
     setPdfUrl(pdfUrl);
     setFormModalOpen(true);
   };
 
-    // Close the form modal
+  // Close the form modal
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
 
-    // Handle form submission
-    const handleSubmit = async (values: any) => {
-      if (values.email.trim() !== "") {
-        const emailTemplate = downloadTrayMenu(values.fullName, pdfUrl);
-        console.log("Email template generated:", emailTemplate);
-              console.log(pdfUrl)
+  // Handle form submission
+  const handleSubmit = async (values: any) => {
+    if (values.email.trim() !== "") {
+      const emailTemplate = downloadTrayMenu(values.fullName, pdfUrl);
+      console.log("Email template generated:", emailTemplate);
+      console.log(pdfUrl);
 
-        const goatResponse = await axios.post(
-          "https://api.goatcampaign.com/v1/access-token",
-          {
-            tenantId: "63cd8baecbab01ef459c147c",
-            secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-          }
-        );
-  
-        const token = goatResponse.data?.["data"]?.["tenantToken"];
-  
-        await axios.post(
-          "https://api.goatcampaign.com/v1/mail/send",
-          {
-            from: "info@tablacuisine.com",
-            to: values.email.trim(),
-            subject: "Your Tabla Catering Tray Order Menu 🍽️",
-            html: emailTemplate,
+      const goatResponse = await axios.post(
+        "https://api.goatcampaign.com/v1/access-token",
+        {
+          tenantId: "63cd8baecbab01ef459c147c",
+          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
+        }
+      );
+
+      const token = goatResponse.data?.["data"]?.["tenantToken"];
+
+      await axios.post(
+        "https://api.goatcampaign.com/v1/mail/send",
+        {
+          from: "info@tablacuisine.com",
+          to: values.email.trim(),
+          subject: "Your Tabla Catering Tray Order Menu 🍽️",
+          html: emailTemplate,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
           },
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
-  
-        setFormModalOpen(false);
-        // setThankYouModalOpen(true);
-           window.location.href = "/thankyou";
-      }
-    };
+        }
+      );
 
+      setFormModalOpen(false);
+      // setThankYouModalOpen(true);
+      window.location.href = "/thankyou";
+    }
+  };
 
   return (
     <Layout>
-      {/* Sub Banner */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
-        {/* Mobile Image */}
         <Image
           className="w-full h-full object-cover block md:hidden"
           src="/shared/tray/banner-768-by-400.webp" // 768 × 400
@@ -146,8 +144,6 @@ const ServicesPage = ()=> {
           priority
           alt="Mobile Sub Banner for Catering service for convention"
         />
-
-        {/* Tablet Image */}
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
           src="/shared/tray/banner-1280-by-500.webp" // 1280 × 500
@@ -155,8 +151,6 @@ const ServicesPage = ()=> {
           priority
           alt="Tablet Sub Banner for Catering service for convention"
         />
-
-        {/* Desktop Image */}
         <Image
           className="w-full h-full object-cover hidden lg:block"
           src="/shared/tray/banner-1920-by-800.webp" // 1920 × 800
@@ -164,8 +158,6 @@ const ServicesPage = ()=> {
           priority
           alt="Desktop Sub Banner for Catering service for convention"
         />
-
-        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
@@ -178,7 +170,6 @@ const ServicesPage = ()=> {
         </div>
       </div>
 
-      {/* About Section */}
       <section className="about-area max-w-6xl mx-auto px-6 py-16 flex flex-col lg:flex-row items-center justify-center">
         <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
           <Image
@@ -230,15 +221,13 @@ const ServicesPage = ()=> {
             more special with Tabla on the table.
           </p>
           <button
-           onClick={(e) => handleOpenForm(e, pdfUrl)}
+            onClick={(e) => handleOpenForm(e, pdfUrl)}
             className="text-white btn-bg-dark-pink  cursor-pointer font-medium rounded-lg text-[16px] md:text-lg px-5 py-3   inline-flex items-center flex"
           >
             <BsDownload className="me-3" /> Download Tray Order Menu
           </button>
         </div>
       </section>
-
-      {/* serves  */}
 
       <section className="serves-area pb-16">
         <div className="max-w-6xl mx-auto px-6">
@@ -276,7 +265,7 @@ const ServicesPage = ()=> {
           </div>
         </div>
       </section>
-      {/* Wedding Section */}
+
       <section className="wedding-area pb-16">
         <div className="flex flex-col md:flex-row w-full wedding-inner">
           <div className="relative w-full md:w-1/2 wedding-list">
@@ -307,8 +296,9 @@ const ServicesPage = ()=> {
                   We step in with ready-to-serve flavor packed trays that take
                   the stress out of feeding a crowd. With different tray sizes
                   that cater to our guests, hosting your next gathering just got
-                  a lot easier. Just place your order and we&apos;ll take care of the
-                  rest. You create memories, and we&apos;ll handle the meal.
+                  a lot easier. Just place your order and we&apos;ll take care
+                  of the rest. You create memories, and we&apos;ll handle the
+                  meal.
                 </p>
               </div>
             </div>
@@ -319,8 +309,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
       </section>
-
-      {/* Services Area */}
 
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-6xl mx-auto text-center">
@@ -342,7 +330,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
 
-        {/* Service 1 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
@@ -366,7 +353,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
 
-        {/* Service 2 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="green-bg p-8 w-full md:w-1/2 service-desc flex items-start justify-center">
             <h2 className="text-white uppercase text-[22px] md:text-[28px] font-bold mb-2">
@@ -390,7 +376,6 @@ const ServicesPage = ()=> {
           </div>
         </div>
 
-        {/* Service 3 */}
         <div className="flex flex-col md:flex-row items-center service-items">
           <div className="w-full md:w-1/2 h-64 md:h-full service-img">
             <Image
@@ -415,7 +400,6 @@ const ServicesPage = ()=> {
         </div>
       </section>
 
-      {/* Contact Section */}
       <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
@@ -433,111 +417,108 @@ const ServicesPage = ()=> {
                 href="/contactus"
                 className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
               >
-               <BsTelephoneInbound  className="me-2" /> Contact Us
+                <BsTelephoneInbound className="me-2" /> Contact Us
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
       <AccordionList accordionData={accordionData} />
 
+      <Dialog
+        open={formModalOpen}
+        onClose={handleCloseForm}
+        maxWidth="xs"
+        fullWidth
+      >
+        <Box>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            className="bg-[#a50d12] text-white"
+            gap={3}
+            px={2}
+            pt={1.2}
+            pb={1}
+          >
+            <div>
+              <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+                <MdOutlineMenuBook className="me-1" /> Download Menu
+              </DialogTitle>
+            </div>
+            <IconButton onClick={handleCloseForm}>
+              <CloseIcon className="text-white" />
+            </IconButton>
+          </Box>
 
-         <Dialog
-              open={formModalOpen}
-              onClose={handleCloseForm}
-              maxWidth="xs"
-              fullWidth
-            >
-              <Box>
-                <Box
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  className="bg-[#a50d12] text-white"
-                  gap={3}
-                  px={2}
-                  pt={1.2}
-                  pb={1}
-                >
-                  <div>
-                    <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
-                      <MdOutlineMenuBook className="me-1" /> Download Menu
-                    </DialogTitle>
+          <Formik
+            initialValues={{
+              fullName: "",
+              email: "",
+            }}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit}
+          >
+            {({ values, errors, touched, handleChange, handleBlur }) => (
+              <Form>
+                <DialogContent sx={{ pb: 1 }}>
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Full Name
+                    </Typography>
+                    <TextField
+                      label="Enter your Name"
+                      type="text"
+                      fullWidth
+                      variant="outlined"
+                      name="fullName"
+                      value={values.fullName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.fullName && Boolean(errors.fullName)}
+                      helperText={touched.fullName && errors.fullName}
+                    />
                   </div>
-                  <IconButton onClick={handleCloseForm}>
-                    <CloseIcon className="text-white" />
-                  </IconButton>
-                </Box>
-      
-                <Formik
-                  initialValues={{
-                    fullName: "",
-                    email: "",
-                  }}
-                  validationSchema={validationSchema}
-                  onSubmit={handleSubmit}
-                >
-                  {({ values, errors, touched, handleChange, handleBlur }) => (
-                    <Form>
-                      <DialogContent sx={{ pb: 1 }}>
-                        <div className="mb-4">
-                          <Typography variant="body2" mb={1}>
-                            Full Name
-                          </Typography>
-                          <TextField
-                            label="Enter your Name"
-                            type="text"
-                            fullWidth
-                            variant="outlined"
-                            name="fullName"
-                            value={values.fullName}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            error={touched.fullName && Boolean(errors.fullName)}
-                            helperText={touched.fullName && errors.fullName}
-                          />
-                        </div>
-      
-                        <div className="mb-4">
-                          <Typography variant="body2" mb={1}>
-                            Email ID
-                          </Typography>
-                          <TextField
-                            label="Enter your Email ID"
-                            type="email"
-                            fullWidth
-                            variant="outlined"
-                            name="email"
-                            value={values.email}
-                            onChange={handleChange}
-                            onBlur={handleBlur}
-                            error={touched.email && Boolean(errors.email)}
-                            helperText={touched.email && errors.email}
-                          />
-                        </div>
-                      </DialogContent>
-      
-                      <DialogActions sx={{ px: 3, pb: 2 }}>
-                        <Button
-                          color="success"
-                          variant="contained"
-                          className="w-full"
-                          type="submit"
-                          disabled={!values.fullName || !values.email}
-                        >
-                          Submit
-                        </Button>
-                      </DialogActions>
-                    </Form>
-                  )}
-                </Formik>
-              </Box>
-            </Dialog>
 
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Email ID
+                    </Typography>
+                    <TextField
+                      label="Enter your Email ID"
+                      type="email"
+                      fullWidth
+                      variant="outlined"
+                      name="email"
+                      value={values.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.email && Boolean(errors.email)}
+                      helperText={touched.email && errors.email}
+                    />
+                  </div>
+                </DialogContent>
+
+                <DialogActions sx={{ px: 3, pb: 2 }}>
+                  <Button
+                    color="success"
+                    variant="contained"
+                    className="w-full"
+                    type="submit"
+                    disabled={!values.fullName || !values.email}
+                  >
+                    Submit
+                  </Button>
+                </DialogActions>
+              </Form>
+            )}
+          </Formik>
+        </Box>
+      </Dialog>
     </Layout>
   );
-}
+};
 
 export default ServicesPage;

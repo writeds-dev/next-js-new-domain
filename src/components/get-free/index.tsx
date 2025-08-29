@@ -4,29 +4,8 @@ import Link from "next/link";
 export default function GetFree() {
   return (
     <>
-      {/* <section className="get-free bg-red-800 p-4 rounded-xl flex items-center gap-4 justify-between text-white max-w-5xl mx-auto">
-        <div>
-          <h2 className="text-3xl mb-3">Plan your wedding event today! </h2>
-          <p className="text-md">
-            If you are searching for Indian catering near me, or looking <br />{" "}
-            for live food stations, you&apos;re in the right place.
-          </p>
-        </div>
-        <div className="d-block flex-fill">
-          <Link
-            href="/"
-            rel="noopener noreferrer"
-            className="bg-white rounded py-3 px-6 text-red-900 inline-block text-center"
-            aria-label=""
-          >
-            Get a free tasting for your next convention!
-          </Link>
-        </div>
-      </section> */}
-      {/* bg-[#e06145] */}
       <section className="get-free max-w-6xl mx-auto mt-6 mb-18 px-4">
         <div className="relative bg-[#4e5d0e] get-free-area p-6 md:p-10 lg:p-16 flex flex-col lg:flex-row items-start justify-between">
-          {/* Text + Input Section */}
           <div className="text-white z-10 get-free-content">
             <p className="text-sm font-medium mb-2 uppercase tracking-widest">
               Why Choose
@@ -42,8 +21,7 @@ export default function GetFree() {
             </ul>
             <p className="text-[18px] mb-4">
               If you are searching for Indian Wedding Catering near you, or
-              looking
-              for live food stations, you&apos;re in the right place.
+              looking for live food stations, you&apos;re in the right place.
             </p>
             <p className="text-xl mb-4">Plan your dream wedding today!</p>
             <Link
@@ -53,8 +31,6 @@ export default function GetFree() {
               Get A Free Tasting For Your Special Celebration!
             </Link>
           </div>
-
-          {/* Bowl Image */}
           <Image
             width={400}
             height={400}
@@ -62,10 +38,7 @@ export default function GetFree() {
             src="/shared/INDO CHINESE 2.png"
             alt=""
           />
-
-          {/* Decorative Dots & Veggies */}
           <div className="absolute bottom-8 left-1/3 w-5 h-5 bg-yellow-400 rounded-full"></div>
-          {/* <div className="absolute bottom-12 right-10 w-3 h-3 bg-red-400 rounded-full"></div> */}
           <Image
             src="/shared/onion.svg"
             width={250}
