@@ -58,9 +58,9 @@ export default function Service({ data }: ServiceSectionProps) {
                 {item.link.label && (
                   <Link
                     className="w-full text-center block bg-red-800 mt-6 text-white py-2.5 px-4 rounded font-medium hover:bg-red-800 transition-colors duration-200"
-                    href={item.link.href}
+                    href={item.link.href} aria-label={`Explore Catering for ${item.title}`}
                   >
-                    {item.link.label}{" "}
+                    {item.link.label}
                   </Link>
                 )}
               </div>
