@@ -173,13 +173,13 @@ export default function Menu({
                         </li>
                       ))}
                     </ul>
-                    <span
+                    <button
                       onClick={(e) => handleOpenForm(e, section)}
                       className="cursor-pointer catering-menu_start-button bg-white font-semibold rounded py-2 px-3 text-red-900"
                       aria-label={section.ariaLabel}
                     >
                       View Full Menu
-                    </span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -214,11 +214,11 @@ export default function Menu({
             <h2 className="text-white text-2xl md:text-3xl font-semibold mb-6">
               {conventionPlan.innerText}
             </h2>
-            <span onClick={(e) => handleOpenForm(e, conventionPlan)}
+            <button onClick={(e) => handleOpenForm(e, conventionPlan)}
               className="inline-flex cursor-pointer items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
             >
               {conventionPlan.label}
-            </span>
+            </button>
           </div>
         </div>
 
