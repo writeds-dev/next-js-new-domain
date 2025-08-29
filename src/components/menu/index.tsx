@@ -176,7 +176,7 @@ export default function Menu({
                     <button
                       onClick={(e) => handleOpenForm(e, section)}
                       className="cursor-pointer catering-menu_start-button bg-white font-semibold rounded py-2 px-3 text-red-900"
-                      aria-label={section.ariaLabel}
+                      aria-label={`View Full Menu – ${section.ariaLabel}`}
                     >
                       View Full Menu
                     </button>
