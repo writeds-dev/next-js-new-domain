@@ -265,7 +265,7 @@ const ServicesPage = ()=> {
                 </span>
                 Medium
               </li>
-              <li className="text-[#047481] shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded three">
+              <li className="text-[#0C5C64] shadow font-semibold text-[20px] px-3 py-2 md:py-4 rounded three">
                 {" "}
                 <span className="block text-sm text-gray-700 font-normal">
                   (serves 40-45 people)

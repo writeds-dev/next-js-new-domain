@@ -105,7 +105,7 @@ return (
             top-1/2 right-3 md:right-5 left-auto 
             -translate-y-1/2 
             rounded-xl border border-white 
-            bg-white/80 py-6 px-6 
+            bg-white/90 py-6 px-6 
             shadow-lg shadow-black/5 
             saturate-200 backdrop-blur-sm 
             max-w-lg
@@ -113,10 +113,10 @@ return (
             md:max-w-lg
             w-[92%] sm:w-auto
           ">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            <h2 className="text-xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Sangeet Night
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-800 mb-6">
+            <p className="text-sm sm:text-base md:text-lg text-gray-900 mb-6">
               A Sangeet is more than just an event — it’s an auspicious night where your loved ones find joy, music, and endless dancing. 
               We tune in with your favourite cuisine and make this festive vibe even more special. 
               As they say, the way to the heart is through the stomach. We ensure to present the best — from starters to main courses — 
