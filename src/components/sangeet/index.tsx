@@ -20,7 +20,7 @@ import * as Yup from "yup";
 import axios from "axios";
 import { downloadSangeetMenu } from "@/shared/emailTemplate/sangeet";
 
-// Form validation schema using Yup
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string()
@@ -41,12 +41,12 @@ export default function Sangeet() {
     setFormModalOpen(true);
   };
 
-  // Close the form modal
+  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
 
-  // Handle form submission
+  
   const handleSubmit = async (values: any) => {
     if (values.email.trim() !== "") {
       const emailTemplate = downloadSangeetMenu(values.fullName, pdfUrl);
@@ -80,7 +80,6 @@ export default function Sangeet() {
       );
 
       setFormModalOpen(false);
-      // setThankYouModalOpen(true);
       window.location.href = "/thankyou";
     }
   };

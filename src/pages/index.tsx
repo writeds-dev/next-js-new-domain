@@ -288,19 +288,10 @@ const menuData ={
 ],
 }
 
-
-// const videoSectionData = {
-//   videoId: "59w-EuS2lVA",
-//   title: "Tabla Catering Nationwide",
-//   description:
-//     "Tabla Cuisine provides the best Indian catering services in Orlando, FL and across the USA. We help to transform your celebrations into unforgettable life experiences.",
-// };
-
 const faqData = [
   {
     question: "What types of events do you cover under Indian Catering Services?",
     answer: "We cater to private events such as birthday parties, baby showers, and anniversaries, as well as wedding ceremonies like haldi, sangeet, and reception, corporate events, and conventions.",
-    // cta: { label: "INQUIRE TODAY", href: "#home" },
   },
   {
     question: "Where can I find Corporate Catering in Usa for business events?",

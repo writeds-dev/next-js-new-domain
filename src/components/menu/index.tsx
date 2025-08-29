@@ -20,7 +20,7 @@ import axios from "axios";
 import { useRouter } from "next/router";
 import { downloadHomeMenu } from "@/shared/emailTemplate/homeMenu";
 
-// Form validation schema using Yup
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string()
@@ -74,12 +74,12 @@ export default function Menu({
     setFormModalOpen(true);
   };
 
-  // Close the form modal
+  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
 
-  // Handle form submission
+  
   const handleSubmit = async (values: any) => {
     if (values.email.trim() !== "") {
       // Ensure selectedMenu is typed and has pdfUrl
@@ -113,7 +113,6 @@ export default function Menu({
       );
 
       setFormModalOpen(false);
-      // setThankYouModalOpen(true);
       router.push("/thankyou");
     }
   };

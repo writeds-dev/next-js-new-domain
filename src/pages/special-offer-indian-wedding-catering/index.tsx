@@ -90,40 +90,13 @@ const heroData = {
   heading: "From Mehndi to Reception! Memorable Indian Wedding Catering",
   description:
     "Indian weddings are bursting with color, music and, most importantly, amazing food. Tabla Catering combines tasty and fresh Indian food that will have all your guests smiling. Whether you have a small or large group, we will provide the food that works for you.", 
-  // subheading: "Your dream wedding menu is just a step away! Fill out the form, and we’ll get in touch to create a perfect catering plan! ",
-  bulletPoints: [
+ bulletPoints: [
     "Your dream wedding menu is just a step away! ",
     " Fill out the form, and we’ll get in touch to create a perfect catering plan!",
   ],
-  // plan: " Explore Wedding Catering Options!",
   imageAlt: "catering services",
   logoAlt: "logo icons",
 };
-
-// const aboutData = {
-//   leftImage: {
-//     src: "/shared/cateringNationwideLogo.jpg",
-//     alt: "Tray orders Image",
-//     text: "We can prepare the food right in front of your guests, so they can see, smell, and taste the food at its best.",
-//     highlight: "",
-//   },
-//   centerImage: {
-//     src: "/shared/cateringNationWide.jpg",
-//     alt: "indian catering services",
-//   },
-//   rightContent: {
-//     heading: "Live Food Stations = Dinner and a Show",
-//     initialParagraphs: [
-//       "- Tandoori Grill",
-//       "- Chaat and Dosa Station",
-//       "- Kulfi and Indian Desserts",
-//       "- Indo‑Chinese Stir‑Fry",
-//       "- Live stations will provide a fun filled party and keep the food hot and fresh.",
-//       "- Ideas for your sangeet or reception?",
-//     ],
-//     reception: "Speak To A Professional For A Custom Wedding Food Plan!",
-//   },
-// };
 
 const cateringData = {
   image: {
@@ -255,42 +228,3 @@ const menuData = {
     label: "Download Our Wedding Menu PDF",
   },
 };
-
-// const videoSectionData = {
-//   videoId: "LqR2FOGMmcA",
-//   title: "Make Your Wedding Feast Extra Special",
-//   description:
-//     "Flowers may be forgotten, but people always remember the food! The Indian wedding catering team will help you select the starters, mains and sweets that everyone will love.",
-//     FreeConsult: "Book a Free Consultation!"
-// };
-
-// const serviceData = [
-//   {
-//     title: "",
-//     description: "1,000+ couples in the USA trust us",
-//       serviceImage: "/shared/Wedding-Catering.svg",
-//       logoAlt: "Wedding-Catering",
-//     link: { href: "", label: "" },
-//   },
-//   {
-//     title: "",
-//     description: "Adored by USA top wedding caterers",
-//       serviceImage: "/shared/Private-Catering.svg",
-//       logoAlt: "Private-Catering",
-//     link: { href: "", label: "" },
-//   },
-//   {
-//     title: "",
-//     description: "Select from pre-set menus or design your own",
-//       serviceImage: "/shared/Corporate-Catering.svg",
-//       logoAlt: "Corporate-Catering",
-//     link: { href: "", label: "" },
-//   },
-//   {
-//     title: "",
-//     description: "Our inviting team prepares, serves and cleans.",
-//       serviceImage: "/shared/Convention-Catering.svg",
-//       logoAlt: "Convention-Catering",
-//     link: { href: "", label: "" },
-//   },
-// ];

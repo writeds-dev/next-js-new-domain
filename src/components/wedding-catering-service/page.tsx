@@ -27,7 +27,7 @@ import * as Yup from "yup";
 import axios from "axios";
 import Sangeet from "../sangeet";
 
-// Form validation schema using Yup
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string()
@@ -117,12 +117,12 @@ const ServicesPage = () => {
     setFormModalOpen(true);
   };
 
-  // Close the form modal
+  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
 
-  // Handle form submission
+  
   const handleSubmit = async (values: any) => {
     if (values.email.trim() !== "") {
       const emailTemplate = downloadWeddingPrivateMenu(values.fullName, pdfUrl);
@@ -156,7 +156,6 @@ const ServicesPage = () => {
       );
 
       setFormModalOpen(false);
-      // setThankYouModalOpen(true);
       window.location.href = "/thankyou";
     }
   };

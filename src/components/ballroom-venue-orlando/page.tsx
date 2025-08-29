@@ -23,7 +23,7 @@ import * as Yup from "yup";
 import axios from "axios";
 import { downloadBallroomMenu } from "@/shared/emailTemplate/ballroom";
 
-// Form validation schema using Yup
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string()
@@ -46,12 +46,12 @@ const Ballroom = () => {
     setFormModalOpen(true);
   };
 
-  // Close the form modal
+  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
 
-  // Handle form submission
+  
   const handleSubmit = async (values: any) => {
     if (values.email.trim() !== "") {
       const emailTemplate = downloadBallroomMenu(values.fullName, pdfUrl);
@@ -85,7 +85,6 @@ const Ballroom = () => {
       );
 
       setFormModalOpen(false);
-      // setThankYouModalOpen(true);
       window.location.href = "/thankyou";
     }
   };

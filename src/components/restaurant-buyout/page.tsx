@@ -26,7 +26,7 @@ import { restaurantBuyoutMenu } from "@/shared/emailTemplate/restaurantbuyout";
 import { AiOutlineFileSearch } from "react-icons/ai";
 import Link from "next/link";
 
-// Form validation schema using Yup
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string()
@@ -83,12 +83,12 @@ const ServicesPage = () => {
     setFormModalOpen(true);
   };
 
-  // Close the form modal
+  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
 
-  // Handle form submission
+  
   const handleSubmit = async (values: any) => {
     if (values.email.trim() !== "") {
       const emailTemplate = restaurantBuyoutMenu(values.fullName, pdfUrl);
@@ -122,7 +122,6 @@ const ServicesPage = () => {
       );
 
       setFormModalOpen(false);
-      // setThankYouModalOpen(true);
       window.location.href = "/thankyou";
     }
   };
