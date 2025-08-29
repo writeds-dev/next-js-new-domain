@@ -1033,6 +1033,12 @@ button:focus, a:focus {
   height: 400px;
 }
 
+.backdrop-blur-sm {
+  background-color: rgba(255, 255, 255, 0.9); /* fallback */
+  -webkit-backdrop-filter: blur(4px); /* Safari */
+  backdrop-filter: blur(4px); /* Standard */
+}
+
 @media(max-width: 1023px){
   .choose-bg-image {
     height: 100%;
