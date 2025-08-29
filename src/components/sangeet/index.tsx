@@ -105,7 +105,7 @@ return (
             top-1/2 right-3 md:right-5 left-auto 
             -translate-y-1/2 
             rounded-xl border border-white 
-            bg-white/90 py-6 px-6 
+            bg-white/95 py-6 px-6 
             shadow-lg shadow-black/5 
             saturate-200 backdrop-blur-sm 
             max-w-lg
