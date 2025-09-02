@@ -42,9 +42,10 @@ export default function HeroBanner({ data }: HeroBannerProps) {
         <Image
           className="object-cover"
           src={backgroundImage}
+          alt={imageAlt}
           fill
           priority
-          alt={imageAlt}
+          sizes="100vw"
         />
       </div>
 
