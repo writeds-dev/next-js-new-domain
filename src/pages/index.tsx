@@ -44,8 +44,6 @@ export default function Home() {
 
         <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
 
-        {/* <Video {...videoSectionData}></Video> */}
-
          <HomeVideo></HomeVideo>
 
         <Faq items={faqData} ></Faq>

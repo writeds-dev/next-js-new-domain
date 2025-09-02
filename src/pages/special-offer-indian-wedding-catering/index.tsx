@@ -23,9 +23,8 @@ export default function Home() {
       <Layout>
         <HeroBanner data={heroData}></HeroBanner>
         <AboutSpecialWeddingIndian></AboutSpecialWeddingIndian>
-
         <Catering data={cateringData}></Catering>
-    <GetFree></GetFree>
+        <GetFree></GetFree>
         <Recognized
           title="Recognized By"
           images={[
@@ -89,8 +88,8 @@ const heroData = {
   logoImage: "/shared/svg.png",
   heading: "From Mehndi to Reception! Memorable Indian Wedding Catering",
   description:
-    "Indian weddings are bursting with color, music and, most importantly, amazing food. Tabla Catering combines tasty and fresh Indian food that will have all your guests smiling. Whether you have a small or large group, we will provide the food that works for you.", 
- bulletPoints: [
+    "Indian weddings are bursting with color, music and, most importantly, amazing food. Tabla Catering combines tasty and fresh Indian food that will have all your guests smiling. Whether you have a small or large group, we will provide the food that works for you.",
+  bulletPoints: [
     "Your dream wedding menu is just a step away! ",
     " Fill out the form, and we’ll get in touch to create a perfect catering plan!",
   ],
@@ -111,120 +110,120 @@ const cateringData = {
 
 const menuData = {
   subHeading: "No two weddings are the same, and that’s why Tabla Catering can provide different wedding menus that represent all flavors and traditions. Designed for any palate. Inspired by every Region.",
-  records:[  
-  {
-    title: "NORTH INDIAN",
-    description: [
-      "Butter Chicken",
-      "Dal Makhani",
-      "Paneer Tikka",
-      "Naan",
-      "Pulao",
-      "Chaat Bar",
-    ],
-    bgClass: "pink-area",
-    bgBoxClass: "cat-left-img",
-    pdfUrl: "https://www.tablacatering.com/shared/NORTH+INDIAN.pdf",
-    ariaLabel: "North View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/NORTH INDIAN 2.png",
-      alt: "indian food caterers",
+  records: [
+    {
+      title: "NORTH INDIAN",
+      description: [
+        "Butter Chicken",
+        "Dal Makhani",
+        "Paneer Tikka",
+        "Naan",
+        "Pulao",
+        "Chaat Bar",
+      ],
+      bgClass: "pink-area",
+      bgBoxClass: "cat-left-img",
+      pdfUrl: "https://www.tablacatering.com/shared/NORTH+INDIAN.pdf",
+      ariaLabel: "North View menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/NORTH INDIAN 2.png",
+        alt: "indian food caterers",
+      },
+      rightImage: {
+        src: "/shared/NORTH INDIAN.png",
+        alt: "NORTH INDIAN",
+      },
     },
-    rightImage: {
-      src: "/shared/NORTH INDIAN.png",
-      alt: "NORTH INDIAN",
+    {
+      title: "SOUTH INDIAN",
+      description: [
+        "Masala Dosa Live Station",
+        "Sambar",
+        "Coconut Chutney",
+        "Curd Rice",
+      ],
+      bgClass: "green-area",
+      bgBoxClass: "cat-right-img",
+      pdfUrl: "https://www.tablacatering.com/shared/SOUTH+INDIAN.pdf",
+      ariaLabel: "South View menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/SOUTH INDIAN 2.png",
+        alt: "lunch catering",
+      },
+      rightImage: {
+        src: "/shared/SOUTH INDIAN.png",
+        alt: "SOUTH INDIAN",
+      },
     },
-  },
-  {
-    title: "SOUTH INDIAN",
-    description: [
-      "Masala Dosa Live Station",
-      "Sambar",
-      "Coconut Chutney",
-      "Curd Rice",
-    ],
-    bgClass: "green-area",
-    bgBoxClass: "cat-right-img",
-    pdfUrl: "https://www.tablacatering.com/shared/SOUTH+INDIAN.pdf",
-    ariaLabel: "South View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/SOUTH INDIAN 2.png",
-      alt: "lunch catering",
+    {
+      title: "GUJARATI",
+      description: [
+        "Undhiyu",
+        "Fafda",
+        "Handvo",
+        "Dhokla",
+        "Sweet Station with Mohanthal and Shrikhand",
+      ],
+      bgClass: "pink-area",
+      bgBoxClass: "cat-left-img",
+      pdfUrl: "https://www.tablacatering.com/shared/Gujarati.pdf",
+      ariaLabel: "Gujarati View menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/GUJARATI 2.png",
+        alt: "corporate lunch catering",
+      },
+      rightImage: {
+        src: "/shared/GUJARATI.png",
+        alt: "GUJARATI",
+      },
     },
-    rightImage: {
-      src: "/shared/SOUTH INDIAN.png",
-      alt: "SOUTH INDIAN",
+    {
+      title: "INDO CHINESE",
+      description: [
+        "Hakka Noodles",
+        "Manchurian",
+        "Spring Rolls",
+        "Chilli Paneer",
+        "Schezwan Rice",
+      ],
+      bgClass: "green-area",
+      bgBoxClass: "cat-right-img",
+      pdfUrl: "https://www.tablacatering.com/shared/Indo-Chinese.pdf",
+      ariaLabel: "Indo Chinese View menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/INDO CHINESE 2.png",
+        alt: "party catering",
+      },
+      rightImage: {
+        src: "/shared/INDO CHINESE.png",
+        alt: "INDO CHINESE",
+      },
     },
-  },
-  {
-    title: "GUJARATI",
-    description: [
-      "Undhiyu",
-      "Fafda",
-      "Handvo",
-      "Dhokla",
-      "Sweet Station with Mohanthal and Shrikhand",
-    ],
-    bgClass: "pink-area",
-    bgBoxClass: "cat-left-img",
-    pdfUrl: "https://www.tablacatering.com/shared/Gujarati.pdf",
-    ariaLabel: "Gujarati View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/GUJARATI 2.png",
-      alt: "corporate lunch catering",
+    {
+      title: "INTERNATIONAL FUSION",
+      description: [
+        "Indian Mexico Tacos",
+        "Desi Pasta",
+        "Thai Curry",
+        "Live Wok or Pasta stations",
+      ],
+      bgClass: "pink-area",
+      bgBoxClass: "cat-left-img",
+      pdfUrl: "https://www.tablacatering.com/shared/INTERNATIONAL+FUSION.pdf",
+      ariaLabel: "International-fusion View menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/INTERNATIONAL FUSION 2.png",
+        alt: "chinese food catering",
+      },
+      rightImage: {
+        src: "/shared/INTERNATIONAL FUSION.png",
+        alt: "INTERNATIONAL FUSION",
+      },
     },
-    rightImage: {
-      src: "/shared/GUJARATI.png",
-      alt: "GUJARATI",
-    },
-  },
-  {
-    title: "INDO CHINESE",
-    description: [
-      "Hakka Noodles",
-      "Manchurian",
-      "Spring Rolls",
-      "Chilli Paneer",
-      "Schezwan Rice",
-    ],
-    bgClass: "green-area",
-    bgBoxClass: "cat-right-img",
-    pdfUrl: "https://www.tablacatering.com/shared/Indo-Chinese.pdf",
-    ariaLabel: "Indo Chinese View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/INDO CHINESE 2.png",
-      alt: "party catering",
-    },
-    rightImage: {
-      src: "/shared/INDO CHINESE.png",
-      alt: "INDO CHINESE",
-    },
-  },
-  {
-    title: "INTERNATIONAL FUSION",
-    description: [
-      "Indian Mexico Tacos",
-      "Desi Pasta",
-      "Thai Curry",
-      "Live Wok or Pasta stations",
-    ],
-    bgClass: "pink-area",
-    bgBoxClass: "cat-left-img",
-    pdfUrl: "https://www.tablacatering.com/shared/INTERNATIONAL+FUSION.pdf",
-    ariaLabel: "International-fusion View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/INTERNATIONAL FUSION 2.png",
-      alt: "chinese food catering",
-    },
-    rightImage: {
-      src: "/shared/INTERNATIONAL FUSION.png",
-      alt: "INTERNATIONAL FUSION",
-    },
-  },
-],
+  ],
   conventionPlan: {
     innerText: "Interested to know what is possible?",
-     pdfUrl: "https://tablacatering.com/shared/MenuDesign.pdf",
+    pdfUrl: "https://tablacatering.com/shared/MenuDesign.pdf",
     label: "Download Our Wedding Menu PDF",
   },
 };

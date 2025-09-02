@@ -36,7 +36,7 @@ export default function GetFree() {
             height={400}
             className="absolute top-[-40px] bowl-img right-[0px] w-[250px] lg:w-[300px] z-0"
             src="/shared/INDO CHINESE 2.png"
-            alt=""
+            alt="INDO CHINESE 2"
           />
           <div className="absolute bottom-8 left-1/3 w-5 h-5 bg-yellow-400 rounded-full"></div>
           <Image

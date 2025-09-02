@@ -64,8 +64,6 @@ export default function Menu({
 
   const [selectedMenu, setSelectedMenu] = useState({});
 
-  // const [thankYouModalOpen, setThankYouModalOpen] = useState(false);
-
   const router = useRouter();
 
   const handleOpenForm = (e: any, selectedMenu: any) => {
@@ -82,7 +80,7 @@ export default function Menu({
   
   const handleSubmit = async (values: any) => {
     if (values.email.trim() !== "") {
-      // Ensure selectedMenu is typed and has pdfUrl
+    
       const emailTemplate = downloadHomeMenu(values.fullName, selectedMenu);
       console.log("Email template generated:", emailTemplate);
 
