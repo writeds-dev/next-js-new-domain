@@ -81,7 +81,7 @@ export default function Home() {
 
 
 const heroData = {
-  backgroundImage: "/shared/catering-hero.jpg",
+  backgroundImage: "/shared/catering-hero.webp",
   logoImage: "/shared/svg.png",
   heading: "Premium Indian Catering Services in USA",
   description:
