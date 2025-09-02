@@ -10,8 +10,9 @@ export default function VideoSpecialOfferCateringIndian() {
               width="560"
               height="315"
               src="https://www.youtube.com/embed/LqR2FOGMmcA?si=7d0FmneJgKwSp9Xz"
-              title="YouTube video player"
+              title="YouTube video player for Wedding Feast"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
             ></iframe>
           </div>
           <div className="w-1/2 text-white video-description px-10 py-14">

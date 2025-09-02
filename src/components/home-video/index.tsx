@@ -14,8 +14,9 @@ export default function HomeVideo() {
               width="560"
               height="560"
               src="https://www.youtube.com/embed/59w-EuS2lVA?si=aCGPPrFIw4uO9UMR"
-              title="YouTube video player"
+              title="YouTube video player for Tabla Catering Nationwide"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
             ></iframe>
             </div>
           <div className="text-white video-description rounded-2xl px-10 py-14">
