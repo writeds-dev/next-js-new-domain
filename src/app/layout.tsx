@@ -540,14 +540,26 @@ export default async function Layout({
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        {/* <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-JHW6867LNN');
           `}
-        </Script>
+        </Script> */}
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JHW6867LNN');
+    `,
+          }}
+        />
 
         <link rel="canonical" href={canonicalUrl} />
 
