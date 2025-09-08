@@ -150,7 +150,7 @@ const ServicesPage = () => {
           priority
           alt="Desktop Sub Banner for Catering service for convention"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Restaurant Buyout
@@ -199,18 +199,18 @@ const ServicesPage = () => {
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
             A Thoughtful Setting for Your Special Moments
           </h2>
-          <p className="text-gray-700 dark:text-white mt-4">
+          <p className="text-gray-700 dark:text-gray-300 mt-4">
             Make your next event unforgettable with Tabla’s flexible restaurant
             buyout options. You can book the entire restaurant for a fully
             private experience, which is ideal for birthday parties, corporate
             events, or large parties.
           </p>
-          <p className="text-gray-700 dark:text-white mt-4">
+          <p className="text-gray-700 dark:text-gray-300 mt-4">
             Prefer something more low-key? We offer a dedicated section within
             the restaurant for a smaller group, giving you just the right amount
             of space without missing out on the lively ambiance.
           </p>
-          <p className="text-gray-700 dark:text-white my-4">
+          <p className="text-gray-700 dark:text-gray-300 my-4">
             No matter the size of your event, Tabla delivers flavorful food,
             warm hospitality, and a setting tailored to your special moments.
           </p>
@@ -391,7 +391,7 @@ const ServicesPage = () => {
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Book Your Space for an Unforgettable Gathering.
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Contact us to check availability and customize your celebration
                 at Tabla.
               </p>

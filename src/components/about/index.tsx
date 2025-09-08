@@ -74,7 +74,7 @@ export default function About({ data }: AboutProps) {
               {heading}
             </h2>
 
-            <div className="mt-3 text-[14px] leading-6 text-gray-700 dark:text-white">
+            <div className="mt-3 text-[14px] leading-6 text-gray-700 dark:text-gray-300">
               {initialParagraphs.map((para, index) => (
                 <p key={index} className="mt-3">
                   {para}

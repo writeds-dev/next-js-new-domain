@@ -122,7 +122,7 @@ const ServicesPage = () => {
           priority
           alt="Desktop Sub Banner for Catering service for convention"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Convention Events Catering
@@ -172,18 +172,18 @@ const ServicesPage = () => {
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
             A Hassle-free Catering Service for Conventions
           </h2>
-          <p className="text-gray-700 dark:text-white mt-4">
+          <p className="text-gray-700 dark:text-gray-300 mt-4">
             If you’re planning a convention or large-scale corporate event, let
             Tabla Catering take the stress off your plate. We specialize in
             convention center catering services with a menu tailored to fit the
             theme, size, and dietary preferences of your attendees.
           </p>
-          <p className="text-gray-700 dark:text-white mt-4">
+          <p className="text-gray-700 dark:text-gray-300 mt-4">
             Whether it’s a multi-day expo, business convention, or trade show,
             our team ensures a smooth and satisfying dining experience from
             start to finish.
           </p>
-          <p className="text-gray-700 dark:text-white mt-4">
+          <p className="text-gray-700 dark:text-gray-300 mt-4">
             All food is freshly prepared with on-site coordination to guarantee
             freshness, flavor, and presentation. With over 15 years of
             experience in large event catering services, we are trusted by event
@@ -353,7 +353,7 @@ const ServicesPage = () => {
                 Let us bring authentic taste and stress-free service to your
                 convention!
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Contact us today to request a quote for your upcoming event.
               </p>
             </div>

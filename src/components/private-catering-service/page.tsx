@@ -156,7 +156,7 @@ const ServicesPage = () => {
           priority
           alt="Desktop Sub Banner for Catering service for private"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Private Event Catering
@@ -206,14 +206,14 @@ const ServicesPage = () => {
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
             Perfect Food for Your Private Celebrations
           </h2>
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             Choose Tabla Catering to elevate your special occasions—whether it’s
             a baby shower, birthday party, anniversary, or an intimate gathering
             with loved ones. We specialize in private event catering that
             combines rich Indian flavors with Indo-Chinese and Thai influences
             to deliver a culinary experience your guests will remember.
           </p>
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             Whether you’re planning private party catering for a casual
             get-together or need Indian food catering for a small party, our
             team is dedicated to creating a menu tailored to your tastes,
@@ -221,7 +221,7 @@ const ServicesPage = () => {
             flavorful main courses, refreshing beverages, and indulgent
             desserts, our chefs craft every dish with care and expertise.
           </p>
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             With over 15 years of experience, Tabla Catering has earned its
             reputation for delivering exceptional small events catering services
             that reflect authenticity and quality.
@@ -400,7 +400,7 @@ const ServicesPage = () => {
               <h2 className="mb-3 text-2xl md:text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Private Event Special?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

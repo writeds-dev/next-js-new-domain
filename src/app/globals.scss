@@ -1,5 +1,6 @@
 @use "tailwindcss";
 // @import url("https://fonts.googleapis.com/css2?family=Poppins&display=optional");
+// @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 @theme {
   --font-sans: var(--font-geist-sans);
@@ -324,6 +325,19 @@ a:focus {
     right: 12px;
     bottom: -40px;
     left: auto;
+  }
+  .why-choose-location {
+    > div {
+      display: block;
+    }
+    .location-choose-img {
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+    .location-choose-text {
+      width: 100%;
+      padding-left: 0;
+    }
   }
 }
 
@@ -995,6 +1009,56 @@ a:focus {
 .backdrop-blur-sm {
   -webkit-backdrop-filter: blur(4px); /* Safari */
   backdrop-filter: blur(4px); /* Standard */
+}
+
+// .title-subheading{
+//   font-family: 'Dancing Script',handwriting !important;
+// }
+
+.loc-image-box {
+  background: rgba(255, 255, 255, 0);
+  border-style: solid;
+  border-width: 1px;
+  border-color: #9f0712;
+  position: relative;
+  border-radius: 0.5rem;
+  padding: 1.4rem;
+}
+.line-left {
+  display: block;
+  background: rgba(255, 255, 255, 1);
+  background: -webkit-linear-gradient(#c39a04, #9f0712);
+  background: -moz-linear-gradient(#c39a04, #9f0712);
+  background: linear-gradient(#c39a04, #9f0712);
+  background: -ms-linear-gradient(#c39a04, #9f0712);
+  background: -o-linear-gradient(#c39a04, #9f0712);
+  border-style: none;
+  border-radius: 0px;
+  left: 0;
+  top: 0;
+  z-index: 164;
+  width: 10px;
+  height: 160px;
+  position: absolute;
+  border-top-left-radius: 0.5rem;
+}
+.line-right {
+  display: block;
+  background: rgba(255, 255, 255, 1);
+  background: -webkit-linear-gradient(#c39a04, #9f0712);
+  background: -moz-linear-gradient(#c39a04, #9f0712);
+  background: linear-gradient(#c39a04, #9f0712);
+  background: -ms-linear-gradient(#c39a04, #9f0712);
+  background: -o-linear-gradient(#c39a04, #9f0712);
+  border-style: none;
+  border-radius: 0px;
+  right: 0;
+  bottom: 0;
+  z-index: 164;
+  width: 10px;
+  height: 160px;
+  position: absolute;
+  border-bottom-right-radius: 0.5rem;
 }
 
 @media (max-width: 1023px) {

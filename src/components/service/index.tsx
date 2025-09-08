@@ -30,7 +30,7 @@ export default function Service({ data }: ServiceSectionProps) {
             {data.map((item, index) => (
               <div
                 key={index}
-                className="bg-card rounded-xl hover:scale-105 border border-gray-100 p-4 hover:shadow-lg transition duration-200 flex justify-between flex-col items-center"
+                className="bg-card dark:bg-[#1e1e1e] rounded-xl hover:scale-105 border border-gray-100 p-4 hover:shadow-lg transition duration-200 flex justify-between flex-col items-center"
               >
                 <div className="text-center">
                   <div className="flex justify-center items-start">

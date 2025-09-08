@@ -157,7 +157,7 @@ const ServicesPage = () => {
           priority
           alt="Desktop Sub Banner for Catering service for convention"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Tray Order Menu
@@ -206,7 +206,7 @@ const ServicesPage = () => {
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
             Perfect Portions for Every Celebration
           </h2>
-          <p className="text-gray-700 dark:text-white mt-4">
+          <p className="text-gray-700 dark:text-gray-300 mt-4">
             Choose from a variety of Indian, Indo-Chinese and Thai inspired
             dishes crafted with the same care, quality and attention to detail
             we bring to every experience. We&apos;ve got appetizers, entrees,
@@ -214,7 +214,7 @@ const ServicesPage = () => {
             reflect the rich culinary traditions of India and beyond. Every tray
             is made to serve, share, and satisfy.
           </p>
-          <p className="text-gray-700 dark:text-white my-4">
+          <p className="text-gray-700 dark:text-gray-300 my-4">
             At Tabla, our team brings trusted flavors and thoughtful services to
             every tray we prepare. Make your next get-together feel a little
             more special with Tabla on the table.
@@ -406,7 +406,7 @@ const ServicesPage = () => {
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Claim Your Perfect Party Trays Today!
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Reach out and contact our team without any deal to order from
                 our tray menu.
               </p>

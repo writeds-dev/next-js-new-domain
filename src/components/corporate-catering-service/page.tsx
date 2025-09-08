@@ -160,7 +160,7 @@ const ServicesPage = () => {
           priority
           alt="Desktop Sub Banner for Catering service for corporate"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Corporate Event Catering
@@ -210,7 +210,7 @@ const ServicesPage = () => {
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
             Corporate Catering Service with Authentic Indian Flavors
           </h2>
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             Make your next business gathering a memorable one with Tabla&apos;s
             professional{" "}
             <span className="font-bold">corporate event catering</span>. We
@@ -220,7 +220,7 @@ const ServicesPage = () => {
             seminars and networking meetups.
           </p>
 
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             As part of our specialized{" "}
             <span className="font-bold">catering services for offices,</span>{" "}
             our chefs serve authentic Indian cuisine, Indo-Chinese, and Thai
@@ -413,7 +413,7 @@ const ServicesPage = () => {
               <h2 className="mb-3 text-2xl md:text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Corporate Catering Services?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

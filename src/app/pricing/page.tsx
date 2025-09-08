@@ -29,7 +29,7 @@ export default function PricingPage() {
           priority
           alt="Desktop Sub Banner for Catering service for pricing"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Catering Packages and Offers
@@ -54,7 +54,7 @@ export default function PricingPage() {
           <div className="pricing-outer space-y-8 lg:grid lg:grid-cols-3 sm:gap-10 lg:space-y-0">
             <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-zinc-800 dark:text-white">
               <div>
-                <h3 className="mb-0 text-2xl font-semibold">Silver Package</h3>
+                <h3 className="mb-0 text-2xl font-semibold dark:text-gray-300">Silver Package</h3>
                 <div className="flex justify-center items-baseline my-6">
                   <span className="mr-2 text-5xl font-extrabold">$40</span>
                 </div>
@@ -70,7 +70,7 @@ export default function PricingPage() {
                     "Raita, Papad, Pickle, Salad",
                     "2 Desserts",
                   ].map((item, index) => (
-                    <li key={index} className="flex items-center space-x-3">
+                    <li key={index} className="flex items-center space-x-3 dark:text-gray-300">
                       <FaCheck className="text-green-600 min-w-6 max-w-6" />
                       <span>{item}</span>
                     </li>
@@ -81,7 +81,7 @@ export default function PricingPage() {
 
             <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-zinc-800 dark:text-white">
               <div>
-                <h3 className="mb-0 text-2xl font-semibold">Gold Package</h3>
+                <h3 className="mb-0 text-2xl font-semibold dark:text-gray-300">Gold Package</h3>
                 <div className="flex justify-center items-baseline my-6">
                   <span className="mr-2 text-5xl font-extrabold">$50</span>
                 </div>
@@ -97,7 +97,7 @@ export default function PricingPage() {
                     "Raita, Papad, Pickle, Salad",
                     "3 Desserts",
                   ].map((item, index) => (
-                    <li key={index} className="flex items-center space-x-3">
+                    <li key={index} className="flex items-center space-x-3 dark:text-gray-300">
                       <FaCheck className="text-green-600 min-w-6 max-w-6" />
                       <span>{item}</span>
                     </li>
@@ -108,7 +108,7 @@ export default function PricingPage() {
 
             <div className="pricing-list flex flex-col justify-between p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-zinc-800 dark:text-white">
               <div>
-                <h3 className="mb-0 text-2xl font-semibold">
+                <h3 className="mb-0 text-2xl font-semibold dark:text-gray-300">
                   Platinum Package
                 </h3>
                 <div className="flex justify-center items-baseline my-6">
@@ -127,7 +127,7 @@ export default function PricingPage() {
                     "Raita, Papad, Pickle, Salad",
                     "4 Desserts",
                   ].map((item, index) => (
-                    <li key={index} className="flex items-center space-x-3">
+                    <li key={index} className="flex items-center space-x-3 dark:text-gray-300">
                       <FaCheck className="text-green-600 min-w-6 max-w-6" />
                       <span>{item}</span>
                     </li>
@@ -348,7 +348,7 @@ export default function PricingPage() {
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to Elevate the Menu for your Event?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Let’s discuss how we can help you improve your guests’
                 experiences. Contact us today and request a quote!
               </p>

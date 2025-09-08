@@ -2,7 +2,7 @@ export default function AccordionList({accordionData}:any) {
   return (
     <section id="faq" className="faq-area pb-16 mt-10">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">FAQ</h2>
+        <h2 className="text-3xl font-bold text-center text-red-900 dark:text-red-700 uppercase">FAQ</h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
 
         {accordionData.map((item: any) => (

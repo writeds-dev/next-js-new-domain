@@ -44,14 +44,14 @@ export default function Contactus() {
       </section>
 
       <section className="px-6 pt-8">
-        <div className="max-w-4xl mx-auto mb-10 p-6 bg-white rounded-2xl border border-gray-200">
+        <div className="max-w-4xl mx-auto mb-10 p-6 bg-white dark:bg-[#1e1e1e] rounded-2xl border border-gray-200 dark:border-gray-600">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div className="space-y-2">
               <div className="w-12 h-12 mx-auto flex items-center justify-center bg-orange-100 text-orange-500 rounded-xl text-xl">
                 <FaMapMarkerAlt />
               </div>
-              <h3 className="font-semibold text-gray-800">Address</h3>
-              <p className="text-sm text-gray-500">
+              <h3 className="font-semibold text-gray-800 dark:text-white">Address</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-300">
                 5829 Grand National Dr Suite C, Orlando, FL 32819, United States
               </p>
             </div>
@@ -60,11 +60,11 @@ export default function Contactus() {
               <div className="w-12 h-12 mx-auto flex items-center justify-center bg-cyan-100 text-cyan-500 rounded-xl text-xl">
                 <FaPhone />
               </div>
-              <h3 className="font-semibold text-gray-800">Contact</h3>
+              <h3 className="font-semibold text-gray-800 dark:text-white">Contact</h3>
               <Link
                 target="_blank"
                 href="tel:+14077264020"
-                className="cursor-pointer underline text-sm text-gray-500"
+                className="cursor-pointer underline text-sm text-gray-500 dark:text-gray-300"
               >
                 +1 407-726-4020
               </Link>
@@ -74,11 +74,11 @@ export default function Contactus() {
               <div className="w-12 h-12 mx-auto flex items-center justify-center bg-green-100 text-green-500 rounded-xl text-xl">
                 <FaEnvelope />
               </div>
-              <h3 className="font-semibold text-gray-800">Email</h3>
+              <h3 className="font-semibold text-gray-800 dark:text-white">Email</h3>
               <Link
                 target="_blank"
                 href="mailto:events@tablacuisine.com"
-                className="cursor-pointer underline text-sm text-gray-500"
+                className="cursor-pointer underline text-sm text-gray-500 dark:text-gray-300"
               >
                 events@tablacuisine.com
               </Link>

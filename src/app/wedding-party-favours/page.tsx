@@ -70,7 +70,7 @@ export default function PartyFavours() {
           priority
           alt="Desktop Sub Banner for Catering service for wedding"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Wedding Party Favours{" "}
@@ -92,7 +92,7 @@ export default function PartyFavours() {
             Grooms & Guests
           </h2>
 
-          <p className="text-gray-700 dark:text-white mb-3">
+          <p className="text-gray-700 dark:text-gray-300 mb-3">
             Are you searching for the best wedding gift box or engagement gift
             box or special bridal gift boxes available? Our company creates
             meticulously arranged gift packages for weddings along with
@@ -100,7 +100,7 @@ export default function PartyFavours() {
             personalized gifts? These are our{" "}
             <strong>Available Products -</strong>
           </p>
-          <ul className="list-disc list-inside text-gray-700 dark:text-white space-y-2 mb-4">
+          <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2 mb-4">
             <li> Assorted bengali sweets.</li>
             <li> Jar with dry fruits (variety)</li>
           </ul>
@@ -337,7 +337,7 @@ export default function PartyFavours() {
         </div>
       </section>
 
-      <section className="bg-gray-100 dark:bg-zinc-900 mb-16">
+      <section className="bg-gray-100 dark:bg-[#0a0a0a] mb-16">
         <div className="max-w-6xl mx-auto px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="text-center mb-10">
             <div className="text-sm text-red-800 font-semibold uppercase">
@@ -349,45 +349,45 @@ export default function PartyFavours() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white dark:bg-[#1e1e1e] rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
                 <IoGiftOutline className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-gray-300">
                   Sweet Celebration Box
                 </h3>
               </div>
             </div>
 
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white dark:bg-[#1e1e1e] rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br from-red-600 to-red-900 rounded-lg mx-auto">
                 <GiFruitBowl className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-gray-300">
                   Dry Fruit Elegance Box
                 </h3>
               </div>
             </div>
 
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white dark:bg-[#1e1e1e] rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
                 <FaPeopleCarryBox className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-gray-300">
                   Bride-To-Be Pamper Box
                 </h3>
               </div>
             </div>
 
-            <div className="flex flex-col justify-center border border-gray-200 bg-white rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
+            <div className="flex flex-col justify-center border border-gray-200 bg-white dark:bg-[#1e1e1e] rounded-xl text-center p-3 md:p-5 dark:border-neutral-700">
               <div className="flex justify-center items-center size-12 bg-gradient-to-br  from-red-600 to-red-900 rounded-lg mx-auto">
                 <HiOutlineGiftTop className="shrink-0 size-7 text-white" />
               </div>
               <div className="mt-3">
-                <h3 className="text-sm sm:text-lg font-semibold text-gray-800">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-800 dark:text-gray-300">
                   His & Hers Gift Box
                 </h3>
               </div>
@@ -406,7 +406,7 @@ export default function PartyFavours() {
               Engagement Gift Boxes
             </h2>
           </div>
-          <div className="lg:w-1/2 text-gray-700 dark:text-white text-base">
+          <div className="lg:w-1/2 text-gray-700 dark:text-gray-300 text-base">
             <p>
               Our engagement gift boxes acknowledge the happy occasion of saying
               “yes” in style. Each of your guests, or as I call them, family,
@@ -498,7 +498,7 @@ export default function PartyFavours() {
               <h2 className="mb-3 text-2xl md:text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan Your Wedding Party Favours?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

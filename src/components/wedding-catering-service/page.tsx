@@ -184,7 +184,7 @@ const ServicesPage = () => {
           priority
           alt="Desktop Sub Banner for Catering service for wedding"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
               Wedding Catering
@@ -204,7 +204,7 @@ const ServicesPage = () => {
               Indian Wedding Catering for Your Special Day
             </h2>
 
-            <p className="text-gray-700 mt-3 dark:text-white">
+            <p className="text-gray-700 mt-3 dark:text-gray-300">
               At Tabla Catering, we bring over 15 years of hands-on experience
               to every wedding we serve, offering a premium wedding catering
               service that blends culinary excellence with personalized
@@ -213,11 +213,11 @@ const ServicesPage = () => {
           </div>
 
           <div className="w-full md:w-1/2 mb-4">
-            <p className="text-gray-700 dark:text-white">
+            <p className="text-gray-700 dark:text-gray-300">
               Our deep roots in Indian and multicultural cuisine ensure that
               every dish we prepare carries authenticity, flavor, and meaning.
             </p>
-            <p className="text-gray-700 mt-3 dark:text-white">
+            <p className="text-gray-700 mt-3 dark:text-gray-300">
               From intimate pre-wedding events to lavish, multi-day wedding
               celebrations, our expert team of chefs, planners, and service
               professionals proudly caters weddings across Florida—including
@@ -264,7 +264,7 @@ const ServicesPage = () => {
           </div>
 
           <div className="about-right w-full lg:w-1/2">
-            <p className="text-gray-700 mt-4 dark:text-white">
+            <p className="text-gray-700 mt-4 dark:text-gray-300">
               We understand that your wedding day is one of the most important
               milestones in your life. That’s why we prioritize trust,
               communication, and excellence at every step. Our process begins
@@ -272,7 +272,7 @@ const ServicesPage = () => {
               preferences, and event vision—and ends with a dining experience
               your guests will remember long after the last course.
             </p>
-            <p className="text-gray-700 mt-4 dark:text-white">
+            <p className="text-gray-700 mt-4 dark:text-gray-300">
               Whether you’re looking for traditional Indian wedding catering, a
               contemporary fusion menu, or elegant Western cuisine with a South
               Asian twist, Tabla Catering offers fully customizable options.
@@ -280,7 +280,7 @@ const ServicesPage = () => {
               live stations, our private wedding catering service is designed to
               delight your guests with every bite.
             </p>
-            <p className="text-gray-700 mt-4 dark:text-white">
+            <p className="text-gray-700 mt-4 dark:text-gray-300">
               Planning a large wedding reception catering event or a private
               gathering for close friends and family? We bring the same care,
               quality, and consistency to every celebration—backed by a track
@@ -300,20 +300,20 @@ const ServicesPage = () => {
           <h2 className="text-2xl md:text-3xl font-bold mt-2">
             Why Tabla Is Your Trusted Choice for Wedding Catering Across the USA
           </h2>
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             What sets Tabla Catering apart is our proven expertise in delivering
             high-quality, culturally rooted cuisine with impeccable service. Our
             chefs are seasoned professionals with deep knowledge of Indian,
             Indo-Chinese, and global cuisines—ensuring that your wedding menu is
             not only delicious but also meaningful.
           </p>
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             We work closely with couples, wedding planners, and venues to
             maintain clear communication, on-time delivery, and elegant
             presentation. Our commitment to excellence and transparency has
             earned us the trust of clients nationwide.
           </p>
-          <p className="text-gray-700 mt-4 dark:text-white">
+          <p className="text-gray-700 mt-4 dark:text-gray-300">
             Whether you’re planning a beachfront ceremony, a garden wedding, or
             a luxury ballroom event, Tabla Catering is your partner in creating
             a celebration filled with flavor, joy, and lasting memories—anywhere
@@ -381,7 +381,7 @@ const ServicesPage = () => {
               <div className="text-sm text-red-800 font-semibold uppercase">
                 Our Services
               </div>
-              <h2 className="text-2xl md:text-4xl font-bold mt-2">
+              <h2 className="text-2xl md:text-4xl font-bold dark:text-white mt-2">
                 Wedding Catering for Every Ceremony & Celebration
               </h2>
             </div>
@@ -506,7 +506,7 @@ const ServicesPage = () => {
               <h2 className="mb-3 text-2xl md:text-3xl lg:text-4xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Ready to plan your dream wedding menu?
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Contact us today to request a quote or schedule a consultation.
               </p>
             </div>

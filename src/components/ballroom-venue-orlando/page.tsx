@@ -113,7 +113,7 @@ const Ballroom = () => {
           priority
           alt="Desktop Sub Banner for Catering service for ballroom"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-40">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">Ballroom</h1>
             <p className="text-gray-300 text-sm md:text-base">
@@ -154,7 +154,7 @@ const Ballroom = () => {
                   <h2 className="text-gray-900 dark:text-white text-2xl lg:text-3xl font-bold font-manrope leading-normal lg:text-start text-center">
                     Tabla Ballroom Wedding & Event Venues in Orlando, FL
                   </h2>
-                  <p className="text-gray-500 dark:text-white text-base font-normal leading-relaxed lg:text-start text-center">
+                  <p className="text-gray-500 dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
                     Tabla Ballroom Orlando is a few trips from Universal
                     Studios, and stands among the top -ranked ball halls in FL.
                     Whether you are planning a wedding, business meeting,
@@ -164,7 +164,7 @@ const Ballroom = () => {
                     for everything from intimate parties to large banquet halls
                     in Orlando.
                   </p>
-                  <p className="text-gray-500 dark:text-white text-base font-normal leading-relaxed lg:text-start text-center">
+                  <p className="text-gray-500 dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
                     As one of the most reliable wedding places in the center of
                     Florida, Tabla Ballroom offers a complete event experience -
                     from website setup to Catering. Our internal catering
@@ -173,11 +173,11 @@ const Ballroom = () => {
                     weddings and events at Ballroom Orlando.
                   </p>
 
-                  <h2 className="text-gray-500 dark:text-white text-base font-normal leading-relaxed lg:text-start text-center">
+                  <h2 className="text-gray-500 dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
                     Modern Alternative to Traditional Banquet Halls in Orlando
                   </h2>
                   {expanded && (
-                    <p className="text-gray-500  dark:text-white text-base font-normal leading-relaxed lg:text-start text-center">
+                    <p className="text-gray-500  dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
                       Unlike traditional places, Tabla combines ballroom beauty
                       attraction with full service functions. As one of the most
                       reliable wedding places in the center of Florida, our
@@ -318,51 +318,51 @@ const Ballroom = () => {
             />
           </div>
           <div className="flex flex-col justify-center desc-part">
-            <h3 className="text-xl font-semibold my-4">
+            <h3 className="text-xl font-semibold my-4 dark:text-white">
               Perfect for Any Occasion
             </h3>
-            <p className="text-gray-700 dark:text-white mb-4">
+            <p className="text-gray-700 dark:text-gray-300 mb-4">
               Tabla Ballroom is your go-to venue for:
             </p>
-            <ul className="space-y-2 text-sm text-gray-700 dark:text-white">
+            <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Weddings & Receptions
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Anniversary Parties{" "}
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Corporate Meetings & Networking Events
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Convention center events
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Graduations & Fundraisers
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Birthday Celebrations
               </li>
             </ul>
-            <p className="text-gray-700 mt-4 dark:text-white">
+            <p className="text-gray-700 mt-4 dark:text-gray-300">
               Our team also specializes in convention catering services and
               large event catering services, ensuring every event—no matter the
               size—is executed flawlessly.{" "}
@@ -371,66 +371,66 @@ const Ballroom = () => {
         </div>
         <div className="ballroom-list">
           <div className="flex flex-col justify-center order-2 md:order-1 desc-part">
-            <h3 className="text-xl font-semibold mb-4">
+            <h3 className="text-xl font-semibold mb-4 dark:text-white">
               What&apos;s Included with the Ballroom Rental?
             </h3>
-            <ul className="space-y-2 text-sm text-gray-700 dark:text-white">
+            <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Full Grand Ballroom Rental
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Up to 20 72” Round Tables
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Seating for up to 200 Guests
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Elegant Chair Covers and Sashes
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Floor-length Tablecloths and Napkins (In-house Linen)
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 China, Silverware, and Glassware
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 4-Hour Event Duration (+ Setup & Breakdown Time)
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Bridal Suite (Subject to Availability & Party Size)
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Water Station with Disposable Glasses
               </li>
               <li className="flex items-start text-[15px]">
-                <span className="text-red-800 mr-2 dark:text-white">
+                <span className="text-red-800 mr-2 dark:text-gray-300">
                   <FaCheck />
                 </span>
                 Optional LED Votive Candles and Centerpieces
@@ -460,31 +460,31 @@ const Ballroom = () => {
             />
           </div>
           <div className="flex flex-col justify-center desc-part">
-            <h3 className="text-xl font-semibold my-4">
+            <h3 className="text-xl font-semibold my-4 dark:text-white">
               Ballroom Packages to Suit Every Need:
             </h3>
 
             <ul className="space-y-2 text-sm text-gray-700 dark:text-white">
-              <li className="flex items-start text-[15px]">
+              <li className="flex items-start text-[15px] dark:text-gray-300">
                 <span className="text-red-800 mr-2 dark:text-white">
                   <FaCheck />
                 </span>
                 Silver
               </li>
-              <li className="flex items-start text-[15px]">
+              <li className="flex items-start text-[15px] dark:text-gray-300">
                 <span className="text-red-800 mr-2 dark:text-white">
                   <FaCheck />
                 </span>
                 Gold
               </li>
-              <li className="flex items-start text-[15px]">
+              <li className="flex items-start text-[15px] dark:text-gray-300">
                 <span className="text-red-800 mr-2 dark:text-white">
                   <FaCheck />
                 </span>
                 Platinum
               </li>
             </ul>
-            <p className="text-gray-700 mt-4 dark:text-white">
+            <p className="text-gray-700 mt-4 dark:text-gray-300">
               Each package is thoughtfully curated to match your event size,
               theme, and budget—whether you&apos;re hosting a{" "}
               <span className="font-semibold">
@@ -502,7 +502,7 @@ const Ballroom = () => {
               <h2 className="mb-3 text-2xl lg:text-3xl text-center lg:text-left tracking-tight font-extrabold text-gray-900 dark:text-white">
                 Let&apos;s Make Your Event Unforgettable
               </h2>
-              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-white">
+              <p className="font-light text-gray-500 sm:text-xl text-center lg:text-left dark:text-gray-300">
                 Ready to book our Ballroom for your next celebration? Contact us
                 today to reserve your date and request a quote!
               </p>

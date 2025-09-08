@@ -102,7 +102,7 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
           <nav className="flex mt-30 pt-6 bread-outer" aria-label="Breadcrumb">
             <ol className=" inline-flex flex-wrap items-start space-x-1 md:space-x-2 rtl:space-x-reverse">
               <li className="inline-flex items-center">
-                <Link href="/" className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-red-900 dark:text-white dark:hover:text-white">
+                <Link href="/" className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-red-900 dark:text-gray-300 dark:hover:text-white">
                   <svg className="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
                     <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
                   </svg>
@@ -111,18 +111,18 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
               </li>
               <li>
                 <div className="flex items-center">
-                  <svg className="rtl:rotate-180 w-3 h-3 text-gray-400 dark:text-white mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                  <svg className="rtl:rotate-180 w-3 h-3 text-gray-400 dark:text-gray-300 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
                     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 9 4-4-4-4" />
                   </svg>
-                  <Link href="/blogs" className="ms-1 text-sm font-medium text-gray-700 hover:text-red-900 md:ms-2 dark:text-white dark:hover:text-white">Blogs</Link>
+                  <Link href="/blogs" className="ms-1 text-sm font-medium text-gray-700 hover:text-red-900 md:ms-2 dark:text-gray-300 dark:hover:text-white">Blogs</Link>
                 </div>
               </li>
               <li className="hidden md:block" aria-current="page">
                 <div className="flex items-center">
-                  <svg className="rtl:rotate-180 w-3 h-3 text-gray-400 dark:text-white mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                  <svg className="rtl:rotate-180 w-3 h-3 text-gray-400 dark:text-gray-300 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
                     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 9 4-4-4-4" />
                   </svg>
-                  <span className="ms-1 text-sm font-medium text-gray-800 md:ms-2 dark:text-white">{blog?.urlSlug}</span>
+                  <span className="ms-1 text-sm font-medium text-gray-800 md:ms-2 dark:text-gray-300">{blog?.urlSlug}</span>
                 </div>
               </li>
             </ol>
@@ -177,16 +177,16 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
                     return (
                       <React.Fragment key={elem.id}>
                         {elem.tunes?.textVariant === '' && (
-                          <p id={elem.id} className="text-gray-800 dark:text-white mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <p id={elem.id} className="text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.tunes?.textVariant === 'call-out' && (
-                          <p id={elem.id} className="call-out text-gray-800 dark:text-white mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <p id={elem.id} className="call-out text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.tunes?.textVariant === 'citation' && (
-                          <p id={elem.id} className="italic text-gray-800 dark:text-white mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <p id={elem.id} className="italic text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.tunes?.textVariant === 'details' && (
-                          <p id={elem.id} className="text-gray-800 dark:text-white mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <p id={elem.id} className="text-gray-800 dark:text-gray-300 mb-4" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                       </React.Fragment>
                     );
@@ -197,14 +197,14 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
                         {elem.data.style === 'unordered' && (
                           <ul id={elem.id} className="text-gray-800 unordered-list pl-5">
                             {elem.data.items?.map((item, i) => (
-                              <li key={i} className="mb-3 dark:text-white" dangerouslySetInnerHTML={{ __html: item }} />
+                              <li key={i} className="mb-3 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: item }} />
                             ))}
                           </ul>
                         )}
                         {elem.data.style === 'ordered' && (
                           <ol id={elem.id} className="text-gray-800 ordered-list pl-5">
                             {elem.data.items?.map((item, i) => (
-                              <li key={i} className="mb-3 dark:text-white" dangerouslySetInnerHTML={{ __html: item }} />
+                              <li key={i} className="mb-3 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: item }} />
                             ))}
                           </ol>
                         )}
@@ -307,7 +307,7 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
                           {blog.title}
                         </Link>
                       </h3>
-                      <p className="text-gray-800 dark:text-white text-sm line-clamp-2">
+                      <p className="text-gray-800 dark:text-gray-300 text-sm line-clamp-2">
                         {blog.shortDescription}
                       </p>
                     </div>
