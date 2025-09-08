@@ -1,10 +1,20 @@
-image: node:20
+image: docker:24.0.7
+
+services:
+  - docker:dind
 
 stages:
   - build
+  - deploy
 
+variables:
+  DOCKER_TLS_CERTDIR: ""
+  IMAGE_TAG: "registry.gitlab.com/taabla-catering/frontend:stag"
+
+# MAIN BRANCH - untouched
 build_main:
   stage: build
+  image: node:20
   script:
     - npm i --legacy-peer-deps
     - npm run build
@@ -16,11 +26,51 @@ build_main:
     - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
     - apt-get update -y
     - apt-get -y install rsync
-    - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" build/ ubuntu@$SERVER_IP:tablacatering/website/build/
+    - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" .next/ ubuntu@$SERVER_IP:tablacatering/website/build/
     - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" public/ ubuntu@$SERVER_IP:tablacatering/website/public/
     - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" next.config.ts ubuntu@$SERVER_IP:tablacatering/website/
     - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" package.json ubuntu@$SERVER_IP:tablacatering/website/
     - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" package-lock.json ubuntu@$SERVER_IP:tablacatering/website/
-
     - ssh -i $PRIVATE_KEY ubuntu@$SERVER_IP  'cd /home/ubuntu/tablacatering/website; npm i; pm2 reload 9;'
   only: ["main"]
+
+build_and_deploy_stag:
+  stage: deploy
+  script:
+    # Login to GitLab registry
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin registry.gitlab.com
+
+    # Build and push Docker image
+    - docker build -t $IMAGE_TAG .
+    - docker push $IMAGE_TAG
+
+    # SSH setup (same as main)
+    - "which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )"
+    - eval $(ssh-agent -s)
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - chmod 400 $PRIVATE_KEY
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+
+    # SSH into server and run Docker commands
+    - |
+      ssh -i $PRIVATE_KEY ubuntu@$SERVER_IP "
+        set -e
+        echo 'Logging in to GitLab registry...'
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
+
+        echo "Pulling latest image..."
+        echo "Using image tag: $IMAGE_TAG"
+        docker pull $IMAGE_TAG
+
+        echo 'Stopping old container if it exists...'
+        docker stop tablacatering-stag || true
+
+        echo 'Removing old container if it exists...'
+        docker rm tablacatering-stag || true
+
+        echo 'Running new container...'
+        docker run -d --restart=always --name tablacatering-stag -p 3101:3011 $IMAGE_TAG
+      "
+  only:
+    - stag
