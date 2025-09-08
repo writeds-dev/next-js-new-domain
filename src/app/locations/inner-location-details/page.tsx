@@ -291,7 +291,7 @@ export default function InnerLocationDetails() {
                                 <div className="w-16 h-1 bg-red-900 me-0 mb-6 mt-2"></div>
 
                                 <p className="text-gray-700 mt-4 dark:text-white">
-                                    Whether it is a family dinner or a birthday event, we cater to all kinds of kids' parties and birthday parties of any scale. Whether you are hosting children on a theme-based menu or a large party catering, we are confident that each celebration will be delicious and entertaining.
+                                    Whether it is a family dinner or a birthday event, we cater to all kinds of kids&apos; parties and birthday parties of any scale. Whether you are hosting children on a theme-based menu or a large party catering, we are confident that each celebration will be delicious and entertaining.
                                 </p>
                                 <p className="text-gray-700 mt-4 dark:text-white">
                                     Our chefs prepare crowd-pleasing favorites, including finger foods and snacks, and full meal packages, so you can host while we do the food.
@@ -382,7 +382,7 @@ export default function InnerLocationDetails() {
                                 <div className="w-16 h-1 bg-red-900 me-0 mb-6 mt-2"></div>
 
                                 <p className="text-gray-700 mt-4 dark:text-white">
-                                    Feel like having restaurant-quality food at your door? With our tray order menu, you can easily prepare mouth-watering meals at home, in the office, or for your upcoming event. Select from our vegetarian, halal Indian food, and chef's special dishes - all prepared fresh and served with care. Always a great choice when you have a last-minute party, office luncheon, or family dinner - just give us your order, and we will do the rest.
+                                    Feel like having restaurant-quality food at your door? With our tray order menu, you can easily prepare mouth-watering meals at home, in the office, or for your upcoming event. Select from our vegetarian, halal Indian food, and chef&apos;s special dishes - all prepared fresh and served with care. Always a great choice when you have a last-minute party, office luncheon, or family dinner - just give us your order, and we will do the rest.
                                 </p>
                                 <p className="text-gray-700 mt-4 dark:text-white">
                                     Place an order tray so that you can enjoy hassle-free and tasty catering!
