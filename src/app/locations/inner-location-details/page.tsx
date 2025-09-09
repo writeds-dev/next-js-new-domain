@@ -6,9 +6,9 @@ import { TiTick } from "react-icons/ti";
 
 export default function InnerLocationDetails() {
     const slides = [
-        "/shared/favours/lets-make-large-1.webp",
-        "/shared/favours/lets-make-large-2.webp",
-        "/shared/favours/lets-make-large-3.webp",
+        "/shared/location/lets-make-large1.webp",
+        "/shared/location/lets-make-large2.webp",
+        "/shared/location/lets-make-large3.webp",
     ];
 
     const accordionData = [
@@ -463,7 +463,7 @@ export default function InnerLocationDetails() {
                         <div className="location-choose-img md:w-1/2 flex flex-col items-center text-center md:text-left">
                             <Image
                                 className="w-full h-50 object-cover rounded-lg mb-4 md:mb-0"
-                                src="/shared/indian/order.webp"
+                                src="/shared/location/Why-choose-us.webp"
                                 width={800}
                                 height={600}
                                 alt=""
@@ -505,7 +505,7 @@ export default function InnerLocationDetails() {
                         <div className="relative w-full md:w-1/2 wedding-list">
                             <Image
                                 className="w-full h-auto object-cover small-height"
-                                src={"/shared/favours/lets-make-small-1.webp"}
+                                src={"/shared/location/lets-make-small1.webp"}
                                 width={400}
                                 height={250}
                                 priority
@@ -514,7 +514,7 @@ export default function InnerLocationDetails() {
                             <div className="overlay-img text-white">
                                 <Image
                                     className="w-full h-auto object-cover small-height"
-                                    src={"/shared/favours/lets-make-small-2.webp"}
+                                    src={"/shared/location/lets-make-small2.webp"}
                                     width={400}
                                     height={250}
                                     priority
