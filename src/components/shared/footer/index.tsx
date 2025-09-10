@@ -68,7 +68,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li className="mb-2">
-                  <Link href="/pricing" className="text-gray-400">
+                  <Link href="/catering-packages" className="text-gray-400">
                     Packages
                   </Link>
                 </li>
@@ -97,7 +97,7 @@ export default function Footer() {
                 </li>
                 <li className="mb-2">
                   <Link
-                    href="/services/private-catering-service"
+                    href="/services/private-event-catering"
                     className="text-gray-400"
                   >
                     Private Event Catering
@@ -105,7 +105,7 @@ export default function Footer() {
                 </li>
                 <li className="mb-2">
                   <Link
-                    href="/services/corporate-catering-service"
+                    href="/services/corporate-event-catering"
                     className="text-gray-400"
                   >
                     Corporate Events Catering
@@ -113,7 +113,7 @@ export default function Footer() {
                 </li>
                 <li className="mb-2">
                   <Link
-                    href="/services/catering-service-for-conventions"
+                    href="/services/convention-events-catering"
                     className="text-gray-400"
                   >
                     Convention Events Catering

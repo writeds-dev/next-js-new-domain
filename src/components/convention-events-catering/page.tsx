@@ -170,7 +170,7 @@ const ServicesPage = () => {
             What We Do
           </div>
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
-            A Hassle-free Catering Service for Conventions
+          Professional Convention Events Catering for Stress-Free Planning
           </h2>
           <p className="text-gray-700 dark:text-gray-300 mt-4">
             If you’re planning a convention or large-scale corporate event, let

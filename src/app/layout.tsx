@@ -46,7 +46,7 @@ const schemas = [
     },
   },
   {
-    url: "/services/corporate-catering-service",
+    url: "/services/corporate-event-catering",
     local_schema: {
       "@context": "https://schema.org",
       "@type": "Restaurant",
@@ -54,8 +54,8 @@ const schemas = [
       image:
         "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp",
       "@id":
-        "https://www.tablacatering.com/services/corporate-catering-service/#restaurant",
-      url: "https://www.tablacatering.com/services/corporate-catering-service/",
+        "https://www.tablacatering.com/services/corporate-event-catering/#restaurant",
+      url: "https://www.tablacatering.com/services/corporate-event-catering/",
       telephone: "+1-407-726-4020",
       servesCuisine: ["Indian", "Thai", "Indo-Chinese"],
       address: {
@@ -130,7 +130,7 @@ const schemas = [
       "@type": "Organization",
       name: "Catering Services for Corporate Events & Lunches | Tabla Catering",
       alternateName: "Tabla Catering",
-      url: "https://www.tablacatering.com/services/corporate-catering-service",
+      url: "https://www.tablacatering.com/services/corporate-event-catering",
       logo: "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp",
       sameAs: [
         "https://m.facebook.com/tablaindiancatering",
@@ -139,7 +139,7 @@ const schemas = [
     },
   },
   {
-    url: "/services/private-catering-service",
+    url: "/services/private-event-catering",
     local_schema: {
       "@context": "https://schema.org",
       "@type": "Restaurant",
@@ -147,8 +147,8 @@ const schemas = [
       image:
         "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp",
       "@id":
-        "https://www.tablacatering.com/services/private-catering-service/#restaurant",
-      url: "https://www.tablacatering.com/services/private-catering-service/",
+        "https://www.tablacatering.com/services/private-event-catering/#restaurant",
+      url: "https://www.tablacatering.com/services/private-event-catering/",
       telephone: "+1-407-726-4020",
       servesCuisine: ["Indian", "Thai", "Indo-Chinese"],
       address: {
@@ -223,7 +223,7 @@ const schemas = [
       "@type": "Organization",
       name: "Private Event Catering Services | Tabla Catering",
       alternateName: "Tabla Catering",
-      url: "https://www.tablacatering.com/services/private-catering-service",
+      url: "https://www.tablacatering.com/services/private-event-catering",
       logo: "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp",
       sameAs: [
         "https://m.facebook.com/tablaindiancatering",
@@ -406,15 +406,15 @@ const schemas = [
   },
 
   {
-    url: "/pricing",
+    url: "/catering-packages",
     local_schema: {
       "@context": "https://schema.org",
       "@type": "Restaurant",
       name: "Catering Packages & Pricing | Tabla Catering",
       image:
         "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp",
-      "@id": "https://www.tablacatering.com/pricing/#restaurant",
-      url: "https://www.tablacatering.com/pricing",
+      "@id": "https://www.tablacatering.com/catering-packages/#restaurant",
+      url: "https://www.tablacatering.com/catering-packages",
       telephone: "+1-407-726-4020",
       servesCuisine: ["Indian", "Thai", "Indo-Chinese"],
       address: {
@@ -435,7 +435,7 @@ const schemas = [
       "@type": "Organization",
       name: "Catering Packages & Pricing | Tabla Catering",
       alternateName: "Tabla Catering",
-      url: "https://www.tablacatering.com/pricing",
+      url: "https://www.tablacatering.com/catering-packages",
       logo: "https://res.cloudinary.com/dv1bullaf/v1748121913/logo_akrz1z.webp",
       sameAs: [
         "https://m.facebook.com/tablaindiancatering",

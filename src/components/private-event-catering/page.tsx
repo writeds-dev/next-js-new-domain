@@ -204,7 +204,7 @@ const ServicesPage = () => {
             What We Do
           </div>
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
-            Perfect Food for Your Private Celebrations
+           Private Event Catering with Perfect Food for Your Celebrations
           </h2>
           <p className="text-gray-700 mt-4 dark:text-gray-300">
             Choose Tabla Catering to elevate your special occasions—whether it’s

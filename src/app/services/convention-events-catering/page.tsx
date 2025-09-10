@@ -1,5 +1,5 @@
 
-import ServicesPage from "@/components/catering-service-for-conventions/page";
+import ServicesPage from "@/components/convention-events-catering/page";
 import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Convention Catering Services | Tabla Catering",

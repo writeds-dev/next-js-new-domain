@@ -59,7 +59,7 @@ export default function Header() {
                 </li>
                 <li>
                   <Link
-                    href="/services/private-catering-service"
+                    href="/services/private-event-catering"
                     className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link"
                   >
                     Private Event Catering{" "}
@@ -67,7 +67,7 @@ export default function Header() {
                 </li>
                 <li>
                   <Link
-                    href="/services/corporate-catering-service"
+                    href="/services/corporate-event-catering"
                     className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link"
                   >
                     Corporate Events Catering{" "}
@@ -75,7 +75,7 @@ export default function Header() {
                 </li>
                 <li>
                   <Link
-                    href="/services/catering-service-for-conventions"
+                    href="/services/convention-events-catering"
                     className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link"
                   >
                     Convention Events Catering{" "}
@@ -112,7 +112,7 @@ export default function Header() {
               Party Favours
             </Link>
             <Link
-              href="/pricing"
+              href="/catering-packages"
               className="font-bold hover:text-red-800 dark:text-gray-800  nav-link"
             >
               Packages
@@ -200,7 +200,7 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/services/private-catering-service"
+                  href="/services/private-event-catering"
                   className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link"
                 >
                   Private Event Catering
@@ -208,7 +208,7 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/services/corporate-catering-service"
+                  href="/services/corporate-event-catering"
                   className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link"
                 >
                   Corporate Events Catering
@@ -216,7 +216,7 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/services/catering-service-for-conventions"
+                  href="/services/convention-events-catering"
                   className="block px-4 py-2 hover:text-red-800 hover:bg-gray-100 dark:text-gray-800  nav-link"
                 >
                   Convention Events Catering
@@ -253,7 +253,7 @@ export default function Header() {
             Party Favours
           </Link>
           <Link
-            href="/pricing"
+            href="/catering-packages"
             className="block font-bold nav-link dark:text-gray-800"
           >
             Packages

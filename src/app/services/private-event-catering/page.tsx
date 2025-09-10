@@ -1,6 +1,6 @@
 
 
-import ServicesPage from "@/components/private-catering-service/page";
+import ServicesPage from "@/components/private-event-catering/page";
 import { Metadata } from "next";
 export const metadata: Metadata = {
   title: 'Private Event Catering Services in Florida, USA | Tabla Catering',

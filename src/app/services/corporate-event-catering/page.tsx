@@ -1,5 +1,5 @@
 
-import ServicesPage from "@/components/corporate-catering-service/page";
+import ServicesPage from "@/components/corporate-event-catering/page";
 import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Catering Services for Corporate Events & Lunches | Tabla Catering",

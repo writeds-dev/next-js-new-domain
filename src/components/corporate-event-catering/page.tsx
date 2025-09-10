@@ -208,7 +208,7 @@ const ServicesPage = () => {
             What We Do
           </div>
           <h2 className="text-2xl md:text-4xl font-bold mt-2">
-            Corporate Catering Service with Authentic Indian Flavors
+            Corporate Event Catering Services with Authentic Indian Flavors
           </h2>
           <p className="text-gray-700 mt-4 dark:text-gray-300">
             Make your next business gathering a memorable one with Tabla&apos;s
