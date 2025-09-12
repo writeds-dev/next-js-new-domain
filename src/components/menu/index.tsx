@@ -81,7 +81,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           html: emailTemplate,
         },
       };
-      const url = "http://localhost:3000/api/forms";
+      const url = "https://api.gourmetchefsglobal.com/api/forms";
       const resp = await axios.post(url, formData, {
         headers: { "Content-Type": "application/json" },
       });

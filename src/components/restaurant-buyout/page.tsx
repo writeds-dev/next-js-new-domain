@@ -97,7 +97,7 @@ const ServicesPage = () => {
           html: emailTemplate,
         },
       };
-      const response = await axios.post("http://localhost:3000/api/forms", formData, {
+      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
         headers: { "Content-Type":"application/json" },
       });
       console.log(response.data);
@@ -105,7 +105,6 @@ const ServicesPage = () => {
       window.location.href = "/thankyou";
     } catch (error) {
       console.error("Error sending email:", error);
-      alert("Something went wrong sending your email. Please try again.");
     } finally {
       setSubmitting(false);
     }
