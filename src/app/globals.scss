@@ -950,13 +950,13 @@ a:focus {
       display: none;
     }
     .about-right {
-      order: 1;
+      // order: 1;
       margin-bottom: 2rem;
       margin-top: 0;
     }
-    .about-left {
-      order: 2;
-    }
+    // .about-left {
+    //   order: 2;
+    // }
   }
   .wedding-area .small-height {
     height: 350px !important;
@@ -1009,7 +1009,18 @@ a:focus {
   -webkit-backdrop-filter: blur(4px); /* Safari */
   backdrop-filter: blur(4px); /* Standard */
 }
-
+.about-area .about-inner-area:nth-child(odd) .about-right {
+    order: 1;
+     @media(max-width: 1023px){
+      order: 1;
+    }
+}
+.about-area .about-inner-area:nth-child(odd) .about-left {
+    order: 2;
+    @media(max-width: 1023px){
+      order: 2;
+    }
+}
 .loc-image-box {
   background: rgba(255, 255, 255, 0);
   border-style: solid;
@@ -1062,6 +1073,12 @@ a:focus {
   }
   .why-chhose-favours svg {
     display: none;
+  }
+  .about-area .about-inner-area:nth-child(even) .about-left{
+order: 2;
+  }
+    .about-area .about-inner-area:nth-child(even) .about-left{
+order: 1;
   }
 }
 

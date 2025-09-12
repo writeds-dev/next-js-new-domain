@@ -3,15 +3,17 @@ import Carousel from "@/_components/carousel";
 import Layout from "@/components/shared/layout";
 import Image from "next/image";
 import { TiTick } from "react-icons/ti";
-import data from "@/data/locationDetails.json"; // import JSON
+import data from "@/data/catering-service-orlando.json"; // import JSON
+// import jacksonville from "@/data/catering-services-jacksonville.json";
 
 export default function InnerLocationDetails() {
-  const { hero, sections, whyChooseUs, carousel, accordion } = data;
+  const { hero, sections, whyChooseUs, weddingCta, carousel, accordion } = data;
+  // const { hero, sections, whyChooseUs, weddingCta, carousel, accordion } = jacksonville;
 
   return (
     <Layout>
       {/* Hero Banner */}
-      <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
+      <div className="relative w-full h-[190px] md:h-[250px] lg:h-[400px] overflow-hidden">
         <Image
           className="w-full h-full object-cover block md:hidden"
           src={hero.images.mobile}
@@ -46,14 +48,13 @@ export default function InnerLocationDetails() {
         {sections.map((sec, i) => (
           <div
             key={i}
-            className={`relative ${i % 2 === 1 ? "bg-gray-50 dark:bg-[#141414]" : ""}`}
+            className={`about-inner-area relative ${i % 2 === 1 ? "bg-gray-50 dark:bg-[#141414]" : ""}`}
           >
             <div className="flex flex-col lg:flex-row items-center justify-center md:gap-6 gap-6 pt-14 pb-14 max-w-6xl mx-auto px-6">
               <div
-                className={`about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center ${
-                  sec.reverse ? "order-2 lg:order-1" : ""
-                }`}
+                className={`about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center`}
               >
+                <div className="loc-image-box">
                 <Image
                   className="object-cover rounded-lg"
                   src={sec.image}
@@ -62,11 +63,12 @@ export default function InnerLocationDetails() {
                   priority
                   alt={sec.title}
                 />
+                <div className="line-left"></div>
+                <div className="line-right"></div>
+                </div>
               </div>
               <div
-                className={`about-right w-full lg:w-1/2 ${
-                  sec.reverse ? "order-1 lg:order-2" : ""
-                }`}
+                className={`about-right w-full lg:w-1/2`}
               >
                 <h2 className="text-3xl md:text-4xl text-red-800 font-semibold">{sec.title}</h2>
                 <div className="w-16 h-1 bg-red-900 mb-6 mt-2"></div>
@@ -117,6 +119,35 @@ export default function InnerLocationDetails() {
       {/* Carousel Section */}
       <section className="wedding-area">
         <div className="flex flex-col md:flex-row w-full wedding-inner">
+          <div className="relative w-full md:w-1/2 wedding-list">
+            <Image
+              className="w-full h-auto object-cover small-height"
+              src={weddingCta.images.left}
+              width={400}
+              height={250}
+              priority
+              alt={"lets-make-for-wedding"}
+            />
+            <div className="overlay-img text-white">
+              <Image
+                className="w-full h-auto object-cover small-height"
+                 src={weddingCta.images.overlay}
+                width={400}
+                height={250}
+                priority
+                alt={"catering services for wedding"}
+              />
+              <div className="overlay-text">
+                <h2 className="text-xl md:text-2xl font-bold mb-2">
+                 {weddingCta.overlayTitle}
+                </h2>
+                <div className="border-t border-yellow-300 w-10 my-2"></div>
+                <p className="text-sm md:text-base mb-4">
+                 {weddingCta.overlayText}
+                </p>
+              </div>
+            </div>
+          </div>
           <div className="w-full md:w-1/2 swiper-area">
             <Carousel slides={carousel.slides} />
           </div>
