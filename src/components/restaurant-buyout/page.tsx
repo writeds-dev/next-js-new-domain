@@ -71,58 +71,43 @@ const ServicesPage = () => {
     },
   ];
 
-  const [formModalOpen, setFormModalOpen] = useState(false);
-
-  const [pdfUrl, setPdfUrl] = useState(
-    "https://tablacatering.com/shared/RestaurantBuyout.pdf"
-  );
-
-  const handleOpenForm = (e: any, pdfUrl: any) => {
+  const PDF_URL = "https://www.tablacatering.com/shared/RestaurantBuyout.pdf";
+   const [formModalOpen, setFormModalOpen] = useState(false);
+  const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setPdfUrl(pdfUrl);
     setFormModalOpen(true);
   };
-
-  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
+  const handleSubmit = async (
+    values: { fullName: string; email: string },
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  ) => {
+    if (!values.email.trim()) return;
 
-  
-  const handleSubmit = async (values: any) => {
-    if (values.email.trim() !== "") {
-      const emailTemplate = restaurantBuyoutMenu(values.fullName, pdfUrl);
-      console.log("Email template generated:", emailTemplate);
-      console.log(pdfUrl);
-
-      const goatResponse = await axios.post(
-        "https://api.goatcampaign.com/v1/access-token",
-        {
-          tenantId: "63cd8baecbab01ef459c147c",
-          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-        }
-      );
-
-      const token = goatResponse.data?.["data"]?.["tenantToken"];
-
-      await axios.post(
-        "https://api.goatcampaign.com/v1/mail/send",
-        {
-          from: "info@tablacuisine.com",
-          to: values.email.trim(),
-          subject: "Your Tabla Restaurant Buyout",
+    try {
+      const emailTemplate = restaurantBuyoutMenu(values.fullName, PDF_URL);
+      const formData = {
+        name: values.fullName,
+        email: values.email,
+        pdfLink: PDF_URL, 
+        object: {
+          subject: "Your Tabla Restaurant Buyout in Orlando, FL",
           html: emailTemplate,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
+      };
+      const response = await axios.post("http://localhost:3000/api/forms", formData, {
+        headers: { "Content-Type":"application/json" },
+      });
+      console.log(response.data);
       setFormModalOpen(false);
       window.location.href = "/thankyou";
+    } catch (error) {
+      console.error("Error sending email:", error);
+      alert("Something went wrong sending your email. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -216,7 +201,7 @@ const ServicesPage = () => {
           </p>
           <div className="flex gap-2 mt-4 two-btn">
             <button
-              onClick={(e) => handleOpenForm(e, pdfUrl)}
+              onClick={handleOpenForm}
               className="cursor-pointer text-white border border-[#a50d12] bg-[#a50d12] hover:bg-white hover:text-[#a50d12] transition font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex justify-center"
             >
               <AiOutlineFileSearch className="me-2" /> Explore Packages

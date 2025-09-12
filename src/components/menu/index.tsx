@@ -20,107 +20,102 @@ import axios from "axios";
 import { useRouter } from "next/router";
 import { downloadHomeMenu } from "@/shared/emailTemplate/homeMenu";
 
-
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
-  email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
 });
 
 interface MenuSection {
-  pdfUrl: any;
+  pdfUrl?: string;
   title: string;
   description: string[];
   bgClass: string;
   bgBoxClass: string;
   ariaLabel: string;
-  leftImage: {
-    src: string;
-    alt: string;
-  };
-  rightImage: {
-    src: string;
-    alt: string;
-  };
+  leftImage: { src: string; alt: string };
+  rightImage: { src: string; alt: string };
 }
 
 interface MenuProps {
   sections: MenuSection[];
   subHeading?: string;
   conventionPlan?: {
-    pdfUrl: any;
+    pdfUrl?: string;
     label?: string;
     innerText?: string;
   };
 }
 
-export default function Menu({
-  sections,
-  subHeading,
-  conventionPlan,
-}: MenuProps) {
+type SelectedMenu = { pdfUrl?: string; title?: string } | null;
+
+export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
   const [formModalOpen, setFormModalOpen] = useState(false);
-
-  const [selectedMenu, setSelectedMenu] = useState({});
-
+  const [selectedMenu, setSelectedMenu] = useState<SelectedMenu>(null);
   const router = useRouter();
 
-  const handleOpenForm = (e: any, selectedMenu: any) => {
+  const handleOpenForm = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    menu: SelectedMenu
+  ) => {
     e.preventDefault();
-    setSelectedMenu(selectedMenu);
+    setSelectedMenu(menu);
     setFormModalOpen(true);
   };
 
-  
-  const handleCloseForm = () => {
-    setFormModalOpen(false);
-  };
+  const handleCloseForm = () => setFormModalOpen(false);
 
-  
-  const handleSubmit = async (values: any) => {
-    if (values.email.trim() !== "") {
-    
-      const emailTemplate = downloadHomeMenu(values.fullName, selectedMenu);
-      console.log("Email template generated:", emailTemplate);
+  const handleSubmit = async (
+    values: { fullName: string; email: string },
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  ) => {
+    if (!values.email.trim()) return;
 
-      const goatResponse = await axios.post(
-        "https://api.goatcampaign.com/v1/access-token",
-        {
-          tenantId: "63cd8baecbab01ef459c147c",
-          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-        }
-      );
-
-      const token = goatResponse.data?.["data"]?.["tenantToken"];
-
-      await axios.post(
-        "https://api.goatcampaign.com/v1/mail/send",
-        {
-          from: "info@tablacuisine.com",
-          to: values.email.trim(),
-          subject: "Your Requested Tabla Catering Menu",
+    try {
+      const emailTemplate = downloadHomeMenu(values.fullName, selectedMenu ?? {})
+      const formData = {
+        name: values.fullName,
+        email: values.email,
+        pdfLink: selectedMenu?.pdfUrl ?? null, 
+        object: {
+          subject: "Your Tabla Catering Menu",
           html: emailTemplate,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      };
+      const url = "http://localhost:3000/api/forms";
+      const resp = await axios.post(url, formData, {
+        headers: { "Content-Type": "application/json" },
+      });
 
+      console.log("Forms API response:", resp.data);
       setFormModalOpen(false);
       router.push("/thankyou");
+    } catch (error: any) {
+      console.error("Error sending form:", error);
+      if (error?.response) {
+        console.error(
+          "Server error ->",
+          error.response.status,
+          error.response.data
+        );
+        alert(
+          `Send failed: ${error.response.status} — ${
+            typeof error.response.data === "string"
+              ? error.response.data
+              : JSON.stringify(error.response.data)
+          }`
+        );
+      } else {
+        alert("Something went wrong sending your email. Please try again.");
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">
-          MENU
-        </h2>
+        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">MENU</h2>
         <div className="w-16 h-1 bg-red-900 mx-auto mb-12 mt-2"></div>
         {subHeading && (
           <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">
@@ -166,7 +161,10 @@ export default function Menu({
                       ))}
                     </ul>
                     <button
-                      onClick={(e) => handleOpenForm(e, section)}
+                      type="button"
+                      onClick={(e) =>
+                        handleOpenForm(e, { pdfUrl: section.pdfUrl, title: section.title })
+                      }
                       className="cursor-pointer catering-menu_start-button bg-white font-semibold rounded py-2 px-3 text-red-900"
                       aria-label={`View Full Menu – ${section.ariaLabel}`}
                     >
@@ -175,6 +173,7 @@ export default function Menu({
                   </div>
                 </div>
               </div>
+
               {index % 2 === 0 && (
                 <div className="image-area-width">
                   <div className="cat-right-onlyimg">
@@ -207,7 +206,13 @@ export default function Menu({
               {conventionPlan.innerText}
             </h2>
             <button
-              onClick={(e) => handleOpenForm(e, conventionPlan)}
+              type="button"
+              onClick={(e) =>
+                handleOpenForm(e, {
+                  pdfUrl: conventionPlan.pdfUrl,
+                  title: conventionPlan.label,
+                })
+              }
               className="inline-flex cursor-pointer items-center gap-2 bg-yellow-200 hover:bg-yellow-300 text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
             >
               {conventionPlan.label}
@@ -216,12 +221,7 @@ export default function Menu({
         </div>
       )}
 
-      <Dialog
-        open={formModalOpen}
-        onClose={handleCloseForm}
-        maxWidth="xs"
-        fullWidth
-      >
+      <Dialog open={formModalOpen} onClose={handleCloseForm} maxWidth="xs" fullWidth>
         <Box>
           <Box
             display="flex"
@@ -244,14 +244,11 @@ export default function Menu({
           </Box>
 
           <Formik
-            initialValues={{
-              fullName: "",
-              email: "",
-            }}
+            initialValues={{ fullName: "", email: "" }}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur }) => (
+            {({ values, errors, touched, handleChange, handleBlur, isSubmitting }) => (
               <Form>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
@@ -297,9 +294,9 @@ export default function Menu({
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email}
+                    disabled={!values.fullName || !values.email || isSubmitting}
                   >
-                    Submit
+                    {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>
                 </DialogActions>
               </Form>
