@@ -24,7 +24,7 @@
     "dayjs": "^1.11.13",
     "formik": "^2.4.6",
     "google-libphonenumber": "^3.2.40",
-    "next": "^15.2.0",
+    "next": "^15.5.3",
     "postcss": "^8.5.3",
     "posthog-js": "^1.236.0",
     "posthog-node": "^4.11.5",
