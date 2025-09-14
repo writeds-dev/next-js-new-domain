@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="container mx-auto px-6 md:px-12 lg:px-24">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div>
-              <a
+              <Link
                 href="javascript:void(0)"
                 aria-label="footer-logo"
                 className="block"
@@ -21,7 +21,7 @@ export default function Footer() {
                   src="/shared/logo-white.webp"
                   alt="Footer-logo-white"
                 ></Image>
-              </a>
+              </Link>
               <p className="mt-2 text-gray-400">
                 We’re Providing Everyday Fresh and Quality Products.
               </p>

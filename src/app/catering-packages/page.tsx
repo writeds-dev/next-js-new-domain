@@ -3,6 +3,7 @@ import Layout from "@/components/shared/layout";
 import { FaCheck, FaCheckCircle } from "react-icons/fa";
 import { Metadata } from "next";
 import { BsTelephoneInbound } from "react-icons/bs";
+import Link from "next/link";
 
 export default function PricingPage() {
   return (
@@ -354,12 +355,12 @@ export default function PricingPage() {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a
+              <Link
                 href="/contactus"
                 className=" text-white btn-bg-dark-pink font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
               >
                 <BsTelephoneInbound className="me-2" /> Contact Us
-              </a>
+              </Link>
             </div>
           </div>
         </div>

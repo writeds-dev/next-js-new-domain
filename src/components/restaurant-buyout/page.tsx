@@ -285,12 +285,12 @@ const ServicesPage = () => {
                 Restaurant Buyout Services
               </h2>
             </div>
-            <a
+            <Link
               href="/contactus"
               className="text-[#a50d12] border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
             >
               Request a Callback <IoArrowForwardOutline className="ms-3" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -397,12 +397,12 @@ const ServicesPage = () => {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a
+              <Link
                 href="/contactus"
                 className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
               >
                 <BsTelephoneInbound className="me-2" /> Contact Us
-              </a>
+              </Link>
             </div>
           </div>
         </div>

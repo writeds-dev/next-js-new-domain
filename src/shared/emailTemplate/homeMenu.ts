@@ -41,10 +41,10 @@ return `
                         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 0px 0px 20px 0px;">
                            <tr>
                               <td style="text-align: center;">
-                                 <a href="${content?.pdfUrl}"
+                                 <Link href="${content?.pdfUrl}"
                                     style="display: inline-block; background-color: #a50d12; color: #ffffff; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: bold; font-size: 18px;">
                                  Download Menu PDF
-                                 </a>
+                                 </Link>
                                  <small style="display: block; text-align: center; margin-top: 4px;">(or attach the PDF if you prefer)</small>
                               </td>
                            </tr>

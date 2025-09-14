@@ -591,25 +591,6 @@ export default async function Layout({
 
         <PixelScripts />
 
-        <Script
-          id="userway-widget"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-            (function(d){
-              var s = d.createElement("script");
-              s.setAttribute("data-account", "nJ3tnHyRSu");
-              s.setAttribute("src", "https://cdn.userway.org/widget.js");
-              (d.body || d.head).appendChild(s);
-            })(document);
-          `,
-          }}
-        />
-        <noscript>
-          Please ensure Javascript is enabled for purposes of{" "}
-          <a href="https://userway.org">website accessibility</a>
-        </noscript>
-
         <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>

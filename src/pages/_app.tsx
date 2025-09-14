@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Router } from "next/router";
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
+import Link from "next/link";
 
 const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
 
@@ -95,7 +96,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         />
         <noscript>
           Please ensure Javascript is enabled for purposes of{' '}
-          <a href="https://userway.org">website accessibility</a>
+          <Link href="https://userway.org">website accessibility</Link>
         </noscript>
 
 

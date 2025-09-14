@@ -358,12 +358,12 @@ const ServicesPage = () => {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a
+              <Link
                 href="/contactus"
                 className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
               >
                 <BsTelephoneInbound className="me-2" /> Contact Us
-              </a>
+              </Link>
             </div>
           </div>
         </div>

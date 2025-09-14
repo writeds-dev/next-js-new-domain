@@ -11,6 +11,7 @@ import { GiFruitBowl } from "react-icons/gi";
 import { FaPeopleCarryBox } from "react-icons/fa6";
 import { HiOutlineGiftTop } from "react-icons/hi2";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export default function PartyFavours() {
   const slides = [
@@ -105,13 +106,13 @@ export default function PartyFavours() {
             <li> Jar with dry fruits (variety)</li>
           </ul>
           <div className="mb-4">
-            <a
+            <Link
               aria-label="Contact Us Now!, opens in a new tab"
               href="/contactus"
               className="text-center tracking-[.1em] uppercase text-[14px] btn-bg-dark-pink px-5 py-3 text-white inline-block rounded"
             >
               Contact Us Now
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -503,12 +504,12 @@ export default function PartyFavours() {
               </p>
             </div>
             <div className="w-1/5 text-end contact-right">
-              <a
+              <Link
                 href="/contactus"
                 className=" text-white btn-bg-dark-pink   font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
               >
                 <BsTelephoneInbound className="me-2" /> Contact Us
-              </a>
+              </Link>
             </div>
           </div>
         </div>

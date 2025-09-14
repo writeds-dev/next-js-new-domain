@@ -49,12 +49,12 @@ export default function Home() {
         <Faq items={faqData} ></Faq>
 
         <div className="back-button">
-          <a target="_blank" aria-label="Visit Tablacuisine, opens in a new window"
+          <Link target="_blank" aria-label="Visit Tablacuisine, opens in a new window"
             href="https://www.tablacuisine.com/"
             className="text-center tracking-[.1em] uppercase text-[14px] bg-red-800 hover:bg-red-900 px-5 py-3 text-white inline-block"
           >
             Visit Tablacuisine
-          </a>
+          </Link>
         </div>
 
         <div id="fixed-social">
