@@ -28,6 +28,7 @@ import axios from "axios";
 import Sangeet from "../sangeet";
 
 
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string()
@@ -104,59 +105,43 @@ const ServicesPage = () => {
         "It's easy! Just contact us with your event details. We’ll schedule a consultation to discuss your vision, budget, and food preferences. From there, we’ll craft a tailored plan to make your Indian wedding catering stress-free and delicious.",
     },
   ];
-
+const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf";
   const [formModalOpen, setFormModalOpen] = useState(false);
 
-  const [pdfUrl, setPdfUrl] = useState(
-    "https://tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
-  );
-
-  const handleOpenForm = (e: any, pdfUrl: any) => {
+   const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setPdfUrl(pdfUrl);
     setFormModalOpen(true);
   };
-
-  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
+  const handleSubmit = async (
+    values: { fullName: string; email: string },
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  ) => {
+    if (!values.email.trim()) return;
 
-  
-  const handleSubmit = async (values: any) => {
-    if (values.email.trim() !== "") {
-      const emailTemplate = downloadWeddingPrivateMenu(values.fullName, pdfUrl);
-      console.log("Email template generated:", emailTemplate);
-      console.log(pdfUrl);
-
-      const goatResponse = await axios.post(
-        "https://api.goatcampaign.com/v1/access-token",
-        {
-          tenantId: "63cd8baecbab01ef459c147c",
-          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-        }
-      );
-
-      const token = goatResponse.data?.["data"]?.["tenantToken"];
-
-      await axios.post(
-        "https://api.goatcampaign.com/v1/mail/send",
-        {
-          from: "info@tablacuisine.com",
-          to: values.email.trim(),
-          subject: "Your Tabla Wedding and Private Event",
+    try {
+      const emailTemplate = downloadWeddingPrivateMenu(values.fullName, PDF_URL);
+      const formData = {
+        name: values.fullName,
+        email: values.email,
+        pdfLink: PDF_URL, 
+        object: {
+          subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
           html: emailTemplate,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
+      };
+      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+        headers: { "Content-Type":"application/json" },
+      });
+      console.log(response.data);
       setFormModalOpen(false);
       window.location.href = "/thankyou";
+    } catch (error) {
+      console.error("Error sending email:", error);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -226,7 +211,7 @@ const ServicesPage = () => {
               we are honored to offer wedding catering services across the USA.
             </p>
             <button
-              onClick={(e) => handleOpenForm(e, pdfUrl)}
+              onClick={(e) => handleOpenForm(e)}
               className="cursor-pointer text-white btn-bg-dark-pink mt-4  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
             >
               <AiOutlineFileSearch className="me-2" /> Explore Packages

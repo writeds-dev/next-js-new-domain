@@ -24,72 +24,51 @@ import axios from "axios";
 import { downloadBallroomMenu } from "@/shared/emailTemplate/ballroom";
 import Link from "next/link";
 
-
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
-  email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
 });
 
+const PDF_URL = "https://www.tablacatering.com/shared/Ballroom.pdf";
 const Ballroom = () => {
   const [expanded, setExpanded] = useState(false);
-
   const [formModalOpen, setFormModalOpen] = useState(false);
-
-  const [pdfUrl, setPdfUrl] = useState(
-    "https://www.tablacatering.com/shared/Ballroom.pdf"
-  );
-
-  const handleOpenForm = (e: any, pdfUrl: any) => {
+  const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setPdfUrl(pdfUrl);
     setFormModalOpen(true);
   };
-
-  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
+  const handleSubmit = async (
+    values: { fullName: string; email: string },
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  ) => {
+    if (!values.email.trim()) return;
 
-  
-  const handleSubmit = async (values: any) => {
-    if (values.email.trim() !== "") {
-      const emailTemplate = downloadBallroomMenu(values.fullName, pdfUrl);
-      console.log("Email template generated:", emailTemplate);
-      console.log(pdfUrl);
-
-      const goatResponse = await axios.post(
-        "https://api.goatcampaign.com/v1/access-token",
-        {
-          tenantId: "63cd8baecbab01ef459c147c",
-          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-        }
-      );
-
-      const token = goatResponse.data?.["data"]?.["tenantToken"];
-
-      await axios.post(
-        "https://api.goatcampaign.com/v1/mail/send",
-        {
-          from: "info@tablacuisine.com",
-          to: values.email.trim(),
+    try {
+      const emailTemplate = downloadBallroomMenu(values.fullName, PDF_URL);
+      const formData = {
+        name: values.fullName,
+        email: values.email,
+        pdfLink: PDF_URL, 
+        object: {
           subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
           html: emailTemplate,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
+      };
+      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+        headers: { "Content-Type": "application/json" },
+      });
+      console.log(response.data);
       setFormModalOpen(false);
       window.location.href = "/thankyou";
+    } catch (error) {
+      console.error("Error sending email:", error);
+    } finally {
+      setSubmitting(false);
     }
   };
-
   return (
     <Layout>
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
@@ -195,7 +174,7 @@ const Ballroom = () => {
                     {expanded ? "Show less" : "Read more..."}
                   </button>
                   <button
-                    onClick={(e) => handleOpenForm(e, pdfUrl)}
+                    onClick={handleOpenForm}
                     className="cursor-pointer text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
                   >
                     <AiOutlineFileSearch className="me-2" /> Explore Packages
@@ -555,7 +534,7 @@ const Ballroom = () => {
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur }) => (
+            {({ values, errors, touched, handleChange, handleBlur, isSubmitting }) => (
               <Form>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
@@ -601,9 +580,9 @@ const Ballroom = () => {
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email}
+                    disabled={!values.fullName || !values.email || isSubmitting}
                   >
-                    Submit
+                    {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>
                 </DialogActions>
               </Form>

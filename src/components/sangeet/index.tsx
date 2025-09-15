@@ -21,6 +21,7 @@ import axios from "axios";
 import { downloadSangeetMenu } from "@/shared/emailTemplate/sangeet";
 
 
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string()
@@ -29,60 +30,48 @@ const validationSchema = Yup.object({
 });
 
 export default function Sangeet() {
+  const PDF_URL = "https://www.tablacatering.com/shared/Sangeet.pdf";
   const [formModalOpen, setFormModalOpen] = useState(false);
 
-  const [pdfUrl, setPdfUrl] = useState(
-    "https://tablacatering.com/shared/Sangeet.pdf"
-  );
-
-  const handleOpenForm = (e: any, pdfUrl: any) => {
+   const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setPdfUrl(pdfUrl);
     setFormModalOpen(true);
   };
-
-  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
+  const handleSubmit = async (
+    values: { fullName: string; email: string },
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  ) => {
+    if (!values.email.trim()) return;
 
-  
-  const handleSubmit = async (values: any) => {
-    if (values.email.trim() !== "") {
-      const emailTemplate = downloadSangeetMenu(values.fullName, pdfUrl);
-      console.log("Email template generated:", emailTemplate);
-      console.log(pdfUrl);
-
-      const goatResponse = await axios.post(
-        "https://api.goatcampaign.com/v1/access-token",
-        {
-          tenantId: "63cd8baecbab01ef459c147c",
-          secretKey: "89e25562-49ff-43e6-960e-e41fab71b8ba",
-        }
-      );
-
-      const token = goatResponse.data?.["data"]?.["tenantToken"];
-
-      await axios.post(
-        "https://api.goatcampaign.com/v1/mail/send",
-        {
-          from: "info@tablacuisine.com",
-          to: values.email.trim(),
-          subject: "Your Tabla Wedding and Private Event",
+    try {
+      const emailTemplate = downloadSangeetMenu(values.fullName, PDF_URL);
+      const formData = {
+        name: values.fullName,
+        email: values.email,
+        pdfLink: PDF_URL, 
+        object: {
+          subject: "Your Tabla Sangeet & Event Venues in Orlando, FL",
           html: emailTemplate,
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
+      };
+      const response = await axios.post("http://localhost:3000/api/forms", formData, {
+        headers: { "Content-Type":"application/json" },
+      });
+      console.log(response.data);
       setFormModalOpen(false);
       window.location.href = "/thankyou";
+    } catch (error) {
+      console.error("Error sending email:", error);
+      alert("Something went wrong sending your email. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  
 
   return (
     <section className="sangeet-area mt-10">
@@ -122,12 +111,12 @@ export default function Sangeet() {
               courses — where every dish serves your guests with energy and
               leaves them with a lasting smile.
             </p>
-            <button
-              onClick={(e) => handleOpenForm(e, pdfUrl)}
-              className="cursor-pointer text-white bg-[#5e0407] font-medium rounded-lg text-md px-4 py-3 inline-flex items-center"
-            >
-              <AiOutlineFileSearch className="me-2" /> Explore Packages
-            </button>
+           <button
+  onClick={handleOpenForm}
+  className="cursor-pointer text-white bg-[#5e0407] font-medium rounded-lg text-md px-4 py-3 inline-flex items-center"
+>
+  <AiOutlineFileSearch className="me-2" /> Explore Packages
+</button>
           </div>
         </div>
       </div>
