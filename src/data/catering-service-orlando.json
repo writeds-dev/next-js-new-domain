@@ -1,8 +1,7 @@
-
 {
     "hero": {
-      "title": "Catering Services in Orlando",
-      "breadcrumb": "Home / Full Catering Services in Orlando, FL for Every Occasion",
+      "title": "Full Catering Services in Orlando",
+      "breadcrumb": "Home / Full Catering Services in Orlando",
       "images": {
         "mobile": "/shared/location/banner-768-by-400.webp",
         "tablet": "/shared/location/banner-1280-by-500.webp",
@@ -13,7 +12,7 @@
       {
         "title": "Authentic Indian Catering Services in Orlando, FL",
         "text": [
-          "We are all fond of Indian cuisine, but the real question is where to find the best one in Orlando. This is where Tabla’s full catering services in Orlando, FL, come into the picture. With core and classic Indian food, simply bringing exotic flavors made from fresh ingredients, we turn every celebration into an unforgettable one. From weddings, corporate events, to small family functions, we cater to every occasion. Whether it is rich, flavorful curries or fresh biryanis, our goal is to provide you with a custom menu catered to your event and make this a memorable one.",
+          "We are all fond of Indian cuisine, but the real question is where to find the best one in Orlando. This is where Tabla’s full <strong>catering services in Orlando, FL,</strong> come into the picture. With core and classic Indian food, simply bringing exotic flavors made from fresh ingredients, we turn every celebration into an unforgettable one. From weddings, corporate events, to small family functions, we cater to every occasion. Whether it is rich, flavorful curries or fresh biryanis, our goal is to provide you with a custom menu catered to your event and make this a memorable one.",
           "Our focus is on customizing a menu according to your theme, nutrition, and the size of the event. This way, we ensure you feel every single bite mouth-watering and unforgettable."
         ],
         "image": "/shared/location/Authentic-Indian-Catering-Services.webp",
@@ -22,7 +21,7 @@
       {
         "title": "Brunch & Corporate Catering in Orlando, FL Made Easy",
         "text": [
-          "Hosting a weekend retreat or a business meeting? Our brunch catering and corporate catering in Orlando, FL, make everyone happy and well-fed. We provide draw-up menus, in the vegetarian, vegan, and non-vegetarian options, so they are best suited to small parties or to us.",
+          "Hosting a weekend retreat or a business meeting? Our brunch catering and <strong>corporate catering in Orlando, FL,</strong> make everyone happy and well-fed. We provide draw-up menus, in the vegetarian, vegan, and non-vegetarian options, so they are best suited to small parties or to us.",
           "Breakfast buffets, hot lunch Buffets, we serve them easily to impress Clients or treat your team. We take care of everything, setting up, delivering, and organizing your corporate event, and making it a smooth and stress-free experience."
         ],
         "image": "/shared/location/Brunch-&-Corporate-Catering.webp",
@@ -31,7 +30,7 @@
       {
         "title": "Wedding Food Catering That Creates Memories",
         "text": [
-          "Your marriage day should have a feast as beautiful as the rest of your celebration. Our professional wedding caterers in Orlando collaborate with you to develop a menu that reflects your love story. Wedding BBQ catering to classy buffets and plated meals, we welcome flavors that every guest would rave about — enjoy the moment and leave the details to us.",
+          "Your marriage day should have a feast as beautiful as the rest of your celebration. Our professional <strong>wedding caterers in Orlando</strong> collaborate with you to develop a menu that reflects your love story. Wedding BBQ catering to classy buffets and plated meals, we welcome flavors that every guest would rave about — enjoy the moment and leave the details to us.",
           "We also host multi-day parties, cocktail events, and rehearsal dinners, ensuring each wedding is catered to throughout from beginning to end."
         ],
         "image": "/shared/location/Wedding-Food-Catering.webp",
@@ -40,7 +39,7 @@
       {
         "title": "Halal & Chinese Food Catering Orlando Options",
         "text": [
-          "Looking for variety? We are proud to provide halal catering and Chinese food catering services, so all guests have something to adore. With Customizable menus, we establish a dining experience that fits your event, regardless of the occasion, and is freshly prepared.",
+          "Looking for variety? We are proud to provide halal catering and <strong>Chinese food catering</strong> services, so all guests have something to adore. With Customizable menus, we establish a dining experience that fits your event, regardless of the occasion, and is freshly prepared.",
           "This allows you to easily match various tastes and dietary requirements to have a well-rounded and inclusive menu when it comes to weddings, corporate outings, and family celebrations."
         ],
         "image": "/shared/location/Option-1-Chinese-Food-Catering-Buffet.webp",
@@ -49,7 +48,7 @@
       {
         "title": "Catering for Small Parties & Birthdays",
         "text": [
-          "Whether it is a family dinner or a birthday event, we cater to all kinds of kids' parties and birthday parties of any scale. Whether you are hosting children on a theme-based menu or a large party catering, we are confident that each celebration will be delicious and entertaining.",
+          "Whether it is a family dinner or a birthday event, we cater to all kinds of kids' parties and birthday parties of any scale. Whether you are hosting children on a theme-based menu or a <strong>large party catering,</strong> we are confident that each celebration will be delicious and entertaining.",
           "Our chefs prepare crowd-pleasing favorites, including finger foods and snacks, and full meal packages, so you can host while we do the food."
         ],
         "image": "/shared/location/Small-Parties-&-Birthdays.webp",
@@ -58,7 +57,7 @@
       {
         "title": "Trusted by Families & Businesses Alike",
         "text": [
-          "Our vision drives us to be the best wedding and corporate caterers in Orlando, with a strong brand name and goodwill among families, large corporations, and event managers throughout Florida.",
+          "Our vision drives us to be the best wedding and  <a href='https://www.tablacatering.com/services/corporate-event-catering' target='_blank' class='text-red-800 hover:text-underline'>corporate caterers in Orlando</a>, with a strong brand name and goodwill among families, large corporations, and event managers throughout Florida.",
           "We dedicate each occasion with top-notch service, quality, and presentation, ensuring you just relax and sit back while we handle everything.",
           "Driving a mission to ensure not just quality food but also a memorable experience for special guests. Our consistency, professionalism, and smooth operating capabilities are what make our customers connect with us."
         ],
@@ -91,19 +90,8 @@
         "Original Indian food catering and world cuisines.",
         "Weddings, corporate, and private parties: flexible menus.",
         "Easy tray orders and restaurant buyout.",
-        "Trusted by families, businesses, and top wedding vendors"
+        "Trusted by families, businesses, and top <strong>wedding vendors</strong>"
       ]
-    },
-        "weddingCta": {
-      "overlayTitle": "Let's Make Your Event Delicious!",
-      "overlayText": [
-        "Providing the best catering food for weddings, corporate functions, and personal events throughout Orlando.",
-        "Make your next party a feast to remember - you can book your event with Tabla Catering just by giving us a call or requesting a quote."
-      ],
-      "images": {
-        "left": "/shared/location/lets-make-small1.webp",
-        "overlay": "/shared/location/lets-make-small2.webp"
-      }
     },
     "carousel": {
       "slides": [
@@ -149,7 +137,22 @@
         "question": "Do you deal with wedding vendors and planners?",
         "answer": "Yes - we are already partners with wedding organizers, decorators, and planners to help everything run smoothly. Our catering will be a part of the entire operational process of your event."
       }
-    ]
-
+    ],
+    "weddingCta": {
+      "overlayTitle": "Let's Make Your Event Delicious!",
+      "overlayText": [
+        "Providing the best <a href='https://tablacatering.com/services/wedding-catering-service' class='font-semibold underline'>catering food for weddings</a>, corporate functions, and personal events throughout Orlando.",
+        "Make your next party a feast to remember - you can book your event with Tabla Catering just by giving us a call or requesting a quote."
+      ],
+      "images": {
+        "left": "/shared/location/lets-make-small1.webp",
+        "overlay": "/shared/location/lets-make-small2.webp"
+      }
+    },
+    "metaData": {
+      "title": "Tabla Catering in Jacksonville - Authentic Indian Food",
+      "description": "Tabla Catering offers authentic Indian catering services in Jacksonville for weddings, parties, and corporate events.",
+      "keywords": "Jacksonville catering, Indian catering Jacksonville, Tabla Catering services",
+      "url": "https://tablacuisine.com/jacksonville-catering"
+      }
   }
-  

@@ -17,6 +17,7 @@ async function getLocationData(location: string) {
 
 export default async function InnerLocationDetails() {
 
+
   const data = await getLocationData("@/data/catering-service-orlando.json");
 
   const { hero, sections, whyChooseUs, weddingCta, carousel, accordion } = data;
@@ -49,7 +50,7 @@ export default async function InnerLocationDetails() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
-            <h1 className="text-2xl md:text-4xl font-bold mb-2">{hero.title}</h1>
+            <h1 className="text-2xl md:text-4xl font-bold mb-2" >{hero.title}</h1>
             <p className="text-gray-300 text-sm md:text-base">{hero.breadcrumb}</p>
           </div>
         </div>
@@ -82,10 +83,10 @@ export default async function InnerLocationDetails() {
               <div
                 className={`about-right w-full lg:w-1/2`}
               >
-                <h2 className="text-3xl md:text-4xl text-red-800 font-semibold">{sec.title}</h2>
+                <h2 className="text-2xl md:text-3xl text-red-800 font-semibold">{sec.title}</h2>
                 <div className="w-16 h-1 bg-red-900 mb-6 mt-2"></div>
                 {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
-                  <p key={idx} className="text-gray-700 mt-4 dark:text-white">{p}</p>
+                  <p key={idx} className="text-gray-700 mt-3 dark:text-white" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
                 <div className="mt-6">
                   <button className="relative flex h-[45px] cursor-pointer w-40 items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
@@ -154,8 +155,8 @@ export default async function InnerLocationDetails() {
                  {weddingCta.overlayTitle}
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
-                <p className="text-sm md:text-base mb-4">
-                 {weddingCta.overlayText}
+                <p className="text-sm md:text-base mb-4" dangerouslySetInnerHTML={{ __html: weddingCta.overlayText }}>
+                 
                 </p>
               </div>
             </div>
