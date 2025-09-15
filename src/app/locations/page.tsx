@@ -12,7 +12,7 @@ export default function Locations() {
                         <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
                               <Image
                                     className="w-full h-full object-cover block md:hidden"
-                                    src="/shared/favours/banner-768-by-400.webp" // 768 × 400
+                                    src="/shared/favours/banner-768-by-400.webp" 
                                     fill
                                     priority
                                     alt="Mobile Sub Banner for Catering service for wedding"
