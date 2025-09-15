@@ -34,9 +34,9 @@ return `
                         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0px 30px 0px;">
                            <tr>
                               <td style="text-align: center;">
-                                 <Link href="${pdfUrl}" style="display: inline-block; padding: 15px 40px; background-color: #a50d12; color: #fff; font-size: 18px; border-radius: 8px; font-weight: bold; text-decoration: none; text-align: center; cursor: pointer;">
+                                 <a href="${pdfUrl}" style="display: inline-block; padding: 15px 40px; background-color: #a50d12; color: #fff; font-size: 18px; border-radius: 8px; font-weight: bold; text-decoration: none; text-align: center; cursor: pointer;">
                                  Explore Packages
-                                 </Link>
+                                 </a>
                               </td>
                            </tr>
                         </table>
