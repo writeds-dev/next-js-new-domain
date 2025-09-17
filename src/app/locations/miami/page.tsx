@@ -1,6 +1,8 @@
+import InnerLocationDetails from "@/_components/locationDetails/page";
 
-{
-    "hero": {
+export default async function Miami() {
+
+const hero = {
       "title": "Catering Services in Orlando",
       "breadcrumb": "Home / Full Catering Services in Orlando, FL for Every Occasion",
       "images": {
@@ -8,8 +10,8 @@
         "tablet": "/shared/location/banner-1280-by-500.webp",
         "desktop": "/shared/location/banner-1920-by-800.webp"
       }
-    },
-    "sections": [
+    };
+const sections = [
       {
         "title": "Authentic Indian Catering Services in Orlando, FL",
         "text": [
@@ -84,8 +86,8 @@
         "image": "/shared/location/Restaurant-Buyout.webp",
         "reverse": true
       }
-    ],
-    "whyChooseUs": {
+    ];
+ const whyChooseUs = {
       "image": "/shared/location/Why-choose-us.webp",
       "points": [
         "Original Indian food catering and world cuisines.",
@@ -93,8 +95,10 @@
         "Easy tray orders and restaurant buyout.",
         "Trusted by families, businesses, and top wedding vendors"
       ]
-    },
-        "weddingCta": {
+    }
+
+
+const weddingCta = {
       "overlayTitle": "Let's Make Your Event Delicious!",
       "overlayText": [
         "Providing the best catering food for weddings, corporate functions, and personal events throughout Orlando.",
@@ -104,15 +108,16 @@
         "left": "/shared/location/lets-make-small1.webp",
         "overlay": "/shared/location/lets-make-small2.webp"
       }
-    },
-    "carousel": {
+    }
+
+const carousel = {
       "slides": [
         "/shared/location/lets-make-large1.webp",
         "/shared/location/lets-make-large2.webp",
         "/shared/location/lets-make-large3.webp"
       ]
-    },
-    "accordion": [
+    };
+const accordion = [
       {
         "question": "What types of catering services does Tabla Catering offer?",
         "answer": "We provide complete wedding and private parties, corporate lunches, brunch, and additional wedding activities, tray orders, and restaurant buyouts."
@@ -150,6 +155,8 @@
         "answer": "Yes - we are already partners with wedding organizers, decorators, and planners to help everything run smoothly. Our catering will be a part of the entire operational process of your event."
       }
     ]
-
-  }
   
+  return (
+    <InnerLocationDetails hero={hero} sections={sections} whyChooseUs={whyChooseUs}  weddingCta={weddingCta}  carousel={carousel} accordion={accordion} ></InnerLocationDetails>
+  );
+}

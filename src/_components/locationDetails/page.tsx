@@ -15,12 +15,44 @@ async function getLocationData(location: string) {
   }
 }
 
-export default async function InnerLocationDetails() {
+type HeroType = {
+  images: {
+    mobile: string;
+    tablet: string;
+    desktop: string;
+  };
+  title: string;
+  breadcrumb: string;
+};
 
-  const data = await getLocationData("@/data/catering-service-orlando.json");
+type SectionType = {
+  image: string;
+  title: string;
+  text: object;
+};
 
-  const { hero, sections, whyChooseUs, weddingCta, carousel, accordion } = data;
-  // const { hero, sections, whyChooseUs, weddingCta, carousel, accordion } = jacksonville;
+type WhyChooseUsType = any; // Replace with actual type if available
+type WeddingCtaType = any; // Replace with actual type if available
+type CarouselType = any; // Replace with actual type if available
+type AccordionType = any; // Replace with actual type if available
+
+interface InnerLocationDetailsProps {
+  hero: HeroType;
+  sections: SectionType[];
+  whyChooseUs: WhyChooseUsType;
+  weddingCta: WeddingCtaType;
+  carousel: CarouselType;
+  accordion: AccordionType;
+}
+
+export default async function InnerLocationDetails({
+  hero,
+  sections,
+  whyChooseUs,
+  weddingCta,
+  carousel,
+  accordion,
+}: InnerLocationDetailsProps) {
 
   return (
     <Layout>
