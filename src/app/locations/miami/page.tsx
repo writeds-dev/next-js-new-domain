@@ -3,7 +3,7 @@ import InnerLocationDetails from "@/_components/locationDetails/page";
 export default async function Miami() {
 
 const hero = {
-      "title": "Catering Services in Orlando",
+      "title": "Miami",
       "breadcrumb": "Home / Full Catering Services in Orlando, FL for Every Occasion",
       "images": {
         "mobile": "/shared/location/banner-768-by-400.webp",
