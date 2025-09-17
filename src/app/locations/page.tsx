@@ -19,14 +19,14 @@ export default function Locations() {
                               />
                               <Image
                                     className="w-full h-full object-cover hidden md:block lg:hidden"
-                                    src="/shared/favours/banner-1280-by-500.webp" // 1280 × 500
+                                    src="/shared/favours/banner-1280-by-500.webp" 
                                     fill
                                     priority
                                     alt="Tablet Sub Banner for Catering service for wedding"
                               />
                               <Image
                                     className="w-full h-full object-cover hidden lg:block"
-                                    src="/shared/favours/banner-1920-by-800.webp" // 1920 × 800
+                                    src="/shared/favours/banner-1920-by-800.webp" 
                                     fill
                                     priority
                                     alt="Desktop Sub Banner for Catering service for wedding"
