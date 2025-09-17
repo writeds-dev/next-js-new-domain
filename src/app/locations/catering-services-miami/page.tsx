@@ -1,5 +1,8 @@
-{
-  "hero": {
+import InnerLocationDetails from "@/_components/locationDetails/page";
+
+export default async function CateringServicesMiami() {
+
+ const hero = {
     "title": "Full Catering Services in Miami ",
     "breadcrumb": "Home / Full Catering Services in Miami ",
     "images": {
@@ -7,8 +10,8 @@
       "tablet": "/shared/location/banner-1280-by-500.webp",
       "desktop": "/shared/location/banner-1920-by-800.webp"
     }
-  },
-  "sections": [
+  };
+  const sections = [
     {
       "title": "Full Catering Services for Every Occasion in Miami",
       "text": [
@@ -87,8 +90,8 @@
       "image": "/shared/location/Tray-Order-Menu-Section.webp",
       "reverse": false
     }
-  ],
-  "whyChooseUs": {
+  ];
+  const whyChooseUs = {
     "image": "/shared/location/Why-choose-us.webp",
     "points": [
       "Original Indian food catering and world cuisines.",
@@ -96,15 +99,15 @@
       "Easy tray orders and restaurant buyout.",
       "Trusted by families, businesses, and top <strong>wedding vendors</strong>"
     ]
-  },
-  "carousel": {
+  };
+  const carousel = {
     "slides": [
       "/shared/location/lets-make-large1.webp",
       "/shared/location/lets-make-large2.webp",
       "/shared/location/lets-make-large3.webp"
     ]
-  },
-  "accordion": [
+  };
+  const accordion = [
     {
       "question": "What are the best options for Indian Catering in Miami for weddings and events? ",
       "answer": "Tabla catering is among the best needs of Indian, Indo-Chinese as well as Halal menus with buffet or plated delivery of the Indian dishes; they serve at a wedding, corporate event, and also at a private party in Miami. "
@@ -205,8 +208,8 @@
       "question": "What factors make Indian Food Catering in Miami ideal for both private and corporate events?",
       "answer": "Indian catering is ideal both in personal celebrations and in business gatherings due to its flexibility, variety of menu, and capacity to serve many guests.  "
     }
-  ],
-  "weddingCta": {
+  ];
+  const weddingCta = {
     "overlayTitle": "Let's Make Your Event Delicious!",
     "overlayText": [
       "Providing the best <a href='https://tablacatering.com/services/wedding-catering-service' class='font-semibold underline'>catering food for weddings</a>, corporate functions, and personal events throughout Orlando.",
@@ -216,8 +219,8 @@
       "left": "/shared/location/lets-make-small1.webp",
       "overlay": "/shared/location/lets-make-small2.webp"
     }
-  },
-  "metaData": {
+  };
+  const metaData = {
     "title": "Full Catering Services in Miami | Tabla Indian Catering",
     "description": "Tabla Indian Catering provides full catering services in Miami, offering authentic Indian cuisine for weddings, corporate events, private parties, and celebrations. ",
     "keywords": "catering Miami, catering companies in Miami, food catering miami fl , miami corporate catering, miami corporate catering , small party catering Miami , private catering services , lunch catering , breakfast catering , wedding caterers in miam , corporate catering   ",
@@ -573,4 +576,8 @@
       }
     ]
   }
+
+  return (
+    <InnerLocationDetails hero={hero} sections={sections} whyChooseUs={whyChooseUs}  weddingCta={weddingCta}  carousel={carousel} accordion={accordion} metaData={metaData} ></InnerLocationDetails>
+  );
 }

@@ -1,9 +1,9 @@
 import InnerLocationDetails from "@/_components/locationDetails/page";
 
-export default async function Miami() {
+export default async function CateringServicesOrlando() {
 
 const hero = {
-      "title": "Jacksonville",
+      "title": "Catering Services in Orlando",
       "breadcrumb": "Home / Full Catering Services in Orlando, FL for Every Occasion",
       "images": {
         "mobile": "/shared/location/banner-768-by-400.webp",
@@ -97,7 +97,6 @@ const sections = [
       ]
     }
 
-
 const weddingCta = {
       "overlayTitle": "Let's Make Your Event Delicious!",
       "overlayText": [
@@ -155,8 +154,165 @@ const accordion = [
         "answer": "Yes - we are already partners with wedding organizers, decorators, and planners to help everything run smoothly. Our catering will be a part of the entire operational process of your event."
       }
     ]
+
+   const metaData = {
+    "title": "Full Catering Services in Orlando, Fl | Taba Indian Catering",
+    "description": "Tabla Indian Catering offers full catering services in Orlando, FL, specializing in authentic Indian cuisine for weddings, corporate events, parties, and celebrations. ",
+    "keywords": "full catering services, wedding catering , indian catering, indian food catering, indian caterers, corporate catering, private catering, corporate events catering, parties catering, catering Orlando, large party catering,  caterers in Orlando, corporate catering orlando fl, large party catering,  restaurant catering,  best restaurant catering,  wedding food catering ",
+    "url": "https://www.tablacatering.com/catering-services-orlando",
+    "canonical": "https://www.tablacatering.com/catering-services-orlando",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+
+        "@type": "LocalBusiness",
+
+        "name": "Tabla Indian Catering",
+
+        "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
+
+        "@id": "https://www.tablacatering.com/catering-services-orlando/#restaurant",
+
+        "url": "https://www.tablacatering.com/catering-services-orlando",
+
+        "telephone": "+1 407-726-4020",
+
+        "priceRange": "$20",
+
+        "address": {
+          "@type": "PostalAddress",
+
+          "streetAddress": "5829 Grand National Dr Suite C",
+
+          "addressLocality": "Orlando",
+
+          "addressRegion": "FL",
+
+          "postalCode": "32819",
+
+          "addressCountry": "US"
+        },
+
+        "geo": {
+          "@type": "GeoCoordinates",
+
+          "latitude": 28.4770929,
+
+          "longitude": -81.45494
+        }
+      },
+
+      {
+        "@context": "https://schema.org",
+
+        "@type": "FAQPage",
+
+        "mainEntity": [
+          {
+            "@type": "Question",
+
+            "name": "What types of catering services does Tabla Catering offer?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "We provide complete wedding and private parties, corporate lunches, brunch, and additional wedding activities, tray orders, and restaurant buyouts."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "Does Tabla Catering handle wedding events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Absolutely! Our professional wedding caterers will prepare menus, including BBQ spreads to exquisite buffets, that will suit your wedding day."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "Absolutely! Our professional wedding caterers will prepare menus, including BBQ spreads to exquisite buffets, that will suit your wedding day.",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes, we offer special packages for intimate events, including catering for kids' parties and birthday celebrations."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "Can Tabla Catering manage corporate events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "we are trusted corporate event caterers, offering lunch boxes, buffets, and plated options for office meetings and conferences."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "Do you offer menu tastings?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes! We provide menu tastings so you can finalize your selections with confidence before your event."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "Do you bring staff on-site to catering events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes, we also have professional on-site personnel (servers, setup crew, and occasionally chefs). This is the guarantee when you have a smooth event, and your guests will have an amazing service throughout."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "What areas do you serve?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "We are based in Orlando and the surrounding neighborhoods, but we travel far to get to your special events. Get in touch with us to find out the availability and catering to your location."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "Do you cater to custom menus for weddings and private events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Absolutely. Each event is a special occasion, and we take great pride in crafting our menu to suit your individual needs. We support dietary needs (vegetarian, vegan, halal, gluten-free) and design a buffet that will please everyone attending."
+            }
+          },
+          {
+            "@type": "Question",
+
+            "name": "Do you deal with wedding vendors and planners?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes - we are already partners with wedding organizers, decorators, and planners to help everything run smoothly. Our catering will be a part of the entire operational process of your event."
+            }
+          }
+        ]
+      }
+    ]
+  }
   
   return (
-    <InnerLocationDetails hero={hero} sections={sections} whyChooseUs={whyChooseUs}  weddingCta={weddingCta}  carousel={carousel} accordion={accordion} ></InnerLocationDetails>
+    <InnerLocationDetails hero={hero} sections={sections} whyChooseUs={whyChooseUs}  weddingCta={weddingCta}  carousel={carousel} accordion={accordion} metaData={metaData} ></InnerLocationDetails>
   );
 }

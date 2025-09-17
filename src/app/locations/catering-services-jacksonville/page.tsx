@@ -1,15 +1,18 @@
-{
-  "hero": {
-    "title": "Catering Services in Jacksonville",
+import InnerLocationDetails from "@/_components/locationDetails/page";
+
+export default async function CateringServicesJacksonville() {
+
+const hero = {
+      "title": "Catering Services in Jacksonville",
     "breadcrumb": "Home / Catering Services in Jacksonville",
     "images": {
       "mobile": "/shared/location/banner-768-by-400.webp",
       "tablet": "/shared/location/banner-1280-by-500.webp",
       "desktop": "/shared/location/banner-1920-by-800.webp"
     }
-  },
-  "sections": [
-    {
+    };
+const sections = [
+   {
       "title": "Full Catering Services in Jacksonville for Every Occasion ",
       "text": [
         "Finding quality catering companies in Jacksonville, FL that will ensure your occasion is memorable. We are Tabla Catering, where creative presentation, uninterrupted service, and bold flavors join to create the ideal dining experience. Be it BBQ catering service in Jacksonville, FL, grand wedding ceremonies, or a small family on the go, our menus are sure to impress. Our authentic Indian spreads to world cuisines; our chefs help design your cuisine to align with your event theme, tastes, and budget.  ",
@@ -87,8 +90,8 @@
       "image": "/shared/location/Tray-Order-Menu-Section.webp",
       "reverse": false
     }
-  ],
-  "whyChooseUs": {
+    ];
+ const whyChooseUs = {
     "image": "/shared/location/Why-choose-us.webp",
     "points": [
       "Original Indian food catering and world cuisines.",
@@ -96,8 +99,8 @@
       "Easy tray orders and restaurant buyout.",
       "Trusted by families, businesses, and top wedding vendors"
     ]
-  },
-  "weddingCta": {
+  };
+  const weddingCta = {
     "overlayTitle": "Call to Action ",
     "overlayText": [
       "Let Tabla Catering turn your event into a feast to remember! ",
@@ -108,15 +111,15 @@
       "left": "/shared/location/lets-make-small1.webp",
       "overlay": "/shared/location/lets-make-small2.webp"
     }
-  },
-  "carousel": {
+  };
+  const carousel = {
     "slides": [
       "/shared/location/lets-make-large1.webp",
       "/shared/location/lets-make-large2.webp",
       "/shared/location/lets-make-large3.webp"
     ]
-  },
-  "accordion": [
+  };
+  const accordion = [
     {
       "question": "What types of catering services are available in Jacksonville? ",
       "answer": "Jacksonville has a variety of catering services — BBQ catering services, wedding catering, corporate catering, brunch catering, and small party catering services. At Tabla, we design menus for each event. "
@@ -157,9 +160,8 @@
       "question": "Are catering restaurants in Jacksonville also available as wedding vendors? ",
       "answer": "Most of the catering firms in Jacksonville are also full-service wedding providers, offering bestowal, display, and professional party management."
     }
-  ],
-
-  "metaData": {
+  ];
+  const metaData = {
     "title": "Full Catering Services in Jacksonville | Tabla Indian Catering",
     "description": "Tabla Indian Catering provides full catering services in Jacksonville with authentic Indian cuisine for weddings, corporate events, and special occasions. ",
     "keywords": "Full catering services in Jacksonville, Indian catering Jacksonville, Corporate catering Jacksonville, Best Indian caterers Jacksonville, Authentic Indian catering Jacksonville, Event catering Jacksonville, Birthday party catering Jacksonville, Halal catering services Jacksonville, Affordable catering Jacksonville",
@@ -295,4 +297,8 @@
       }
     ]
   }
+
+  return (
+    <InnerLocationDetails hero={hero} sections={sections} whyChooseUs={whyChooseUs}  weddingCta={weddingCta}  carousel={carousel} accordion={accordion} metaData={metaData} ></InnerLocationDetails>
+  );
 }
