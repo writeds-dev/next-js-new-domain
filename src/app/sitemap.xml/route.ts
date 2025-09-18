@@ -18,6 +18,7 @@ export function GET(request: NextRequest) {
         '/wedding-party-favours',
         '/catering-packages',
         '/blogs',
+        '/contactus',
     ];
 
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
