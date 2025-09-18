@@ -1,3 +1,4 @@
+
 import AccordionList from "@/_components/accordionList";
 import Carousel from "@/_components/carousel";
 import Layout from "@/components/shared/layout";
@@ -35,6 +36,7 @@ type WhyChooseUsType = any; // Replace with actual type if available
 type WeddingCtaType = any; // Replace with actual type if available
 type CarouselType = any; // Replace with actual type if available
 type AccordionType = any; // Replace with actual type if available
+type MetaDataType = any; // Replace with actual type if available
 
 interface InnerLocationDetailsProps {
   hero: HeroType;
@@ -43,6 +45,7 @@ interface InnerLocationDetailsProps {
   weddingCta: WeddingCtaType;
   carousel: CarouselType;
   accordion: AccordionType;
+  metaData: MetaDataType;
 }
 
 export default async function InnerLocationDetails({
@@ -51,7 +54,7 @@ export default async function InnerLocationDetails({
   whyChooseUs,
   weddingCta,
   carousel,
-  accordion,
+  accordion
 }: InnerLocationDetailsProps) {
 
   return (
@@ -117,7 +120,7 @@ export default async function InnerLocationDetails({
                 <h2 className="text-3xl md:text-4xl text-red-800 font-semibold">{sec.title}</h2>
                 <div className="w-16 h-1 bg-red-900 mb-6 mt-2"></div>
                 {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
-                  <p key={idx} className="text-gray-700 mt-4 dark:text-white">{p}</p>
+                  <p key={idx} className="text-gray-700 mt-4 dark:text-white" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
                 <div className="mt-6">
                   <button className="relative flex h-[45px] cursor-pointer w-40 items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
@@ -186,8 +189,8 @@ export default async function InnerLocationDetails({
                  {weddingCta.overlayTitle}
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
-                <p className="text-sm md:text-base mb-4">
-                 {weddingCta.overlayText}
+                <p className="text-sm md:text-base mb-4" dangerouslySetInnerHTML={{ __html: weddingCta.overlayText }}>
+                 
                 </p>
               </div>
             </div>
