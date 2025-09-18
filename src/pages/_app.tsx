@@ -31,7 +31,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 
         // Function to check if Tawk widget should be hidden or shown based on scroll position
         const checkWidgetVisibility = () => {
-          const bannerElement = document.querySelector("#home-banner");
+          const bannerElement = document.querySelector("#home");
 
           if (bannerElement) {
             const rect = bannerElement.getBoundingClientRect();

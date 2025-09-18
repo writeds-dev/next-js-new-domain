@@ -35,7 +35,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
 
   return (
     <section
-      id="home-banner"
+      id="home"
       className="hero-area relative min-h-[100vh] flex items-center justify-center text-white"
     >
       <div className="hero-bgimg">
