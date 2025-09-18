@@ -8,54 +8,62 @@ import { Router } from "next/router";
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
 const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
 
 export default function MyApp({ Component, pageProps }: AppProps) {
-  // useEffect(() => {
-  //   if (typeof window !== "undefined" && window.fbq) {
-  //     window.fbq("init", "1434023414642911");
-  //     window.fbq("track", "PageView");
-  //   }
-  // }, []);
 
+  const router = useRouter(); 
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-
-      const s1 = document.createElement('script');
+      // Dynamically load the Tawk.to script
+      const s1 = document.createElement("script");
       s1.async = true;
-      s1.src = 'https://embed.tawk.to/6822578c8605b9190bc08ce7/1ir32bv91';
-      s1.charset = 'UTF-8';
-      s1.setAttribute('crossorigin', '*');
-      document.body.appendChild(s1);
+      s1.src = "https://embed.tawk.to/6822578c8605b9190bc08ce7/1ir32bv91";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      s1.onload = () => {
+        console.log("Tawk script loaded successfully.");
+        const checkWidgetVisibility = () => {
+          const bannerElement = document.querySelector("#home-banner");
 
-      if (window.fbq) {
-        window.fbq("init", "1434023414642911");
-        window.fbq("track", "PageView");
-
-      }
-        // Only run on the client
-          const hasInitialUrl = localStorage.getItem('initial_url');
-          if (!hasInitialUrl) {
-            const initialUrl = window.location.href;
-            localStorage.setItem('initial_url', initialUrl);
-            console.log('Initial URL stored:', initialUrl);
+          if (bannerElement) {
+            const rect = bannerElement.getBoundingClientRect();
+            const bannerBottom = window.scrollY + rect.top + rect.height;
+            const isHomePage = router.pathname === "/special-offer-catering" || router.pathname === "/special-offer-indian-wedding-catering";
+            if (isHomePage) {
+              if (typeof window.Tawk_API !== "undefined" && window.Tawk_API) {
+                if (window.scrollY + 1 < bannerBottom) {
+                  window.Tawk_API.hideWidget(); 
+                } else {
+                  window.Tawk_API.showWidget(); 
+                }
+              }
+            }
           }
-    }
-  }, []);
+        };
+        window.addEventListener("scroll", checkWidgetVisibility, { passive: true });
+        window.addEventListener("resize", checkWidgetVisibility, { passive: true });
 
+        checkWidgetVisibility();
+        return () => {
+          window.removeEventListener("scroll", checkWidgetVisibility);
+          window.removeEventListener("resize", checkWidgetVisibility);
+        };
+      };
+      document.body.appendChild(s1);
+    }
+  }, [router.pathname]); 
 
   useEffect(() => {
-
     if (typeof window === "undefined") return;
 
-
     if (window.location.hostname.includes("tablacatering.com")) {
-
-      posthog.init("phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft" as string, {
-        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
-        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+      posthog.init("phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft", {
+        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
+        person_profiles: "identified_only", 
         loaded: (posthogInstance) => {
           if (process.env.NODE_ENV === "development") {
             posthogInstance.debug();
@@ -68,9 +76,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       return () => {
         Router.events.off("routeChangeComplete", handleRouteChange);
       };
-
     }
-
   }, []);
 
   return (
@@ -79,7 +85,6 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
-
         <Script
           id="userway-widget"
           strategy="afterInteractive"
@@ -99,13 +104,12 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           <Link href="https://userway.org">website accessibility</Link>
         </noscript>
 
-
         {/* Facebook Pixel Script */}
         <Script id="facebook-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)}; 
             if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
             n.queue=[];t=b.createElement(e);t.async=!0;
             t.src=v;s=b.getElementsByTagName(e)[0];
@@ -116,11 +120,11 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           `}
         </Script>
 
-        {/* Google Analytics */}
+        {/* Google Analytics Script */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
         />
-        <Script id="google-analytics" >
+        <Script id="google-analytics">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
