@@ -14,7 +14,7 @@ const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
 
 export default function MyApp({ Component, pageProps }: AppProps) {
 
-  const router = useRouter(); 
+  const router = useRouter();  // Use the router hook to get the current route
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -24,15 +24,19 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       s1.src = "https://embed.tawk.to/6822578c8605b9190bc08ce7/1ir32bv91";
       s1.charset = "UTF-8";
       s1.setAttribute("crossorigin", "*");
+
+      // Event listener to check once the script is fully loaded
       s1.onload = () => {
         console.log("Tawk script loaded successfully.");
+
+        // Function to check if Tawk widget should be hidden or shown based on scroll position
         const checkWidgetVisibility = () => {
           const bannerElement = document.querySelector("#home-banner");
 
           if (bannerElement) {
             const rect = bannerElement.getBoundingClientRect();
             const bannerBottom = window.scrollY + rect.top + rect.height;
-            const isHomePage = router.pathname === "/special-offer-catering" || router.pathname === "/special-offer-indian-wedding-catering";
+            const isHomePage = router.pathname === "/special-offer-catering" || router.pathname === "/special-offer-indian-wedding-catering" || router.pathname === "/"
             if (isHomePage) {
               if (typeof window.Tawk_API !== "undefined" && window.Tawk_API) {
                 if (window.scrollY + 1 < bannerBottom) {
@@ -44,6 +48,8 @@ export default function MyApp({ Component, pageProps }: AppProps) {
             }
           }
         };
+
+        // Run the visibility check on scroll and resize events
         window.addEventListener("scroll", checkWidgetVisibility, { passive: true });
         window.addEventListener("resize", checkWidgetVisibility, { passive: true });
 
@@ -85,6 +91,8 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
+
+        {/* Userway Widget Script */}
         <Script
           id="userway-widget"
           strategy="afterInteractive"
