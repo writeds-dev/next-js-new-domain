@@ -37,12 +37,12 @@ export default function Header() {
             />
           </Link>
           <nav className="hidden lg:flex items-center space-x-6 h-full">
-            <Link
+            {/* <Link
               href="/"
               className="font-bold hover:text-red-800 dark:text-gray-800  nav-link"
             >
               Home
-            </Link>
+            </Link> */}
             <div className="relative group h-full services-dropdown">
               <span className="cursor-pointer font-bold hover:text-red-800 dark:text-gray-800  nav-link">
                 Services{" "}
@@ -117,12 +117,12 @@ export default function Header() {
             >
               Packages
             </Link>
-              {/* <Link
+              <Link
               href="/locations"
               className="font-bold hover:text-red-800 dark:text-gray-800  nav-link"
             >
               Locations
-            </Link> */}
+            </Link>
             <Link
               href="/blogs"
               className="font-bold hover:text-red-800 dark:text-gray-800  nav-link"
