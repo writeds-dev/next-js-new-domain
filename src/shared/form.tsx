@@ -99,7 +99,7 @@ export default function Form() {
                     }
                 }
 
-            let response = await axios.post(
+            const response = await axios.post(
                     "https://api.tablacuisine.com/api/website/query", { ...data, type: 'CATERING_CONTACT_US' }
                 );
 
