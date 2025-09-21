@@ -98,14 +98,14 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
         <meta name="twitter:description" content={blog?.metaData?.description} />
         {/* <meta name="twitter:image" content={image} /> */}
 
-        <script
+        blog?.metaData?.faqSchema &&   <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blog?.metaData?.faqSchema) }}
       />
 
-      <script
+     blog?.metaData?.generalSchema &&  <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blog?.metaData?.generalSchema) }}
       />
 
       </Head>
