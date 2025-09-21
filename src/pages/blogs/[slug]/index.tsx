@@ -25,7 +25,9 @@ interface BlogData {
   metaData: {
     title: string,
     description: string,
-    keyword: string
+    keyword: string,
+    faqSchema: unknown,
+    generalSchema: unknown
   },
   body: {
     blocks: Array<{
@@ -95,6 +97,17 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
         <meta name="twitter:title" content={blog?.metaData?.title} />
         <meta name="twitter:description" content={blog?.metaData?.description} />
         {/* <meta name="twitter:image" content={image} /> */}
+
+        blog?.metaData?.faqSchema &&   <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blog?.metaData?.faqSchema) }}
+      />
+
+     blog?.metaData?.generalSchema &&  <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blog?.metaData?.generalSchema) }}
+      />
+
       </Head>
 
       <Layout>

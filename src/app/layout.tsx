@@ -364,7 +364,6 @@ const schemas = [
       ],
     },
   },
-
   {
     url: "/ballroom-venue-orlando",
     local_schema: {
@@ -404,7 +403,6 @@ const schemas = [
       ],
     },
   },
-
   {
     url: "/catering-packages",
     local_schema: {
@@ -443,7 +441,6 @@ const schemas = [
       ],
     },
   },
-
   {
     url: "/contactus",
     organization_schema: {
@@ -481,6 +478,358 @@ const schemas = [
       ],
     },
   },
+  
+  {
+    url: "/locations/catering-services-miami",
+    local_schema:
+      {
+        "@context": "https://schema.org",
+
+        "@type": "LocalBusiness",
+
+        "name": "Tabla Indian Catering",
+
+        "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
+
+        "@id": "https://www.tablacatering.com/catering-services-miami/#catering",
+
+        "url": "https://www.tablacatering.com/catering-services-miami/#catering ",
+
+        "telephone": "+1 407-726-4020",
+
+        "priceRange": "$20",
+
+        "address": {
+          "@type": "PostalAddress",
+
+          "streetAddress": "2450 W 84th St Suite 8",
+
+          "addressLocality": "Miami",
+
+          "addressRegion": "FL",
+
+          "postalCode": "33016",
+
+          "addressCountry": "US"
+        },
+
+        "geo": {
+          "@type": "GeoCoordinates",
+
+          "latitude": 40.741895,
+
+          "longitude": -73.989308
+        }
+      },
+      faq_schema:  {
+        "@context": "https://schema.org",
+
+        "@type": "FAQPage",
+
+        "mainEntity": [
+          {
+            "@type": "Question",
+
+            "name": "What are the best options for Indian Catering in Miami for weddings and events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla catering offers Indian, Indo-Chinese, and Halal menus with buffet or plated delivery for weddings, corporate events, and private parties in Miami."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Which companies provide authentic Indian Food Catering in Miami with customizable menus?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla Miami is known for offering personalized Indian catering menus including vegetarian, vegan, and regional cuisines tailored to event themes and guest preferences."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "How can I book Wedding Food Catering in Miami for a traditional Indian celebration?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "You can book Tabla Miami by requesting a free quote online or calling their team. They offer tastings, custom menu planning, and full wedding catering services."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Why should you choose specialized Wedding Caterers in Miami for Indian functions?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Specialized Indian wedding caterers understand cultural traditions, food preferences, and ethnic dining styles, ensuring an authentic celebration experience."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Can business catering services in Miami include Indian cuisine for corporate events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes, Tabla provides Indian business lunches, boxed meals, and buffets for corporate meetings, conferences, and office celebrations."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "What are commercial catering services in Miami, and how do they differ from private catering?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Commercial catering serves large events like conferences and galas, while private catering focuses on smaller events such as birthdays or family dinners."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Which private catering services in Miami are best for small family gatherings or parties?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla Miami offers flexible menus with appetizers, chaats, and buffet trays for birthdays, anniversaries, and intimate gatherings."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "How much does catering for weddings in Miami cost with an Indian menu?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Wedding catering packages in Miami start at around $40 per person, with final pricing depending on menu selections, service style, and guest count."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Why are wedding buffet catering services popular for Indian weddings in Miami?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Buffet catering is ideal for large festive events, offering guests a wide variety of Indian dishes, live stations, and desserts."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Can lunch catering in Miami include Indian thali or vegetarian options?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes, Tabla provides thali-style lunch catering along with full vegetarian and vegan menu options on request."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "What catering packages are available in Miami for Indian weddings and parties?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla offers tiered catering packages (Silver, Gold, Platinum) with customizable appetizers, mains, desserts, and live cooking stations."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Which catering companies in Miami provide breakfast catering with Indian dishes?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla Miami offers Indian breakfast catering including dosas, idlis, parathas, and Indo-fusion breakfast platters."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Can private catering services in Miami handle intimate Haldi or Sangeet ceremonies?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes, Tabla provides custom menus for Haldi and Sangeet ceremonies, including festive snacks, drinks, and themed food stations."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "What are the best small party catering options in Miami for authentic Indian food?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla Miami offers small tray orders, buffets, and live chaat stations perfect for house parties, anniversaries, and family events."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Which Miami corporate catering companies serve Indian cuisine for business events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla is a popular choice for Indian corporate catering, providing hot lunch buffets, box lunches, and vegetarian options for office events."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Why is food catering in Miami, FL, important for big occasions like anniversaries or receptions?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Professional catering ensures high-quality food, timely service, and stress-free hosting, allowing hosts to enjoy the celebration."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "What makes Indian catering in Miami different from other catering services?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Indian catering offers diverse regional dishes, live food stations, and vegetarian/vegan options, unlike standard American catering services."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Which catering companies in Miami specialize in anniversary catering with Indian cuisine?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla Miami provides customizable anniversary catering, romantic menu packages, and private event hosting options."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Can I get a Gujarati catering menu in Miami for traditional vegetarian functions?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Yes, Tabla offers Gujarati catering menus including dal, undhiyu, thepla, farsan, and traditional sweets for vegetarian weddings and events."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Which caterers offer Indian Chinese catering in Miami for fusion-style parties?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla Miami is known for Indo-Chinese fusion catering with dishes like Hakka noodles, Chili Paneer, and Manchurian for themed parties."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "How do Haldi Ceremony Catering services in Miami customize menus for cultural traditions?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla designs festive Haldi menus including snacks, fresh juices, and light vegetarian meals to suit cultural traditions."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Why should you hire Sangeet Night Catering in Miami for an authentic Indian experience?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla’s Sangeet catering includes food stalls, sweets, and authentic Indian dishes that capture the festive spirit of Indian weddings."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "Which Wedding Reception Catering in Miami is best for Indian and Indo-Chinese cuisine?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Tabla Miami is highly rated for wedding reception catering, offering authentic Indian dishes alongside Indo-Chinese fusion menus."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "How to choose between buffet catering and plated catering for weddings in Miami?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Buffet catering suits large weddings with diverse tastes, while plated catering is best for smaller, formal gatherings."
+            }
+          },
+
+          {
+            "@type": "Question",
+
+            "name": "What factors make Indian Food Catering in Miami ideal for both private and corporate events?",
+
+            "acceptedAnswer": {
+              "@type": "Answer",
+
+              "text": "Indian catering is ideal for private and corporate events due to its menu flexibility, variety of dishes, and ability to serve large guest groups."
+            }
+          }
+        ]
+      }
+    
+  }
 ];
 
 export default async function Layout({

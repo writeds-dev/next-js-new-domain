@@ -45,7 +45,7 @@ interface InnerLocationDetailsProps {
   weddingCta: WeddingCtaType;
   carousel: CarouselType;
   accordion: AccordionType;
-  metaData: MetaDataType;
+  metaData?: MetaDataType;
 }
 
 export default async function InnerLocationDetails({
