@@ -828,6 +828,29 @@ const schemas = [
           }
         }
       ]
+    },
+    website_schema: {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Tabla Indian Catering",
+      "url": "https://stag.tablacatering.com/locations/catering-services-miami",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://stag.tablacatering.com/locations/catering-services-miami?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Tabla Catering",
+      "alternateName": "Tabla Indian Catering",
+      "url": "https://stag.tablacatering.com/locations/catering-services-miami",
+      "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
+      "sameAs": [
+        "https://m.facebook.com/tablaindiancatering",
+        "https://www.instagram.com/tablaindiancatering"
+      ]
     }
 
   },
@@ -1013,6 +1036,29 @@ const schemas = [
 
       }]
 
+    },
+    website_schema: {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Tabla Indian Catering",
+      "url": "https://stag.tablacatering.com/locations/catering-services-orlando",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://stag.tablacatering.com/locations/catering-services-orlando?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Tabla Catering",
+      "alternateName": "Tabla Indian Catering",
+      "url": "https://stag.tablacatering.com/locations/catering-services-orlando",
+      "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
+      "sameAs": [
+        "https://m.facebook.com/tablaindiancatering",
+        "https://www.instagram.com/tablaindiancatering"
+      ]
     }
 
   },
@@ -1188,6 +1234,29 @@ const schemas = [
 
       ]
 
+    },
+    website_schema: {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Tabla Indian Catering",
+      "url": "https://stag.tablacatering.com/locations/catering-services-jacksonville",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://stag.tablacatering.com/locations/catering-services-jacksonville?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Tabla Catering",
+      "alternateName": "Tabla Indian Catering",
+      "url": "https://stag.tablacatering.com/locations/catering-services-jacksonville",
+      "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
+      "sameAs": [
+        "https://m.facebook.com/tablaindiancatering",
+        "https://www.instagram.com/tablaindiancatering"
+      ]
     }
 
   }
