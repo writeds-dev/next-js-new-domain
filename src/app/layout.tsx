@@ -44,6 +44,153 @@ const schemas = [
         "https://www.instagram.com/tablaindiancatering",
       ],
     },
+    faq_schema: {
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [{
+
+        "@type": "Question",
+
+        "name": "Can we request personalized modifications to our wedding favor boxes?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes! We provide personalized wedding favor boxes which can include your names, wedding date, thank-you notes, or even a custom logo. We’ll design the box to match your wedding color scheme or theme."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can you explain what the wedding gift boxes at Tabla contain?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Our gift boxes for wedding parties are thoughtfully curated with items like Bengali sweets, jarred dry fruits, and customizable treats. We can also include special favors based on your preferences."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer multiple dietary options for guests who need special food accommodations?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. For our wedding box favors, we can prepare options without masala, sugar-free treats, or other dietary accommodations upon request."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "What is the minimum number of wedding party gift boxes that we need to purchase?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "The minimum order depends on your requirements, but generally, we cater to bulk orders of custom wedding party favor boxes to ensure consistency in design and quality."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you provide luxury wedding favor gift boxes for couples?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We design luxury wedding favor gift boxes for couples, featuring elegant packaging and premium items like dry fruits, artisanal sweets, and keepsakes that guests will treasure."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can I order small wedding party gift box favours?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Of course! We offer small wedding party gift box favours that are perfect for intimate gatherings, bridal showers, or as thoughtful thank-you gifts for close friends and family."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Is it possible to buy custom wedding party favour boxes online?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. You can easily place your order for custom wedding party favour boxes online through our website. Our team will help you with personalization, design, and delivery."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer wedding party favor boxes filled with sweets?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Absolutely! We provide wedding party favor boxes filled with sweets, including traditional Bengali sweets and other customizable options to suit your celebration."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can we get bride and groom favour boxes separately?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We create bride and groom favour boxes with unique designs and packaging that reflect their individual styles while still fitting the overall wedding theme."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you provide personalized wedding party favours for guests?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, we specialize in personalized wedding party favours for guests. Each box can be tailored with names, thank-you notes, or customized contents to make every guest feel special."
+
+        }
+
+      }]
+    }
   },
   {
     url: "/services/corporate-event-catering",
@@ -1064,6 +1211,49 @@ const schemas = [
   },
   {
     url: "/locations/catering-services-jacksonville",
+    local_schema: {
+      "@context": "https://schema.org",
+
+      "@type": "LocalBusiness",
+
+      "name": "Tabla Indian Catering Jacksonville",
+
+      "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
+
+      "@id": "https://www.tablacatering.com/locations/catering-services-jacksonville/#restaurant",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-jacksonville",
+
+      "telephone": "+1 407-726-4020",
+
+      "priceRange": "$20",
+
+      "address": {
+
+        "@type": "PostalAddress",
+
+        "streetAddress": "4955 Belfort Rd Ste 100",
+
+        "addressLocality": "Jacksonville",
+
+        "addressRegion": "FL",
+
+        "postalCode": "32256",
+
+        "addressCountry": "US"
+
+      },
+
+      "geo": {
+
+        "@type": "GeoCoordinates",
+
+        "latitude": 30.2448243,
+
+        "longitude": -81.5829892
+
+      }
+    },
     faq_schema: {
 
       "@context": "https://schema.org",
