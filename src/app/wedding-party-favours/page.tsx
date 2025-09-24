@@ -25,25 +25,61 @@ export default function PartyFavours() {
       question:
         "Can we request personalized modifications to our wedding favor boxes?",
       answer:
-        "Yes! We provide customized wedding favor boxes which include your names and wedding date, thank-you notes and even a logo.  We will design the box to match your wedding color scheme or theme. ",
+        " Yes! We provide personalized wedding favor boxes which can include your names, wedding date, thank-you notes, or even a custom logo. We’ll design the box to match your wedding color scheme or theme.",
     },
     {
       question:
-        "Can you explain what the wedding gift boxes at Tabla contain? ",
+        "Can you explain what the wedding gift boxes at Tabla contain?",
       answer:
-        "The selection of items in our wedding gift boxes includes Indian traditional sweets and snacks and small bite foods which are all prepared as fresh products.  ",
+        "Our gift boxes for wedding parties are thoughtfully curated with items like Bengali sweets, jarred dry fruits, and customizable treats. We can also include special favors based on your preferences. ",
     },
     {
       question:
-        "Do you offer multiple dietary options for guests who need special food accommodations? Normal without masala ",
+        "Do you offer multiple dietary options for guests who need special food accommodations?",
       answer:
-        "Yes. We have vegetarian, vegan, gluten-free, and mild spice options available. Let us know about your dietary needs because we have solutions ready. ",
+        "Yes. For our wedding box favors, we can prepare options without masala, sugar-free treats, or other dietary accommodations upon request.",
     },
     {
       question:
         "What is the minimum number of wedding party gift boxes that we need to purchase?",
       answer:
-        "We ask for at least 25 boxes as our minimum order quantity, but we will help you with smaller wedding orders. Please contact us to discuss a solution to your needs.",
+        "The minimum order depends on your requirements, but generally, we cater to bulk orders of custom wedding party favor boxes to ensure consistency in design and quality.",
+    },
+      {
+      question:
+        "Do you provide luxury wedding favor gift boxes for couples?",
+      answer:
+        "Yes. We design luxury wedding favor gift boxes for couples, featuring elegant packaging and premium items like dry fruits, artisanal sweets, and keepsakes that guests will treasure. ",
+    },
+      {
+      question:
+        "Can I order small wedding party gift box favours? ",
+      answer:
+        "Of course! We offer small wedding party gift box favours that are perfect for intimate gatherings, bridal showers, or as thoughtful thank-you gifts for close friends and family.",
+    },
+      {
+      question:
+        "Is it possible to buy custom wedding party favour boxes online?",
+      answer:
+        "Yes. You can easily place your order for custom wedding party favour boxes online through our website. Our team will help you with personalization, design, and delivery.",
+    },
+      {
+      question:
+        "Do you offer wedding party favor boxes filled with sweets?",
+      answer:
+        "Absolutely! We provide wedding party favor boxes filled with sweets, including traditional Bengali sweets and other customizable options to suit your celebration.",
+    },
+      {
+      question:
+        "Can we get bride and groom favour boxes separately?",
+      answer:
+        "Yes. We create bride and groom favour boxes with unique designs and packaging that reflect their individual styles while still fitting the overall wedding theme. ",
+    },
+      {
+      question:
+        " Do you provide personalized wedding party favours for guests? ",
+      answer:
+        "Yes, we specialize in personalized wedding party favours for guests. Each box can be tailored with names, thank-you notes, or customized contents to make every guest feel special. ",
     },
   ];
 
@@ -89,21 +125,16 @@ export default function PartyFavours() {
             Best Gifts
           </div>
           <h2 className="text-2xl md:text-3xl font-bold mt-2 mb-5">
-            Best, Beautiful & Personal Gift& Customizable Gift Boxes for Brides,
-            Grooms & Guests
+            Unique Personalized Wedding Party Gift Boxes for Weddings & Engagements 
           </h2>
 
           <p className="text-gray-700 dark:text-gray-300 mb-3">
-            Are you searching for the best wedding gift box or engagement gift
-            box or special bridal gift boxes available? Our company creates
-            meticulously arranged gift packages for weddings along with
-            engagements and milestones to preserve your special moments. Want
-            personalized gifts? These are our{" "}
-            <strong>Available Products -</strong>
+            Are you searching for wedding party gift boxes, engagement gift boxes, or special bridal gift boxes? Our company creates meticulously arranged wedding box favors and personalized gift packages for weddings, engagements, and milestones to preserve your special moments. Whether you’re looking for favor boxes for weddings or unique keepsakes for guests, we design them with elegance and care. Want personalized gifts?
+            <strong>These are our Available Products –</strong>
           </p>
           <ul className="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2 mb-4">
-            <li> Assorted bengali sweets.</li>
-            <li> Jar with dry fruits (variety)</li>
+            <li> Assorted bengali sweets. </li>
+            <li> Jar with dry fruits (variety) </li>
           </ul>
           <div className="mb-4">
             <Link
@@ -158,7 +189,7 @@ export default function PartyFavours() {
                   height={560}
                   className="rounded-xl shadow-xl shadow-gray-200 dark:shadow-gray-900/20"
                 />
-                <div className="hidden absolute top-0 end-0 translate-x-20 md:block lg:translate-x-20">
+                <div className="hidden absolute top-0 end-[20px] translate-x-20 md:block lg:translate-x-20">
                   <svg
                     className="w-16 h-auto text-orange-500"
                     width="121"
@@ -190,9 +221,9 @@ export default function PartyFavours() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 lg:col-start-8 lg:order-2 mt-8 lg:mt-0">
+            <div className="lg:col-span-6 lg:col-start-7 lg:order-2 mt-8 lg:mt-0">
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white">
-                Why Choose Us?
+                Why Choose Our Personalized Wedding Party Gift Boxes? 
               </h2>
 
               <div className="grid gap-4 mt-4 md:mt-8">
@@ -201,11 +232,10 @@ export default function PartyFavours() {
                     <FaLayerGroup className="shrink-0 size-6 md:size-7 text-red-900  dark:text-red-500 mt-1" />
                     <div>
                       <p className="text-lg font-semibold text-red-900  dark:text-red-500">
-                        {" "}
-                        Custom Designs{" "}
+                        Custom Designs
                       </p>
                       <p className="text-gray-800 dark:text-gray-200 mt-1">
-                        Individualize each box with names, colors, or messages.
+                        We specialize in creating personalized favor packaging solutions that make your celebration unique.
                       </p>
                     </div>
                   </div>
@@ -216,11 +246,10 @@ export default function PartyFavours() {
                     <RiPoliceBadgeFill className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
                       <p className="text-lg font-semibold text-gray-800 dark:text-white">
-                        {" "}
-                        Premium Quality{" "}
+                      Premium Quality
                       </p>
                       <p className="text-gray-700 dark:text-gray-300 mt-1">
-                        Carefully selected items and stylish packaging.
+                        Every detail matters. Our wedding box favors are carefully filled with premium items and styled with elegant packaging that leaves a lasting impression.
                       </p>
                     </div>
                   </div>
@@ -231,11 +260,10 @@ export default function PartyFavours() {
                     <BsCartCheck className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
                       <p className="text-lg font-semibold text-gray-800 dark:text-white">
-                        {" "}
-                        Bulk Orders{" "}
+                        Bulk Orders
                       </p>
                       <p className="text-gray-700 dark:text-gray-300 mt-1">
-                        Perfect for weddings, engagements, and company parties.
+                        Whether you need favor boxes for weddings, engagements, or company parties, we handle bulk orders with ease and precision.
                       </p>
                     </div>
                   </div>
@@ -246,11 +274,10 @@ export default function PartyFavours() {
                     <MdDeliveryDining className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
                       <p className="text-lg font-semibold text-gray-800 dark:text-white">
-                        {" "}
-                        Delivery Locations{" "}
+                      Delivery Locations
                       </p>
                       <p className="text-gray-700 dark:text-gray-300 mt-1">
-                        Timely delivery to your doorstep.
+                       From single sets to bulk shipments, our team ensures timely delivery of your custom wedding favor boxes right to your doorstep.
                       </p>
                     </div>
                   </div>

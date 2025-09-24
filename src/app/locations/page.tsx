@@ -1,4 +1,5 @@
 import Layout from "@/components/shared/layout";
+import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HiArrowLongRight } from "react-icons/hi2";
@@ -19,14 +20,14 @@ export default function Locations() {
                               />
                               <Image
                                     className="w-full h-full object-cover hidden md:block lg:hidden"
-                                    src="/shared/favours/banner-1280-by-500.webp" 
+                                    src="/shared/favours/banner-1280-by-500.webp"
                                     fill
                                     priority
                                     alt="Tablet Sub Banner for Catering service for wedding"
                               />
                               <Image
                                     className="w-full h-full object-cover hidden lg:block"
-                                    src="/shared/favours/banner-1920-by-800.webp" 
+                                    src="/shared/favours/banner-1920-by-800.webp"
                                     fill
                                     priority
                                     alt="Desktop Sub Banner for Catering service for wedding"
@@ -156,3 +157,33 @@ export default function Locations() {
             </>
       )
 }
+
+export const metadata: Metadata = {
+      title: "Find Catering Locations & Menu | Tabla Indian Catering",
+      description:
+            "Discover Tabla’s catering locations and menu! Enjoy authentic Indian cuisine for weddings, parties, and events. Fresh flavors & diverse dishes await.",
+      keywords: [
+            "Indian catering services",
+            "Catering menu Orlando ",
+            "Indian food catering ",
+            "Tabla catering ",
+            "Event catering Indian cuisine"
+      ],
+      openGraph: {
+            title: "Find Catering Locations & Menu | Tabla Indian Catering",
+            description:
+                  "Discover Tabla’s catering locations and menu! Enjoy authentic Indian cuisine for weddings, parties, and events. Fresh flavors & diverse dishes await.",
+            url: "https://www.tablacatering.com/locations",
+            siteName: "Tabla Indian Catering",
+            images: [
+                  {
+                        url: "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
+                        width: 384,
+                        height: 384,
+                        alt: "Tabla Indian Catering Logo",
+                  },
+            ],
+            locale: "en_US",
+            type: "website",
+      },
+};

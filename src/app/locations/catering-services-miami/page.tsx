@@ -98,7 +98,7 @@ export default async function CateringServicesMiami() {
       "Original Indian food catering and world cuisines.",
       "Weddings, corporate, and private parties: flexible menus.",
       "Easy tray orders and restaurant buyout.",
-      "Trusted by families, businesses, and top <strong>wedding vendors</strong>"
+      "Trusted by families, businesses, and top wedding vendors"
     ]
   };
   const carousel = {
