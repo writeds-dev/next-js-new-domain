@@ -26,12 +26,18 @@ import { restaurantBuyoutMenu } from "@/shared/emailTemplate/restaurantbuyout";
 import { AiOutlineFileSearch } from "react-icons/ai";
 import Link from "next/link";
 
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+ }
 
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
-  email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
+  phone: Yup.string()
+    .matches(/^[0-9]{10}$/, "Phone number must be 10 digits")
+    .required("Phone number is required"),
 });
 
 const ServicesPage = () => {
@@ -81,7 +87,7 @@ const ServicesPage = () => {
     setFormModalOpen(false);
   };
   const handleSubmit = async (
-    values: { fullName: string; email: string },
+    values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
     if (!values.email.trim()) return;
@@ -421,11 +427,10 @@ const ServicesPage = () => {
             </IconButton>
           </Box>
 
-          <Formik
-            initialValues={{
-              fullName: "",
-              email: "",
-            }}
+         
+
+     <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }} 
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
@@ -467,6 +472,24 @@ const ServicesPage = () => {
                       helperText={touched.email && errors.email}
                     />
                   </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Phone Number
+                    </Typography>
+                    <TextField
+                      label="Enter your Phone Number"
+                      type="tel"
+                      fullWidth
+                      variant="outlined"
+                      name="phone"
+                      value={values.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.phone && Boolean(errors.phone)}
+                      helperText={touched.phone && errors.phone}
+                    />
+                  </div>
                 </DialogContent>
 
                 <DialogActions sx={{ px: 3, pb: 2 }}>
@@ -475,7 +498,7 @@ const ServicesPage = () => {
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email}
+                    disabled={!values.fullName || !values.email || !values.phone}
                   >
                     Submit
                   </Button>

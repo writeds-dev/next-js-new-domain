@@ -27,13 +27,19 @@ import * as Yup from "yup";
 import axios from "axios";
 import Sangeet from "../sangeet";
 
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+ }
 
 
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
-  email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
+  phone: Yup.string()
+    .matches(/^[0-9]{10}$/, "Phone number must be 10 digits")
+    .required("Phone number is required"),
 });
 
 const ServicesPage = () => {
@@ -536,11 +542,10 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
             </IconButton>
           </Box>
 
-          <Formik
-            initialValues={{
-              fullName: "",
-              email: "",
-            }}
+        
+
+     <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }} 
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
@@ -582,6 +587,24 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
                       helperText={touched.email && errors.email}
                     />
                   </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Phone Number
+                    </Typography>
+                    <TextField
+                      label="Enter your Phone Number"
+                      type="tel"
+                      fullWidth
+                      variant="outlined"
+                      name="phone"
+                      value={values.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.phone && Boolean(errors.phone)}
+                      helperText={touched.phone && errors.phone}
+                    />
+                  </div>
                 </DialogContent>
 
                 <DialogActions sx={{ px: 3, pb: 2 }}>
@@ -590,7 +613,7 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email}
+                    disabled={!values.fullName || !values.email || !values.phone}
                   >
                     Submit
                   </Button>

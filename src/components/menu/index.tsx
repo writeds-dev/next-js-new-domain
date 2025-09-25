@@ -20,10 +20,20 @@ import axios from "axios";
 import { useRouter } from "next/router";
 import { downloadHomeMenu } from "@/shared/emailTemplate/homeMenu";
 
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+ }
+
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string().email("Invalid email format").required("Email is required"),
+  phone: Yup.string()
+    .matches(/^[0-9]{10}$/, "Phone number must be 10 digits")
+    .required("Phone number is required"),
 });
+
 
 interface MenuSection {
   pdfUrl?: string;
@@ -65,7 +75,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
   const handleCloseForm = () => setFormModalOpen(false);
 
   const handleSubmit = async (
-    values: { fullName: string; email: string },
+    values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
     if (!values.email.trim()) return;
@@ -243,12 +253,14 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
             </IconButton>
           </Box>
 
-          <Formik
-            initialValues={{ fullName: "", email: "" }}
+          
+
+     <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }} 
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur, isSubmitting }) => (
+            {({ values, errors, touched, handleChange, handleBlur }) => (
               <Form>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
@@ -286,6 +298,24 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       helperText={touched.email && errors.email}
                     />
                   </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Phone Number
+                    </Typography>
+                    <TextField
+                      label="Enter your Phone Number"
+                      type="tel"
+                      fullWidth
+                      variant="outlined"
+                      name="phone"
+                      value={values.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.phone && Boolean(errors.phone)}
+                      helperText={touched.phone && errors.phone}
+                    />
+                  </div>
                 </DialogContent>
 
                 <DialogActions sx={{ px: 3, pb: 2 }}>
@@ -294,9 +324,9 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email || isSubmitting}
+                    disabled={!values.fullName || !values.email || !values.phone}
                   >
-                    {isSubmitting ? "Submitting..." : "Submit"}
+                    Submit
                   </Button>
                 </DialogActions>
               </Form>
