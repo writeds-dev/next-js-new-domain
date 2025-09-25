@@ -19,15 +19,32 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import { downloadSangeetMenu } from "@/shared/emailTemplate/sangeet";
+import { PhoneNumberUtil } from 'google-libphonenumber';
+const phoneUtil = PhoneNumberUtil.getInstance();
 
-
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+ }
 
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
-  email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
+  phone: Yup.string()
+    .required("Phone number is required")
+    .test("is-valid-phone", "Invalid phone number", (value) => {
+      if (!value) return false;
+      try {
+        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        return phoneUtil.isValidNumber(parsedNumber);
+      } catch (error) {
+        console.log(error, "This is error ...");
+        return false;
+      }
+    }),
 });
+
 
 export default function Sangeet() {
   const PDF_URL = "https://www.tablacatering.com/shared/Sangeet.pdf";
@@ -41,7 +58,7 @@ export default function Sangeet() {
     setFormModalOpen(false);
   };
   const handleSubmit = async (
-    values: { fullName: string; email: string },
+    values:FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
     if (!values.email.trim()) return;
@@ -147,11 +164,10 @@ export default function Sangeet() {
             </IconButton>
           </Box>
 
-          <Formik
-            initialValues={{
-              fullName: "",
-              email: "",
-            }}
+          
+
+     <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }} 
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
@@ -193,6 +209,24 @@ export default function Sangeet() {
                       helperText={touched.email && errors.email}
                     />
                   </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Phone Number
+                    </Typography>
+                    <TextField
+                      label="Enter your Phone Number"
+                      type="tel"
+                      fullWidth
+                      variant="outlined"
+                      name="phone"
+                      value={values.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.phone && Boolean(errors.phone)}
+                      helperText={touched.phone && errors.phone}
+                    />
+                  </div>
                 </DialogContent>
 
                 <DialogActions sx={{ px: 3, pb: 2 }}>
@@ -201,7 +235,7 @@ export default function Sangeet() {
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email}
+                    disabled={!values.fullName || !values.email || !values.phone}
                   >
                     Submit
                   </Button>

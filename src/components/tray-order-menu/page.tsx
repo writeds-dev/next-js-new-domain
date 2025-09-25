@@ -25,6 +25,8 @@ import * as Yup from "yup";
 import axios from "axios";
 import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 import Carousel from "@/_components/carousel";
+import { PhoneNumberUtil } from 'google-libphonenumber';
+const phoneUtil = PhoneNumberUtil.getInstance();
 
 
 type FormValues = {
@@ -38,9 +40,19 @@ const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string().email("Invalid email format").required("Email is required"),
   phone: Yup.string()
-    .matches(/^[0-9]{10}$/, "Phone number must be 10 digits")
-    .required("Phone number is required"),
+    .required("Phone number is required")
+    .test("is-valid-phone", "Invalid phone number", (value) => {
+      if (!value) return false;
+      try {
+        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        return phoneUtil.isValidNumber(parsedNumber);
+      } catch (error) {
+        console.log(error, "This is error ...");
+        return false;
+      }
+    }),
 });
+
 
 const ServicesPage = () => {
   const slides = [
@@ -107,6 +119,7 @@ const PDF_URL = "https://www.tablacatering.com/shared/TrayOrder.pdf";
       const formData = {
         name: values.fullName,
         email: values.email,
+         phone:values.phone,
         pdfLink: PDF_URL, 
         object: {
           subject: "Your Tabla Catering Tray Order Menu in Orlando, FL",

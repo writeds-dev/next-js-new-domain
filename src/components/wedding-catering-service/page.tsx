@@ -9,6 +9,7 @@ import Carousel from "@/_components/carousel";
 import AccordionList from "@/_components/accordionList";
 import { AiOutlineFileSearch } from "react-icons/ai";
 import { downloadWeddingPrivateMenu } from "@/shared/emailTemplate/weddingprivate";
+
 import {
   Dialog,
   DialogTitle,
@@ -26,6 +27,10 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import Sangeet from "../sangeet";
+import { PhoneNumberUtil } from 'google-libphonenumber';
+
+const phoneUtil = PhoneNumberUtil.getInstance();
+
 
 type FormValues = {
   fullName: string;
@@ -38,9 +43,19 @@ const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string().email("Invalid email format").required("Email is required"),
   phone: Yup.string()
-    .matches(/^[0-9]{10}$/, "Phone number must be 10 digits")
-    .required("Phone number is required"),
+    .required("Phone number is required")
+    .test("is-valid-phone", "Invalid phone number", (value) => {
+      if (!value) return false;
+      try {
+        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        return phoneUtil.isValidNumber(parsedNumber);
+      } catch (error) {
+        console.log(error, "This is error ...");
+        return false;
+      }
+    }),
 });
+
 
 const ServicesPage = () => {
   const slides = [
@@ -122,7 +137,7 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
     setFormModalOpen(false);
   };
   const handleSubmit = async (
-    values: { fullName: string; email: string },
+    values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
     if (!values.email.trim()) return;
@@ -132,6 +147,7 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
       const formData = {
         name: values.fullName,
         email: values.email,
+        phone:values.phone,
         pdfLink: PDF_URL, 
         object: {
           subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
