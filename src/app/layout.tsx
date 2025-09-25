@@ -3,7 +3,7 @@ import { PostHogProvider } from "../components/PostHogProvider";
 import Script from "next/script";
 import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
-import { headers } from "next/headers"; 
+import { headers } from "next/headers";
 
 const schemas = [
   {
@@ -1452,119 +1452,106 @@ const schemas = [
   }
 
 ];
-
-export default async function Layout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const headersList = await headers(); // ✅ Correct
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const headersList = await headers();
   const path = headersList.get("x-original-uri") || "/";
-
+  
   const matchedSchema = schemas.find((schema) => schema.url === path);
-
   const canonicalUrl = `https://www.tablacatering.com${path}`;
 
   return (
     <html lang="en">
       <head>
-       <Script
-        id="facebook-pixel" 
-        strategy="afterInteractive" 
-        dangerouslySetInnerHTML={{
-          __html: `
-            !function(f,b,e,v,n,t,s){
-              if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1434023414642911');  // Your Facebook Pixel ID
-            fbq('track', 'PageView');
-          `,
-        }}
-      />
-
-      {/* Facebook Pixel NoScript Tag (For users with JS disabled) */}
-      <noscript>
-        <Image
-          height="1"
-          width="1"
-          style={{ display: 'none' }} 
-          src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1" 
-          alt="Facebook Pixel"
+        {/* Facebook Pixel - Lazy Loaded */}
+        <Script
+          id="facebook-pixel"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              !function(f,b,e,v,n,t,s){
+                if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+                n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+                n.queue=[];t=b.createElement(e);t.async=!0;
+                t.src=v;s=b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t,s)}(window, document,'script',
+                'https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', '1434023414642911');
+              fbq('track', 'PageView');
+            `,
+          }}
         />
-      </noscript>
+        
+        {/* Facebook Pixel NoScript Tag */}
+        <noscript>
+          <Image
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
+            alt="Facebook Pixel"
+          />
+        </noscript>
 
-  <Script
-        strategy="afterInteractive"
-        src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
-        async 
-      />
+        {/* Google Tag Manager (gtag.js) - Load only once */}
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
+          async
+        />
+        
+        {/* Google Tag Manager Initialization */}
+        <Script
+          id="gtm-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-JHW6867LNN');
+            `,
+          }}
+        />
 
-      {/* Inline Google Tag Manager Initialization */}
-      <Script
-        id="gtm-init"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-JHW6867LNN');
-          `,
-        }}
-      />
+        {/* Schema Markup Injection (If matched schema is found) */}
+        {matchedSchema && (
+          <>
+            {matchedSchema.local_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.local_schema),
+                }}
+              />
+            )}
 
-      {/* Google Tag Manager Script */}
-      <Script
-        id="gtm-script"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-5GXKZ9NX');
-          `,
-        }}
-      />
-  
-  
+            {matchedSchema.organization_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.organization_schema),
+                }}
+              />
+            )}
+
+            {matchedSchema.faq_schema && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify(matchedSchema.faq_schema),
+                }}
+              />
+            )}
+          </>
+        )}
+
+        {/* Canonical Link */}
         <link rel="canonical" href={canonicalUrl} />
-
-        {matchedSchema && matchedSchema.local_schema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(matchedSchema.local_schema),
-            }}
-          />
-        )}
-
-        {matchedSchema && matchedSchema.organization_schema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(matchedSchema.organization_schema),
-            }}
-          />
-        )}
-
-        {matchedSchema && matchedSchema.faq_schema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(matchedSchema.faq_schema),
-            }}
-          />
-        )}
       </head>
 
       <body>
+        {/* Google Tag Manager NoScript for users with JS disabled */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5GXKZ9NX"
@@ -1574,8 +1561,10 @@ export default async function Layout({
           ></iframe>
         </noscript>
 
+        {/* Pixel Scripts */}
         <PixelScripts />
 
+        {/* PostHogProvider - Wrapping the content */}
         <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   distDir: 'build',
   productionBrowserSourceMaps: true,
+  
   images: {
     remotePatterns: [
       {

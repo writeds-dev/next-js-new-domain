@@ -10,30 +10,23 @@ import { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from "yup";
 import axios from 'axios';
-
 import { PhoneNumberUtil } from "google-libphonenumber";
 import { useRouter } from "next/router";
 import SnackbarAlert from "@/shared/alert";
-
 const phoneUtil = PhoneNumberUtil.getInstance();
 
 
 export default function Form() {
 
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
-
-    const [open, setOpen] = useState(false); // Controls DatePicker open state
-
+    const [open, setOpen] = useState(false); 
     const [isSubmitForm, setSubmitForm] = useState(false);
-
     const [showSnackbar, setShowSnackbar] = useState(false);
-
     const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
     const router = useRouter();
 
     useEffect(() => {
-        // This runs only on the client
         const url = localStorage.getItem('initial_url');
         setCurrentUrl(url);
       }, []);
