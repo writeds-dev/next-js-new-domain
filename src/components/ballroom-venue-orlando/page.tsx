@@ -51,35 +51,42 @@ const Ballroom = () => {
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
-    values: FormValues,
-    { setSubmitting }: { setSubmitting: (s: boolean) => void }
-  ) => {
-    if (!values.email.trim()) return;
+ const handleSubmit = async (
+  values: FormValues,
+  { setSubmitting }: { setSubmitting: (s: boolean) => void }
+) => {
+  if (!values.email.trim()) return;
 
-    try {
-      const emailTemplate = downloadBallroomMenu(values.fullName, PDF_URL);
-      const formData = {
-        name: values.fullName,
-        email: values.email,
-        pdfLink: PDF_URL, 
-        object: {
-          subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
-          html: emailTemplate,
-        },
-      };
-      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-        headers: { "Content-Type": "application/json" },
-      });
-      console.log(response.data);
-      setFormModalOpen(false);
-      window.location.href = "/thankyou";
-    } catch (error) {
-      console.error("Error sending email:", error);
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  try {
+    const emailTemplate = downloadBallroomMenu(values.fullName, PDF_URL);
+    const formData = {
+      name: values.fullName,
+      email: values.email,
+      phoneNumber: values.phone, 
+      pdfLink: PDF_URL,
+      object: {
+        subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
+        html: emailTemplate,
+      },
+    };
+    console.log("Form data being sent:", formData);
+
+    const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+      headers: { "Content-Type": "application/json" },
+    });
+
+    console.log("Response:", response.data);
+
+    // Close the form modal and redirect
+    setFormModalOpen(false);
+    window.location.href = "/thankyou";
+  } catch (error) {
+    console.error("Error sending email:", error);
+  } finally {
+    setSubmitting(false);
+  }
+};
+
   return (
     <Layout>
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
