@@ -138,7 +138,7 @@ export default async function InnerLocationDetails({
         <div className="max-w-6xl mx-auto bg-[#fffeef] dark:bg-[#1e1e1e] shadow-lg rounded-2xl overflow-hidden flex flex-col md:flex-row items-center p-6 md:p-10 relative">
           <div className="location-choose-img md:w-1/2 flex flex-col items-center text-center md:text-left">
             <Image
-              className="w-full h-50 object-cover rounded-lg mb-4 md:mb-0"
+              className="w-full  object-contain rounded-lg mb-4 md:mb-0"
               src={whyChooseUs.image}
               width={800}
               height={600}
