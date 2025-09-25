@@ -1468,9 +1468,9 @@ export default async function Layout({
   return (
     <html lang="en">
       <head>
-        <Script
+       <Script
         id="facebook-pixel" 
-        strategy="afterInteractive"
+        strategy="afterInteractive" 
         dangerouslySetInnerHTML={{
           __html: `
             !function(f,b,e,v,n,t,s){
@@ -1481,34 +1481,32 @@ export default async function Layout({
               t.src=v;s=b.getElementsByTagName(e)[0];
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1434023414642911');
+            fbq('init', '1434023414642911');  // Your Facebook Pixel ID
             fbq('track', 'PageView');
           `,
         }}
-        async
       />
-      
-      {/* Facebook Pixel NoScript Tag */}
+
+      {/* Facebook Pixel NoScript Tag (For users with JS disabled) */}
       <noscript>
         <Image
           height="1"
           width="1"
-          style={{ display: 'none' }}
-          src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
-          alt="Fb pixel"
+          style={{ display: 'none' }} 
+          src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1" 
+          alt="Facebook Pixel"
         />
       </noscript>
 
-  
   <Script
         strategy="afterInteractive"
         src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
         async 
       />
 
-      {/* Inline Configuration for Google Analytics */}
+      {/* Inline Google Tag Manager Initialization */}
       <Script
-        id="google-analytics"
+        id="gtm-init"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
@@ -1519,6 +1517,23 @@ export default async function Layout({
           `,
         }}
       />
+
+      {/* Google Tag Manager Script */}
+      <Script
+        id="gtm-script"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-5GXKZ9NX');
+          `,
+        }}
+      />
+  
+  
         <link rel="canonical" href={canonicalUrl} />
 
         {matchedSchema && matchedSchema.local_schema && (

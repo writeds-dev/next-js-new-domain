@@ -7,62 +7,50 @@ import { usePathname, useSearchParams } from "next/navigation"
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-
-    //   <Script
-    //   src="https://cdn.userway.org/widget.js"
-    //   data-account="nJ3tnHyRSu"
-    //   strategy="afterInteractive"
-    // />
-
-
-    // <script src="https://cdn.userway.org/widget.js" data-account="nJ3tnHyRSu"></script>
-
-
     if (typeof window === "undefined") return;
 
+    // Initialize PostHog only for specific domains
     if (window.location.hostname.includes("tablacatering.com")) {
-
       posthog.init("phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft", {
         api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
-        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
-        capture_pageview: false, // We capture pageviews manually
-        capture_pageleave: true, // Enable pageleave capture
-      })
-
+        person_profiles: 'identified_only', 
+        capture_pageview: false, 
+        capture_pageleave: true, 
+      });
     }
-  }, [])
+  }, []);
 
   return (
     <PHProvider client={posthog}>
       <SuspendedPostHogPageView />
       {children}
     </PHProvider>
-  )
+  );
 }
 
+// This component will capture page views
 function PostHogPageView() {
-  const pathname = usePathname()
-  const searchParams = useSearchParams() ?? "";
-  const posthog = usePostHog()
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const posthog = usePostHog();
 
   useEffect(() => {
     if (pathname && posthog) {
-      let url = window.origin + pathname
-      const search = searchParams.toString()
+      let url = window.origin + pathname;
+      const search = searchParams?.toString();
       if (search) {
-        url += "?" + search
+        url += "?" + search;
       }
-      posthog.capture("$pageview", { "$current_url": url })
+      posthog.capture("$pageview", { "$current_url": url });
     }
-  }, [pathname, searchParams, posthog])
+  }, [pathname, searchParams, posthog]);
 
-  return null
+  return null;
 }
-
 function SuspendedPostHogPageView() {
   return (
     <Suspense fallback={null}>
       <PostHogPageView />
     </Suspense>
-  )
+  );
 }
