@@ -3,7 +3,7 @@ import { PostHogProvider } from "../components/PostHogProvider";
 import Script from "next/script";
 import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
-import { headers } from "next/headers"; // ✅ Server-only function
+import { headers } from "next/headers"; 
 
 const schemas = [
   {
@@ -1468,57 +1468,57 @@ export default async function Layout({
   return (
     <html lang="en">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        <Script
+        id="facebook-pixel" 
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            !function(f,b,e,v,n,t,s){
+              if(f.fbq)return;n=f.fbq=function(){n.callMethod?
               n.callMethod.apply(n,arguments):n.queue.push(arguments)};
               if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
               n.queue=[];t=b.createElement(e);t.async=!0;
               t.src=v;s=b.getElementsByTagName(e)[0];
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '1434023414642911');
-              fbq('track', 'PageView');
-            `,
-          }}
+            fbq('init', '1434023414642911');
+            fbq('track', 'PageView');
+          `,
+        }}
+        async
+      />
+      
+      {/* Facebook Pixel NoScript Tag */}
+      <noscript>
+        <Image
+          height="1"
+          width="1"
+          style={{ display: 'none' }}
+          src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
+          alt="Fb pixel"
         />
-        <noscript>
-          <Image
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
-            alt="Fb pixel"
-          />
-        </noscript>
+      </noscript>
 
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-5GXKZ9NX');
-            `,
-          }}
-        />
+  
+  <Script
+        strategy="afterInteractive"
+        src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
+        async 
+      />
 
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
+      {/* Inline Configuration for Google Analytics */}
+      <Script
+        id="google-analytics"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-JHW6867LNN');
-          `}
-        </Script>
-
+          `,
+        }}
+      />
         <link rel="canonical" href={canonicalUrl} />
 
         {matchedSchema && matchedSchema.local_schema && (

@@ -4,21 +4,22 @@ export default function HomeVideo() {
   return (
     <section className="video-area home-video-outer py-16 mb-16 bg-gray-50 dark:bg-[#0a0a0a]">
       <div className="max-w-6xl mx-auto px-6">
-         <h2 className="text-3xl font-bold text-center text-red-900 uppercase">
-            Taste, Toast, Tabla Hosts
-          </h2>
-          <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
+        <h2 className="text-3xl font-bold text-center text-red-900 uppercase">
+          Taste, Toast, Tabla Hosts
+        </h2>
+        <div className="w-16 h-1 bg-red-900 mx-auto mb-6 mt-2"></div>
         <div className="video-inner relative">
           <div className="home-video-area h-[550px] max-w-[600px] rounded-2xl">
             <iframe
               width="560"
-              height="560"
+              height="315" // Changed height for better aspect ratio
               src="https://www.youtube.com/embed/59w-EuS2lVA?si=aCGPPrFIw4uO9UMR"
               title="YouTube video player for Tabla Catering Nationwide"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
+              loading="lazy"
             ></iframe>
-            </div>
+          </div>
           <div className="text-white video-description rounded-2xl px-10 py-14">
             <h2 className="text-3xl font-bold text-white uppercase">
               Tabla Catering Nationwide
@@ -30,15 +31,14 @@ export default function HomeVideo() {
               celebrations into unforgettable life experiences.
             </p>
 
-             <Link
+            <Link
               href="/"
               rel="noopener noreferrer"
               className="bg-white rounded py-2 px-6 text-green-800 font-semibold inline-block text-center"
-              aria-label=""
+              aria-label="Inquire Today"
             >
               Inquire Today
             </Link>
-            
           </div>
         </div>
       </div>
