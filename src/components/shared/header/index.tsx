@@ -109,7 +109,7 @@ export default function Header() {
               href="/wedding-party-favours "
               className="font-bold hover:text-red-800 dark:text-gray-800  nav-link"
             >
-              Party Favours
+              Party Favor
             </Link>
             <Link
               href="/catering-packages"
