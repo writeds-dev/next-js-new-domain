@@ -100,12 +100,12 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
 
         blog?.metaData?.faqSchema &&   <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blog?.metaData?.faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: String(blog?.metaData?.faqSchema) }}
       />
 
      blog?.metaData?.generalSchema &&  <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blog?.metaData?.generalSchema) }}
+        dangerouslySetInnerHTML={{ __html: String(blog?.metaData?.generalSchema) }}
       />
 
       </Head>
