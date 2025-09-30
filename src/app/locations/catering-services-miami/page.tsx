@@ -2,7 +2,6 @@ import InnerLocationDetails from "@/_components/locationDetails/page";
 import { Metadata } from "next";
 
 export default async function CateringServicesMiami() {
-
   const hero = {
     "title": "Full Catering Services in Miami ",
     "breadcrumb": "Home / Full Catering Services in Miami ",
