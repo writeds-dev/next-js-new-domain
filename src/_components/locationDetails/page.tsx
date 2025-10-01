@@ -116,11 +116,11 @@ export default async function InnerLocationDetails({
                 {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
                   <p key={idx} className="text-gray-700 mt-4 dark:text-white" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
-                <div className="mt-6">
+                {/* <div className="mt-6">
                   <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                     <span className="relative z-10">{sec.cta.text}</span>
                   </Link>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
