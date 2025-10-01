@@ -6,6 +6,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { TiTick } from "react-icons/ti";
 
+// async function getLocationData(location: string) {
+//   try {
+//     const data = await import(`@/data/catering-service-${location}.json`);
+//     return data.default;
+//   } catch (error) {
+//     console.error("JSON not found for location:", error);
+//     return null;
+//   }
+// }
+
 type HeroType = {
   images: {
     mobile: string;
