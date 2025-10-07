@@ -43,7 +43,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
     // NEW
     popupGifSrc,
     offerImageSrc,
-    offerImageSrcMobile, // Mobile-specific image
+    offerImageSrcMobile, 
     popupGifAlt = "Open offer",
     offerImageAlt = "Diwali offer",
   } = data;
@@ -53,12 +53,9 @@ export default function HeroBanner({ data }: HeroBannerProps) {
   const closeRef = React.useRef<HTMLButtonElement | null>(null);
 
   React.useEffect(() => {
-    // Automatically open modal after 10 seconds
     const timer = setTimeout(() => {
       setOpen(true);
-    }, 10000); // 10000 ms = 10 seconds
-
-    // Cleanup timer on unmount
+    }, 10000)
     return () => clearTimeout(timer);
   }, []);
 
@@ -140,7 +137,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
           <Form />
         </div>
       </div>
-  <button
+ <button
   ref={triggerRef}
   type="button"
   aria-label="Open offer"
@@ -149,15 +146,16 @@ export default function HeroBanner({ data }: HeroBannerProps) {
 >
   <span className="relative cursor-pointer transition-transform hover:scale-105">
     <Image
-      src={popupGifSrc}
+      src={popupGifSrc} 
       alt={popupGifAlt}
       width={120}
       height={82}
-      className="rounded-2xl" // Ensure image is rounded as needed
+      className="rounded-2xl"
       priority
     />
   </span>
 </button>
+
 
 {/* Modal Popup */}
 {open && (
@@ -172,7 +170,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Offer"
-      className="relative w-full max-w-screen-sm md:max-w-screen-lg rounded-2xl overflow-hidden bg-white"
+      className="relative w-full max-w-screen-md md:max-w-screen-lg rounded-2xl overflow-hidden bg-white"
     >
       <button
         ref={closeRef}
@@ -184,37 +182,35 @@ export default function HeroBanner({ data }: HeroBannerProps) {
         ✕
       </button>
 
-      <div className="relative w-full h-[100vh] max-h-[540px]">
-        {/* Desktop image */}
-        <Link href="https://www.tablacatering.com/services/tray-order-menu">
-          <Image
-            src={offerImageSrc}
-            alt={offerImageAlt}
-            fill
-            className="object-fit bg-white hidden lg:block"
-            priority
-          />
-        </Link>
+      <div className="relative w-full h-[70vh] max-h-[580px]">
+  {/* Desktop image */}
+  <Link href="https://www.tablacatering.com/services/tray-order-menu">
+    <Image
+      src={offerImageSrc}
+      alt={offerImageAlt}
+      fill
+      className="object-cover w-full h-full bg-white hidden lg:block"
+      priority
+    />
+  </Link>
 
-        {/* Mobile image wrapped in Link for redirection */}
-        <Link href="https://www.tablacatering.com/services/tray-order-menu">
-          <Image
-            src={offerImageSrcMobile}
-            alt={offerImageAlt}
-            fill
-            className="object-contain bg-white lg:hidden"
-            sizes="(max-width: 768px) 90vw, 512px"
-            priority
-          />
-        </Link>
-      </div>
+  {/* Mobile image wrapped in Link for redirection */}
+  <Link href="https://www.tablacatering.com/services/tray-order-menu">
+    <Image
+      src={offerImageSrcMobile}
+      alt={offerImageAlt}
+      fill
+      className="object-cover w-full h-full bg-white lg:hidden"
+      priority
+    />
+  </Link>
+</div>
+
 
       <div className="px-5 py-4"></div>
     </div>
   </div>
 )}
-
-
 
     </section>
   );

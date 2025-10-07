@@ -13,7 +13,6 @@ import { useRouter } from "next/router";
 const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
 
 export default function MyApp({ Component, pageProps }: AppProps) {
-
   const router = useRouter();  // Use the router hook to get the current route
 
   useEffect(() => {
@@ -36,7 +35,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           if (bannerElement) {
             const rect = bannerElement.getBoundingClientRect();
             const bannerBottom = window.scrollY + rect.top + rect.height;
-            const isHomePage = router.pathname === "/special-offer-catering" || router.pathname === "/special-offer-indian-wedding-catering" || router.pathname === "/"
+            const isHomePage = router.pathname === "/special-offer-catering" || router.pathname === "/special-offer-indian-wedding-catering" || router.pathname === "/";
             if (isHomePage) {
               if (typeof window.Tawk_API !== "undefined" && window.Tawk_API) {
                 if (window.scrollY + 1 < bannerBottom) {
@@ -61,7 +60,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       };
       document.body.appendChild(s1);
     }
-  }, [router.pathname]); 
+  }, [router.pathname]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -85,28 +84,17 @@ export default function MyApp({ Component, pageProps }: AppProps) {
     }
   }, []);
 
-  return (
-    <PostHogProvider client={posthog}>
-      <>
+  // List of pages where Userway widget should be hidden
+  const hiddenPages = ['/special-offer-indian-wedding-catering', '/special-offer-catering', '/'];
+
+  // Do not render the Userway widget script on the pages listed in hiddenPages
+  if (hiddenPages.includes(router.pathname)) {
+    return (
+      <PostHogProvider client={posthog}>
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
 
-        {/* Userway Widget Script */}
-        <Script
-          id="userway-widget"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-            (function(d){
-              var s = d.createElement("script");
-              s.setAttribute("data-account", "nJ3tnHyRSu");
-              s.setAttribute("src", "https://cdn.userway.org/widget.js");
-              (d.body || d.head).appendChild(s);
-            })(document);
-          `,
-          }}
-        />
         <noscript>
           Please ensure Javascript is enabled for purposes of{' '}
           <Link href="https://userway.org">website accessibility</Link>
@@ -153,7 +141,78 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 
         <PixelTracker />
         <Component {...pageProps} />
-      </>
+      </PostHogProvider>
+    );
+  }
+
+  return (
+    <PostHogProvider client={posthog}>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+
+      {/* Userway Widget Script */}
+      <Script
+        id="userway-widget"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function(d){
+              var s = d.createElement("script");
+              s.setAttribute("data-account", "nJ3tnHyRSu");
+              s.setAttribute("src", "https://cdn.userway.org/widget.js");
+              (d.body || d.head).appendChild(s);
+            })(document);
+          `,
+        }}
+      />
+
+      <noscript>
+        Please ensure Javascript is enabled for purposes of{' '}
+        <Link href="https://userway.org">website accessibility</Link>
+      </noscript>
+
+      {/* Facebook Pixel Script */}
+      <Script id="facebook-pixel" strategy="afterInteractive">
+        {`
+          !function(f,b,e,v,n,t,s)
+          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)}; 
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', '1434023414642911');
+          fbq('track', 'PageView');
+        `}
+      </Script>
+
+      {/* Google Analytics Script */}
+      <Script
+        src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
+      />
+      <Script id="google-analytics">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-JHW6867LNN');
+        `}
+      </Script>
+
+      <noscript>
+        <Image
+          height="1"
+          width="1"
+          style={{ display: "none" }}
+          alt="Fb pixel"
+          src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
+        />
+      </noscript>
+
+      <PixelTracker />
+      <Component {...pageProps} />
     </PostHogProvider>
   );
 }
