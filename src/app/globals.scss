@@ -30,6 +30,15 @@ a:focus {
   outline: 2px solid #cc4400 !important;
   outline-offset: 2px;
 }
+button:focus, .hero-banner button:focus {
+  outline: none !important; 
+  box-shadow: none !important; 
+}
+
+a:focus, .hero-banner a:focus {
+  outline: none !important; 
+  box-shadow: none !important; 
+}
 .banner-content-area {
   z-index: 1;
 }

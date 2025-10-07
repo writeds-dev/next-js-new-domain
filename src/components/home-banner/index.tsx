@@ -19,7 +19,7 @@ interface HeroBannerData {
 
   popupGifSrc: string;
   offerImageSrc: string;
-  offerImageSrcMobile: string; // Mobile-specific offer image
+  offerImageSrcMobile: string; 
   popupGifAlt?: string;
   offerImageAlt?: string;
 }
@@ -140,80 +140,82 @@ export default function HeroBanner({ data }: HeroBannerProps) {
           <Form />
         </div>
       </div>
-      
+  <button
+  ref={triggerRef}
+  type="button"
+  aria-label="Open offer"
+  onClick={() => setOpen(true)}
+  className="fixed right-5 bottom-5 md:right-6 md:bottom-6 z-[60] grid place-items-center focus:outline-none focus:ring-0"
+>
+  <span className="relative cursor-pointer transition-transform hover:scale-105">
+    <Image
+      src={popupGifSrc}
+      alt={popupGifAlt}
+      width={120}
+      height={82}
+      className="rounded-2xl" // Ensure image is rounded as needed
+      priority
+    />
+  </span>
+</button>
+
+{/* Modal Popup */}
+{open && (
+  <div
+    role="presentation"
+    onClick={(e) => {
+      if (e.target === e.currentTarget) setOpen(false);
+    }}
+    className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Offer"
+      className="relative w-full max-w-screen-sm md:max-w-screen-lg rounded-2xl overflow-hidden bg-white"
+    >
       <button
-        ref={triggerRef}
+        ref={closeRef}
         type="button"
-        aria-label="Open offer"
-        onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-5 md:right-6 md:bottom-6 z-[60] grid place-items-center rounded-full outline-none focus-visible:ring-4 focus-visible:ring-yellow-400/60"
+        aria-label="Close"
+        onClick={() => setOpen(false)}
+        className="absolute right-3 top-3 cursor-pointer z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-black shadow hover:bg-white transition focus:outline-none focus:ring-0"
       >
-        <span className="relative inline-block cursor-pointer rounded-2xl shadow-xl transition-transform hover:scale-105">
-          <Image
-            src={popupGifSrc}
-            alt={popupGifAlt}
-            width={72}
-            height={72}
-            className="rounded-2xl"
-            priority
-          />
-        </span>
+        ✕
       </button>
 
-      {/* Modal Popup */}
-      {open && (
-        <div
-          role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(false); 
-          }}
-          className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Offer"
-            className="relative w-full max-w-screen-sm md:max-w-screen-lg rounded-2xl overflow-hidden bg-white"
-          >
-            <button
-              ref={closeRef}
-              type="button"
-              aria-label="Close"
-              onClick={() => setOpen(false)}
-              className="absolute right-3 top-3 cursor-pointer z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-black shadow hover:bg-white transition"
-            >
-              ✕
-            </button>
+      <div className="relative w-full h-[100vh] max-h-[540px]">
+        {/* Desktop image */}
+        <Link href="https://www.tablacatering.com/services/tray-order-menu">
+          <Image
+            src={offerImageSrc}
+            alt={offerImageAlt}
+            fill
+            className="object-fit bg-white hidden lg:block"
+            priority
+          />
+        </Link>
 
-            <div className="relative w-full h-[100vh] max-h-[540px]">
-              {/* Desktop image */}
-              <Link href="https://www.tablacatering.com/services/tray-order-menu">
-                <Image
-                  src={offerImageSrc}
-                  alt={offerImageAlt}
-                  fill
-                  className="object-fit bg-white hidden lg:block "
-                  priority
-                />
-              </Link>
-              
-              {/* Mobile image wrapped in Link for redirection */}
-              <Link href="https://www.tablacatering.com/services/tray-order-menu">
-                <Image
-                  src={offerImageSrcMobile} 
-                  alt={offerImageAlt}
-                  fill
-                  className="object-contain bg-white lg:hidden"
-                  sizes="(max-width: 768px) 90vw, 512px"
-                  priority
-                />
-              </Link>
-            </div>
+        {/* Mobile image wrapped in Link for redirection */}
+        <Link href="https://www.tablacatering.com/services/tray-order-menu">
+          <Image
+            src={offerImageSrcMobile}
+            alt={offerImageAlt}
+            fill
+            className="object-contain bg-white lg:hidden"
+            sizes="(max-width: 768px) 90vw, 512px"
+            priority
+          />
+        </Link>
+      </div>
 
-            <div className="px-5 py-4"></div>
-          </div>
-        </div>
-      )}
+      <div className="px-5 py-4"></div>
+    </div>
+  </div>
+)}
+
+
+
     </section>
   );
 }
