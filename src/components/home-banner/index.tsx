@@ -1,3 +1,5 @@
+"use client";
+
 import Form from "@/shared/form";
 import "./index.scss";
 import Image from "next/image";
@@ -10,10 +12,16 @@ interface HeroBannerData {
   heading: string;
   description: string;
   subheading?: string;
-  bulletPoints?: string[]; // Can include HTML tags
+  bulletPoints?: ReadonlyArray<string>;
   imageAlt?: string;
   logoAlt?: string;
   plan?: string;
+
+  popupGifSrc: string;
+  offerImageSrc: string;
+  offerImageSrcMobile: string; 
+  popupGifAlt?: string;
+  offerImageAlt?: string;
 }
 
 interface HeroBannerProps {
@@ -31,7 +39,45 @@ export default function HeroBanner({ data }: HeroBannerProps) {
     plan,
     imageAlt = "Hero background",
     logoAlt = "Logo icon",
+
+    // NEW
+    popupGifSrc,
+    offerImageSrc,
+    offerImageSrcMobile, // Mobile-specific image
+    popupGifAlt = "Open offer",
+    offerImageAlt = "Diwali offer",
   } = data;
+
+  const [open, setOpen] = React.useState(false);
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const closeRef = React.useRef<HTMLButtonElement | null>(null);
+
+  React.useEffect(() => {
+    // Automatically open modal after 10 seconds
+    const timer = setTimeout(() => {
+      setOpen(true);
+    }, 10000); // 10000 ms = 10 seconds
+
+    // Cleanup timer on unmount
+    return () => clearTimeout(timer);
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  React.useEffect(() => {
+    if (open) {
+      closeRef.current?.focus();
+      document.documentElement.classList.add("overflow-hidden");
+    } else {
+      triggerRef.current?.focus();
+      document.documentElement.classList.remove("overflow-hidden");
+    }
+  }, [open]);
 
   return (
     <section
@@ -61,9 +107,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
             />
           </div>
 
-          <h1 className="text-green text-4xl font-bold leading-12">
-            {heading}
-          </h1>
+          <h1 className="text-green text-4xl font-bold leading-12">{heading}</h1>
 
           <p className="text-[17px] mt-2">{description}</p>
 
@@ -72,24 +116,106 @@ export default function HeroBanner({ data }: HeroBannerProps) {
           </h2>
 
           <ul className="banner-list">
-            {bulletPoints && bulletPoints.map((point, index) => (
-              <li
-                key={index}
-                className="mb-2"
-                dangerouslySetInnerHTML={{ __html: point }}
-              />
-            ))}
+            {bulletPoints &&
+              bulletPoints.map((point, index) => (
+                <li
+                  key={index}
+                  className="mb-2"
+                  dangerouslySetInnerHTML={{ __html: point }}
+                />
+              ))}
           </ul>
 
-          {plan && <Link href="/" className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4">{plan}</Link>
-          }        
-          
-          </div>
+          {plan && (
+            <Link
+              href="/"
+              className="text-white bg-red-800 hover:bg-red-900 font-medium rounded-lg text-[16px] inline-block px-5 py-4"
+            >
+              {plan}
+            </Link>
+          )}
+        </div>
 
         <div className="lg:max-h-[720px] form-area min text-white py-10 text-center text-5xl lg:mt-35 mb-15 px-5">
           <Form />
         </div>
       </div>
+  <button
+  ref={triggerRef}
+  type="button"
+  aria-label="Open offer"
+  onClick={() => setOpen(true)}
+  className="fixed right-5 bottom-5 md:right-6 md:bottom-6 z-[60] grid place-items-center focus:outline-none focus:ring-0"
+>
+  <span className="relative cursor-pointer transition-transform hover:scale-105">
+    <Image
+      src={popupGifSrc}
+      alt={popupGifAlt}
+      width={120}
+      height={82}
+      className="rounded-2xl" // Ensure image is rounded as needed
+      priority
+    />
+  </span>
+</button>
+
+{/* Modal Popup */}
+{open && (
+  <div
+    role="presentation"
+    onClick={(e) => {
+      if (e.target === e.currentTarget) setOpen(false);
+    }}
+    className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Offer"
+      className="relative w-full max-w-screen-sm md:max-w-screen-lg rounded-2xl overflow-hidden bg-white"
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        aria-label="Close"
+        onClick={() => setOpen(false)}
+        className="absolute right-3 top-3 cursor-pointer z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-black shadow hover:bg-white transition focus:outline-none focus:ring-0"
+      >
+        ✕
+      </button>
+
+      <div className="relative w-full h-[100vh] max-h-[540px]">
+        {/* Desktop image */}
+        <Link href="https://www.tablacatering.com/services/tray-order-menu">
+          <Image
+            src={offerImageSrc}
+            alt={offerImageAlt}
+            fill
+            className="object-fit bg-white hidden lg:block"
+            priority
+          />
+        </Link>
+
+        {/* Mobile image wrapped in Link for redirection */}
+        <Link href="https://www.tablacatering.com/services/tray-order-menu">
+          <Image
+            src={offerImageSrcMobile}
+            alt={offerImageAlt}
+            fill
+            className="object-contain bg-white lg:hidden"
+            sizes="(max-width: 768px) 90vw, 512px"
+            priority
+          />
+        </Link>
+      </div>
+
+      <div className="px-5 py-4"></div>
+    </div>
+  </div>
+)}
+
+
+
     </section>
   );
 }
