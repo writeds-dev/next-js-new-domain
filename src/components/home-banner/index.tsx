@@ -12,7 +12,7 @@ interface HeroBannerData {
   heading: string;
   description: string;
   subheading?: string;
-  bulletPoints?: ReadonlyArray<string>; 
+  bulletPoints?: ReadonlyArray<string>;
   imageAlt?: string;
   logoAlt?: string;
   plan?: string;
@@ -51,6 +51,16 @@ export default function HeroBanner({ data }: HeroBannerProps) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement | null>(null);
   const closeRef = React.useRef<HTMLButtonElement | null>(null);
+
+  React.useEffect(() => {
+    // Automatically open modal after 10 seconds
+    const timer = setTimeout(() => {
+      setOpen(true);
+    }, 10000); // 10000 ms = 10 seconds
+
+    // Cleanup timer on unmount
+    return () => clearTimeout(timer);
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
@@ -175,31 +185,30 @@ export default function HeroBanner({ data }: HeroBannerProps) {
               ✕
             </button>
 
-         
-<div className="relative w-full h-[100vh] max-h-[540px]">
-  {/* Desktop image */}
-  <Link href="https://www.tablacatering.com/services/tray-order-menu">
-    <Image
-      src={offerImageSrc}
-      alt={offerImageAlt}
-      fill
-      className="object-fit bg-white hidden lg:block "
-      priority
-    />
-  </Link>
-  
-  {/* Mobile image wrapped in Link for redirection */}
-  <Link href="https://www.tablacatering.com/services/tray-order-menu">
-    <Image
-      src={offerImageSrcMobile} 
-      alt={offerImageAlt}
-      fill
-      className="object-contain bg-white lg:hidden"
-      sizes="(max-width: 768px) 90vw, 512px"
-      priority
-    />
-  </Link>
-</div>
+            <div className="relative w-full h-[100vh] max-h-[540px]">
+              {/* Desktop image */}
+              <Link href="https://www.tablacatering.com/services/tray-order-menu">
+                <Image
+                  src={offerImageSrc}
+                  alt={offerImageAlt}
+                  fill
+                  className="object-fit bg-white hidden lg:block "
+                  priority
+                />
+              </Link>
+              
+              {/* Mobile image wrapped in Link for redirection */}
+              <Link href="https://www.tablacatering.com/services/tray-order-menu">
+                <Image
+                  src={offerImageSrcMobile} 
+                  alt={offerImageAlt}
+                  fill
+                  className="object-contain bg-white lg:hidden"
+                  sizes="(max-width: 768px) 90vw, 512px"
+                  priority
+                />
+              </Link>
+            </div>
 
             <div className="px-5 py-4"></div>
           </div>
