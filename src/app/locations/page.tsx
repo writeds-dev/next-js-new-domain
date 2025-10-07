@@ -13,21 +13,21 @@ export default function Locations() {
                         <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
                               <Image
                                     className="w-full h-full object-cover block md:hidden"
-                                    src="/shared/favours/banner-768-by-400.webp"
+                                    src="/shared/location/location-banner-768-by-400.webp"
                                     fill
                                     priority
                                     alt="Mobile Sub Banner for Catering service for wedding"
                               />
                               <Image
                                     className="w-full h-full object-cover hidden md:block lg:hidden"
-                                    src="/shared/favours/banner-1280-by-500.webp"
+                                    src="/shared/location/location-banner-1280-by-500.webp"
                                     fill
                                     priority
                                     alt="Tablet Sub Banner for Catering service for wedding"
                               />
                               <Image
                                     className="w-full h-full object-cover hidden lg:block"
-                                    src="/shared/favours/banner-1920-by-800.webp"
+                                    src="/shared/location/location-banner-1920-by-800.webp"
                                     fill
                                     priority
                                     alt="Desktop Sub Banner for Catering service for wedding"

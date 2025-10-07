@@ -6,16 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { TiTick } from "react-icons/ti";
 
-// async function getLocationData(location: string) {
-//   try {
-//     const data = await import(`@/data/catering-service-${location}.json`);
-//     return data.default;
-//   } catch (error) {
-//     console.error("JSON not found for location:", error);
-//     return null;
-//   }
-// }
-
 type HeroType = {
   images: {
     mobile: string;
@@ -30,6 +20,10 @@ type SectionType = {
   image: string;
   title: string;
   text: object;
+   cta: {
+    text: string;
+    url: string;
+  };
 };
 
 type WhyChooseUsType = any; // Replace with actual type if available
@@ -92,7 +86,7 @@ export default async function InnerLocationDetails({
 
       {/* Dynamic Sections */}
       <section className="about-area mb-14">
-        {sections.map((sec:{image: string, title: string, text: object}, i:number) => (
+        {sections.map((sec:{image: string, title: string, text: object,  cta: {text: string; url: string; }}, i:number) => (
           <div
             key={i}
             className={`about-inner-area relative ${i % 2 === 1 ? "bg-gray-50 dark:bg-[#141414]" : ""}`}
@@ -122,11 +116,11 @@ export default async function InnerLocationDetails({
                 {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
                   <p key={idx} className="text-gray-700 mt-4 dark:text-white" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
-                <div className="mt-6">
-                  <button className="relative flex h-[45px] cursor-pointer w-40 items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
-                    <span className="relative z-10">Catering Menu</span>
-                  </button>
-                </div>
+                {/* <div className="mt-6">
+                  <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    <span className="relative z-10">{sec.cta.text}</span>
+                  </Link>
+                </div> */}
               </div>
             </div>
           </div>
