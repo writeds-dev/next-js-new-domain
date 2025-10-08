@@ -201,7 +201,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
             src={offerImageSrcMobile}
             alt={offerImageAlt}
             fill
-            className="object-cover w-full h-full bg-white lg:hidden"
+            className="object-contain w-full h-full  lg:hidden"
             priority
           />
         </Link>
