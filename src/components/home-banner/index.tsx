@@ -170,7 +170,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Offer"
-      className="relative w-full max-w-screen-md md:max-w-screen-lg rounded-2xl overflow-hidden bg-white"
+      className="relative w-full max-w-screen-lg md:max-w-screen-xl overflow-hidden "
     >
       <button
         ref={closeRef}
@@ -182,35 +182,36 @@ export default function HeroBanner({ data }: HeroBannerProps) {
         ✕
       </button>
 
-      <div className="relative w-full h-[70vh] max-h-[580px]">
-  {/* Desktop image */}
-  <Link href="https://www.tablacatering.com/services/tray-order-menu">
-    <Image
-      src={offerImageSrc}
-      alt={offerImageAlt}
-      fill
-      className="object-cover w-full h-full bg-white hidden lg:block"
-      priority
-    />
-  </Link>
+      {/* Adjusted Image Container for Responsiveness */}
+      <div className="relative w-full h-[70vh] sm:h-[80vh] md:h-[80vh] max-h-[800px]">
+        {/* Desktop image */}
+        <Link href="https://www.tablacatering.com/services/tray-order-menu">
+          <Image
+            src={offerImageSrc}
+            alt={offerImageAlt}
+            fill
+            className="object-cover w-full h-full bg-white hidden lg:block"
+            priority
+          />
+        </Link>
 
-  {/* Mobile image wrapped in Link for redirection */}
-  <Link href="https://www.tablacatering.com/services/tray-order-menu">
-    <Image
-      src={offerImageSrcMobile}
-      alt={offerImageAlt}
-      fill
-      className="object-cover w-full h-full bg-white lg:hidden"
-      priority
-    />
-  </Link>
-</div>
-
+        {/* Mobile image wrapped in Link for redirection */}
+        <Link href="https://www.tablacatering.com/services/tray-order-menu">
+          <Image
+            src={offerImageSrcMobile}
+            alt={offerImageAlt}
+            fill
+            className="object-cover w-full h-full bg-white lg:hidden"
+            priority
+          />
+        </Link>
+      </div>
 
       <div className="px-5 py-4"></div>
     </div>
   </div>
 )}
+
 
     </section>
   );
