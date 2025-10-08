@@ -157,7 +157,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
 </button>
 
 
-{/* Modal Popup */}
+
 {open && (
   <div
     role="presentation"
@@ -170,32 +170,33 @@ export default function HeroBanner({ data }: HeroBannerProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Offer"
-      className="relative w-full max-w-screen-lg md:max-w-screen-xl overflow-hidden "
+      className="relative w-[320px] h-[440px] sm:w-[350px] sm:h-[480px] md:w-[700px] xl:w-[900px] max-w-[95vw] aspect-[1400/794] rounded-lg overflow-hidden shadow-lg"
     >
+      {/* Close button */}
       <button
         ref={closeRef}
         type="button"
         aria-label="Close"
         onClick={() => setOpen(false)}
-        className="absolute right-3 top-3 cursor-pointer z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-black shadow hover:bg-white transition focus:outline-none focus:ring-0"
+        className="absolute right-4 top-4 lg:right-6 lg:top-6 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-black shadow hover:bg-white transition focus:outline-none focus:ring-0"
       >
         ✕
       </button>
 
-      {/* Adjusted Image Container for Responsiveness */}
-      <div className="relative w-full h-[70vh] sm:h-[80vh] md:h-[80vh] max-h-[800px]">
+      {/* Image Container */}
+      <div className="">
         {/* Desktop image */}
         <Link href="https://www.tablacatering.com/services/tray-order-menu">
           <Image
             src={offerImageSrc}
             alt={offerImageAlt}
             fill
-            className="object-cover w-full h-full bg-white hidden lg:block"
+            className="object-contain  w-full h-full hidden lg:block"
             priority
           />
         </Link>
 
-        {/* Mobile image wrapped in Link for redirection */}
+        {/* Mobile image */}
         <Link href="https://www.tablacatering.com/services/tray-order-menu">
           <Image
             src={offerImageSrcMobile}
@@ -207,10 +208,14 @@ export default function HeroBanner({ data }: HeroBannerProps) {
         </Link>
       </div>
 
-      <div className="px-5 py-4"></div>
+      {/* Content (Optional if needed below image) */}
+      <div className="px-5 py-4 text-center">
+        {/* You can add additional content here for your modal */}
+      </div>
     </div>
   </div>
 )}
+
 
 
     </section>
