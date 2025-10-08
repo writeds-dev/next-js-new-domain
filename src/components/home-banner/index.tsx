@@ -178,7 +178,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
         type="button"
         aria-label="Close"
         onClick={() => setOpen(false)}
-        className="absolute left-0 lg:left-6  top-6 lg:right-6 lg:top-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-red-800 text-white   shadow hover:bg-red-600 cursor-pointer transition focus:outline-none focus:ring-0"
+        className="absolute left-0 lg:left-6  top-6 lg:right-6 md:top-2 md:left-2 lg:top-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-red-800 text-white shadow hover:bg-red-600 cursor-pointer transition focus:outline-none focus:ring-0"
       >
         ✕
       </button>
@@ -191,7 +191,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
             src={offerImageSrc}
             alt={offerImageAlt}
             fill
-            className="object-contain  w-full h-full hidden lg:block"
+            className="object-fill  w-full h-full hidden md:block"
             priority
           />
         </Link>
@@ -202,13 +202,11 @@ export default function HeroBanner({ data }: HeroBannerProps) {
             src={offerImageSrcMobile}
             alt={offerImageAlt}
             fill
-            className="object-contain w-full h-full  lg:hidden"
+            className="object-contain w-full h-full  md:hidden"
             priority
           />
         </Link>
       </div>
-
-      {/* Content (Optional if needed below image) */}
       <div className="px-5 py-4 text-center">
         {/* You can add additional content here for your modal */}
       </div>
