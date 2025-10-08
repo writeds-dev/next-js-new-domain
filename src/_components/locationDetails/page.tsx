@@ -20,7 +20,7 @@ type SectionType = {
   image: string;
   title: string;
   text: object;
-   cta: {
+  cta: {
     text: string;
     url: string;
   };
@@ -86,7 +86,7 @@ export default async function InnerLocationDetails({
 
       {/* Dynamic Sections */}
       <section className="about-area mb-14">
-        {sections.map((sec:{image: string, title: string, text: object,  cta: {text: string; url: string; }}, i:number) => (
+        {sections.map((sec: { image: string, title: string, text: object, cta: { text: string; url: string; } }, i: number) => (
           <div
             key={i}
             className={`about-inner-area relative ${i % 2 === 1 ? "bg-gray-50 dark:bg-[#141414]" : ""}`}
@@ -96,16 +96,16 @@ export default async function InnerLocationDetails({
                 className={`about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center`}
               >
                 <div className="loc-image-box">
-                <Image
-                  className="object-cover rounded-lg"
-                  src={sec.image}
-                  width={500}
-                  height={500}
-                  priority
-                  alt={sec.title}
-                />
-                <div className="line-left"></div>
-                <div className="line-right"></div>
+                  <Image
+                    className="object-cover rounded-lg"
+                    src={sec.image}
+                    width={500}
+                    height={500}
+                    priority
+                    alt={sec.title}
+                  />
+                  <div className="line-left"></div>
+                  <div className="line-right"></div>
                 </div>
               </div>
               <div
@@ -116,11 +116,13 @@ export default async function InnerLocationDetails({
                 {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
                   <p key={idx} className="text-gray-700 mt-4 dark:text-white" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
-                {/* <div className="mt-6">
-                  <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
-                    <span className="relative z-10">{sec.cta.text}</span>
-                  </Link>
-                </div> */}
+                {sec.cta.text &&
+                  <div className="mt-6">
+                    <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                      <span className="relative z-10">{sec.cta.text}</span>
+                    </Link>
+                  </div>
+                }
               </div>
             </div>
           </div>
@@ -142,14 +144,14 @@ export default async function InnerLocationDetails({
           <div className="location-choose-text md:w-1/2 md:pl-10">
             <h3 className="text-red-800 text-2xl font-bold mb-2">Why Choose Tabla Food Catering?</h3>
             <div className="w-16 h-1 bg-red-800 mb-4"></div>
-            {whyChooseUs.points.map((point:string, i:number) => (
+            {whyChooseUs.points.map((point: string, i: number) => (
               <p key={i} className="text-gray-600 mb-2 flex items-start gap-2">
                 <TiTick className="w-8 h-5 text-red-800 mt-1" />
                 {point}
               </p>
             ))}
             <div className="mt-6">
-              <Link href="contact" className="px-5 py-3 bg-red-800 text-white rounded hover:bg-red-900 transition">
+              <Link href="/contactus" className="px-5 py-3 bg-red-800 text-white rounded hover:bg-red-900 transition">
                 Contact Us
               </Link>
             </div>
@@ -172,7 +174,7 @@ export default async function InnerLocationDetails({
             <div className="overlay-img text-white">
               <Image
                 className="w-full h-auto object-cover small-height"
-                 src={weddingCta.images.overlay}
+                src={weddingCta.images.overlay}
                 width={400}
                 height={250}
                 priority
@@ -180,11 +182,11 @@ export default async function InnerLocationDetails({
               />
               <div className="overlay-text">
                 <h2 className="text-xl md:text-2xl font-bold mb-2">
-                 {weddingCta.overlayTitle}
+                  {weddingCta.overlayTitle}
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 <p className="text-sm md:text-base mb-4" dangerouslySetInnerHTML={{ __html: weddingCta.overlayText }}>
-                 
+
                 </p>
               </div>
             </div>

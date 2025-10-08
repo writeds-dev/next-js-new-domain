@@ -23,7 +23,7 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/location/Authentic-Indian-Catering-Services.webp",
       "reverse": false,
       cta: {
-        text: "Reserve Now",
+        text: "",
         url: "",
       },
     },
@@ -39,8 +39,8 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/location/Brunch-&-Corporate-Catering.webp",
       "reverse": true,
       cta: {
-        text: "Reserve Now",
-        url: "",
+       text: "Book Indian Catering",
+        url: "https://www.tablacatering.com/",
       },
     },
     {
@@ -54,7 +54,7 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/location/Wedding-Food-Catering.webp",
       "reverse": false,
       cta: {
-        text: "Reserve Now",
+        text: "",
         url: "",
       },
     },
@@ -70,8 +70,8 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/location/Option-1-Chinese-Food-Catering-Buffet.webp",
       "reverse": true,
       cta: {
-        text: "Reserve Now",
-        url: "",
+        text: "Book Wedding Catering",
+        url: "https://www.tablacatering.com/services/wedding-catering-service",
       },
     },
     {
@@ -85,7 +85,7 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/location/Small-Parties-&-Birthdays.webp",
       "reverse": false,
       cta: {
-        text: "Reserve Now",
+        text: "",
         url: "",
       },
     },
@@ -100,7 +100,7 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/location/Trusted-by-Families-&-Businesses-Alike-Section.webp",
       "reverse": true,
       cta: {
-        text: "Reserve Now",
+        text: "",
         url: "",
       },
     },
@@ -115,7 +115,7 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/location/Tray-Order-Menu-Section.webp",
       "reverse": false,
       cta: {
-        text: "Reserve Now",
+        text: "",
         url: "",
       },
     }

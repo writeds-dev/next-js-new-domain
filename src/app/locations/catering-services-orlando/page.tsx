@@ -35,7 +35,7 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Brunch-&-Corporate-Catering.webp",
       "reverse": true,
       cta: {
-        text: "Order Brunch Catering",
+        text: "",
         url: "",
       },
     },
@@ -61,7 +61,7 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Option-1-Chinese-Food-Catering-Buffet.webp",
       "reverse": true,
       cta: {
-        text: "Get Halal Catering",
+        text: "",
         url: "",
       },
     },
@@ -74,7 +74,7 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Small-Parties-&-Birthdays.webp",
       "reverse": false,
       cta: {
-        text: "Book Your Party Catering",
+        text: "",
         url: "",
       },
     },
@@ -88,7 +88,7 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Trusted-by-Families-&-Businesses-Alike-Section.webp",
       "reverse": true,
       cta: {
-        text: "Get Trusted Catering Today",
+        text: "",
         url: "",
       },
     },
