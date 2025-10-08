@@ -178,7 +178,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
         type="button"
         aria-label="Close"
         onClick={() => setOpen(false)}
-        className="absolute right-4 top-4 lg:right-6 lg:top-6 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-black shadow hover:bg-white transition focus:outline-none focus:ring-0"
+        className="absolute left-0 lg:left-6  top-6 lg:right-6 lg:top-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-red-800 text-white   shadow hover:bg-red-600 cursor-pointer transition focus:outline-none focus:ring-0"
       >
         ✕
       </button>
