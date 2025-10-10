@@ -107,61 +107,66 @@ const ServicesPage = () => {
     setFormModalOpen(false);
   };
   const handleSubmit = async (
- values: FormValues,
- { setSubmitting }: { setSubmitting: (s: boolean) => void }
- ) => {
- const fullname= values.fullName?.trim()|| ""
- const email = values.email?.trim() || ""
+    values: FormValues,
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+) => {
+    const fullname = values.fullName?.trim() || "";
+    const email = values.email?.trim() || ""
 
- if (!email || !fullname) {
- console.log("Missing email or fullname", { email, fullname });
- return;
- }
-const urlParams = new URLSearchParams(window.location.search);
- const utmSource = urlParams.get('utm_source') || '';
- const utmMedium = urlParams.get('utm_medium') || '';
- const utmCampaign = urlParams.get('utm_campaign') || '';
- const utmContent = urlParams.get('utm_content') || ''; 
- const utmTerm = urlParams.get('utm_term') || ''; 
- const utmId = urlParams.get('utm_id') || ''; 
- const device = urlParams.get('device') || ''; 
+    if (!email || !fullname) {
+        console.log("Missing email or fullname", { email, fullname });
+        return;
+    }
+    const fullUrl = window.location.href; 
+    const websiteHost = window.location.host; 
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmSource = urlParams.get('utm_source') || '';
+    const utmMedium = urlParams.get('utm_medium') || '';
+    const utmCampaign = urlParams.get('utm_campaign') || '';
+    const utmContent = urlParams.get('utm_content') || ''; 
+    const utmTerm = urlParams.get('utm_term') || ''; 
+    const utmId = urlParams.get('utm_id') || ''; 
+    const device = urlParams.get('device') || ''; 
 
- const createdAt = new Date().toISOString();
- 
- try {
-  const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL);
-      let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
-      if (utmContent) utmString += `|content:${utmContent}`;
-      if (utmTerm) utmString += `|term:${utmTerm}`;
-      if (utmId) utmString += `|id:${utmId}`;
-      if (device) utmString += `|device:${device}`;
-      
-  const formData = {
-  fullname,
-  email,
-  phone:values.phone?.trim()|| "",
-  pdfLink: PDF_URL, 
-  object: {
-   subject: "Your Tabla Wedding & Private Event Venues in Orlando, FL",
-   html: emailTemplate,
-  },
-  utm: utmString, 
-  created_at: createdAt,
-  };
-      
-  const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-  headers: { "Content-Type":"application/json" },
-  });
-  
-  console.log(response.data);
-  setFormModalOpen(false);
-  window.location.href = "/thankyou";
- } catch (error) {
-  console.error("Error sending email:", error);
- } finally {
-  setSubmitting(false);
- }
- };
+    const createdAt = new Date().toISOString();
+    
+    try {
+        const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL);
+        
+        let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
+        if (utmContent) utmString += `|content:${utmContent}`;
+        if (utmTerm) utmString += `|term:${utmTerm}`;
+        if (utmId) utmString += `|id:${utmId}`;
+        if (device) utmString += `|device:${device}`;
+        
+        const formData = {
+            fullname,
+            email,
+            phone: values.phone?.trim() || "",
+            pdfLink: PDF_URL, 
+            object: {
+                subject: "Your Tabla Wedding & Private Event Venues in Orlando, FL",
+                html: emailTemplate,
+            },
+            utm: utmString, 
+            created_at: createdAt,
+            fullUrl: fullUrl,
+            websiteHost: websiteHost,
+        };
+        
+        const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+            headers: { "Content-Type": "application/json" },
+        });
+        
+        console.log(response.data);
+        setFormModalOpen(false);
+        window.location.href = "/thankyou";
+    } catch (error) {
+        console.error("Error sending email:", error);
+    } finally {
+        setSubmitting(false);
+    }
+};
 
 
   return (

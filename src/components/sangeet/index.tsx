@@ -58,63 +58,66 @@ export default function Sangeet() {
     setFormModalOpen(false);
   };
   const handleSubmit = async (
- values: FormValues,
- { setSubmitting }: { setSubmitting: (s: boolean) => void }
- ) => {
- 
- const fullname=values.fullName?.trim() || ""
- const email = values.email?.trim()|| ""
+    values: FormValues,
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+) => {
 
- if(!email || !fullname){
-  console.warn("Missing email or name",{email,fullname})
-  return
- }
- const urlParams = new URLSearchParams(window.location.search);
- 
- // Core UTM parameters
- const utmSource = urlParams.get('utm_source') || '';
- const utmMedium = urlParams.get('utm_medium') || '';
- const utmCampaign = urlParams.get('utm_campaign') || '';
- const utmContent = urlParams.get('utm_content') || ''; 
- const utmTerm = urlParams.get('utm_term') || ''; 
- const utmId = urlParams.get('utm_id') || ''; 
- const device = urlParams.get('device') || '';
+    const fullname = values.fullName?.trim() || ""
+    const email = values.email?.trim() || ""
 
- const createdAt = new Date().toISOString();
+    if (!email || !fullname) {
+        console.warn("Missing email or name", { email, fullname })
+        return
+    }
+
+    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE';
+    const websiteHost = window.location.host || 'unknown-host.com';
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmSource = urlParams.get('utm_source') || '';
+    const utmMedium = urlParams.get('utm_medium') || '';
+    const utmCampaign = urlParams.get('utm_campaign') || '';
+    const utmContent = urlParams.get('utm_content') || '';
+    const utmTerm = urlParams.get('utm_term') || '';
+    const utmId = urlParams.get('utm_id') || '';
+    const device = urlParams.get('device') || '';
+
+    const createdAt = new Date().toISOString();
     let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
     if (utmContent) utmString += `|content:${utmContent}`;
     if (utmTerm) utmString += `|term:${utmTerm}`;
     if (utmId) utmString += `|id:${utmId}`;
     if (device) utmString += `|device:${device}`;
-    
- try {
-  const emailTemplate = downloadSangeetMenu(fullname, PDF_URL);
-  const formData = {
-  fullname,
-  email,
-  phone:values.phone?.trim() || " ",
-  pdfLink: PDF_URL, 
-  object: {
-   subject: "Your Tabla Sangeet & Event Venues in Orlando, FL",
-   html: emailTemplate,
-  },
-  utm: utmString, 
-  created_at: createdAt,
-  };
-      
-  const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-  headers: { "Content-Type":"application/json" },
-  });
-  console.log(response.data);
-  setFormModalOpen(false);
-  window.location.href = "/thankyou";
- } catch (error) {
-  console.error("Error sending email:", error);
- } finally {
-  setSubmitting(false);
- }
- };
 
+    try {
+        const emailTemplate = downloadSangeetMenu(fullname, PDF_URL);
+        const formData = {
+            fullname,
+            email,
+            phone: values.phone?.trim() || " ",
+            pdfLink: PDF_URL,
+            object: {
+                subject: "Your Tabla Sangeet & Event Venues in Orlando, FL",
+                html: emailTemplate,
+            },
+            utm: utmString,
+            created_at: createdAt,
+            fullUrl: fullUrl,
+            websiteHost: websiteHost,
+        };
+
+        const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+            headers: { "Content-Type": "application/json" },
+        });
+        console.log(response.data);
+        setFormModalOpen(false);
+        window.location.href = "/thankyou";
+    } catch (error) {
+        console.error("Error sending email:", error);
+    } finally {
+        setSubmitting(false);
+    }
+};
   
 
   return (

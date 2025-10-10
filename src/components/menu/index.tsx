@@ -86,17 +86,19 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
 
   const handleCloseForm = () => setFormModalOpen(false);
 
-  const handleSubmit = async (
+ const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
-    const fullname= values.fullName?.trim() || "";
+    const fullname = values.fullName?.trim() || "";
     const email = values.email?.trim() || ""
-
-    if(!email || !fullname){
-        console.warn("Missing email or name",{email,fullname});
+    if (!email || !fullname) {
+        console.warn("Missing email or name", { email, fullname });
         return;
     }
+    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE'; 
+    const websiteHost = window.location.host || 'unknown-host.com'; 
+
     const urlParams = new URLSearchParams(window.location.search);
     const utmSource = urlParams.get('utm_source') || '';
     const utmMedium = urlParams.get('utm_medium') || '';
@@ -127,6 +129,8 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
             },
             utm: utmString, 
             created_at: createdAt,
+            fullUrl: fullUrl,
+            websiteHost: websiteHost,
         };
 
         const url = "https://api.gourmetchefsglobal.com/api/forms";
@@ -152,7 +156,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         setSubmitting(false);
     }
 };
-
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
