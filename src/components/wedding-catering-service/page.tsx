@@ -137,63 +137,72 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
     setFormModalOpen(false);
   };
  const handleSubmit = async (
-  values: FormValues,
-  { setSubmitting }: { setSubmitting: (s: boolean) => void }
+values: FormValues,
+{ setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
- const fullname= values.fullName?.trim()|| ""
- const email=values.email?.trim() || ""
+ const fullname= values.fullName?.trim()|| ""
+ const email=values.email?.trim() || ""
 
-  if (!email || !fullname) {
-    console.warn("Missing email or name", { email, name });
-    setSubmitting(false);
-    return;
-  }
-  const search =
-    typeof window !== "undefined" ? window.location.search : "";
-  const urlParams = new URLSearchParams(search);
-  const utmSource = urlParams.get("utm_source") || "";
-  const utmMedium = urlParams.get("utm_medium") || "";
-  const utmCampaign = urlParams.get("utm_campaign") || "";
-  const createdAt = new Date().toISOString();
+if (!email || !fullname) {
+console.warn("Missing email or name", { email, name: fullname }); 
+setSubmitting(false);
+return;
+}
+const search =
+typeof window !== "undefined" ? window.location.search : "";
+const urlParams = new URLSearchParams(search);
+const utmSource = urlParams.get("utm_source") || "";
+const utmMedium = urlParams.get("utm_medium") || "";
+const utmCampaign = urlParams.get("utm_campaign") || "";
+const utmContent = urlParams.get('utm_content') || ''; 
+const utmTerm = urlParams.get('utm_term') || ''; 
+const utmId = urlParams.get('utm_id') || ''; 
+const device = urlParams.get('device') || ''; 
+const createdAt = new Date().toISOString();
 
-  try {
-    const emailTemplate = await Promise.resolve(
-      downloadWeddingPrivateMenu(fullname, PDF_URL)
-    );
+try {
+const emailTemplate = await Promise.resolve(
+downloadWeddingPrivateMenu(fullname, PDF_URL)
+);
+    let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
+    if (utmContent) utmString += `|content:${utmContent}`;
+    if (utmTerm) utmString += `|term:${utmTerm}`;
+    if (utmId) utmString += `|id:${utmId}`;
+    if (device) utmString += `|device:${device}`;
 
-    const formData = {
-      fullname,
-      email,
-      phone:values.phone?.trim() || "",
-      pdfLink: encodeURI(PDF_URL),
-      object: {
-        subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
-        html: emailTemplate,
-      },
-      utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
-      created_at: createdAt,
-    };
+const formData = {
+fullname,
+email,
+phone:values.phone?.trim() || "",
+pdfLink: encodeURI(PDF_URL),
+object: {
+subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
+html: emailTemplate,
+},
+utm: utmString, 
+created_at: createdAt,
+};
 
-    const response = await axios.post(
-      "https://api.gourmetchefsglobal.com/api/forms",
-      formData,
-      { headers: { "Content-Type": "application/json" } }
-    );
+const response = await axios.post(
+"https://api.gourmetchefsglobal.com/api/forms",
+formData,
+{ headers: { "Content-Type": "application/json" } }
+);
 
-    console.log(response.data);
-    setFormModalOpen?.(false);
-    if (typeof window !== "undefined") {
-      window.location.href = "/thankyou";
-    }
-  } catch (error: any) {
-    if (error?.response) {
-      console.error("Server responded:", error.response.status, error.response.data);
-    } else {
-      console.error("Network/Client error:", error);
-    }
-  } finally {
-    setSubmitting(false);
-  }
+console.log(response.data);
+setFormModalOpen?.(false);
+if (typeof window !== "undefined") {
+window.location.href = "/thankyou";
+}
+} catch (error: any) {
+if (error?.response) {
+console.error("Server responded:", error.response.status, error.response.data);
+} else {
+console.error("Network/Client error:", error);
+}
+} finally {
+setSubmitting(false);
+}
 };
 
   return (

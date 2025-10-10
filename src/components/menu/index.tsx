@@ -47,7 +47,6 @@ const validationSchema = Yup.object({
 });
 
 
-
 interface MenuSection {
   pdfUrl?: string;
   title: string;
@@ -90,62 +89,69 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
   const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
-  ) => {
+) => {
     const fullname= values.fullName?.trim() || "";
     const email = values.email?.trim() || ""
+
     if(!email || !fullname){
-      console.warn("Missing email or name",{email,fullname});
-      return;
+        console.warn("Missing email or name",{email,fullname});
+        return;
     }
     const urlParams = new URLSearchParams(window.location.search);
-  const utmSource = urlParams.get('utm_source') || '';
-  const utmMedium = urlParams.get('utm_medium') || '';
-  const utmCampaign = urlParams.get('utm_campaign') || '';
-  const createdAt = new Date().toISOString();
-    try {
-      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {})
-      const formData = {
-        fullname,
-        email,
-        phone:values.phone?.trim() ||"",
-        pdfLink: selectedMenu?.pdfUrl ?? null, 
-        object: {
-          subject: "Your Tabla Catering Menu",
-          html: emailTemplate,
-        },
-         utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
-       created_at:        createdAt,
-      };
-      const url = "https://api.gourmetchefsglobal.com/api/forms";
-      const resp = await axios.post(url, formData, {
-        headers: { "Content-Type": "application/json" },
-      });
+    const utmSource = urlParams.get('utm_source') || '';
+    const utmMedium = urlParams.get('utm_medium') || '';
+    const utmCampaign = urlParams.get('utm_campaign') || '';
+    const utmContent = urlParams.get('utm_content') || ''; 
+    const utmTerm = urlParams.get('utm_term') || ''; 
+    const utmId = urlParams.get('utm_id') || ''; 
+    const device = urlParams.get('device') || ''; 
 
-      console.log("Forms API response:", resp.data);
-      setFormModalOpen(false);
-      router.push("/thankyou");
+    const createdAt = new Date().toISOString();
+    
+    try {
+        const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {})
+        let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
+        if (utmContent) utmString += `|content:${utmContent}`;
+        if (utmTerm) utmString += `|term:${utmTerm}`;
+        if (utmId) utmString += `|id:${utmId}`;
+        if (device) utmString += `|device:${device}`;
+
+        const formData = {
+            fullname,
+            email,
+            phone: values.phone?.trim() ||"",
+            pdfLink: selectedMenu?.pdfUrl ?? null, 
+            object: {
+                subject: "Your Tabla Catering Menu",
+                html: emailTemplate,
+            },
+            utm: utmString, 
+            created_at: createdAt,
+        };
+
+        const url = "https://api.gourmetchefsglobal.com/api/forms";
+        const resp = await axios.post(url, formData, {
+            headers: { "Content-Type": "application/json" },
+        });
+
+        console.log("Forms API response:", resp.data);
+        setFormModalOpen(false);
+        router.push("/thankyou");
     } catch (error: any) {
-      console.error("Error sending form:", error);
-      if (error?.response) {
-        console.error(
-          "Server error ->",
-          error.response.status,
-          error.response.data
-        );
-        alert(
-          `Send failed: ${error.response.status} — ${
-            typeof error.response.data === "string"
-              ? error.response.data
-              : JSON.stringify(error.response.data)
-          }`
-        );
-      } else {
-        console.log("server error")
-      }
+        console.error("Error sending form:", error);
+        if (error?.response) {
+            console.error(
+                "Server error ->",
+                error.response.status,
+                error.response.data
+            );
+        } else {
+            console.log("server error")
+        }
     } finally {
-      setSubmitting(false);
+        setSubmitting(false);
     }
-  };
+};
 
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
