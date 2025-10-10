@@ -104,14 +104,10 @@ const ServicesPage = () => {
     setFormModalOpen(false);
     window.location.href = "/thankyou";
     
-  } catch (error) {
-    console.error("Error sending email:", error);
-    if (error?.response) {
-      console.error("Server responded:", error.response.status, error.response.data);
-    }
-  } finally {
-    setSubmitting(false);
-  }
+  }  catch (error) {
+      console.error("Error sending email:", error);
+    } finally {
+      setSubmitting(false);}
 };
 
   return (
