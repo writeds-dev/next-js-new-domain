@@ -68,6 +68,9 @@ const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
+    const initialUrlWithParams = localStorage.getItem('initial_url') || window.location.href;
+    
+    // --- 2. Initial Checks ---
     const fullname = values.fullName?.trim() || '';
     const email = values.email?.trim() || '';
 
@@ -75,10 +78,17 @@ const handleSubmit = async (
         console.warn("Missing email or fullname", { email, fullname });
         return;
     }
-    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE';
-    const websiteHost = window.location.host || 'unknown-host.com'; 
-
-    const urlParams = new URLSearchParams(window.location.search);
+    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE'; 
+    const websiteHost = window.location.host || 'unknown-host.com';
+    let urlParams;
+    try {
+        const urlObject = new URL(initialUrlWithParams);
+      
+        urlParams = new URLSearchParams(urlObject.search);
+    } catch (e) {
+        console.error("Error parsing initial URL for UTMs:", e);
+        urlParams = new URLSearchParams(''); 
+    }
     const utmSource = urlParams.get('utm_source') || '';
     const utmMedium = urlParams.get('utm_medium') || '';
     const utmCampaign = urlParams.get('utm_campaign') || '';
@@ -87,7 +97,6 @@ const handleSubmit = async (
     const utmTerm = urlParams.get('utm_term') || ''; 
     const utmId = urlParams.get('utm_id') || ''; 
     const device = urlParams.get('device') || ''; 
-
     const createdAt = new Date().toISOString();
     try {
         const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
@@ -129,7 +138,6 @@ const handleSubmit = async (
         setSubmitting(false);
     }
 };
-
 
 
   return (
