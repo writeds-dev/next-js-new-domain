@@ -61,20 +61,34 @@ export default function Sangeet() {
     values:FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
-    if (!values.email.trim()) return;
+  
+    const fullname=values.fullName?.trim() || ""
+    const email = values.email?.trim()|| ""
 
+    if(!email || !fullname){
+      console.warn("Missing email or name",{email,fullname})
+      return
+    }
+  const urlParams = new URLSearchParams(window.location.search);
+  const utmSource = urlParams.get('utm_source') || '';
+  const utmMedium = urlParams.get('utm_medium') || '';
+  const utmCampaign = urlParams.get('utm_campaign') || '';
+  const createdAt = new Date().toISOString();
     try {
-      const emailTemplate = downloadSangeetMenu(values.fullName, PDF_URL);
+      const emailTemplate = downloadSangeetMenu(fullname, PDF_URL);
       const formData = {
-        name: values.fullName,
-        email: values.email,
+        fullname,
+        email,
+        phone:values.phone?.trim() || " ",
         pdfLink: PDF_URL, 
         object: {
           subject: "Your Tabla Sangeet & Event Venues in Orlando, FL",
           html: emailTemplate,
         },
+        utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
+       created_at:        createdAt,
       };
-      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+      const response = await axios.post("http://localhost:5002/api/forms", formData, {
         headers: { "Content-Type":"application/json" },
       });
       console.log(response.data);

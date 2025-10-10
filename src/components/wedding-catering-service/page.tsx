@@ -136,36 +136,65 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
-    values: FormValues,
-    { setSubmitting }: { setSubmitting: (s: boolean) => void }
-  ) => {
-    if (!values.email.trim()) return;
+ const handleSubmit = async (
+  values: FormValues,
+  { setSubmitting }: { setSubmitting: (s: boolean) => void }
+) => {
+ const fullname= values.fullName?.trim()|| ""
+ const email=values.email?.trim() || ""
 
-    try {
-      const emailTemplate = downloadWeddingPrivateMenu(values.fullName, PDF_URL);
-      const formData = {
-        name: values.fullName,
-        email: values.email,
-        phone:values.phone,
-        pdfLink: PDF_URL, 
-        object: {
-          subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
-          html: emailTemplate,
-        },
-      };
-      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-        headers: { "Content-Type":"application/json" },
-      });
-      console.log(response.data);
-      setFormModalOpen(false);
+  if (!email || !fullname) {
+    console.warn("Missing email or name", { email, name });
+    setSubmitting(false);
+    return;
+  }
+  const search =
+    typeof window !== "undefined" ? window.location.search : "";
+  const urlParams = new URLSearchParams(search);
+  const utmSource = urlParams.get("utm_source") || "";
+  const utmMedium = urlParams.get("utm_medium") || "";
+  const utmCampaign = urlParams.get("utm_campaign") || "";
+  const createdAt = new Date().toISOString();
+
+  try {
+    const emailTemplate = await Promise.resolve(
+      downloadWeddingPrivateMenu(fullname, PDF_URL)
+    );
+
+    const formData = {
+      fullname,
+      email,
+      phone:values.phone?.trim() || "",
+      pdfLink: encodeURI(PDF_URL),
+      object: {
+        subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
+        html: emailTemplate,
+      },
+      utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
+      created_at: createdAt,
+    };
+
+    const response = await axios.post(
+      "https://api.gourmetchefsglobal.com/api/forms",
+      formData,
+      { headers: { "Content-Type": "application/json" } }
+    );
+
+    console.log(response.data);
+    setFormModalOpen?.(false);
+    if (typeof window !== "undefined") {
       window.location.href = "/thankyou";
-    } catch (error) {
-      console.error("Error sending email:", error);
-    } finally {
-      setSubmitting(false);
     }
-  };
+  } catch (error: any) {
+    if (error?.response) {
+      console.error("Server responded:", error.response.status, error.response.data);
+    } else {
+      console.error("Network/Client error:", error);
+    }
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <Layout>

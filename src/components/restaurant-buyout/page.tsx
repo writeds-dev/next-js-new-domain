@@ -103,19 +103,30 @@ const ServicesPage = () => {
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
-    if (!values.email.trim()) return;
-
+   const fullname= values.fullName?.trim()|| "";
+   const email = values.email?.trim()|| ""
+   if(!email || !fullname){
+    console.log("Missing email or fullname",{fullname,email})
+    return;
+   }
+    const urlParams = new URLSearchParams(window.location.search);
+  const utmSource = urlParams.get('utm_source') || '';
+  const utmMedium = urlParams.get('utm_medium') || '';
+  const utmCampaign = urlParams.get('utm_campaign') || '';
+  const createdAt = new Date().toISOString();
     try {
-      const emailTemplate = restaurantBuyoutMenu(values.fullName, PDF_URL);
+      const emailTemplate = restaurantBuyoutMenu(fullname, PDF_URL);
       const formData = {
-        name: values.fullName,
-        email: values.email,
-         phone:values.phone,
+        fullname,
+        email,
+         phone:values.phone?.trim()|| "",
         pdfLink: PDF_URL, 
         object: {
           subject: "Your Tabla Restaurant Buyout in Orlando, FL",
           html: emailTemplate,
         },
+        utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
+       created_at:        createdAt,
       };
       const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
         headers: { "Content-Type":"application/json" },

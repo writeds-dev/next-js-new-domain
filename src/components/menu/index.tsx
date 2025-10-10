@@ -91,19 +91,30 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
-    if (!values.email.trim()) return;
-
+    const fullname= values.fullName?.trim() || "";
+    const email = values.email?.trim() || ""
+    if(!email || !fullname){
+      console.warn("Missing email or name",{email,fullname});
+      return;
+    }
+    const urlParams = new URLSearchParams(window.location.search);
+  const utmSource = urlParams.get('utm_source') || '';
+  const utmMedium = urlParams.get('utm_medium') || '';
+  const utmCampaign = urlParams.get('utm_campaign') || '';
+  const createdAt = new Date().toISOString();
     try {
-      const emailTemplate = downloadHomeMenu(values.fullName, selectedMenu ?? {})
+      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {})
       const formData = {
-        name: values.fullName,
-        email: values.email,
-        phone:values.phone,
+        fullname,
+        email,
+        phone:values.phone?.trim() ||"",
         pdfLink: selectedMenu?.pdfUrl ?? null, 
         object: {
           subject: "Your Tabla Catering Menu",
           html: emailTemplate,
         },
+         utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
+       created_at:        createdAt,
       };
       const url = "https://api.gourmetchefsglobal.com/api/forms";
       const resp = await axios.post(url, formData, {
@@ -129,7 +140,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           }`
         );
       } else {
-        alert("Something went wrong sending your email. Please try again.");
+        console.log("server error")
       }
     } finally {
       setSubmitting(false);
