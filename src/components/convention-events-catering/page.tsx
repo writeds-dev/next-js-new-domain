@@ -72,6 +72,7 @@ const ServicesPage = () => {
   values: FormValues,
   { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
+<<<<<<< HEAD
   const fullname= values.fullName?.trim()|| "";
   const email = values.email?.trim() || ""
   
@@ -79,6 +80,9 @@ const ServicesPage = () => {
     console.log("Missin the email or fullname",{email,fullname});
     return
   }
+=======
+  if (!values.email.trim()) return;
+>>>>>>> ea2d4375eef073339e7fa484628d1296bef38117
 
   const urlParams = new URLSearchParams(window.location.search);
   const utmSource = urlParams.get('utm_source') || '';
@@ -87,11 +91,20 @@ const ServicesPage = () => {
   const createdAt = new Date().toISOString(); 
 
   try {
+<<<<<<< HEAD
     const emailTemplate = downloadWCorporateConventionMenu(fullname, PDF_URL);
     const formData = {
       fullname,
       email,
       phone: values.phone?.trim()|| "",
+=======
+    const emailTemplate = downloadWCorporateConventionMenu(values.fullName, PDF_URL);
+    
+    const formData = {
+      name: values.fullName,
+      email: values.email,
+      phone: values.phone,
+>>>>>>> ea2d4375eef073339e7fa484628d1296bef38117
       pdfLink: PDF_URL,
       object: {
         subject: "Your Tabla’s Corporate & Convention Events! in Orlando, FL",
@@ -109,11 +122,18 @@ const ServicesPage = () => {
     setFormModalOpen(false);
     window.location.href = "/thankyou";
     
+<<<<<<< HEAD
   } catch (error) {
     console.error("Error sending email:", error);
   } finally {
     setSubmitting(false);
   }
+=======
+  }  catch (error) {
+      console.error("Error sending email:", error);
+    } finally {
+      setSubmitting(false);}
+>>>>>>> ea2d4375eef073339e7fa484628d1296bef38117
 };
 
   return (
