@@ -69,8 +69,7 @@ const handleSubmit = async (
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
     const initialUrlWithParams = localStorage.getItem('initial_url') || window.location.href;
-    
-    // --- 2. Initial Checks ---
+  
     const fullname = values.fullName?.trim() || '';
     const email = values.email?.trim() || '';
 
