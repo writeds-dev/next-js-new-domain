@@ -51,7 +51,6 @@ const validationSchema = Yup.object({
     }),
 });
 
-
 const ServicesPage = () => {
   const slides = [
     "/shared/convention/why-choose-slide1.webp",
@@ -68,36 +67,52 @@ const ServicesPage = () => {
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
-    values: FormValues,
-    { setSubmitting }: { setSubmitting: (s: boolean) => void }
-  ) => {
-    if (!values.email.trim()) return;
+  
+ const handleSubmit = async (
+  values: FormValues,
+  { setSubmitting }: { setSubmitting: (s: boolean) => void }
+) => {
+  if (!values.email.trim()) return;
 
-    try {
-      const emailTemplate = downloadWCorporateConventionMenu(values.fullName, PDF_URL);
-      const formData = {
-        name: values.fullName,
-        email: values.email,
-        phone:values.phone,
-        pdfLink: PDF_URL, 
-        object: {
-          subject: "Your  Tabla’s Corporate & Convention Events! in Orlando, FL",
-          html: emailTemplate,
-        },
-      };
-      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-        headers: { "Content-Type":"application/json" },
-      });
-      console.log(response.data);
-      setFormModalOpen(false);
-      window.location.href = "/thankyou";
-    } catch (error) {
-      console.error("Error sending email:", error);
-    } finally {
-      setSubmitting(false);
+  const urlParams = new URLSearchParams(window.location.search);
+  const utmSource = urlParams.get('utm_source') || '';
+  const utmMedium = urlParams.get('utm_medium') || '';
+  const utmCampaign = urlParams.get('utm_campaign') || '';
+  const createdAt = new Date().toISOString(); 
+
+  try {
+    const emailTemplate = downloadWCorporateConventionMenu(values.fullName, PDF_URL);
+    
+    const formData = {
+      name: values.fullName,
+      email: values.email,
+      phone: values.phone,
+      pdfLink: PDF_URL,
+      object: {
+        subject: "Your Tabla’s Corporate & Convention Events! in Orlando, FL",
+        html: emailTemplate,
+      },
+      utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
+      created_at: createdAt, 
+    };
+
+    const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+      headers: { "Content-Type": "application/json" },
+    });
+    
+    console.log(response.data);
+    setFormModalOpen(false);
+    window.location.href = "/thankyou";
+    
+  } catch (error) {
+    console.error("Error sending email:", error);
+    if (error?.response) {
+      console.error("Server responded:", error.response.status, error.response.data);
     }
-  };
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <Layout>

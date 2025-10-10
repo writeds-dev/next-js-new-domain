@@ -64,41 +64,55 @@ const Ballroom = () => {
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
- const handleSubmit = async (
+const handleSubmit = async (
   values: FormValues,
   { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
-  if (!values.email.trim()) return;
+  const fullname = values.fullName?.trim() || '';
+  const email = values.email?.trim() || '';
 
+  if (!email || !fullname) {
+    console.warn("Missing email or fullname", { email, fullname });
+    return;
+  }
+  const urlParams = new URLSearchParams(window.location.search);
+  const utmSource = urlParams.get('utm_source') || '';
+  const utmMedium = urlParams.get('utm_medium') || '';
+  const utmCampaign = urlParams.get('utm_campaign') || '';
+  const createdAt = new Date().toISOString();
   try {
-    const emailTemplate = downloadBallroomMenu(values.fullName, PDF_URL);
+    const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+
     const formData = {
-      name: values.fullName,
-      email: values.email,
-      phone: values.phone, 
+      fullname,
+      email,
+      phone: values.phone?.trim() || '',
       pdfLink: PDF_URL,
       object: {
         subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
         html: emailTemplate,
       },
+      utm: `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`,
+       created_at:        createdAt,
     };
-    console.log("Form data being sent:", formData);
-
-    const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+    await axios.post("http://localhost:5002/api/forms", formData, {
       headers: { "Content-Type": "application/json" },
     });
 
-    console.log("Response:", response.data);
-
-    // Close the form modal and redirect
     setFormModalOpen(false);
     window.location.href = "/thankyou";
-  } catch (error) {
-    console.error("Error sending email:", error);
+  } catch (error: any) {
+    if (error?.response) {
+      console.error("Server responded:", error.response.status, error.response.data);
+    } else {
+      console.error("Network/Client error:", error);
+    }
   } finally {
     setSubmitting(false);
   }
 };
+
+
 
   return (
     <Layout>
