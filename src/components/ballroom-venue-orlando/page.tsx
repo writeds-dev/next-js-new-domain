@@ -65,85 +65,61 @@ const Ballroom = () => {
     setFormModalOpen(false);
   };
 const handleSubmit = async (
-    values: FormValues,
-    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+    values: FormValues,
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
-    const initialUrlWithParams = localStorage.getItem('initial_url') || window.location.href;
-    const fullname = values.fullName?.trim() || '';
-    const email = values.email?.trim() || '';
-    if (!email || !fullname) {
-        console.warn("Missing email or fullname", { email, fullname });
-        return;
-    }
-    
-    // Use the current URL/Host for these fields (as per previous code)
-    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE'; 
-    const websiteHost = window.location.host || 'unknown-host.com';
+ setSubmitting(true); 
+    const initialUrlWithParams = localStorage.getItem('initial_url') || window.location.href;
+    
+    const fullname = values.fullName?.trim() || '';
+    const email = values.email?.trim() || '';
+    if (!email || !fullname) {
+        console.warn("Missing email or fullname", { email, fullname });
+        setSubmitting(false);
+        return;
+    }
 
-    // 2. Parse UTMs from the persistent initial URL.
-    let urlParams;
-    try {
-        // We use .trim() here to handle any accidental whitespace in the stored URL
-        const urlObject = new URL(initialUrlWithParams.trim()); 
-        urlParams = new URLSearchParams(urlObject.search);
-    } catch (e) {
-        console.error("Error parsing persistent URL for UTMs:", e);
-        // Fallback to empty parameters if parsing fails
-        urlParams = new URLSearchParams(''); 
-    }
-    
-    // Extracting all required UTMs
-    const utmSource = urlParams.get('utm_source') || '';
-    const utmMedium = urlParams.get('utm_medium') || '';
-    const utmCampaign = urlParams.get('utm_campaign') || '';
-    const utmContent = urlParams.get('utm_content') || ''; 
-    const utmTerm = urlParams.get('utm_term') || ''; 
-    const utmId = urlParams.get('utm_id') || ''; 
-    const device = urlParams.get('device') || ''; 
+    const createdAt = new Date().toISOString();
+    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE'; 
+    const websiteHost = window.location.host || 'unknown-host.com';
 
-    const createdAt = new Date().toISOString();
-    try {
-        const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
-        
-        // 3. Construct the required pipe-separated UTM string.
-        let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
-        if (utmContent) utmString += `|content:${utmContent}`;
-        if (utmTerm) utmString += `|term:${utmTerm}`;
-        if (utmId) utmString += `|id:${utmId}`;
-        if (device) utmString += `|device:${device}`;
+    try {
+        const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+        
+        const formData = {
+            fullname,
+            email,
+            phone: values.phone?.trim() || '',
+            pdfLink: PDF_URL,
+            object: {
+                subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
+                html: emailTemplate,
+            },
+            
 
-        const formData = {
-            fullname,
-            email,
-            phone: values.phone?.trim() || '',
-            pdfLink: PDF_URL,
-            object: {
-                subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
-                html: emailTemplate,
-            },
-            utm: utmString,
-            created_at: createdAt,
-            fullUrl: fullUrl,
-            websiteHost: websiteHost,
-        };
-        await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-             headers: { "Content-Type": "application/json" },
-        });
+            url: initialUrlWithParams, 
+            
+            created_at: createdAt,
+            fullUrl: fullUrl,
+            websiteHost: websiteHost,
+        };
+      
+        await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+             headers: { "Content-Type": "application/json" },
+        });
 
-        setFormModalOpen(false);
-        window.location.href = "/thankyou";
-    } catch (error: any) {
-        if (error?.response) {
-            console.error("Server responded:", error.response.status, error.response.data);
-        } else {
-            console.error("Network/Client error:", error);
-        }
-    } finally {
-        setSubmitting(false);
-    }
-};
-
-
+        setFormModalOpen(false);
+        window.location.href = "/thankyou";
+    } catch (error: any) {
+        if (error?.response) {
+            console.error("Server responded:", error.response.status, error.response.data);
+        } else {
+            console.error("Network/Client error:", error);
+        }
+    } finally {
+        setSubmitting(false);
+    }
+}
 
   return (
     <Layout>
