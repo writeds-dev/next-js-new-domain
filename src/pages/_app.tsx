@@ -1,81 +1,89 @@
 import type { AppProps } from "next/app";
 import Head from "next/head";
+import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import Script from "next/script";
 import Image from "next/image";
+import { Router } from "next/router";
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import Link from "next/link";
+import { useRouter } from "next/router";
+
+const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
 
 export default function MyApp({ Component, pageProps }: AppProps) {
 
-  // useEffect(() => {
-  //   if (typeof window !== "undefined") {
-  //     // Dynamically load the Tawk.to script
-  //     const s1 = document.createElement("script");
-  //     s1.async = true;
-  //     s1.src = "https://embed.tawk.to/6822578c8605b9190bc08ce7/1ir32bv91";
-  //     s1.charset = "UTF-8";
-  //     s1.setAttribute("crossorigin", "*");
+  const router = useRouter();  // Use the router hook to get the current route
 
-  //     // Event listener to check once the script is fully loaded
-  //     s1.onload = () => {
-  //       console.log("Tawk script loaded successfully.");
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      // Dynamically load the Tawk.to script
+      const s1 = document.createElement("script");
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/6822578c8605b9190bc08ce7/1ir32bv91";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
 
-  //       // Function to check if Tawk widget should be hidden or shown based on scroll position
-  //       const checkWidgetVisibility = () => {
-  //         const bannerElement = document.querySelector("#home");
+      // Event listener to check once the script is fully loaded
+      s1.onload = () => {
+        console.log("Tawk script loaded successfully.");
 
-  //         if (bannerElement) {
-  //           const rect = bannerElement.getBoundingClientRect();
-  //           const bannerBottom = window.scrollY + rect.top + rect.height;
-  //           const isHomePage = router.pathname === "/special-offer-catering" || router.pathname === "/special-offer-indian-wedding-catering" || router.pathname === "/"
-  //           if (isHomePage) {
-  //             if (typeof window.Tawk_API !== "undefined" && window.Tawk_API) {
-  //               if (window.scrollY + 1 < bannerBottom) {
-  //                 window.Tawk_API.hideWidget(); 
-  //               } else {
-  //                 window.Tawk_API.showWidget(); 
-  //               }
-  //             }
-  //           }
-  //         }
-  //       };
+        // Function to check if Tawk widget should be hidden or shown based on scroll position
+        const checkWidgetVisibility = () => {
+          const bannerElement = document.querySelector("#home");
 
-  //       // Run the visibility check on scroll and resize events
-  //       window.addEventListener("scroll", checkWidgetVisibility, { passive: true });
-  //       window.addEventListener("resize", checkWidgetVisibility, { passive: true });
+          if (bannerElement) {
+            const rect = bannerElement.getBoundingClientRect();
+            const bannerBottom = window.scrollY + rect.top + rect.height;
+            const isHomePage = router.pathname === "/special-offer-catering" || router.pathname === "/special-offer-indian-wedding-catering" || router.pathname === "/"
+            if (isHomePage) {
+              if (typeof window.Tawk_API !== "undefined" && window.Tawk_API) {
+                if (window.scrollY + 1 < bannerBottom) {
+                  window.Tawk_API.hideWidget(); 
+                } else {
+                  window.Tawk_API.showWidget(); 
+                }
+              }
+            }
+          }
+        };
 
-  //       checkWidgetVisibility();
-  //       return () => {
-  //         window.removeEventListener("scroll", checkWidgetVisibility);
-  //         window.removeEventListener("resize", checkWidgetVisibility);
-  //       };
-  //     };
-  //     document.body.appendChild(s1);
-  //   }
-  // }, [router.pathname]); 
+        // Run the visibility check on scroll and resize events
+        window.addEventListener("scroll", checkWidgetVisibility, { passive: true });
+        window.addEventListener("resize", checkWidgetVisibility, { passive: true });
 
-  // useEffect(() => {
-  //   if (typeof window === "undefined") return;
+        checkWidgetVisibility();
+        return () => {
+          window.removeEventListener("scroll", checkWidgetVisibility);
+          window.removeEventListener("resize", checkWidgetVisibility);
+        };
+      };
+      document.body.appendChild(s1);
+    }
+  }, [router.pathname]); 
 
-  //   if (window.location.hostname.includes("tablacatering.com")) {
-  //     posthog.init("phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft", {
-  //       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
-  //       person_profiles: "identified_only", 
-  //       loaded: (posthogInstance) => {
-  //         if (process.env.NODE_ENV === "development") {
-  //           posthogInstance.debug();
-  //         }
-  //       },
-  //     });
+  useEffect(() => {
+    if (typeof window === "undefined") return;
 
-  //     const handleRouteChange = () => posthog?.capture("$pageview");
-  //     Router.events.on("routeChangeComplete", handleRouteChange);
-  //     return () => {
-  //       Router.events.off("routeChangeComplete", handleRouteChange);
-  //     };
-  //   }
-  // }, []);
+    if (window.location.hostname.includes("tablacatering.com")) {
+      posthog.init("phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft", {
+        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
+        person_profiles: "identified_only", 
+        loaded: (posthogInstance) => {
+          if (process.env.NODE_ENV === "development") {
+            posthogInstance.debug();
+          }
+        },
+      });
+
+      const handleRouteChange = () => posthog?.capture("$pageview");
+      Router.events.on("routeChangeComplete", handleRouteChange);
+      return () => {
+        Router.events.off("routeChangeComplete", handleRouteChange);
+      };
+    }
+  }, []);
 
   return (
     <PostHogProvider client={posthog}>
@@ -84,25 +92,6 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
 
-        {/* Userway Widget Script */}
-        <Script
-          id="userway-widget"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-            (function(d){
-              var s = d.createElement("script");
-              s.setAttribute("data-account", "nJ3tnHyRSu");
-              s.setAttribute("src", "https://cdn.userway.org/widget.js");
-              (d.body || d.head).appendChild(s);
-            })(document);
-          `,
-          }}
-        />
-        <noscript>
-          Please ensure Javascript is enabled for purposes of{' '}
-          <Link href="https://userway.org">website accessibility</Link>
-        </noscript>
 
         {/* Facebook Pixel Script */}
         <Script id="facebook-pixel" strategy="afterInteractive">
@@ -143,6 +132,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           />
         </noscript>
 
+        <PixelTracker />
         <Component {...pageProps} />
       </>
     </PostHogProvider>

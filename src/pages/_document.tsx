@@ -1,4 +1,4 @@
-import { Html, Head, NextScript } from 'next/document';
+import { Html, Head, Main, NextScript } from 'next/document';
 import Document, { DocumentContext } from 'next/document';
 
 class MyDocument extends Document {
@@ -37,6 +37,7 @@ class MyDocument extends Document {
           </noscript>
           {/* End Google Tag Manager (noscript) */}
 
+          <Main />
           <NextScript />
         </body>
       </Html>
