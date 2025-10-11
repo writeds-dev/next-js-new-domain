@@ -1,6 +1,5 @@
 import About from "@/components/about";
 import Catering from "@/components/catering";
-import Faq from "@/components/faq";
 import HeroBanner from "@/components/home-banner";
 import Menu from "@/components/menu";
 import Recognized from "@/components/recognized";
