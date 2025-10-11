@@ -1,4 +1,4 @@
-import { Html, Main } from 'next/document';
+import { Html, Head, Main, NextScript } from 'next/document';
 import Document, { DocumentContext } from 'next/document';
 
 class MyDocument extends Document {
@@ -10,7 +10,9 @@ class MyDocument extends Document {
   render() {
     return (
       <Html lang="en"> {/* ✅ This sets lang="en" server-side */}
-        {/* <Head >
+        <Head >
+
+          {/* Google Tag Manager */}
           <script
             dangerouslySetInnerHTML={{
               __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -21,22 +23,21 @@ class MyDocument extends Document {
             }}
           />
 
-        </Head> */}
-        
+        </Head>
         <body>
 
           {/* Google Tag Manager (noscript) */}
-          {/* <noscript>
+          <noscript>
             <iframe
               src="https://www.googletagmanager.com/ns.html?id=GTM-5GXKZ9NX"
               height="0"
               width="0"
               style={{ display: 'none', visibility: 'hidden' }}
             ></iframe>
-          </noscript> */}
+          </noscript>
           {/* End Google Tag Manager (noscript) */}
 
-          <Main />
+          <NextScript />
         </body>
       </Html>
     );

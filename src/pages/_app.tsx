@@ -1,13 +1,12 @@
 import type { AppProps } from "next/app";
 import Head from "next/head";
+import Script from "next/script";
+import Image from "next/image";
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
-
-// const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
+import Link from "next/link";
 
 export default function MyApp({ Component, pageProps }: AppProps) {
-
-  // const router = useRouter();  // Use the router hook to get the current route
 
   // useEffect(() => {
   //   if (typeof window !== "undefined") {
@@ -85,7 +84,28 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
 
-        {/* <Script id="facebook-pixel" strategy="afterInteractive">
+        {/* Userway Widget Script */}
+        <Script
+          id="userway-widget"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+            (function(d){
+              var s = d.createElement("script");
+              s.setAttribute("data-account", "nJ3tnHyRSu");
+              s.setAttribute("src", "https://cdn.userway.org/widget.js");
+              (d.body || d.head).appendChild(s);
+            })(document);
+          `,
+          }}
+        />
+        <noscript>
+          Please ensure Javascript is enabled for purposes of{' '}
+          <Link href="https://userway.org">website accessibility</Link>
+        </noscript>
+
+        {/* Facebook Pixel Script */}
+        <Script id="facebook-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -100,6 +120,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
           `}
         </Script>
 
+        {/* Google Analytics Script */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
         />
@@ -110,9 +131,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
             gtag('js', new Date());
             gtag('config', 'G-JHW6867LNN');
           `}
-        </Script> */}
+        </Script>
 
-        {/* <noscript>
+        <noscript>
           <Image
             height="1"
             width="1"
@@ -120,9 +141,8 @@ export default function MyApp({ Component, pageProps }: AppProps) {
             alt="Fb pixel"
             src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
           />
-        </noscript> */}
+        </noscript>
 
-        {/* <PixelTracker /> */}
         <Component {...pageProps} />
       </>
     </PostHogProvider>

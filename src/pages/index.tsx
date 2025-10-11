@@ -73,7 +73,6 @@ export default function Home() {
     </>
   );
 }
-
 const heroData = {
   backgroundImage: "/shared/catering-hero.webp",
   logoImage: "/shared/svg.png",
@@ -97,6 +96,8 @@ const heroData = {
   popupGifAlt: "Open Diwali offer",
   offerImageAlt: "Diwali catering offer",
 } as const;
+
+
 
 const serviceData = [
     {
@@ -166,6 +167,7 @@ const aboutData = {
     ],
   },
 }
+
 
 const cateringData = {
   image: {
