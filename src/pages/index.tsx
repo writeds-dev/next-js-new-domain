@@ -46,7 +46,7 @@ export default function Home() {
 
          <HomeVideo></HomeVideo>
 
-        <Faq items={faqData} ></Faq>
+        {/* <Faq items={faqData} ></Faq> */}
 
         <div className="back-button">
           <Link target="_blank" aria-label="Visit Tablacuisine, opens in a new window"
