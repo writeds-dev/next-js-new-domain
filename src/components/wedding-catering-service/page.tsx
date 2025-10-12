@@ -136,6 +136,20 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
+
+const getUtmString = (): string => {
+    if (typeof window === "undefined") {
+        return "";
+    }
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmEntries: string[] = [];
+    for (const [key, value] of urlParams.entries()) {
+        if (key.startsWith('utm_')) {
+            utmEntries.push(`${key}:${encodeURIComponent(value.trim())}`);
+        }
+    }
+    return utmEntries.join('|');
+};
 const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
@@ -156,16 +170,20 @@ const handleSubmit = async (
         
     const websiteHost = isBrowser ? (window.location.host || 'unknown-host.com') : 'unknown-host.com'; 
     const createdAt = new Date().toISOString();
-
+    const utmString = getUtmString(); 
+    if (utmString) {
+        console.log("UTM Data generated:", utmString);
+    }
     try {
         const emailTemplate = await Promise.resolve(
-            downloadWeddingPrivateMenu(fullname, PDF_URL)
+            downloadWeddingPrivateMenu(fullname, PDF_URL) 
         );
+        
         const formData = {
             fullname,
             email,
             phone: values.phone?.trim() || "",
-            pdfLink: encodeURI(PDF_URL),
+            pdfLink: encodeURI(PDF_URL), 
             object: {
                 subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
                 html: emailTemplate,
@@ -174,16 +192,15 @@ const handleSubmit = async (
             fullUrl: initialUrl, 
             initialUrl: initialUrl, 
             websiteHost: websiteHost,
+            utm: utmString, 
         };
-
-        const response = await axios.post(
+        const response = await axios.post( 
             "https://api.gourmetchefsglobal.com/api/forms",
             formData,
             { headers: { "Content-Type": "application/json" } }
         );
-
         console.log(response.data);
-        setFormModalOpen?.(false);
+        setFormModalOpen?.(false);  
         if (isBrowser) {
             window.location.href = "/thankyou";
         }
