@@ -89,16 +89,12 @@ const handleSubmit = async (
       localStorage.setItem("initial_url", fullUrl);
     }
   }
-
   const websiteHost = isBrowser ? (window.location.host || "unknown-host.com") : "unknown-host.com";
-
   try {
     const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
-
     const formData = {
       fullname,
-      email,
-      phone: values.phone?.trim() || "",
+      email, phone: values.phone?.trim() || "",
       pdfLink: PDF_URL,
       object: {
         subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
@@ -107,7 +103,6 @@ const handleSubmit = async (
       fullUrl,     
       websiteHost,  
     };
-
     await axios.post(
       "https://api.gourmetchefsglobal.com/api/forms",
       formData,
@@ -122,9 +117,6 @@ const handleSubmit = async (
     setSubmitting(false);
   }
 };
-
-
-
   return (
     <Layout>
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
@@ -137,7 +129,7 @@ const handleSubmit = async (
         />
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
-          src="/shared/ballroom/banner-1280-by-500.webp" // 1280 × 500
+          src="/shared/ballroom/banner-1280-by-500.webp" 
           fill
           priority
           alt="Tablet Sub Banner for Catering service for ballroom"
