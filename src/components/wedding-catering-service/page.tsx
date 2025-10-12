@@ -141,39 +141,26 @@ const handleSubmit = async (
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
     const fullname = values.fullName?.trim() || "";
-    const email = values.email?.trim() || ""; 
+    const email = values.email?.trim() || "";
 
     if (!email || !fullname) {
-        console.warn("Missing email or name", { email, name: fullname }); 
+        console.warn("Missing email or name", { email, name: fullname });
         setSubmitting(false);
         return;
     }
-    const isBrowser = typeof window !== "undefined";
-    const search = isBrowser ? window.location.search : "";
-    const fullUrl = isBrowser ? (window.location.href || 'URL_NOT_AVAILABLE') : 'URL_NOT_AVAILABLE_SSR';
-    const websiteHost = isBrowser ? (window.location.host || 'unknown-host.com') : 'unknown-host.com'; 
 
-    const urlParams = new URLSearchParams(search);
-    const utmSource = urlParams.get("utm_source") || "";
-    const utmMedium = urlParams.get("utm_medium") || "";
-    const utmCampaign = urlParams.get("utm_campaign") || "";
-    const utmContent = urlParams.get('utm_content') || ''; 
-    const utmTerm = urlParams.get('utm_term') || ''; 
-    const utmId = urlParams.get('utm_id') || ''; 
-    const device = urlParams.get('device') || ''; 
+    const isBrowser = typeof window !== "undefined";
+    const initialUrl = isBrowser 
+        ? localStorage.getItem('initial_url') || (window.location.href || 'URL_NOT_AVAILABLE') 
+        : 'Url not found..';
+        
+    const websiteHost = isBrowser ? (window.location.host || 'unknown-host.com') : 'unknown-host.com'; 
     const createdAt = new Date().toISOString();
 
     try {
         const emailTemplate = await Promise.resolve(
             downloadWeddingPrivateMenu(fullname, PDF_URL)
         );
-        
-        let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
-        if (utmContent) utmString += `|content:${utmContent}`;
-        if (utmTerm) utmString += `|term:${utmTerm}`;
-        if (utmId) utmString += `|id:${utmId}`;
-        if (device) utmString += `|device:${device}`;
-
         const formData = {
             fullname,
             email,
@@ -183,9 +170,9 @@ const handleSubmit = async (
                 subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
                 html: emailTemplate,
             },
-            utm: utmString, 
             created_at: createdAt,
-            fullUrl: fullUrl,
+            fullUrl: initialUrl, 
+            initialUrl: initialUrl, 
             websiteHost: websiteHost,
         };
 
