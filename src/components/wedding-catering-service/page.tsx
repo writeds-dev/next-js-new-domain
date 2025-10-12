@@ -137,19 +137,7 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
     setFormModalOpen(false);
   };
 
-const getUtmString = (): string => {
-    if (typeof window === "undefined") {
-        return "";
-    }
-    const urlParams = new URLSearchParams(window.location.search);
-    const utmEntries: string[] = [];
-    for (const [key, value] of urlParams.entries()) {
-        if (key.startsWith('utm_')) {
-            utmEntries.push(`${key}:${encodeURIComponent(value.trim())}`);
-        }
-    }
-    return utmEntries.join('|');
-};
+
 const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
@@ -163,22 +151,17 @@ const handleSubmit = async (
         return;
     }
 
-    const isBrowser = typeof window !== "undefined";
-    const initialUrl = isBrowser 
-        ? localStorage.getItem('initial_url') || (window.location.href || 'URL_NOT_AVAILABLE') 
-        : 'Url not found..';
-        
-    const websiteHost = isBrowser ? (window.location.host || 'unknown-host.com') : 'unknown-host.com'; 
-    const createdAt = new Date().toISOString();
-    const utmString = getUtmString(); 
-    if (utmString) {
-        console.log("UTM Data generated:", utmString);
-    }
+  const isBrowser = typeof window !== "undefined";
+  const fullUrl = isBrowser 
+    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+    : "URL_NOT_AVAILABLE";
+  
+  const websiteHost = isBrowser 
+    ? (window.location.host || "unknown-host.com") 
+    : "unknown-host.com";
+      
     try {
-        const emailTemplate = await Promise.resolve(
-            downloadWeddingPrivateMenu(fullname, PDF_URL) 
-        );
-        
+        const emailTemplate =downloadWeddingPrivateMenu(fullname, PDF_URL) 
         const formData = {
             fullname,
             email,
@@ -188,11 +171,9 @@ const handleSubmit = async (
                 subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
                 html: emailTemplate,
             },
-            created_at: createdAt,
-            fullUrl: initialUrl, 
-            initialUrl: initialUrl, 
-            websiteHost: websiteHost,
-            utm: utmString, 
+            fullUrl,
+            websiteHost
+           
         };
         const response = await axios.post( 
             "https://api.gourmetchefsglobal.com/api/forms",

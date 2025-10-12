@@ -5,7 +5,7 @@ import Layout from "@/components/shared/layout";
 import { FaCheck } from "react-icons/fa";
 import { BsTelephoneInbound } from "react-icons/bs";
 import { AiOutlineFileSearch } from "react-icons/ai";
-import { useEffect } from "react";
+
 import {
   Dialog,
   DialogTitle,
@@ -66,36 +66,8 @@ const Ballroom = () => {
     setFormModalOpen(false);
   };
 
-// Add this helper function at the top of your component
-const extractUtmFromUrl = (url: string): string => {
-  try {
-    const urlObj = new URL(url);
-    const utmParams: string[] = [];
-    
-    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-    
-    utmKeys.forEach(key => {
-      const value = urlObj.searchParams.get(key);
-      if (value) {
-        utmParams.push(`${key}:${encodeURIComponent(value)}`);
-      }
-    });
-    return utmParams.join('|');
-  } catch (error) {
-    console.error('Error extracting UTM params:', error);
-    return '';
-  }
-};
 
-useEffect(() => {
-  if (typeof window !== "undefined") {
-    const existing = localStorage.getItem("initial_url");
-    const currentUrl = window.location.href;
-    if (!existing && currentUrl.includes("utm_")) {
-      localStorage.setItem("initial_url", currentUrl);
-    }
-  }
-}, []);
+
 
 const handleSubmit = async (
   values: FormValues,
@@ -109,23 +81,14 @@ const handleSubmit = async (
     setSubmitting(false);
     return;
   }
-
   const isBrowser = typeof window !== "undefined";
-  let fullUrl = "URL_NOT_AVAILABLE";
-  let utmString = ""; 
+  const fullUrl = isBrowser 
+    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+    : "URL_NOT_AVAILABLE";
   
-  if (isBrowser) {
-    const saved = localStorage.getItem("initial_url");
-    if (saved) {
-      fullUrl = saved;
-    } else {
-      fullUrl = window.location.href || "URL_NOT_AVAILABLE";
-      localStorage.setItem("initial_url", fullUrl);
-    }
-    utmString = extractUtmFromUrl(fullUrl);
-  }
-
-  const websiteHost = isBrowser ? (window.location.host || "unknown-host.com") : "unknown-host.com";
+  const websiteHost = isBrowser 
+    ? (window.location.host || "unknown-host.com") 
+    : "unknown-host.com";
 
   try {
     const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
@@ -139,16 +102,15 @@ const handleSubmit = async (
         subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
         html: emailTemplate,
       },
-      fullUrl,      
-      utm: utmString, 
+      fullUrl,   
       websiteHost,  
     };
-    console.log('Sending form data:', formData);
     await axios.post(
       "https://api.gourmetchefsglobal.com/api/forms",
       formData,
       { headers: { "Content-Type": "application/json" } }
     );
+
     setFormModalOpen?.(false);
     if (isBrowser) window.location.href = "/thankyou";
   } catch (err) {

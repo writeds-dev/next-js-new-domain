@@ -110,28 +110,17 @@ const handleSubmit = async (
         console.log("Missing email or fullname", { fullname, email });
         return;
     }
-    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE'; 
-    const websiteHost = window.location.host || 'unknown-host.com'; 
-    
-    const urlParams = new URLSearchParams(window.location.search);
-    const utmSource = urlParams.get('utm_source') || '';
-    const utmMedium = urlParams.get('utm_medium') || '';
-    const utmCampaign = urlParams.get('utm_campaign') || '';
-    const utmContent = urlParams.get('utm_content') || ''; 
-    const utmTerm = urlParams.get('utm_term') || ''; 
-    const utmId = urlParams.get('utm_id') || ''; 
-    const device = urlParams.get('device') || '';
-    const createdAt = new Date().toISOString();
+  const isBrowser = typeof window !== "undefined";
+  const fullUrl = isBrowser 
+    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+    : "URL_NOT_AVAILABLE";
+  
+  const websiteHost = isBrowser 
+    ? (window.location.host || "unknown-host.com") 
+    : "unknown-host.com";
 
     try {
         const emailTemplate = restaurantBuyoutMenu(fullname, PDF_URL);
-        
-        let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
-        if (utmContent) utmString += `|content:${utmContent}`;
-        if (utmTerm) utmString += `|term:${utmTerm}`;
-        if (utmId) utmString += `|id:${utmId}`;
-        if (device) utmString += `|device:${device}`;
-        
         const formData = {
             fullname,
             email,
@@ -141,10 +130,8 @@ const handleSubmit = async (
                 subject: "Your Tabla Restaurant Buyout in Orlando, FL",
                 html: emailTemplate,
             },
-            utm: utmString, 
-            created_at: createdAt,
-            fullUrl: fullUrl,
-            websiteHost: websiteHost,
+            fullUrl,
+            websiteHost,
         };
         
         const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {

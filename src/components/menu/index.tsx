@@ -96,28 +96,17 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         console.warn("Missing email or name", { email, fullname });
         return;
     }
-    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE'; 
-    const websiteHost = window.location.host || 'unknown-host.com'; 
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const utmSource = urlParams.get('utm_source') || '';
-    const utmMedium = urlParams.get('utm_medium') || '';
-    const utmCampaign = urlParams.get('utm_campaign') || '';
-    const utmContent = urlParams.get('utm_content') || ''; 
-    const utmTerm = urlParams.get('utm_term') || ''; 
-    const utmId = urlParams.get('utm_id') || ''; 
-    const device = urlParams.get('device') || ''; 
-
-    const createdAt = new Date().toISOString();
+   const isBrowser = typeof window !== "undefined";
+  const fullUrl = isBrowser 
+    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+    : "URL_NOT_AVAILABLE";
+  
+  const websiteHost = isBrowser 
+    ? (window.location.host || "unknown-host.com") 
+    : "unknown-host.com";
     
     try {
         const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {})
-        let utmString = `source:${utmSource}|medium:${utmMedium}|campaign:${utmCampaign}`;
-        if (utmContent) utmString += `|content:${utmContent}`;
-        if (utmTerm) utmString += `|term:${utmTerm}`;
-        if (utmId) utmString += `|id:${utmId}`;
-        if (device) utmString += `|device:${device}`;
-
         const formData = {
             fullname,
             email,
@@ -127,10 +116,8 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                 subject: "Your Tabla Catering Menu",
                 html: emailTemplate,
             },
-            utm: utmString, 
-            created_at: createdAt,
-            fullUrl: fullUrl,
-            websiteHost: websiteHost,
+            fullUrl,
+            websiteHost
         };
 
         const url = "https://api.gourmetchefsglobal.com/api/forms";
