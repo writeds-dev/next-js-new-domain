@@ -66,6 +66,26 @@ const Ballroom = () => {
     setFormModalOpen(false);
   };
 
+// Add this helper function at the top of your component
+const extractUtmFromUrl = (url: string): string => {
+  try {
+    const urlObj = new URL(url);
+    const utmParams: string[] = [];
+    
+    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    
+    utmKeys.forEach(key => {
+      const value = urlObj.searchParams.get(key);
+      if (value) {
+        utmParams.push(`${key}:${encodeURIComponent(value)}`);
+      }
+    });
+    return utmParams.join('|');
+  } catch (error) {
+    console.error('Error extracting UTM params:', error);
+    return '';
+  }
+};
 
 useEffect(() => {
   if (typeof window !== "undefined") {
@@ -76,7 +96,6 @@ useEffect(() => {
     }
   }
 }, []);
-
 
 const handleSubmit = async (
   values: FormValues,
@@ -93,6 +112,8 @@ const handleSubmit = async (
 
   const isBrowser = typeof window !== "undefined";
   let fullUrl = "URL_NOT_AVAILABLE";
+  let utmString = ""; 
+  
   if (isBrowser) {
     const saved = localStorage.getItem("initial_url");
     if (saved) {
@@ -101,6 +122,7 @@ const handleSubmit = async (
       fullUrl = window.location.href || "URL_NOT_AVAILABLE";
       localStorage.setItem("initial_url", fullUrl);
     }
+    utmString = extractUtmFromUrl(fullUrl);
   }
 
   const websiteHost = isBrowser ? (window.location.host || "unknown-host.com") : "unknown-host.com";
@@ -117,16 +139,16 @@ const handleSubmit = async (
         subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
         html: emailTemplate,
       },
-      fullUrl,     
+      fullUrl,      
+      utm: utmString, 
       websiteHost,  
     };
-
+    console.log('Sending form data:', formData);
     await axios.post(
       "https://api.gourmetchefsglobal.com/api/forms",
       formData,
       { headers: { "Content-Type": "application/json" } }
     );
-
     setFormModalOpen?.(false);
     if (isBrowser) window.location.href = "/thankyou";
   } catch (err) {
