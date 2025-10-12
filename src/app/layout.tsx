@@ -4,7 +4,7 @@ import Script from "next/script";
 import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
 import { headers } from "next/headers";
-import { UtmTracker } from "@/components/UtmTracker";
+
 
 const schemas = [
   {
@@ -1561,7 +1561,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        <UtmTracker/>
+        
 
         {/* Pixel Scripts */}
         <PixelScripts />
