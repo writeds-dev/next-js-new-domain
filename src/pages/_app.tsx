@@ -7,7 +7,6 @@ import Image from "next/image";
 import { Router } from "next/router";
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
-import Link from "next/link";
 import { useRouter } from "next/router";
 
 const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
