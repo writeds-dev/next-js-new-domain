@@ -16,6 +16,17 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 
   const router = useRouter();  // Use the router hook to get the current route
 
+
+
+  useEffect(() => {
+  if (typeof window !== "undefined") {
+    const existing = localStorage.getItem("initial_url");
+    if (!existing && window.location.href.includes("utm_")) {
+      localStorage.setItem("initial_url", window.location.href);
+    }
+  }
+}, []);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       // Dynamically load the Tawk.to script

@@ -5,6 +5,7 @@ import Layout from "@/components/shared/layout";
 import { FaCheck } from "react-icons/fa";
 import { BsTelephoneInbound } from "react-icons/bs";
 import { AiOutlineFileSearch } from "react-icons/ai";
+import { useEffect } from "react";
 import {
   Dialog,
   DialogTitle,
@@ -65,6 +66,18 @@ const Ballroom = () => {
     setFormModalOpen(false);
   };
 
+
+useEffect(() => {
+  if (typeof window !== "undefined") {
+    const existing = localStorage.getItem("initial_url");
+    const currentUrl = window.location.href;
+    if (!existing && currentUrl.includes("utm_")) {
+      localStorage.setItem("initial_url", currentUrl);
+    }
+  }
+}, []);
+
+
 const handleSubmit = async (
   values: FormValues,
   { setSubmitting }: { setSubmitting: (s: boolean) => void }
@@ -89,12 +102,16 @@ const handleSubmit = async (
       localStorage.setItem("initial_url", fullUrl);
     }
   }
+
   const websiteHost = isBrowser ? (window.location.host || "unknown-host.com") : "unknown-host.com";
+
   try {
     const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+
     const formData = {
       fullname,
-      email, phone: values.phone?.trim() || "",
+      email,
+      phone: values.phone?.trim() || "",
       pdfLink: PDF_URL,
       object: {
         subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
@@ -103,6 +120,7 @@ const handleSubmit = async (
       fullUrl,     
       websiteHost,  
     };
+
     await axios.post(
       "https://api.gourmetchefsglobal.com/api/forms",
       formData,
@@ -117,6 +135,7 @@ const handleSubmit = async (
     setSubmitting(false);
   }
 };
+
   return (
     <Layout>
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
