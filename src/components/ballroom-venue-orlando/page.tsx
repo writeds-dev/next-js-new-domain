@@ -64,62 +64,66 @@ const Ballroom = () => {
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
+
 const handleSubmit = async (
-    values: FormValues,
-    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  values: FormValues,
+  { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
- setSubmitting(true); 
-    const initialUrlWithParams = localStorage.getItem('initial_url') || window.location.href;
-    
-    const fullname = values.fullName?.trim() || '';
-    const email = values.email?.trim() || '';
-    if (!email || !fullname) {
-        console.warn("Missing email or fullname", { email, fullname });
-        setSubmitting(false);
-        return;
-    }
+  setSubmitting(true);
 
-    const createdAt = new Date().toISOString();
-    const fullUrl = window.location.href || 'URL_NOT_AVAILABLE'; 
-    const websiteHost = window.location.host || 'unknown-host.com';
+  const fullname = values.fullName?.trim() || "";
+  const email = values.email?.trim() || "";
+  if (!email || !fullname) {
+    setSubmitting(false);
+    return;
+  }
 
-    try {
-        const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
-        
-        const formData = {
-            fullname,
-            email,
-            phone: values.phone?.trim() || '',
-            pdfLink: PDF_URL,
-            object: {
-                subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
-                html: emailTemplate,
-            },
-            
+  const isBrowser = typeof window !== "undefined";
+  let fullUrl = "URL_NOT_AVAILABLE";
+  if (isBrowser) {
+    const saved = localStorage.getItem("initial_url");
+    if (saved) {
+      fullUrl = saved;
+    } else {
+      fullUrl = window.location.href || "URL_NOT_AVAILABLE";
+      localStorage.setItem("initial_url", fullUrl);
+    }
+  }
 
-            url: initialUrlWithParams, 
-            
-            created_at: createdAt,
-            fullUrl: fullUrl,
-            websiteHost: websiteHost,
-        };
-      
-        await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-             headers: { "Content-Type": "application/json" },
-        });
+  const websiteHost = isBrowser ? (window.location.host || "unknown-host.com") : "unknown-host.com";
 
-        setFormModalOpen(false);
-        window.location.href = "/thankyou";
-    } catch (error: any) {
-        if (error?.response) {
-            console.error("Server responded:", error.response.status, error.response.data);
-        } else {
-            console.error("Network/Client error:", error);
-        }
-    } finally {
-        setSubmitting(false);
-    }
-}
+  try {
+    const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+
+    const formData = {
+      fullname,
+      email,
+      phone: values.phone?.trim() || "",
+      pdfLink: PDF_URL,
+      object: {
+        subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
+        html: emailTemplate,
+      },
+      fullUrl,     
+      websiteHost,  
+    };
+
+    await axios.post(
+      "https://api.gourmetchefsglobal.com/api/forms",
+      formData,
+      { headers: { "Content-Type": "application/json" } }
+    );
+
+    setFormModalOpen?.(false);
+    if (isBrowser) window.location.href = "/thankyou";
+  } catch (err) {
+    console.error(err);
+  } finally {
+    setSubmitting(false);
+  }
+};
+
+
 
   return (
     <Layout>
