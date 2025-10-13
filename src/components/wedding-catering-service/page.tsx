@@ -142,6 +142,8 @@ const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
+    setSubmitting(true); 
+
     const fullname = values.fullName?.trim() || "";
     const email = values.email?.trim() || "";
 
@@ -150,18 +152,17 @@ const handleSubmit = async (
         setSubmitting(false);
         return;
     }
-
-  const isBrowser = typeof window !== "undefined";
-  const fullUrl = isBrowser 
-    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
-    : "URL_NOT_AVAILABLE";
-  
-  const websiteHost = isBrowser 
-    ? (window.location.host || "unknown-host.com") 
-    : "unknown-host.com";
-      
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser 
+        ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+        : "URL_NOT_AVAILABLE";
+    
+    const websiteHost = isBrowser 
+        ? (window.location.host || "unknown-host.com") 
+        : "unknown-host.com";
     try {
-        const emailTemplate =downloadWeddingPrivateMenu(fullname, PDF_URL) 
+        const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL);
+        
         const formData = {
             fullname,
             email,
@@ -172,19 +173,22 @@ const handleSubmit = async (
                 html: emailTemplate,
             },
             fullUrl,
-            websiteHost
-           
+            websiteHost,
+            type: "wedding_venue_download", 
         };
         const response = await axios.post( 
             "https://api.gourmetchefsglobal.com/api/forms",
             formData,
             { headers: { "Content-Type": "application/json" } }
         );
+        
         console.log(response.data);
-        setFormModalOpen?.(false);  
+        setFormModalOpen?.(false); 
+        
         if (isBrowser) {
             window.location.href = "/thankyou";
         }
+        
     } catch (error: any) {
         if (error?.response) {
             console.error("Server responded:", error.response.status, error.response.data);

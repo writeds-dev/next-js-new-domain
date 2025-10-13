@@ -72,22 +72,27 @@ const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
+    setSubmitting(true); 
+
     const fullname = values.fullName?.trim() || "";
     const email = values.email?.trim() || ""
 
     if (!email || !fullname) {
         console.warn("Missing email or fullname", { email, fullname });
+        setSubmitting(false); 
         return;
     }
- const isBrowser = typeof window !== "undefined";
-  const fullUrl = isBrowser 
-    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
-    : "URL_NOT_AVAILABLE";
-  
-  const websiteHost = isBrowser 
-    ? (window.location.host || "unknown-host.com") 
-    : "unknown-host.com";
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser 
+        ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+        : "URL_NOT_AVAILABLE";
+    
+    const websiteHost = isBrowser 
+        ? (window.location.host || "unknown-host.com") 
+        : "unknown-host.com";
     try {
+        await new Promise(resolve => setTimeout(resolve, 50)); 
+        
         const emailTemplate = downloadWCorporateConventionMenu(fullname, PDF_URL);
         
         const formData = {
@@ -100,18 +105,19 @@ const handleSubmit = async (
                 html: emailTemplate,
             }, 
             fullUrl,
-            websiteHost
+            websiteHost,
+           
+            type: "corporate_menu_download", 
         };
-        console.log(formData)
-
+        console.log(formData);
         const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
             headers: { "Content-Type": "application/json" },
         });
-        
         console.log(response.data);
         setFormModalOpen(false);
-        window.location.href = "/thankyou";
-        
+        if (isBrowser) {
+            window.location.href = "/thankyou";
+        }
     } catch (error) {
         console.error("Error sending email:", error);
     } finally {

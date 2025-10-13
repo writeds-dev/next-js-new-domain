@@ -108,25 +108,28 @@ const PDF_URL = "https://www.tablacatering.com/shared/TrayOrder.pdf";
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
+ const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
+    setSubmitting(true); 
+
     const fullname = values.fullName?.trim() || "";
     const email = values.email?.trim() || ""; 
 
     if (!email || !fullname) {
         console.warn("Missing email or name", { email, fullname });
+        setSubmitting(false); 
         return;
     }
     const isBrowser = typeof window !== "undefined";
-  const fullUrl = isBrowser 
-    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
-    : "URL_NOT_AVAILABLE";
-  
-  const websiteHost = isBrowser 
-    ? (window.location.host || "unknown-host.com") 
-    : "unknown-host.com";
+    const fullUrl = isBrowser 
+        ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+        : "URL_NOT_AVAILABLE";
+    
+    const websiteHost = isBrowser 
+        ? (window.location.host || "unknown-host.com") 
+        : "unknown-host.com";
 
     try {
         const emailTemplate = downloadTrayMenu(fullname, PDF_URL);
@@ -141,7 +144,8 @@ const PDF_URL = "https://www.tablacatering.com/shared/TrayOrder.pdf";
                 html: emailTemplate,
             },
             fullUrl,
-            websiteHost
+            websiteHost,
+            type: "catering_tray_menu", 
         };
         
         const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
@@ -150,7 +154,9 @@ const PDF_URL = "https://www.tablacatering.com/shared/TrayOrder.pdf";
         
         console.log(response.data);
         setFormModalOpen(false);
-        window.location.href = "/thankyou";
+        
+        if (isBrowser) window.location.href = "/thankyou";
+        
     } catch (error) {
         console.error("Error sending email:", error);
     } finally {

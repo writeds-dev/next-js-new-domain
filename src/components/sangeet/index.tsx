@@ -57,27 +57,29 @@ export default function Sangeet() {
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
+ const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
+    setSubmitting(true); 
 
     const fullname = values.fullName?.trim() || ""
     const email = values.email?.trim() || ""
 
     if (!email || !fullname) {
         console.warn("Missing email or name", { email, fullname })
-        return
+        setSubmitting(false); 
+        return;
     }
 
-  const isBrowser = typeof window !== "undefined";
-  const fullUrl = isBrowser 
-    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
-    : "URL_NOT_AVAILABLE";
-  
-  const websiteHost = isBrowser 
-    ? (window.location.host || "unknown-host.com") 
-    : "unknown-host.com";
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser 
+        ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+        : "URL_NOT_AVAILABLE";
+    
+    const websiteHost = isBrowser 
+        ? (window.location.host || "unknown-host.com") 
+        : "unknown-host.com";
 
     try {
         const emailTemplate = downloadSangeetMenu(fullname, PDF_URL);
@@ -91,15 +93,18 @@ export default function Sangeet() {
                 html: emailTemplate,
             },
             fullUrl,
-            websiteHost
+            websiteHost,
+            type: "sangeet_menu_download"
         };
 
         const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
             headers: { "Content-Type": "application/json" },
         });
+        
         console.log(response.data);
         setFormModalOpen(false);
         window.location.href = "/thankyou";
+        
     } catch (error) {
         console.error("Error sending email:", error);
     } finally {

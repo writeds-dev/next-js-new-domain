@@ -106,30 +106,33 @@ const ServicesPage = () => {
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
+ const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
+    setSubmitting(true); 
+
     const fullname = values.fullName?.trim() || "";
     const email = values.email?.trim() || ""
 
     if (!email || !fullname) {
         console.log("Missing email or fullname", { email, fullname });
+        setSubmitting(false); 
         return;
     }
-  const isBrowser = typeof window !== "undefined";
-  const fullUrl = isBrowser 
-    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
-    : "URL_NOT_AVAILABLE";
-  
-  const websiteHost = isBrowser 
-    ? (window.location.host || "unknown-host.com") 
-    : "unknown-host.com";
     
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser 
+        ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+        : "URL_NOT_AVAILABLE";
+    
+    const websiteHost = isBrowser 
+        ? (window.location.host || "unknown-host.com") 
+        : "URL_NOT_AVAILABLE";
+
     try {
         const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL);
         
-       
         const formData = {
             fullname,
             email,
@@ -140,7 +143,8 @@ const ServicesPage = () => {
                 html: emailTemplate,
             },
             fullUrl,
-            websiteHost
+            websiteHost,
+            type: "wedding_private_menu", 
         };
         
         const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
@@ -149,14 +153,15 @@ const ServicesPage = () => {
         
         console.log(response.data);
         setFormModalOpen(false);
-        window.location.href = "/thankyou";
+        
+        if (isBrowser) window.location.href = "/thankyou";
+        
     } catch (error) {
         console.error("Error sending email:", error);
     } finally {
         setSubmitting(false);
     }
 };
-
 
   return (
     <Layout>
