@@ -70,30 +70,28 @@ const Ballroom = () => {
 
 
 const handleSubmit = async (
-  values: FormValues,
-  { setSubmitting }: { setSubmitting: (s: boolean) => void }
+ values: FormValues,
+ { setSubmitting }: { setSubmitting: (s: boolean) => void }
 ) => {
-  setSubmitting(true);
+ setSubmitting(true);
+ const fullname = values.fullName?.trim() || "";
+ const email = values.email?.trim() || "";
+ if (!email || !fullname) {
+  setSubmitting(false);
+  return;
+ }
+ const isBrowser = typeof window !== "undefined";
+ const fullUrl = isBrowser 
+  ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+  : "URL_NOT_AVAILABLE";
+ 
+ const websiteHost = isBrowser 
+  ? (window.location.host || "unknown-host.com") 
+  : "unknown-host.com";
 
-  const fullname = values.fullName?.trim() || "";
-  const email = values.email?.trim() || "";
-  if (!email || !fullname) {
-    setSubmitting(false);
-    return;
-  }
-  const isBrowser = typeof window !== "undefined";
-  const fullUrl = isBrowser 
-    ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
-    : "URL_NOT_AVAILABLE";
-  
-  const websiteHost = isBrowser 
-    ? (window.location.host || "unknown-host.com") 
-    : "unknown-host.com";
-
-  try {
-    const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
-
-    const formData = {
+try {
+const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+ const formData = {
       fullname,
       email,
       phone: values.phone?.trim() || "",
@@ -102,24 +100,24 @@ const handleSubmit = async (
         subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
         html: emailTemplate,
       },
-      fullUrl,   
-      websiteHost,  
-    };
-    await axios.post(
-      "https://api.gourmetchefsglobal.com/api/forms",
-      formData,
-      { headers: { "Content-Type": "application/json" } }
-    );
+      fullUrl, 
+      websiteHost,
+      type: "ballroom_menu_download",  
+ };
+  await axios.post(
+   "https://api.gourmetchefsglobal.com/api/forms",
+   formData,
+   { headers: { "Content-Type": "application/json" } }
+  );
 
-    setFormModalOpen?.(false);
-    if (isBrowser) window.location.href = "/thankyou";
-  } catch (err) {
-    console.error(err);
-  } finally {
-    setSubmitting(false);
-  }
+  setFormModalOpen?.(false);
+  if (isBrowser) window.location.href = "/thankyou";
+ } catch (err) {
+  console.error(err);
+ } finally {
+  setSubmitting(false);
+ }
 };
-
   return (
     <Layout>
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
