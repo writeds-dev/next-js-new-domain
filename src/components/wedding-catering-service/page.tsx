@@ -136,36 +136,69 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
+
+
+const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
-  ) => {
-    if (!values.email.trim()) return;
+) => {
+    setSubmitting(true); 
 
-    try {
-      const emailTemplate = downloadWeddingPrivateMenu(values.fullName, PDF_URL);
-      const formData = {
-        name: values.fullName,
-        email: values.email,
-        phone:values.phone,
-        pdfLink: PDF_URL, 
-        object: {
-          subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
-          html: emailTemplate,
-        },
-      };
-      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-        headers: { "Content-Type":"application/json" },
-      });
-      console.log(response.data);
-      setFormModalOpen(false);
-      window.location.href = "/thankyou";
-    } catch (error) {
-      console.error("Error sending email:", error);
-    } finally {
-      setSubmitting(false);
+    const fullname = values.fullName?.trim() || "";
+    const email = values.email?.trim() || "";
+
+    if (!email || !fullname) {
+        console.warn("Missing email or name", { email, name: fullname });
+        setSubmitting(false);
+        return;
     }
-  };
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser 
+        ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+        : "URL_NOT_AVAILABLE";
+    
+    const websiteHost = isBrowser 
+        ? (window.location.host || "unknown-host.com") 
+        : "unknown-host.com";
+    try {
+        const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL);
+        
+        const formData = {
+            fullname,
+            email,
+            phone: values.phone?.trim() || "",
+            pdfLink: encodeURI(PDF_URL), 
+            object: {
+                subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
+                html: emailTemplate,
+            },
+            fullUrl,
+            websiteHost,
+            type: "wedding_venue_download", 
+        };
+        const response = await axios.post( 
+            "https://api.gourmetchefsglobal.com/api/forms",
+            formData,
+            { headers: { "Content-Type": "application/json" } }
+        );
+        
+        console.log(response.data);
+        setFormModalOpen?.(false); 
+        
+        if (isBrowser) {
+            window.location.href = "/thankyou";
+        }
+        
+    } catch (error: any) {
+        if (error?.response) {
+            console.error("Server responded:", error.response.status, error.response.data);
+        } else {
+            console.error("Network/Client error:", error);
+        }
+    } finally {
+        setSubmitting(false);
+    }
+};
 
   return (
     <Layout>
@@ -565,7 +598,7 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur }) => (
+            {({ values, errors, touched, handleChange, handleBlur ,isSubmitting}) => (
               <Form>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
@@ -624,16 +657,17 @@ const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-
                 </DialogContent>
 
                 <DialogActions sx={{ px: 3, pb: 2 }}>
-                  <Button
-                    color="success"
-                    variant="contained"
-                    className="w-full"
-                    type="submit"
-                    disabled={!values.fullName || !values.email || !values.phone}
-                  >
-                    Submit
-                  </Button>
-                </DialogActions>
+                                                   <Button
+                                                       color="success"
+                                                       variant="contained"
+                                                       className="w-full"
+                                                       type="submit"
+                                                   
+                                                       disabled={isSubmitting || !values.fullName || !values.email || !values.phone}
+                                                   >
+                                                       {isSubmitting ? 'Submitting...' : 'Submit'}
+                                                   </Button>
+                                               </DialogActions>
               </Form>
             )}
           </Formik>

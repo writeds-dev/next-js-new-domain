@@ -106,37 +106,64 @@ const ServicesPage = () => {
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-  const handleSubmit = async (
-    values:FormValues,
+ const handleSubmit = async (
+    values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
-  ) => {
-    if (!values.email.trim()) return;
+) => {
+    setSubmitting(true); 
+
+    const fullname = values.fullName?.trim() || "";
+    const email = values.email?.trim() || ""
+
+    if (!email || !fullname) {
+        console.warn("Missing email or fullname", { email, fullname });
+        setSubmitting(false); 
+        return;
+    }
+    
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser 
+        ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
+        : "URL_NOT_AVAILABLE";
+    
+    const websiteHost = isBrowser 
+        ? (window.location.host || "unknown-host.com") 
+        : "unknown-host.com";
 
     try {
-      const emailTemplate = downloadWCorporateConventionMenu(values.fullName, PDF_URL);
-      const formData = {
-        name: values.fullName,
-        email: values.email,
-         phone:values.phone,
-        pdfLink: PDF_URL, 
-        object: {
-          subject: "Your  Tabla’s Corporate & Convention Events! in Orlando, FL",
-          html: emailTemplate,
-        },
-      };
-      const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
-        headers: { "Content-Type":"application/json" },
-      });
-      console.log(response.data);
-      setFormModalOpen(false);
-      window.location.href = "/thankyou";
-    } catch (error) {
-      console.error("Error sending email:", error);
-    } finally {
-      setSubmitting(false);
-    }
-  };
+        const emailTemplate = downloadWCorporateConventionMenu(fullname, PDF_URL);
+        
+        const formData = {
+            fullname,
+            email,
+            phone: values.phone?.trim() || "",
+            pdfLink: PDF_URL, 
+            object: {
+                subject: "Your Tabla’s Corporate & Convention Events! in Orlando, FL",
+                html: emailTemplate,
+            },
+            fullUrl,
+            websiteHost,
+            type: "corporate_menu_download", 
+        };
+        
+        console.log(formData);
 
+        const response = await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+            headers: { "Content-Type": "application/json" },
+        });
+        
+        console.log(response.data);
+        setFormModalOpen(false);
+        
+        if (isBrowser) window.location.href = "/thankyou";
+        
+    } catch (error) {
+        console.error("Error sending email:", error);
+    } finally {
+        setSubmitting(false);
+    }
+};
   return (
     <Layout>
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
@@ -466,7 +493,7 @@ const ServicesPage = () => {
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur }) => (
+            {({ values, errors, touched, handleChange, handleBlur,isSubmitting }) => (
               <Form>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
@@ -524,17 +551,18 @@ const ServicesPage = () => {
                   </div>
                 </DialogContent>
 
-                <DialogActions sx={{ px: 3, pb: 2 }}>
-                  <Button
-                    color="success"
-                    variant="contained"
-                    className="w-full"
-                    type="submit"
-                    disabled={!values.fullName || !values.email || !values.phone}
-                  >
-                    Submit
-                  </Button>
-                </DialogActions>
+               <DialogActions sx={{ px: 3, pb: 2 }}>
+                                                                  <Button
+                                                                      color="success"
+                                                                      variant="contained"
+                                                                      className="w-full"
+                                                                      type="submit"
+                                                                  
+                                                                      disabled={isSubmitting || !values.fullName || !values.email || !values.phone}
+                                                                  >
+                                                                      {isSubmitting ? 'Submitting...' : 'Submit'}
+                                                                  </Button>
+                                                              </DialogActions>
               </Form>
             )}
           </Formik>

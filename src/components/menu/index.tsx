@@ -27,7 +27,7 @@ type FormValues = {
   fullName: string;
   email: string;
   phone: string;
- }
+}
 
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
@@ -45,7 +45,6 @@ const validationSchema = Yup.object({
       }
     }),
 });
-
 
 
 interface MenuSection {
@@ -91,20 +90,43 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
-    if (!values.email.trim()) return;
+    setSubmitting(true);
+
+    const fullname = values.fullName?.trim() || "";
+    const email = values.email?.trim() || "";
+
+    if (!email || !fullname) {
+      console.warn("Missing email or name", { email, fullname });
+      setSubmitting(false);
+      return;
+    }
+
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser
+      ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE")
+      : "URL_NOT_AVAILABLE";
+
+    const websiteHost = isBrowser
+      ? (window.location.host || "unknown-host.com")
+      : "unknown-host.com";
 
     try {
-      const emailTemplate = downloadHomeMenu(values.fullName, selectedMenu ?? {})
+      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {});
+
       const formData = {
-        name: values.fullName,
-        email: values.email,
-        phone:values.phone,
-        pdfLink: selectedMenu?.pdfUrl ?? null, 
+        fullname,
+        email,
+        phone: values.phone?.trim() || "",
+        pdfLink: selectedMenu?.pdfUrl ?? null,
         object: {
           subject: "Your Tabla Catering Menu",
           html: emailTemplate,
         },
+        fullUrl,
+        websiteHost,
+        type: "home_catering_menu",
       };
+
       const url = "https://api.gourmetchefsglobal.com/api/forms";
       const resp = await axios.post(url, formData, {
         headers: { "Content-Type": "application/json" },
@@ -113,6 +135,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       console.log("Forms API response:", resp.data);
       setFormModalOpen(false);
       router.push("/thankyou");
+
     } catch (error: any) {
       console.error("Error sending form:", error);
       if (error?.response) {
@@ -121,21 +144,13 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           error.response.status,
           error.response.data
         );
-        alert(
-          `Send failed: ${error.response.status} — ${
-            typeof error.response.data === "string"
-              ? error.response.data
-              : JSON.stringify(error.response.data)
-          }`
-        );
       } else {
-        alert("Something went wrong sending your email. Please try again.");
+        console.log("server error");
       }
     } finally {
       setSubmitting(false);
     }
   };
-
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
@@ -267,14 +282,14 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
             </IconButton>
           </Box>
 
-          
 
-     <Formik<FormValues>
-            initialValues={{ fullName: "", email: "", phone: "" }} 
+
+          <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur }) => (
+            {({ values, errors, touched, handleChange, handleBlur, isSubmitting }) => (
               <Form>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
@@ -338,9 +353,10 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     variant="contained"
                     className="w-full"
                     type="submit"
-                    disabled={!values.fullName || !values.email || !values.phone}
+
+                    disabled={isSubmitting || !values.fullName || !values.email || !values.phone}
                   >
-                    Submit
+                    {isSubmitting ? 'Submitting...' : 'Submit'}
                   </Button>
                 </DialogActions>
               </Form>

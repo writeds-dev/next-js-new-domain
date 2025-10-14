@@ -1735,11 +1735,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-
         {/* Pixel Scripts */}
         <PixelScripts />
-
-        {/* PostHogProvider - Wrapping the content */}
         <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>

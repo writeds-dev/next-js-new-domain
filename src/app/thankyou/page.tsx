@@ -13,7 +13,7 @@ export default function ThankYou() {
                                   </div>
                                 </div>
                                 
-                    <h1 className="text-3xl font-bold mb-4">Thank You!</h1>
+                    <h1 className="text-3xl font-bold text-black mb-4">Thank You!</h1>
                     <p className="text-gray-700 mb-6">
                         Your submission has been received. We appreciate your time and will get back to you soon.
                     </p>
