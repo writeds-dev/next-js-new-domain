@@ -16,15 +16,15 @@ export default async function CateringServicesMiami() {
       "title": "Full Catering Services for Every Occasion in Miami",
       "text": [
         "In search of the <strong>best catering services for events in Miami?</strong> Tabla Miami offers high-quality food and hospitality services at every event. It can be a wedding, a business party, or any other small event; our food catering around Miami, FL, is set to make your event stress-free and memorable. ",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800'>What We Offer: </h3> ",
-        "<ul class='list-disc pl-6 space-y-1 text-gray-700'><li>Catering services (Wedding Buffet) and plating.  </li><li>Miami corporate meeting and event catering.  </li><li>Breakfast catering, lunch catering, and brunch catering.  </li> <li>Birthday and anniversary <a href='https://tablacatering.com/services/private-event-catering' target='_blank' class='text-red-800 hover:text-underline'>private catering services. </a>  </li></ul> ",
+        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>What We Offer: </h3> ",
+        "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Catering services (Wedding Buffet) and plating.  </li><li>Miami corporate meeting and event catering.  </li><li>Breakfast catering, lunch catering, and brunch catering.  </li> <li>Birthday and anniversary <a href='https://tablacatering.com/services/private-event-catering' target='_blank' class='text-red-800 hover:text-underline'>private catering services. </a>  </li></ul> ",
         "We do the work, menu planning, configuration, staffing, and cleaning up: this way, you have time to enjoy your visitors, rather than worry.  ",
         "Call today to get a free Miami catering quote or visit our menu online. "
       ],
       "image": "/shared/location/Authentic-Indian-Catering-Services.webp",
       "reverse": false,
       cta: {
-        text: "Book Indian Catering",
+        text: "Book Your Catering",
         url: "https://www.tablacatering.com/",
       },
     },
@@ -32,8 +32,8 @@ export default async function CateringServicesMiami() {
       "title": "Why Miami Chooses Tabla Catering ",
       "text": [
         "Tabla is a leading catering company that specializes in celebrations in Miami. Having 15+ years of experience, we can provide a perfect catering service to corporate events, luxury wedding catering with customized menus, and even simple <strong>small party catering in Miami.</strong> ",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800'>Here’s Why People Love Us:</h3> ",
-        "<ul class='list-disc pl-6 space-y-1 text-gray-700'><li>Recommended by hundreds of local families, wedding planners & corporations. </li><li>Extended menus (Halal, vegetarian, vegan, Indo-Chinese menus). </li><li>Affordable lunch catering services, including delivery. </li> <li>Open pricing - no hidden facts. </li></ul> ",
+        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Here’s Why People Love Us:</h3> ",
+        "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Recommended by hundreds of local families, wedding planners & corporations. </li><li>Extended menus (Halal, vegetarian, vegan, Indo-Chinese menus). </li><li>Affordable lunch catering services, including delivery. </li> <li>Open pricing - no hidden facts. </li></ul> ",
         "We aim to make all our events eating experiences that guests will talk about. "
       ],
       "image": "/shared/location/Brunch-&-Corporate-Catering.webp",
@@ -47,14 +47,14 @@ export default async function CateringServicesMiami() {
       "title": "Wedding & Celebration Catering in Miami ",
       "text": [
         "Ensure your special day is memorable with Tabla wedding catering packages, inclusive of buffet. We will customize everything, including appetizers and desserts and can serve plated or buffet food. ",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800'>Popular Options:   </h3> ",
-        "<ul class='list-disc pl-6 space-y-1 text-gray-700'><li>Wedding buffet catering at affordable prices.  </li><li>Live cooking stations at luxury wedding catering.  </li><li>Personalised menus to suit your theme and diet.  </li> <li>Clear rates so you are aware of what catering costs per head.  </li></ul> ",
+        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Popular Options:   </h3> ",
+        "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Wedding buffet catering at affordable prices.  </li><li>Live cooking stations at luxury wedding catering.  </li><li>Personalised menus to suit your theme and diet.  </li> <li>Clear rates so you are aware of what catering costs per head.  </li></ul> ",
         "<strong>Pro Tip:</strong> You should also consider booking your <a href='https://www.tablacatering.com/services/wedding-catering-service' target='_blank' class='text-red-800 hover:text-underline'>wedding catering</a> ahead of schedule, as the peak season gets occupied fast. "
       ],
       "image": "/shared/location/Wedding-Food-Catering.webp",
       "reverse": false,
       cta: {
-        text: "Book Wedding catering",
+        text: "Explore Packages",
         url: "https://www.tablacatering.com/services/wedding-catering-service",
       },
     },
@@ -62,8 +62,8 @@ export default async function CateringServicesMiami() {
       "title": "Corporate Catering & Brunch Services in Miami ",
       "text": [
         "Wow your team and clients with professional, time-sensitive, and delicious Miami corporate catering. ",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800'>Corporate Catering Includes: </h3> ",
-        "<ul class='list-disc pl-6 space-y-1 text-gray-700'><li>Office and event breakfast catering services.  </li><li>Budget-friendly office dining - buffet or personal.  </li><li>Full service crew and rental equipment upon request.  </li> <li>Punctual delivery and installation of successful meetings.  </li></ul> ",
+        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Corporate Catering Includes: </h3> ",
+        "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Office and event breakfast catering services.  </li><li>Budget-friendly office dining - buffet or personal.  </li><li>Full service crew and rental equipment upon request.  </li> <li>Punctual delivery and installation of successful meetings.  </li></ul> ",
         "Whether it is a light office lunch or an extended conference, Tabla brings quality food that keeps everybody happy and productive. "
       ],
       "image": "/shared/location/Option-1-Chinese-Food-Catering-Buffet.webp",
@@ -77,8 +77,8 @@ export default async function CateringServicesMiami() {
       "title": "Private Parties & Small Gatherings in Miami ",
       "text": [
         "Having a birthday, anniversary, or mini gathering?  <a href='https://www.tablacatering.com/' target='_blank' class='text-red-800 hover:text-underline'>Tabla Catering</a> provides small party catering, which is simple to reserve and entirely customizable. ",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800'>Perfect For: </h3> ",
-        "<ul class='list-disc pl-6 space-y-1 text-gray-700'><li>Small dinner party catering with served plating. </li><li>Child-friendly menus and fun birthday catering. </li><li>Affordable family buffet options. </li> <li>Delivery and tray orders to small home gatherings. </li></ul> ",
+        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Perfect For: </h3> ",
+        "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Small dinner party catering with served plating. </li><li>Child-friendly menus and fun birthday catering. </li><li>Affordable family buffet options. </li> <li>Delivery and tray orders to small home gatherings. </li></ul> ",
         "We deliver our restaurant quality food directly to your party without the hassle. "
       ],
       "image": "/shared/location/Small-Parties-&-Birthdays.webp",
@@ -92,8 +92,8 @@ export default async function CateringServicesMiami() {
       "title": "Breakfast & Lunch Catering Packages in Miami ",
       "text": [
         "Have to feed your team or guests early morning?  <a href='https://www.tablacatering.com/' target='_blank' class='text-red-800 hover:text-underline'>Tabla Catering</a> provides breakfast catering at events and offices and lunch catering services to both small and large groups of people.  ",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800'>Menu Options: </h3> ",
-        "<ul class='list-disc pl-6 space-y-1 text-gray-700'><li>Healthy Vegetarian breakfast catering. </li><li>Indo-Chinese lunch party deals at offices. </li><li>Boxed lunch catering or buffet-style. </li><li>Delivery of affordable lunch catering packages. </li><li>Ideal when hosting a team meeting, training, or weekend brunch. </li></ul> ",
+        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Menu Options: </h3> ",
+        "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Healthy Vegetarian breakfast catering. </li><li>Indo-Chinese lunch party deals at offices. </li><li>Boxed lunch catering or buffet-style. </li><li>Delivery of affordable lunch catering packages. </li><li>Ideal when hosting a team meeting, training, or weekend brunch. </li></ul> ",
         "Perfect for team meetings, training sessions, and weekend brunches.  "
       ],
       "image": "/shared/location/Trusted-by-Families-&-Businesses-Alike-Section.webp",
@@ -107,8 +107,8 @@ export default async function CateringServicesMiami() {
       "title": "Customizable Catering Packages  ",
       "text": [
         "Our catering packages are designed to be simple, transparent, and budget-friendly.",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800'>Example Packages:  </h3> ",
-        "<ul class='list-disc pl-6 space-y-1 text-gray-700'><li><strong>Silver ($40 per guest):</strong> 2 entrées, sides, dessert  </li><li><strong>Gold ($50 per guest):</strong> 3 entrées, starters, drinks  </li><li><strong>Platinum ($60 per guest):</strong> Premium entrées & live stations  </li></ul> ",
+        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Example Packages:  </h3> ",
+        "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li><strong>Silver ($40 per guest):</strong> 2 entrées, sides, dessert  </li><li><strong>Gold ($50 per guest):</strong> 3 entrées, starters, drinks  </li><li><strong>Platinum ($60 per guest):</strong> Premium entrées & live stations  </li></ul> ",
         "Place an order tray so that you can enjoy hassle-free and tasty catering!"
       ],
       "image": "/shared/location/Tray-Order-Menu-Section.webp",
@@ -272,13 +272,13 @@ export const metadata: Metadata = {
     "Event catering services Miami",
   ],
   alternates: {
-    canonical: "https://www.tablacatering.com/catering-services-miami",
+    canonical: "https://www.tablacatering.com/locations/catering-services-miami",
   },
   openGraph: {
     title: "Indian Catering & Wedding Catering Services in Miami | Tabla Catering",
     description:
       "Tabla Catering brings authentic Indian catering, wedding, breakfast, corporate, and private catering in Miami. Perfect menus for every event & celebration.",
-    url: "https://www.tablacatering.com/catering-services-miami",
+    url: "https://www.tablacatering.com/locations/catering-services-miami",
     siteName: "Tabla Indian Catering",
     images: [
       {

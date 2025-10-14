@@ -7,8 +7,6 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { TiTick } from "react-icons/ti";
-import Dialog from '@mui/material/Dialog';
-import Form from "@/shared/form";
 
 type HeroType = {
   images: {
@@ -54,16 +52,6 @@ export default async function InnerLocationDetails({
   carousel,
   accordion
 }: InnerLocationDetailsProps) {
-
-  const [open, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
 
   return (
     <Layout>
@@ -128,11 +116,11 @@ export default async function InnerLocationDetails({
                 <h2 className="text-3xl md:text-4xl text-red-800 font-semibold">{sec.title}</h2>
                 <div className="w-16 h-1 bg-red-900 mb-6 mt-2"></div>
                 {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
-                  <p key={idx} className="text-gray-700 mt-4 dark:text-white" dangerouslySetInnerHTML={{ __html: p }}></p>
+                  <p key={idx} className="text-gray-700 mt-4 dark:text-gray-200" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
                 {sec.cta.text &&
                   <div className="mt-6">
-                    <button onClick={handleClickOpen} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    <button className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                       <span className="relative z-10">{sec.cta.text}</span>
                     </button>
                   </div>
@@ -159,7 +147,7 @@ export default async function InnerLocationDetails({
             <h3 className="text-red-800 text-2xl font-bold mb-2">Why Choose Tabla Food Catering?</h3>
             <div className="w-16 h-1 bg-red-800 mb-4"></div>
             {whyChooseUs.points.map((point: string, i: number) => (
-              <p key={i} className="text-gray-600 mb-2 flex items-start gap-2">
+              <p key={i} className="text-gray-600 dark:text-gray-200 mb-2 flex items-start gap-2">
                 <TiTick className="w-8 h-5 text-red-800 mt-1" />
                 {point}
               </p>
@@ -213,10 +201,6 @@ export default async function InnerLocationDetails({
 
       {/* Accordion */}
       <AccordionList accordionData={accordion} />
-
-      <Dialog open={open} onClose={handleClose}>
-        <Form />
-      </Dialog>
 
     </Layout>
   );

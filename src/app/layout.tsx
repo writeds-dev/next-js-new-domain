@@ -1449,13 +1449,188 @@ const schemas = [
       ]
     }
 
+  },
+  {
+    url: "/locations/catering-services-west-palm-beach",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [
+
+        {
+
+          "@type": "Question",
+
+          "name": "What types of catering services do you offer in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Tabla Catering offers complete catering services including weddings, corporate events, private celebrations, brunch, and dinner in West Palm Beach, FL."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer Indian food catering in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes — Tabla provides high-quality Indian cuisine using fresh ingredients. Our Indian catering menu includes both classic and modern dishes for any event."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "How can I book catering in West Palm Beach, FL?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "You can book catering by calling or visiting Tabla Catering's website and speaking with our team. We will handle all details and secure the date of your event."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you provide wedding catering in Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Absolutely. Our wedding catering services include buffet, plated meals, and multi-day events to make your celebration unforgettable."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer breakfast catering options in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, we provide breakfast and brunch catering for business meetings, retreats, and morning gatherings of any size."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Are corporate catering services available in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes — local businesses rely on our professional catering services for full-service corporate events that leave a lasting impression."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer lunch catering in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, our lunch catering menu includes a variety of vegetarian, non-vegetarian, and fusion dishes, perfect for corporate or social events."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Can you cater for events outside West Palm Beach, FL?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, we also provide catering to nearby Florida areas. Contact us to check availability for your location."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer customizable catering menus in Florida?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, every menu can be customized to match your event theme, guest preferences, and dietary requirements."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Why choose Tabla Palm Beach catering services?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "We bring heart, flavor, and professionalism to every event — ensuring each meal feels special and every guest leaves happy."
+
+          }
+
+        }
+
+      ]
+
+  },
+
   }
 
 ];
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();
   const path = headersList.get("x-original-uri") || "/";
-  
+
   const matchedSchema = schemas.find((schema) => schema.url === path);
   const canonicalUrl = `https://www.tablacatering.com${path}`;
 
@@ -1481,7 +1656,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
             `,
           }}
         />
-        
+
         {/* Facebook Pixel NoScript Tag */}
         <noscript>
           <Image
@@ -1499,7 +1674,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
           async
         />
-        
+
         {/* Google Tag Manager Initialization */}
         <Script
           id="gtm-init"

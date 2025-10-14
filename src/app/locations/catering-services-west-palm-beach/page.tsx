@@ -4,8 +4,8 @@ import { Metadata } from "next";
 export default async function CateringServicesOrlando() {
 
   const hero = {
-    "title": "Catering Services in Orlando",
-    "breadcrumb": "Home / Full Catering Services in Orlando, FL for Every Occasion",
+    "title": "Catering Services West Palm Beach",
+    "breadcrumb": "Home / Full Catering Services in West Palm Beach",
     "images": {
       "mobile": "/shared/location/banner-768-by-400.webp",
       "tablet": "/shared/location/banner-1280-by-500.webp",
@@ -14,10 +14,10 @@ export default async function CateringServicesOrlando() {
   };
   const sections = [
     {
-      "title": "Authentic Indian Catering Services in Orlando, FL",
+      "title": "Full Catering Services in West Palm Beach, FL for Every Occasion",
       "text": [
-        "We are all fond of Indian cuisine, but the real question is where to find the best one in Orlando. This is where Tabla’s full catering services in Orlando, FL, come into the picture. With core and classic Indian food, simply bringing exotic flavors made from fresh ingredients, we turn every celebration into an unforgettable one. From weddings, corporate events, to small family functions, we cater to every occasion. Whether it is rich, flavorful curries or fresh biryanis, our goal is to provide you with a custom menu catered to your event and make this a memorable one.",
-        "Our focus is on customizing a menu according to your theme, nutrition, and the size of the event. This way, we ensure you feel every single bite mouth-watering and unforgettable."
+        "Searching West Palm Beach catering that is both tasteful and sensitive? Tabla Indian Catering gives your event a taste of culinary magic. We offer <strong>full catering services in West Palm Beach, FL.</strong> Our menu has both the local Indian cuisine as well as international delicacies, prepared and presented very freshly.",
+        "Whether it is a small family affair or a special occasion or a company event, we take our kitchen everywhere. The food delights all the guests and turns each meal into a wonderful experience."
       ],
       "image": "/shared/location/Authentic-Indian-Catering-Services.webp",
       "reverse": false,
@@ -27,10 +27,10 @@ export default async function CateringServicesOrlando() {
       },
     },
     {
-      "title": "Brunch & Corporate Catering in Orlando, FL Made Easy",
+      "title": "Authentic Indian Catering Services ",
       "text": [
-        "Hosting a weekend retreat or a business meeting? Our brunch catering and corporate catering in Orlando, FL, make everyone happy and well-fed. We provide draw-up menus, in the vegetarian, vegan, and non-vegetarian options, so they are best suited to small parties or to us.",
-        "Breakfast buffets, hot lunch Buffets, we serve them easily to impress Clients or treat your team. We take care of everything, setting up, delivering, and organizing your corporate event, and making it a smooth and stress-free experience."
+        "Indian cuisine is not just a plate of food — it is fragrance, color, and diversity. <strong>Tabla Indian Catering</strong> brings that magic to West Palm Beach with food prepared using fresh and quality ingredients. ",
+        "We do not only make meals, but we also bring experience. Be it an appetizing curry buffet, a biryani, or a tandoor, our team will design a custom Indian catering menu to fit your event theme and the tastes of your guests. With our professional catering services, we serve your table with heart, heritage, and hospitality! Our Indian food catering range spans everything from gorgeous weddings to lively birthdays and corporate luncheons."
       ],
       "image": "/shared/location/Brunch-&-Corporate-Catering.webp",
       "reverse": true,
@@ -40,10 +40,11 @@ export default async function CateringServicesOrlando() {
       },
     },
     {
-      "title": "Wedding Food Catering That Creates Memories",
+      "title": "Brunch & Corporate Catering in West Palm Beach Made Easy ",
       "text": [
-        "Your marriage day should have a feast as beautiful as the rest of your celebration. Our professional wedding caterers in Orlando collaborate with you to develop a menu that reflects your love story. Wedding BBQ catering to classy buffets and plated meals, we welcome flavors that every guest would rave about — enjoy the moment and leave the details to us.",
-        "We also host multi-day parties, cocktail events, and rehearsal dinners, ensuring each wedding is catered to throughout from beginning to end."
+        "Food is a uniting factor- and that is what our <strong>corporate catering in West Palm Beach</strong> aims at.",
+        "Whether you are organizing a business meeting, conference, or just an office party, we serve extraordinary dishes, such as hearty or revitalizing breakfast-spreads to big-hearted buffets which are time-bound and neatly served.",
+        "We handle installing, serving, and cleaning because you have other things to do with guests and getting the experience done. "
       ],
       "image": "/shared/location/Wedding-Food-Catering.webp",
       "reverse": false,
@@ -53,10 +54,11 @@ export default async function CateringServicesOrlando() {
       },
     },
     {
-      "title": "Halal & Chinese Food Catering Orlando Options",
+      "title": "Wedding Food Catering That Creates Memories",
       "text": [
-        "Looking for variety? We are proud to provide halal catering and Chinese food catering services, so all guests have something to adore. With Customizable menus, we establish a dining experience that fits your event, regardless of the occasion, and is freshly prepared.",
-        "This allows you to easily match various tastes and dietary requirements to have a well-rounded and inclusive menu when it comes to weddings, corporate outings, and family celebrations."
+        "A wedding is not just a feast; it is a love story. And each of these great stories needs an unforgettable feast.",
+        "Tabla’s wedding caterers in Palm Beach can make your event an extraordinary meal filled with happiness, culture, and taste. Our chefs work with you to devise a menu that reflects your taste, culture, and vision — whether it’s a grand buffet, plated dinner, or elegant cocktail arrangement.",
+        "During rehearsal dinners and the actual wedding, our <a href='https://www.tablacatering.com/services/wedding-catering-service' target='_blank'>wedding caterers</a> take care of the food, serving, and continuity, allowing you to enjoy the most important aspects of the celebration: your love. "
       ],
       "image": "/shared/location/Option-1-Chinese-Food-Catering-Buffet.webp",
       "reverse": true,
@@ -66,10 +68,11 @@ export default async function CateringServicesOrlando() {
       },
     },
     {
-      "title": "Catering for Small Parties & Birthdays",
+      "title": "Halal & Chinese Food Catering Options in West Palm Beach ",
       "text": [
-        "Whether it is a family dinner or a birthday event, we cater to all kinds of kids' parties and birthday parties of any scale. Whether you are hosting children on a theme-based menu or a large party catering, we are confident that each celebration will be delicious and entertaining.",
-        "Our chefs prepare crowd-pleasing favorites, including finger foods and snacks, and full meal packages, so you can host while we do the food."
+        "At Tabla we know all our guests should have something they love on their table. That is the reason we have a halal and <strong>Chinese food catering</strong> besides our Indian menu.",
+        "Our team makes every meal inclusive, delicious, and homemade, working according to the dietary requests (halal, vegan, or gluten-free).",
+        "It can be a wedding, a business lunch, or even an evening party. We provide our <strong>Palm Beach</strong> catering service that lets people connect one dish after the other. "
       ],
       "image": "/shared/location/Small-Parties-&-Birthdays.webp",
       "reverse": false,
@@ -79,11 +82,10 @@ export default async function CateringServicesOrlando() {
       },
     },
     {
-      "title": "Trusted by Families & Businesses Alike",
+      "title": "Catering for Small Parties & Birthdays",
       "text": [
-        "Our vision drives us to be the best wedding and corporate caterers in Orlando, with a strong brand name and goodwill among families, large corporations, and event managers throughout Florida.",
-        "We dedicate each occasion with top-notch service, quality, and presentation, ensuring you just relax and sit back while we handle everything.",
-        "Driving a mission to ensure not just quality food but also a memorable experience for special guests. Our consistency, professionalism, and smooth operating capabilities are what make our customers connect with us."
+        "Great food is too good to celebrate too small. Be it a family dinner, your children’s birthday, or simply a get-together, Tabla’s special occasion catering services provide a unique twist to your gathering, small-party style.",
+        "Our chefs prepare crowd favorites along with innovative bites of any size to satisfy every guest, including finger foods and spreads. Even if your party is outside the city, we bring our exceptional flavor and perfect service wherever your celebration takes place."
       ],
       "image": "/shared/location/Trusted-by-Families-&-Businesses-Alike-Section.webp",
       "reverse": true,
@@ -93,10 +95,11 @@ export default async function CateringServicesOrlando() {
       },
     },
     {
-      "title": "Tray Order Menu",
+      "title": "Trusted by Families & Businesses Alike",
       "text": [
-        "Feel like having restaurant-quality food at your door? With our tray order menu, you can easily prepare mouth-watering meals at home, in the office, or for your upcoming event. Select from our vegetarian, halal Indian food, and chef's special dishes - all prepared fresh and served with care. Always a great choice when you have a last-minute party, office luncheon, or family dinner - just give us your order, and we will do the rest.",
-        "Place an order tray so that you can enjoy hassle-free and tasty catering!"
+        "Over the years, Tabla has gained the trust of families, event planners, as well as businesses in Florida because of a single reason — we care. ",
+        "Our West Palm Beach catering crew has a history of being professional, presentation dazzlers, and lovers of good cuisine. We can have everything going on the way, set it up, and clean it up, so you can sit back with your event and relax in peace.",
+        "At Tabla we do not simply serve food, but we leave unforgettable impressions. "
       ],
       "image": "/shared/location/Tray-Order-Menu-Section.webp",
       "reverse": false,
@@ -104,37 +107,24 @@ export default async function CateringServicesOrlando() {
         text: "Download Tray Order Menu",
         url: "https://www.tablacatering.com/services/tray-order-menu",
       },
-    },
-    {
-      "title": "Restaurant Buyout",
-      "text": [
-        "Seeking a more intimate dining experience? We offer a restaurant buyout service, allowing full access to the space of Tabla to host a wedding, corporate event, or other unique celebrations. Your own personal menu, professional staff, and experience to remember.",
-        "It is perfect for an intimate wedding, a private corporate event, and any other special occasion where you need a venue that is fully dedicated to you.",
-        "Let Tabla Catering host your next private event at the restaurant!"
-      ],
-      "image": "/shared/location/Restaurant-Buyout.webp",
-      "reverse": true,
-      cta: {
-        text: "Book Your Space",
-        url: "https://www.tablacatering.com/services/restaurant-buyout",
-      },
     }
   ];
   const whyChooseUs = {
     "image": "/shared/location/Why-choose-us.webp",
     "points": [
-      "Original Indian food catering and world cuisines.",
-      "Weddings, corporate, and private parties: flexible menus.",
-      "Easy tray orders and restaurant buyout.",
-      "Trusted by families, businesses, and top wedding vendors"
+      "Both authentic Indian and international cuisines based on fresh, quality-based ingredients",
+      "Full-service catering for weddings, company parties and individual events ",
+      "Flexible and customizable menu options",
+      "Professional staff and smooth event organization",
+      "Reliable caterers serving Palm beach and the surrounding Florida areas"
     ]
   }
 
   const weddingCta = {
-    "overlayTitle": "Let's Make Your Event Delicious!",
+    "overlayTitle": "Let’s Make Your Event Delicious! ",
     "overlayText": [
-      "Providing the best catering food for weddings, corporate functions, and personal events throughout Orlando.",
-      "Make your next party a feast to remember - you can book your event with Tabla Catering just by giving us a call or requesting a quote."
+      "Weddings, brunch, corporate lunch, and birthday party, <a href='https://www.tablacatering.com/' target='_blank'>Tabla Indian Catering</a> will deliver to your table the <strong>best catering in West Palm Beach.</strong>", 
+      "We are in this place to ensure that your event is stress-free, tasty, and very memorable. Call and order your menu or get a quote as well; today: It is time to make your next celebration an event of remembrance."
     ],
     "images": {
       "left": "/shared/location/lets-make-small1.webp",
@@ -151,40 +141,44 @@ export default async function CateringServicesOrlando() {
   };
   const accordion = [
     {
-      "question": "What types of catering services does Tabla Catering offer?",
-      "answer": "We provide complete wedding and private parties, corporate lunches, brunch, and additional wedding activities, tray orders, and restaurant buyouts."
+      "question": "What types of catering services do you offer in West Palm Beach? ",
+      "answer": "We offer complete catering services to weddings, corporate and private celebrations, and brunch and dinner in West Palm Beach, FL. "
     },
     {
-      "question": "Does Tabla Catering handle wedding events?",
-      "answer": "Absolutely! Our professional wedding caterers will prepare menus, including BBQ spreads to exquisite buffets, that will suit your wedding day."
+      "question": "Do you offer Indian food catering in West Palm Beach?",
+      "answer": "Yes — Tabla focuses on high quality Indian cuisine which is made using fresh ingredients and provides quite classic as well as modern dishes that your guests will enjoy. "
     },
     {
-      "question": "Do you provide catering for small gatherings?",
-      "answer": "Yes, we offer special packages for intimate events, including catering for kids' parties and birthday celebrations."
+      "question": "How can I book catering in West Palm Beach, FL?",
+      "answer": "All you need to do is call or visit Tabla Catering by our site and chat with our team and we will arrange all the details and secure the day of your event."
     },
     {
-      "question": "Can Tabla Catering manage corporate events?",
-      "answer": "Yes — we are trusted corporate event caterers, offering lunch boxes, buffets, and plated options for office meetings and conferences."
+      "question": "Do you provide wedding catering in Palm Beach?",
+      "answer": "Absolutely. We offer Catering services to your wedding in means of buffet, plated meal, and multiday events. "
     },
     {
-      "question": "Do you offer menu tastings?",
-      "answer": "Yes! We provide menu tastings so you can finalize your selections with confidence before your event."
+      "question": "Do you offer breakfast catering options in West Palm Beach?",
+      "answer": "Yes, we also do breakfast and brunch catering for business meetings, retreats, and morning meetings of all sizes. "
     },
     {
-      "question": "Do you bring staff on-site to catering events?",
-      "answer": "Yes, we also have professional on-site personnel (servers, setup crew, and occasionally chefs). This is the guarantee when you have a smooth event, and your guests will have an amazing service throughout."
+      "question": "Are corporate catering services available in West Palm Beach? ",
+      "answer": "Yes — local businesses rely on us to handle professional full-service catering of companies which makes a memorable impression."
     },
     {
-      "question": "What areas do you serve?",
-      "answer": "We are based in Orlando and the surrounding neighborhoods, but we travel far to get to your special events. Get in touch with us to find out the availability and catering to your location."
+      "question": "Do you offer lunch catering in West Palm Beach? ",
+      "answer": "Of course. We have a variety of vegetarian, non-vegetarian and fusion menus in our lunch menu which is a perfect fit in terms of corporate or any social event."
     },
     {
-      "question": "Do you cater to custom menus for weddings and private events?",
-      "answer": "Absolutely. Each event is a special occasion, and we take great pride in crafting our menu to suit your individual needs. We support dietary needs (vegetarian, vegan, halal, gluten-free) and design a buffet that will please everyone attending."
+      "question": "Can you cater for events outside West Palm Beach, FL? ",
+      "answer": "Yes, we also cater to nearby Florida areas, including Miami, Boca Raton, and Wellington. Reach out to check our availability. "
     },
     {
-      "question": "Do you deal with wedding vendors and planners?",
-      "answer": "Yes - we are already partners with wedding organizers, decorators, and planners to help everything run smoothly. Our catering will be a part of the entire operational process of your event."
+      "question": "Do you offer customizable catering menus in Florida? ",
+      "answer": "Yes. Every menu can be tailored to match your event theme, preferences, and dietary requirements. "
+    },
+     {
+      "question": "Why choose your Palm Beach catering services? ",
+      "answer": "Because we bring heart, flavor, and professionalism to every event — ensuring every meal feels special, and every guest leaves happy. "
     }
   ]
 
@@ -195,29 +189,28 @@ export default async function CateringServicesOrlando() {
 
 
 export const metadata: Metadata = {
-  title: "Indian Catering & Wedding Catering Services in Orlando | Tabla Catering",
+  title: "Indian & Wedding Catering Services in West Palm Beach | Tabla ",
   description:
-    "Tabla Catering offers Indian catering, wedding, breakfast, corporate, and private catering in Orlando. Flavorful menus designed for events & celebrations.",
+    "Tabla Catering offers premium Indian and wedding catering services in West Palm Beach. Delight your guests with authentic flavors and exquisite menus.",
   keywords: [
-    "Indian catering Orlando",
-    "Wedding catering Orlando",
-    "Breakfast catering Orlando",
-    "Corporate catering Orlando",
-    "Private catering Orlando",
-    "Best Indian catering near me Orlando",
-    "Orlando Indian food catering",
-    "Party catering Orlando",
-    "Halal Indian catering Orlando",
-    "Event catering services Orlando",
+    "Wedding catering West Palm Beach", 
+    "Tabla catering West Palm Beach", 
+    "Indian food catering for weddings", 
+    "wedding caterers West Palm Beach", 
+    "Authentic Indian wedding catering", 
+    "private catering", 
+    "Indian food catering", 
+    "food caterers"
+ 
   ],
   alternates: {
-    canonical: "https://www.tablacatering.com/catering-services-orlando",
+    canonical: "https://www.tablacatering.com/locations/catering-services-west-palm-beach",
   },
   openGraph: {
-    title: "Indian Catering & Wedding Catering Services in Orlando | Tabla Catering",
+    title: "Indian & Wedding Catering Services in West Palm Beach | Tabla ",
     description:
-      "Tabla Catering offers Indian catering, wedding, breakfast, corporate, and private catering in Orlando. Flavorful menus designed for events & celebrations.",
-    url: "https://www.tablacatering.com/catering-services-orlando",
+      "Tabla Catering offers premium Indian and wedding catering services in West Palm Beach. Delight your guests with authentic flavors and exquisite menus.",
+    url: "https://www.tablacatering.com/locations/catering-services-west-palm-beach",
     siteName: "Tabla Indian Catering",
     images: [
       {

@@ -211,13 +211,13 @@ export const metadata: Metadata = {
     "Event catering services Orlando",
   ],
   alternates: {
-    canonical: "https://www.tablacatering.com/catering-services-orlando",
+    canonical: "https://www.tablacatering.com/locations/catering-services-orlando",
   },
   openGraph: {
     title: "Indian Catering & Wedding Catering Services in Orlando | Tabla Catering",
     description:
       "Tabla Catering offers Indian catering, wedding, breakfast, corporate, and private catering in Orlando. Flavorful menus designed for events & celebrations.",
-    url: "https://www.tablacatering.com/catering-services-orlando",
+    url: "https://www.tablacatering.com/locations/catering-services-orlando",
     siteName: "Tabla Indian Catering",
     images: [
       {
