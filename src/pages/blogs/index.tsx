@@ -137,3 +137,7 @@ export const getStaticProps: GetStaticProps = async () => {
     };
   }
 };
+ 
+
+// fixed the issue in the blog
+
