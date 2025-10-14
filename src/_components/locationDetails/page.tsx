@@ -1,10 +1,14 @@
+"use client";
 
 import AccordionList from "@/_components/accordionList";
 import Carousel from "@/_components/carousel";
 import Layout from "@/components/shared/layout";
 import Image from "next/image";
 import Link from "next/link";
+import React from "react";
 import { TiTick } from "react-icons/ti";
+import Dialog from '@mui/material/Dialog';
+import Form from "@/shared/form";
 
 type HeroType = {
   images: {
@@ -50,6 +54,16 @@ export default async function InnerLocationDetails({
   carousel,
   accordion
 }: InnerLocationDetailsProps) {
+
+  const [open, setOpen] = React.useState(false);
+
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
 
   return (
     <Layout>
@@ -118,9 +132,9 @@ export default async function InnerLocationDetails({
                 ))}
                 {sec.cta.text &&
                   <div className="mt-6">
-                    <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    <button onClick={handleClickOpen} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                       <span className="relative z-10">{sec.cta.text}</span>
-                    </Link>
+                    </button>
                   </div>
                 }
               </div>
@@ -199,6 +213,11 @@ export default async function InnerLocationDetails({
 
       {/* Accordion */}
       <AccordionList accordionData={accordion} />
+
+      <Dialog open={open} onClose={handleClose}>
+        <Form />
+      </Dialog>
+
     </Layout>
   );
 }
