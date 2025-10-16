@@ -14,6 +14,7 @@ export default async function CateringServicesOrlando() {
   };
   const sections = [
     {
+        "sectionId": "",
       "title": "Authentic Indian Catering Services in Orlando, FL",
       "text": [
         "We are all fond of Indian cuisine, but the real question is where to find the best one in Orlando. This is where Tabla’s full catering services in Orlando, FL, come into the picture. With core and classic Indian food, simply bringing exotic flavors made from fresh ingredients, we turn every celebration into an unforgettable one. From weddings, corporate events, to small family functions, we cater to every occasion. Whether it is rich, flavorful curries or fresh biryanis, our goal is to provide you with a custom menu catered to your event and make this a memorable one.",
@@ -23,10 +24,10 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Book Indian Catering",
-        url: "https://www.tablacatering.com",
       },
     },
     {
+        "sectionId": "",
       "title": "Brunch & Corporate Catering in Orlando, FL Made Easy",
       "text": [
         "Hosting a weekend retreat or a business meeting? Our brunch catering and corporate catering in Orlando, FL, make everyone happy and well-fed. We provide draw-up menus, in the vegetarian, vegan, and non-vegetarian options, so they are best suited to small parties or to us.",
@@ -36,10 +37,10 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Wedding Food Catering That Creates Memories",
       "text": [
         "Your marriage day should have a feast as beautiful as the rest of your celebration. Our professional wedding caterers in Orlando collaborate with you to develop a menu that reflects your love story. Wedding BBQ catering to classy buffets and plated meals, we welcome flavors that every guest would rave about — enjoy the moment and leave the details to us.",
@@ -49,10 +50,10 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Book Wedding Catering",
-        url: "https://www.tablacatering.com/services/wedding-catering-service",
       },
     },
     {
+        "sectionId": "",
       "title": "Halal & Chinese Food Catering Orlando Options",
       "text": [
         "Looking for variety? We are proud to provide halal catering and Chinese food catering services, so all guests have something to adore. With Customizable menus, we establish a dining experience that fits your event, regardless of the occasion, and is freshly prepared.",
@@ -62,10 +63,10 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Catering for Small Parties & Birthdays",
       "text": [
         "Whether it is a family dinner or a birthday event, we cater to all kinds of kids' parties and birthday parties of any scale. Whether you are hosting children on a theme-based menu or a large party catering, we are confident that each celebration will be delicious and entertaining.",
@@ -75,10 +76,10 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Trusted by Families & Businesses Alike",
       "text": [
         "Our vision drives us to be the best wedding and corporate caterers in Orlando, with a strong brand name and goodwill among families, large corporations, and event managers throughout Florida.",
@@ -89,10 +90,10 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Tray Order Menu",
       "text": [
         "Feel like having restaurant-quality food at your door? With our tray order menu, you can easily prepare mouth-watering meals at home, in the office, or for your upcoming event. Select from our vegetarian, halal Indian food, and chef's special dishes - all prepared fresh and served with care. Always a great choice when you have a last-minute party, office luncheon, or family dinner - just give us your order, and we will do the rest.",
@@ -102,10 +103,10 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Download Tray Order Menu",
-        url: "https://www.tablacatering.com/services/tray-order-menu",
       },
     },
     {
+        "sectionId": "",
       "title": "Restaurant Buyout",
       "text": [
         "Seeking a more intimate dining experience? We offer a restaurant buyout service, allowing full access to the space of Tabla to host a wedding, corporate event, or other unique celebrations. Your own personal menu, professional staff, and experience to remember.",
@@ -116,7 +117,6 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "Book Your Space",
-        url: "https://www.tablacatering.com/services/restaurant-buyout",
       },
     }
   ];

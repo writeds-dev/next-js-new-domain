@@ -20,11 +20,11 @@ type HeroType = {
 
 type SectionType = {
   image: string;
+  sectionId: any;
   title: string;
   text: object;
   cta: {
     text: string;
-    url: string;
   };
 };
 
@@ -88,8 +88,9 @@ export default async function InnerLocationDetails({
 
       {/* Dynamic Sections */}
       <section className="about-area mb-14">
-        {sections.map((sec: { image: string, title: string, text: object, cta: { text: string; url: string; } }, i: number) => (
+        {sections.map((sec: { sectionId: any, image: string, title: string, text: object, cta: { text: string; }}, i: number) => (
           <div
+          id={sec.sectionId}
             key={i}
             className={`about-inner-area relative ${i % 2 === 1 ? "bg-gray-50 dark:bg-[#141414]" : ""}`}
           >

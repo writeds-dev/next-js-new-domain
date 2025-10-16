@@ -14,6 +14,7 @@ export default async function CateringServicesOrlando() {
   };
   const sections = [
     {
+        "sectionId": "",
       "title": "Full Catering Services in West Palm Beach, FL for Every Occasion",
       "text": [
         "Searching West Palm Beach catering that is both tasteful and sensitive? Tabla Indian Catering gives your event a taste of culinary magic. We offer <strong>full catering services in West Palm Beach, FL.</strong> Our menu has both the local Indian cuisine as well as international delicacies, prepared and presented very freshly.",
@@ -23,10 +24,10 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Book Indian Catering",
-        url: "https://www.tablacatering.com",
       },
     },
     {
+        "sectionId": "",
       "title": "Authentic Indian Catering Services ",
       "text": [
         "Indian cuisine is not just a plate of food — it is fragrance, color, and diversity. <strong>Tabla Indian Catering</strong> brings that magic to West Palm Beach with food prepared using fresh and quality ingredients. ",
@@ -36,10 +37,10 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Brunch & Corporate Catering in West Palm Beach Made Easy ",
       "text": [
         "Food is a uniting factor- and that is what our <strong>corporate catering in West Palm Beach</strong> aims at.",
@@ -50,10 +51,10 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Book Wedding Catering",
-        url: "https://www.tablacatering.com/services/wedding-catering-service",
       },
     },
     {
+        "sectionId": "",
       "title": "Wedding Food Catering That Creates Memories",
       "text": [
         "A wedding is not just a feast; it is a love story. And each of these great stories needs an unforgettable feast.",
@@ -64,10 +65,10 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Halal & Chinese Food Catering Options in West Palm Beach ",
       "text": [
         "At Tabla we know all our guests should have something they love on their table. That is the reason we have a halal and <strong>Chinese food catering</strong> besides our Indian menu.",
@@ -78,10 +79,10 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Catering for Small Parties & Birthdays",
       "text": [
         "Great food is too good to celebrate too small. Be it a family dinner, your children’s birthday, or simply a get-together, Tabla’s special occasion catering services provide a unique twist to your gathering, small-party style.",
@@ -91,10 +92,10 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
-        url: "",
       },
     },
     {
+        "sectionId": "",
       "title": "Trusted by Families & Businesses Alike",
       "text": [
         "Over the years, Tabla has gained the trust of families, event planners, as well as businesses in Florida because of a single reason — we care. ",
@@ -105,7 +106,6 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Download Tray Order Menu",
-        url: "https://www.tablacatering.com/services/tray-order-menu",
       },
     }
   ];
