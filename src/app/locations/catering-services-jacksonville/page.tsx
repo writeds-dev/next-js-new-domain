@@ -198,9 +198,9 @@ export default async function CateringServicesJacksonville() {
 }
 
 export const metadata: Metadata = {
-  title: "Indian Catering & Wedding Catering Services in Jacksonville | Tabla Catering",
+  title: "Full-Service Catering in Jacksonville | Tabla Indian Catering",
   description:
-    "Enjoy authentic Indian catering, wedding, breakfast, corporate, and private catering in Jacksonville. Tabla Catering makes every event memorable & delicious.",
+    "Choose Tabla Indian Catering for full-service catering in Jacksonville. We bring authentic flavors, flawless presentation, and exceptional service to every event.",
   keywords: [
     "Indian catering Jacksonville",
     "Wedding catering Jacksonville",
@@ -217,9 +217,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-jacksonville",
   },
   openGraph: {
-    title: "Indian Catering & Wedding Catering Services in Jacksonville | Tabla Catering",
+    title: "Full-Service Catering in Jacksonville | Tabla Indian Catering",
     description:
-      "Enjoy authentic Indian catering, wedding, breakfast, corporate, and private catering in Jacksonville. Tabla Catering makes every event memorable & delicious.",
+      "Choose Tabla Indian Catering for full-service catering in Jacksonville. We bring authentic flavors, flawless presentation, and exceptional service to every event.",
     url: "https://www.tablacatering.com/locations/catering-services-jacksonville",
     siteName: "Tabla Indian Catering",
     images: [

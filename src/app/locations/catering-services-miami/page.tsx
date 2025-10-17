@@ -1,10 +1,11 @@
 import InnerLocationDetails from "@/_components/locationDetails/page";
+import { url } from "inspector";
 import { Metadata } from "next";
 
 export default async function CateringServicesMiami() {
   const hero = {
-    "title": "Full Catering Services in Miami ",
-    "breadcrumb": "Home / Full Catering Services in Miami ",
+    "title": "Full-Service Catering in Miami",
+    "breadcrumb": "Home / Full-Service Catering in Miami",
     "images": {
       "mobile": "/shared/miami/banner-768-by-400.webp",
       "tablet": "/shared/miami/banner-1280-by-500.webp",
@@ -25,7 +26,8 @@ export default async function CateringServicesMiami() {
       "image": "/shared/miami/Full-Catering-Services-for-Every-Occasion-in-Miami.webp",
       "reverse": false,
       cta: {
-        text: "Book Your Catering",
+        text: "Book Now",
+        url: ""
       },
     },
     {
@@ -41,6 +43,7 @@ export default async function CateringServicesMiami() {
       "reverse": true,
       cta: {
         text: "",
+        url: ""
       },
     },
     {
@@ -56,6 +59,7 @@ export default async function CateringServicesMiami() {
       "reverse": false,
       cta: {
         text: "Explore Packages",
+        url: "https://www.tablacatering.com/services/wedding-catering-service"
       },
     },
     {
@@ -70,11 +74,12 @@ export default async function CateringServicesMiami() {
       "image": "/shared/miami/Corporate-Catering-&-Brunch-Services-in-Miami.webp",
       "reverse": true,
       cta: {
-        text: "Explore Packages",
+        text: "",
+        url: ""
       },
     },
     {
-       "sectionId": "explore-package",
+      "sectionId": "explore-package",
       "title": "Private Parties & Small Gatherings in Miami ",
       "text": [
         "Having a birthday, anniversary, or mini gathering?  <a href='https://www.tablacatering.com/' target='_blank' class='text-red-800 hover:text-underline'>Tabla Catering</a> provides small party catering, which is simple to reserve and entirely customizable. ",
@@ -85,11 +90,12 @@ export default async function CateringServicesMiami() {
       "image": "/shared/miami/Private-Parties-&-Small-Gatherings-in-Miami.webp",
       "reverse": false,
       cta: {
-        text: "Explore Packages",
+        text: "",
+        url: ""
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Breakfast & Lunch Catering Packages in Miami ",
       "text": [
         "Have to feed your team or guests early morning?  <a href='https://www.tablacatering.com/' target='_blank' class='text-red-800 hover:text-underline'>Tabla Catering</a> provides breakfast catering at events and offices and lunch catering services to both small and large groups of people.  ",
@@ -101,10 +107,11 @@ export default async function CateringServicesMiami() {
       "reverse": true,
       cta: {
         text: "",
+        url: ""
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Customizable Catering Packages  ",
       "text": [
         "Our catering packages are designed to be simple, transparent, and budget-friendly.",
@@ -116,6 +123,7 @@ export default async function CateringServicesMiami() {
       "reverse": false,
       cta: {
         text: "",
+        url: ""
       },
     }
   ];
@@ -256,9 +264,9 @@ export default async function CateringServicesMiami() {
 
 
 export const metadata: Metadata = {
-  title: "Indian Catering & Wedding Catering Services in Miami | Tabla Catering",
+  title: "Full-Service Catering in Miami | Tabla Indian Catering",
   description:
-    "Tabla Catering brings authentic Indian catering, wedding, breakfast, corporate, and private catering in Miami. Perfect menus for every event & celebration.",
+    "Enjoy exceptional full-service catering in Miami with Tabla Indian Catering. From weddings to corporate events, we deliver authentic flavors and seamless service.",
   keywords: [
     "Indian catering Miami",
     "Wedding catering Miami",
@@ -275,9 +283,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-miami",
   },
   openGraph: {
-    title: "Indian Catering & Wedding Catering Services in Miami | Tabla Catering",
+    title: "Full-Service Catering in Miami | Tabla Indian Catering",
     description:
-      "Tabla Catering brings authentic Indian catering, wedding, breakfast, corporate, and private catering in Miami. Perfect menus for every event & celebration.",
+      "Enjoy exceptional full-service catering in Miami with Tabla Indian Catering. From weddings to corporate events, we deliver authentic flavors and seamless service.",
     url: "https://www.tablacatering.com/locations/catering-services-miami",
     siteName: "Tabla Indian Catering",
     images: [

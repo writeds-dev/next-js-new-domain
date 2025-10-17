@@ -25,6 +25,7 @@ type SectionType = {
   text: object;
   cta: {
     text: string;
+    url: string;
   };
 };
 
@@ -88,7 +89,7 @@ export default async function InnerLocationDetails({
 
       {/* Dynamic Sections */}
       <section className="about-area mb-14">
-        {sections.map((sec: { sectionId: any, image: string, title: string, text: object, cta: { text: string; }}, i: number) => (
+        {sections.map((sec: { sectionId: any, image: string, title: string, text: object, cta: { text: string; url: string; }}, i: number) => (
           <div
           id={sec.sectionId}
             key={i}
@@ -121,9 +122,9 @@ export default async function InnerLocationDetails({
                 ))}
                 {sec.cta.text &&
                   <div className="mt-6">
-                    <button className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    <a href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                       <span className="relative z-10">{sec.cta.text}</span>
-                    </button>
+                    </a>
                   </div>
                 }
               </div>
