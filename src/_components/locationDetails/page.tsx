@@ -122,9 +122,9 @@ export default async function InnerLocationDetails({
                 ))}
                 {sec.cta.text &&
                   <div className="mt-6">
-                    <a href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                       <span className="relative z-10">{sec.cta.text}</span>
-                    </a>
+                    </Link>
                   </div>
                 }
               </div>
