@@ -1,12 +1,14 @@
-"use client";
-
 import AccordionList from "@/_components/accordionList";
 import Carousel from "@/_components/carousel";
 import Layout from "@/components/shared/layout";
+import { Box, Button, Dialog, DialogTitle, IconButton } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { MdOutlineMenuBook } from "react-icons/md";
 import { TiTick } from "react-icons/ti";
+import CloseIcon from "@mui/icons-material/Close";
+import Form from "@/shared/appForm";
 
 type HeroType = {
   images: {
@@ -53,6 +55,16 @@ export default async function InnerLocationDetails({
   carousel,
   accordion
 }: InnerLocationDetailsProps) {
+  // const [formModalOpen, setFormModalOpen] = useState(false);
+
+  // const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
+  //   e.preventDefault();
+  //   setFormModalOpen(true);
+  // };
+  // const handleCloseForm = () => {
+  //   setFormModalOpen(false);
+  // };
+
 
   return (
     <Layout>
@@ -89,16 +101,14 @@ export default async function InnerLocationDetails({
 
       {/* Dynamic Sections */}
       <section className="about-area mb-14">
-        {sections.map((sec: { sectionId: any, image: string, title: string, text: object, cta: { text: string; url: string; }}, i: number) => (
+        {sections.map((sec, i) => (
           <div
-          id={sec.sectionId}
-            key={i}
+            id={sec.sectionId}
+            key={sec.sectionId || i}
             className={`about-inner-area relative ${i % 2 === 1 ? "bg-gray-50 dark:bg-[#141414]" : ""}`}
           >
             <div className="flex flex-col lg:flex-row items-center justify-center md:gap-6 gap-6 pt-14 pb-14 max-w-6xl mx-auto px-6">
-              <div
-                className={`about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center`}
-              >
+              <div className="about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center">
                 <div className="loc-image-box">
                   <Image
                     className="object-cover rounded-lg"
@@ -112,23 +122,65 @@ export default async function InnerLocationDetails({
                   <div className="line-right"></div>
                 </div>
               </div>
-              <div
-                className={`about-right w-full lg:w-1/2`}
-              >
+              <div className="about-right w-full lg:w-1/2">
                 <h2 className="text-3xl md:text-4xl text-red-800 font-semibold">{sec.title}</h2>
                 <div className="w-16 h-1 bg-red-900 mb-6 mt-2"></div>
-                {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
+                {Array.isArray(sec.text) && (sec.text as string[]).map((p, idx) => (
                   <p key={idx} className="text-gray-700 mt-4 dark:text-gray-200" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
-                {sec.cta.text &&
+                {sec.cta && sec.cta.text &&
                   <div className="mt-6">
-                    <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                  { sec.cta && !(sec.cta as any).showFormModal &&  <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                       <span className="relative z-10">{sec.cta.text}</span>
-                    </Link>
+                    </Link>}
+
+                    { sec.cta && (sec.cta as any).showFormModal &&  <Button className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                      <span className="relative z-10">{sec.cta.text}</span>
+                    </Button>}
+
                   </div>
                 }
               </div>
             </div>
+            {sec.cta && (sec.cta as any).showFormModal &&
+            
+            <Dialog
+            open={true}
+            // onClose={handleCloseForm}
+            maxWidth="xs"
+            fullWidth
+          >
+            <Box>
+              <Box
+                display="flex"
+                justifyContent="space-between"
+                alignItems="center"
+                className="bg-[#a50d12] text-white"
+                gap={3}
+                px={2}
+                pt={1.2}
+                pb={1}
+              >
+                <div>
+                  <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+                    <MdOutlineMenuBook className="me-1" /> {sec.cta.text}
+                  </DialogTitle>
+               
+               
+
+               
+                </div>
+                <IconButton>
+                  <CloseIcon className="text-white" />
+                </IconButton>
+              </Box>
+    
+              <Form />
+
+            </Box>
+          </Dialog>
+            
+            }
           </div>
         ))}
       </section>
@@ -203,6 +255,8 @@ export default async function InnerLocationDetails({
 
       {/* Accordion */}
       <AccordionList accordionData={accordion} />
+
+
 
     </Layout>
   );
