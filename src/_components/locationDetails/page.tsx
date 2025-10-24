@@ -130,11 +130,11 @@ export default async function InnerLocationDetails({
                 ))}
                 {sec.cta && sec.cta.text &&
                   <div className="mt-6">
-                  { sec.cta && !(sec.cta as any).showFormModal &&  <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    {sec.cta && !(sec.cta as any).showFormModal && <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                       <span className="relative z-10">{sec.cta.text}</span>
                     </Link>}
 
-                    { sec.cta && (sec.cta as any).showFormModal &&  <Button className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    {sec.cta && (sec.cta as any).showFormModal && <Button className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
                       <span className="relative z-10">{sec.cta.text}</span>
                     </Button>}
 
@@ -143,43 +143,41 @@ export default async function InnerLocationDetails({
               </div>
             </div>
             {sec.cta && (sec.cta as any).showFormModal &&
-            
-            <Dialog
-            open={true}
-            // onClose={handleCloseForm}
-            maxWidth="xs"
-            fullWidth
-          >
-            <Box>
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                alignItems="center"
-                className="bg-[#a50d12] text-white"
-                gap={3}
-                px={2}
-                pt={1.2}
-                pb={1}
+
+              <Dialog
+                open={true}
+                // onClose={handleCloseForm}
+                maxWidth="xs"
+                fullWidth
               >
-                <div>
-                  <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
-                    <MdOutlineMenuBook className="me-1" /> {sec.cta.text}
-                  </DialogTitle>
-               
-               
+                <Box>
+                  <Box
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    className="bg-[#a50d12] text-white"
+                    gap={3}
+                    px={2}
+                    pt={1.2}
+                    pb={1}
+                  >
+                    <div>
+                      <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+                        <MdOutlineMenuBook className="me-1" /> {sec.cta.text}
+                      </DialogTitle>
+                    </div>
+                    <IconButton>
+                      <CloseIcon className="text-white" />
+                    </IconButton>
+                  </Box>
 
-               
-                </div>
-                <IconButton>
-                  <CloseIcon className="text-white" />
-                </IconButton>
-              </Box>
-    
-              <Form />
+                  <div className="p-4">
+                    <Form />
+                  </div>
+                  
+                </Box>
+              </Dialog>
 
-            </Box>
-          </Dialog>
-            
             }
           </div>
         ))}
