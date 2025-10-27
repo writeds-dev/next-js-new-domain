@@ -16,12 +16,6 @@ interface HeroBannerData {
   imageAlt?: string;
   logoAlt?: string;
   plan?: string;
-
-  popupGifSrc: string;
-  offerImageSrc: string;
-  offerImageSrcMobile: string; 
-  popupGifAlt?: string;
-  offerImageAlt?: string;
 }
 
 interface HeroBannerProps {
@@ -39,13 +33,6 @@ export default function HeroBanner({ data }: HeroBannerProps) {
     plan,
     imageAlt = "Hero background",
     logoAlt = "Logo icon",
-
-    // NEW
-    popupGifSrc,
-    offerImageSrc,
-    offerImageSrcMobile, 
-    popupGifAlt = "Open offer",
-    offerImageAlt = "Diwali offer",
   } = data;
 
   const [open, setOpen] = React.useState(false);
@@ -137,84 +124,6 @@ export default function HeroBanner({ data }: HeroBannerProps) {
           <Form />
         </div>
       </div>
- <button
-  ref={triggerRef}
-  type="button"
-  aria-label="Open offer"
-  onClick={() => setOpen(true)}
-  className="fixed right-5 bottom-5 md:right-6 md:bottom-6 z-[60] grid place-items-center focus:outline-none focus:ring-0"
->
-  <span className="relative cursor-pointer transition-transform hover:scale-105">
-    <Image
-      src={popupGifSrc} 
-      alt={popupGifAlt}
-      width={120}
-      height={82}
-      className="rounded-2xl"
-      priority
-    />
-  </span>
-</button>
-
-
-
-{open && (
-  <div
-    role="presentation"
-    onClick={(e) => {
-      if (e.target === e.currentTarget) setOpen(false);
-    }}
-    className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
-  >
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Offer"
-      className="relative w-[320px] h-[440px] sm:w-[350px] sm:h-[480px] md:w-[700px] xl:w-[900px] max-w-[95vw] aspect-[1400/794] rounded-lg overflow-hidden shadow-lg"
-    >
-      {/* Close button */}
-      <button
-        ref={closeRef}
-        type="button"
-        aria-label="Close"
-        onClick={() => setOpen(false)}
-        className="absolute left-0 lg:left-6  top-6 lg:right-6 md:top-2 md:left-2 lg:top-2 z-10 grid h-9 w-9 place-items-center rounded-full bg-red-800 text-white shadow hover:bg-red-600 cursor-pointer transition focus:outline-none focus:ring-0"
-      >
-        ✕
-      </button>
-
-      {/* Image Container */}
-      <div className="">
-        {/* Desktop image */}
-        <Link href="https://www.tablacatering.com/services/tray-order-menu">
-          <Image
-            src={offerImageSrc}
-            alt={offerImageAlt}
-            fill
-            className="object-fill  w-full h-full hidden md:block"
-            priority
-          />
-        </Link>
-
-        {/* Mobile image */}
-        <Link href="https://www.tablacatering.com/services/tray-order-menu">
-          <Image
-            src={offerImageSrcMobile}
-            alt={offerImageAlt}
-            fill
-            className="object-contain w-full h-full  md:hidden"
-            priority
-          />
-        </Link>
-      </div>
-      <div className="px-5 py-4 text-center">
-        {/* You can add additional content here for your modal */}
-      </div>
-    </div>
-  </div>
-)}
-
-
 
     </section>
   );

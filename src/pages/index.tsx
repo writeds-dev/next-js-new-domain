@@ -88,13 +88,6 @@ const heroData = {
   ],
   imageAlt: "catering services",
   logoAlt: "logo icons",
-
-  
-  popupGifSrc: "/Diwali/diya.gif",            
-  offerImageSrc: "/Diwali/hero-banner-modal.webp",
- offerImageSrcMobile:'/Diwali/mobile-banner-modal.webp', 
-  popupGifAlt: "Open Diwali offer",
-  offerImageAlt: "Diwali catering offer",
 } as const;
 
 
