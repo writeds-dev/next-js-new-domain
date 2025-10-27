@@ -124,10 +124,14 @@ export default function Form({hideTitle = false}) {
             sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto" }}
         >
 
-           { !hideTitle && <h2 className="text-xl md:text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em]">
+           { !hideTitle && 
+           <div>
+           <h2 className="text-xl md:text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em]">
                 Request A Quote
-            </h2> }
-            <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-3"></div>
+            </h2>  
+            <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-3"></div> 
+            </div>
+           }
             <div className="grid grid-cols-2 gap-5">
                 <TextField
                     label="Name"

@@ -1,7 +1,6 @@
 import AccordionList from "@/_components/accordionList";
 import Carousel from "@/_components/carousel";
 import Layout from "@/components/shared/layout";
-import { Button,  } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -123,9 +122,9 @@ export default async function InnerLocationDetails({
                     </Link>}
 
                     {sec.cta && (sec.cta as any).showFormModal && 
-                    <Button className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
+                    <div className="">
                       <FormModal hideTitle={true} buttonLabel={sec.cta.text} />
-                    </Button>
+                    </div>
                       }
 
                   </div>

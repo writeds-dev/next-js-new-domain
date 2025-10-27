@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Button, Dialog, DialogTitle, IconButton } from "@mui/material";
+import { Box, Dialog, DialogTitle, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
 import Form from "@/shared/appForm";
@@ -23,9 +23,9 @@ export default function FormModal({
 
   return (
     <>
-      <Button className={buttonClassName} onClick={() => setOpen(true)}>
+      <button className={buttonClassName} onClick={() => setOpen(true)}>
         <span className="relative z-10">{buttonLabel}</span>
-      </Button>
+      </button>
 
       <Dialog open={open} onClose={() => setOpen(false)} maxWidth="xs" fullWidth>
         <Box>

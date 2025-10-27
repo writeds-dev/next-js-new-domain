@@ -1,5 +1,4 @@
 import InnerLocationDetails from "@/_components/locationDetails/page";
-import { url } from "inspector";
 import { Metadata } from "next";
 
 export default async function CateringServicesMiami() {
@@ -14,7 +13,7 @@ export default async function CateringServicesMiami() {
   };
   const sections = [
     {
-      "sectionId": "book-catering",
+      "sectionId": "",
       "title": "Full Catering Services for Every Occasion in Miami",
       "text": [
         "In search of the <strong>best catering services for events in Miami?</strong> Tabla Miami offers high-quality food and hospitality services at every event. It can be a wedding, a business party, or any other small event; our food catering around Miami, FL, is set to make your event stress-free and memorable. ",
@@ -48,7 +47,7 @@ export default async function CateringServicesMiami() {
       },
     },
     {
-      "sectionId": "explore-package",
+      "sectionId": "",
       "title": "Wedding & Celebration Catering in Miami ",
       "text": [
         "Ensure your special day is memorable with Tabla wedding catering packages, inclusive of buffet. We will customize everything, including appetizers and desserts and can serve plated or buffet food. ",
@@ -64,7 +63,7 @@ export default async function CateringServicesMiami() {
       },
     },
     {
-      "sectionId": "explore-package",
+      "sectionId": "",
       "title": "Corporate Catering & Brunch Services in Miami ",
       "text": [
         "Wow your team and clients with professional, time-sensitive, and delicious Miami corporate catering. ",
@@ -80,7 +79,7 @@ export default async function CateringServicesMiami() {
       },
     },
     {
-      "sectionId": "explore-package",
+      "sectionId": "",
       "title": "Private Parties & Small Gatherings in Miami ",
       "text": [
         "Having a birthday, anniversary, or mini gathering?  <a href='https://www.tablacatering.com/' target='_blank' class='text-red-800 hover:text-underline'>Tabla Catering</a> provides small party catering, which is simple to reserve and entirely customizable. ",
@@ -120,7 +119,7 @@ export default async function CateringServicesMiami() {
         "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li><strong>Silver ($40 per guest):</strong> 2 entrées, sides, dessert  </li><li><strong>Gold ($50 per guest):</strong> 3 entrées, starters, drinks  </li><li><strong>Platinum ($60 per guest):</strong> Premium entrées & live stations  </li></ul> ",
         "Place an order tray so that you can enjoy hassle-free and tasty catering!"
       ],
-      "image": "/shared/miami/Tray-Order-Menu-Section.webp",
+      "image": "/shared/miami/Customised-catering-Menu.webp",
       "reverse": false,
       cta: {
         text: "",

@@ -24,7 +24,9 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/jacksonville/Full-Catering-Services-in-Jacksonville-for-Every-Occasion.webp",
       "reverse": false,
       cta: {
-        text: "",
+        text: "Book Now",
+         url: "",
+           showFormModal: true
       },
     },
     {
@@ -40,7 +42,8 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/jacksonville/Authentic Indian Catering Services in Jacksonville.webp",
       "reverse": true,
       cta: {
-       text: "Book Indian Catering",
+       text: "",
+        url: "",
       },
     },
     {
@@ -56,6 +59,7 @@ export default async function CateringServicesJacksonville() {
       "reverse": false,
       cta: {
         text: "",
+         url: "",
       },
     },
     {
@@ -71,7 +75,8 @@ export default async function CateringServicesJacksonville() {
       "image": "/shared/jacksonville/Jacksonville-Wedding-Catering-That-Creates-Memories.webp",
       "reverse": true,
       cta: {
-        text: "Book Wedding Catering",
+        text: "Explore Packages",
+         url: "https://www.tablacatering.com/services/wedding-catering-service",
       },
     },
     {
@@ -87,6 +92,7 @@ export default async function CateringServicesJacksonville() {
       "reverse": false,
       cta: {
         text: "",
+         url: "",
       },
     },
     {
@@ -102,6 +108,7 @@ export default async function CateringServicesJacksonville() {
       "reverse": true,
       cta: {
         text: "",
+         url: "",
       },
     },
     {
@@ -117,6 +124,7 @@ export default async function CateringServicesJacksonville() {
       "reverse": false,
       cta: {
         text: "",
+         url: "",
       },
     }
   ];

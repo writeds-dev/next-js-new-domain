@@ -23,7 +23,9 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Authentic-Indian-Catering-Services.webp",
       "reverse": false,
       cta: {
-        text: "Book Indian Catering",
+        text: "Book Now",
+         url: "",
+          showFormModal: true
       },
     },
     {
@@ -37,6 +39,7 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
+         url: "",
       },
     },
     {
@@ -50,7 +53,8 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Wedding-Food-Catering.webp",
       "reverse": false,
       cta: {
-        text: "Book Wedding Catering",
+        text: "",
+         url: "",
       },
     },
     {
@@ -64,7 +68,8 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Option-1-Chinese-Food-Catering-Buffet.webp",
       "reverse": true,
       cta: {
-        text: "",
+        text: "Explore packages",
+         url: "https://www.tablacatering.com/services/wedding-catering-service",
       },
     },
     {
@@ -79,6 +84,7 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "",
+         url: "",
       },
     },
     {
@@ -92,6 +98,7 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "",
+         url: "",
       },
     },
     {
@@ -105,7 +112,8 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Tray-Order-Menu-Section.webp",
       "reverse": false,
       cta: {
-        text: "Download Tray Order Menu",
+        text: "",
+         url: "",
       },
     }
   ];
