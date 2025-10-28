@@ -88,7 +88,7 @@ const TableOfContents = ({ toc }: { toc: TocItem[] }) => {
 
   return (
     <div className="hidden xl:block">
-      <aside className="sticky top-24 mt-6 bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 rounded-lg shadow-md">
+      <aside className="sticky top-24 bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 rounded-lg shadow-md">
         <h2 className="text-xl font-semibold text-center  bg-red-800 text-white p-4 mb-3 flex items-center justify-center gap-2 ">
           <FaCompass size={20} />
           Blog Highlights
