@@ -7,6 +7,7 @@ import { GetServerSideProps } from "next";
 import { notFound } from "next/navigation";
 import React from "react";
 import Head from "next/head";
+import ContactExpert from "@/components/contract/Advertise/Advertise";
 
 // 💡 FIX 1: Add mock imports for the icons to resolve the errors.
 // You'll need to install 'react-icons' (`npm install react-icons` or `yarn add react-icons`)
@@ -88,10 +89,9 @@ const TableOfContents = ({ toc }: { toc: TocItem[] }) => {
 
   return (
     <div className="hidden xl:block">
-      <aside className="sticky top-24 bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 rounded-lg shadow-md">
-        <h2 className="text-xl font-semibold text-center  bg-red-800 text-white p-4 mb-3 flex items-center justify-center gap-2 ">
-          <FaCompass size={20} />
-          Blog Highlights
+      <aside className="sticky top-24 bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 ">
+        <h2 className="text-xl  bg-red-800 text-white p-4 mb-3 flex items-center  gap-2 ">
+         ✦︎ Blog Highlights
         </h2>
         <nav aria-label="Article sections">
           <ul className="space-y-2 max-h-[70vh] overflow-auto pr-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
@@ -210,13 +210,13 @@ export default function BlogDetail({ blog, blogList, toc }: BlogDetailProps) {
                 <Image
                   width={900}
                   height={400}
-                  className="object-cover mb-2 rounded-xl"
+                  className="object-cover mb-2"
                   src={blog?.images?.imageUrl?.original}
                   alt={blog?.images?.altText}
                 />
-                <div className="detail-date">
-                  <span className="day">{new Date(blog?.activityDate).getDate()}</span>
-                  <span className="month">{monthNames[new Date(blog?.activityDate).getMonth()]}</span>
+                <div className="detail-date  ">
+                  <span className="day text-sm">{new Date(blog?.activityDate).getDate()}</span>
+                  <span className="month text-sm">{monthNames[new Date(blog?.activityDate).getMonth()]}</span>
                 </div>
               </div>
 
@@ -225,7 +225,6 @@ export default function BlogDetail({ blog, blogList, toc }: BlogDetailProps) {
                   case 'header':
                     return (
                       <React.Fragment key={elem.id}>
-                        {/* Added ID to all headers for anchor linking, and pt-2 for better scroll target */}
                         {elem.data.level === 1 && (
                           <h1 id={elem.id} className="text-3xl font-semibold mb-4 text-red-800 pt-2" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
@@ -364,35 +363,40 @@ export default function BlogDetail({ blog, blogList, toc }: BlogDetailProps) {
               <TableOfContents toc={toc} />
 
               {/* Featured Posts */}
-              <div className="featured-posts p-6">
-                <h2 className="text-2xl bg-red-800 text-white p-5  mb-4 mt-6">
-                  🌟 Featured Posts
-                </h2>
-                <div className="featured-posts-inner pr-4">
-                  {blogList.map((blog) => (
-                    <div key={blog._id} className="flex items-start flex-col space-y-4 pb-4 border-b border-gray-200 mb-4">
-                      <Image
-                        width={400}
-                        height={140}
-                        className="object-cover mb-2 rounded-lg w-full"
-                        src={blog.images.imageUrl.original}
-                        alt={blog.images.altText || 'Blog Image'}
-                      />
-                      <div>
-                        <h3 className="text-lg font-semibold line-clamp-2">
-                          <Link href={`/blogs/${blog.urlSlug}`} className="hover:text-red-700 transition">
-                            {blog.title}
-                          </Link>
-                        </h3>
-                        <p className="text-gray-800 dark:text-gray-300 text-sm line-clamp-2">
-                          {blog.shortDescription}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+            <div className="featured-posts">
+  <h2 className="text-2xl bg-red-800 text-white p-5 mb-4 mt-6">
+    ✦︎ Featured Posts
+  </h2>
+  <div className="pr-4">
+    {blogList.slice(0, 3).map((blog) => (
+      <div key={blog._id} className="flex items-start flex-col space-y-4 pb-4 border-b border-gray-200 mb-4">
+        <Image
+          width={400}
+          height={140}
+          className="object-cover mb-2"
+          src={blog.images.imageUrl.original}
+          alt={blog.images.altText || 'Blog Image'}
+        />
+        <div>
+          <h3 className="text-lg font-semibold line-clamp-2">
+            <Link href={`/blogs/${blog.urlSlug}`} className="hover:text-red-700 transition">
+              {blog.title}
+            </Link>
+          </h3>
+          <p className="text-gray-800 dark:text-gray-300 text-sm line-clamp-2">
+            {blog.shortDescription}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+       
+              <div className="mt-2">
+                 <ContactExpert/>
               </div>
             </div>
+           
           </div>
         </section>
       </Layout>
