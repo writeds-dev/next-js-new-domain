@@ -628,7 +628,7 @@ const schemas = [
 
   // Inner Locations Schemas
   {
-    url: "/locations/catering-services-miami",
+    url: "/locations/full-service-catering-miami",
     local_schema:
     {
       "@context": "https://schema.org",
@@ -639,9 +639,9 @@ const schemas = [
 
       "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
 
-      "@id": "https://www.tablacatering.com/catering-services-miami/#catering",
+      "@id": "https://www.tablacatering.com/full-service-catering-miami/#catering",
 
-      "url": "https://www.tablacatering.com/catering-services-miami/#catering ",
+      "url": "https://www.tablacatering.com/full-service-catering-miami/#catering ",
 
       "telephone": "+1 407-726-4020",
 
@@ -980,10 +980,10 @@ const schemas = [
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-miami",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-miami",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.tablacatering.com/locations/catering-services-miami?search={search_term_string}",
+        "target": "https://www.tablacatering.com/locations/full-service-catering-miami?search={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -992,7 +992,7 @@ const schemas = [
       "@type": "Organization",
       "name": "Tabla Catering",
       "alternateName": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-miami",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-miami",
       "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
       "sameAs": [
         "https://m.facebook.com/tablaindiancatering",
@@ -1002,7 +1002,7 @@ const schemas = [
 
   },
   {
-    url: "/locations/catering-services-orlando",
+    url: "/locations/full-service-catering-orlando",
     local_schema:
     {
 
@@ -1014,9 +1014,9 @@ const schemas = [
 
       "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
 
-      "@id": "https://www.tablacatering.com/catering-services-orlando/#restaurant",
+      "@id": "https://www.tablacatering.com/full-service-catering-orlando/#restaurant",
 
-      "url": "https://www.tablacatering.com/catering-services-orlando",
+      "url": "https://www.tablacatering.com/full-service-catering-orlando",
 
       "telephone": "+1 407-726-4020",
 
@@ -1188,10 +1188,10 @@ const schemas = [
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-orlando",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-orlando",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.tablacatering.com/locations/catering-services-orlando?search={search_term_string}",
+        "target": "https://www.tablacatering.com/locations/full-service-catering-orlando?search={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -1200,7 +1200,7 @@ const schemas = [
       "@type": "Organization",
       "name": "Tabla Catering",
       "alternateName": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-orlando",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-orlando",
       "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
       "sameAs": [
         "https://m.facebook.com/tablaindiancatering",
@@ -1210,7 +1210,7 @@ const schemas = [
 
   },
   {
-    url: "/locations/catering-services-jacksonville",
+    url: "/locations/full-service-catering-jacksonville",
     local_schema: {
       "@context": "https://schema.org",
 
@@ -1220,9 +1220,9 @@ const schemas = [
 
       "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
 
-      "@id": "https://www.tablacatering.com/locations/catering-services-jacksonville/#restaurant",
+      "@id": "https://www.tablacatering.com/locations/full-service-catering-jacksonville/#restaurant",
 
-      "url": "https://www.tablacatering.com/locations/catering-services-jacksonville",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
 
       "telephone": "+1 407-726-4020",
 
@@ -1429,10 +1429,10 @@ const schemas = [
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-jacksonville",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.tablacatering.com/locations/catering-services-jacksonville?search={search_term_string}",
+        "target": "https://www.tablacatering.com/locations/full-service-catering-jacksonville?search={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -1441,7 +1441,7 @@ const schemas = [
       "@type": "Organization",
       "name": "Tabla Catering",
       "alternateName": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-jacksonville",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
       "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
       "sameAs": [
         "https://m.facebook.com/tablaindiancatering",
@@ -1451,7 +1451,7 @@ const schemas = [
 
   },
   {
-    url: "/locations/catering-services-west-palm-beach",
+    url: "/locations/full-service-catering-west-palm-beach",
     faq_schema: {
 
       "@context": "https://schema.org",

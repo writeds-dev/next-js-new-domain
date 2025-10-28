@@ -212,13 +212,13 @@ export const metadata: Metadata = {
  
   ],
   alternates: {
-    canonical: "https://www.tablacatering.com/locations/catering-services-west-palm-beach",
+    canonical: "https://www.tablacatering.com/locations/full-service-catering-west-palm-beach",
   },
   openGraph: {
     title: "Indian & Wedding Catering Services in West Palm Beach | Tabla ",
     description:
       "Tabla Catering offers premium Indian and wedding catering services in West Palm Beach. Delight your guests with authentic flavors and exquisite menus.",
-    url: "https://www.tablacatering.com/locations/catering-services-west-palm-beach",
+    url: "https://www.tablacatering.com/locations/full-service-catering-west-palm-beach",
     siteName: "Tabla Indian Catering",
     images: [
       {

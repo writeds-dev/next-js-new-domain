@@ -280,13 +280,13 @@ export const metadata: Metadata = {
     "Event catering services Miami",
   ],
   alternates: {
-    canonical: "https://www.tablacatering.com/locations/catering-services-miami",
+    canonical: "https://www.tablacatering.com/locations/full-service-catering-miami",
   },
   openGraph: {
     title: "Full-Service Catering in Miami | Tabla Indian Catering",
     description:
       "Enjoy exceptional full-service catering in Miami with Tabla Indian Catering. From weddings to corporate events, we deliver authentic flavors and seamless service.",
-    url: "https://www.tablacatering.com/locations/catering-services-miami",
+    url: "https://www.tablacatering.com/locations/full-service-catering-miami",
     siteName: "Tabla Indian Catering",
     images: [
       {
