@@ -8,11 +8,6 @@ import { notFound } from "next/navigation";
 import React from "react";
 import Head from "next/head";
 import ContactExpert from "@/components/contract/Advertise/Advertise";
-
-// 💡 FIX 1: Add mock imports for the icons to resolve the errors.
-// You'll need to install 'react-icons' (`npm install react-icons` or `yarn add react-icons`)
-// or replace these with icons from your own library.
-const FaCompass = ({ size }: { size: number }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM15.5 8.5L12 17l-3.5-8.5L12 7l3.5 1.5z"/></svg>;
 const FaCheckCircle = ({ size }: { size: number }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>;
 
 // Define types for the blog and blog list
