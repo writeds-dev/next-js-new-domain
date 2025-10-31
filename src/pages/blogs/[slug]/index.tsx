@@ -7,6 +7,8 @@ import { GetServerSideProps } from "next";
 import { notFound } from "next/navigation";
 import React from "react";
 import Head from "next/head";
+import ContactExpert from "@/components/contract/Advertise/Advertise";
+const FaCheckCircle = ({ size }: { size: number }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>;
 
 // Define types for the blog and blog list
 interface BlogImage {
@@ -59,12 +61,61 @@ interface BlogData {
   images: BlogImage;
 }
 
+// New interface for TOC items
+interface TocItem {
+  id: string;
+  text: string;
+  level: number;
+}
+
 interface BlogDetailProps {
   blog: BlogData;
   blogList: BlogData[];
+  toc: TocItem[]; // Added TOC property
 }
 
-export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
+// ----------------------------------------------------------------------
+// Table of Contents (TOC) Component
+// ----------------------------------------------------------------------
+
+const TableOfContents = ({ toc }: { toc: TocItem[] }) => {
+  // Only render if there are 2 or more items in the TOC
+  if (toc.length <= 1) return null; 
+
+  return (
+    <div className="hidden xl:block">
+      <aside className="sticky top-24 bg-gradient-to-tr from-gray-100 via-white to-gray-200 border p-4 ">
+        <h2 className="text-xl  bg-red-800 text-white p-4 mb-3 flex items-center  gap-2 ">
+         ✦︎ Blog Highlights
+        </h2>
+        <nav aria-label="Article sections">
+          <ul className="space-y-2 max-h-[70vh] overflow-auto pr-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+            {toc.map((h) => (
+              <div key={h.id}>
+                <a
+                  href={`#${h.id}`}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-md transition bg-white hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:underline ${
+                    h.level === 1 ? 'pl-6 text-sm' : 'pl-3 font-medium'
+                  }`}
+                >
+                  <span className="flex items-center justify-center h-7 w-7 rounded-full text-green-500 transition-transform duration-200 ease-in-out hover:scale-110">
+                    <FaCheckCircle size={16} />
+                  </span>
+                  {/* Clean up HTML from text for display */}
+                  <span className="font-normal text-gray-800" dangerouslySetInnerHTML={{ __html: h.text.replace(/<[^>]*>?/gm, "").trim() }} />
+                </a>
+              </div>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+
+  );
+};
+
+
+export default function BlogDetail({ blog, blogList, toc }: BlogDetailProps) {
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"
@@ -89,25 +140,27 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
         <meta property="og:type" content="website" />
         <meta property="og:title" content={blog?.metaData?.title} />
         <meta property="og:description" content={blog?.metaData?.description} />
-        {/* <meta property="og:image" content={image} />
-        <meta property="og:url" content={url} /> */}
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={blog?.metaData?.title} />
         <meta name="twitter:description" content={blog?.metaData?.description} />
-        {/* <meta name="twitter:image" content={image} /> */}
 
-        blog?.metaData?.faqSchema &&   <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: String(blog?.metaData?.faqSchema) }}
-      />
+        {blog?.metaData?.faqSchema ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: String(blog?.metaData?.faqSchema) }}
+            key="faq-schema"
+          />
+        ) : null}
 
-     blog?.metaData?.generalSchema &&  <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: String(blog?.metaData?.generalSchema) }}
-      />
-
+        {blog?.metaData?.generalSchema ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: String(blog?.metaData?.generalSchema) }}
+            key="general-schema"
+          />
+        ) : null}
       </Head>
 
       <Layout>
@@ -144,19 +197,21 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
 
         <section id="blog-details" className="blogdetails-area pb-6 pt-6">
           <div className="max-w-7xl px-4 mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 detail-outer">
+            
+            {/* Blog Content (2/3 width) */}
             <div className="md:col-span-2 blog-left">
               <div className="content-img relative mb-4">
-               
+
                 <Image
                   width={900}
                   height={400}
-                  className="object-cover mb-2 rounded-xl"
+                  className="object-cover mb-2"
                   src={blog?.images?.imageUrl?.original}
                   alt={blog?.images?.altText}
                 />
-                <div className="detail-date">
-                  <span className="day">{new Date(blog?.activityDate).getDate()}</span>
-                  <span className="month">{monthNames[new Date(blog?.activityDate).getMonth()]}</span>
+                <div className="detail-date  ">
+                  <span className="day text-sm">{new Date(blog?.activityDate).getDate()}</span>
+                  <span className="month text-sm">{monthNames[new Date(blog?.activityDate).getMonth()]}</span>
                 </div>
               </div>
 
@@ -166,22 +221,22 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
                     return (
                       <React.Fragment key={elem.id}>
                         {elem.data.level === 1 && (
-                          <h1 id={elem.id} className="text-3xl font-semibold mb-4 text-red-800" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <h1 id={elem.id} className="text-3xl font-semibold mb-4 text-red-800 pt-2" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.data.level === 2 && (
-                          <h2 id={elem.id} className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <h2 id={elem.id} className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white pt-2" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.data.level === 3 && (
-                          <h3 id={elem.id} className="text-xl font-semibold mb-4 text-gray-800 dark:text-white" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <h3 id={elem.id} className="text-xl font-semibold mb-4 text-gray-800 dark:text-white pt-2" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.data.level === 4 && (
-                          <h4 id={elem.id} className="text-lg font-semibold mb-4 text-gray-800 dark:text-white" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <h4 id={elem.id} className="text-lg font-semibold mb-4 text-gray-800 dark:text-white pt-2" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.data.level === 5 && (
-                          <h5 id={elem.id} className="text-md font-semibold mb-4 text-gray-800 dark:text-white" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <h5 id={elem.id} className="text-md font-semibold mb-4 text-gray-800 dark:text-white pt-2" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                         {elem.data.level === 6 && (
-                          <h6 id={elem.id} className="text-sm font-semibold mb-4 text-gray-800 dark:text-white" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
+                          <h6 id={elem.id} className="text-sm font-semibold mb-4 text-gray-800 dark:text-white pt-2" dangerouslySetInnerHTML={{ __html: elem.data.text || '' }} />
                         )}
                       </React.Fragment>
                     );
@@ -282,7 +337,7 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
                 <Image
                   width={50}
                   height={30}
-                  className="rounded-t-2xl w-full object-cover"
+                  className="rounded-full w-12 h-12 object-cover mr-4" 
                   src={blog?.writer?.image?.imageUrl?.key}
                   alt={blog?.writer?.image?.altText}
                 />
@@ -298,36 +353,45 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
                 <Form />
               </div>
             </div>
+            <div className="p-0 pt-0 blog-right h-full">
+              {/* Table of Contents is placed here */}
+              <TableOfContents toc={toc} />
 
-            {/* Featured Posts */}
-            <div className="p-6 pt-0 featured-posts">
-              <h2 className="text-2xl font-semibold text-red-900 mb-4">
-                - Featured Posts
-              </h2>
-              <div className="featured-posts-inner pr-4">
-                {blogList.map((blog) => (
-                  <div key={blog._id} className="flex items-start flex-col space-y-4 pb-4 border-b border-gray-200">
-                    <Image
-                      width={400}
-                      height={140}
-                      className="object-cover mb-2 rounded-lg"
-                      src={blog.images.imageUrl.original}
-                      alt={blog.images.altText || 'Blog Image'}
-                    />
-                    <div>
-                      <h3 className="text-lg font-semibold line-clamp-2">
-                        <Link href={`/blogs/${blog.urlSlug}`} className="hover:text-blue-500 transition">
-                          {blog.title}
-                        </Link>
-                      </h3>
-                      <p className="text-gray-800 dark:text-gray-300 text-sm line-clamp-2">
-                        {blog.shortDescription}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+              {/* Featured Posts */}
+            <div className="featured-posts">
+  <h2 className="text-2xl bg-red-800 text-white p-5 mb-4 mt-6">
+    ✦︎ Featured Posts
+  </h2>
+  <div className="pr-4">
+    {blogList.slice(0, 3).map((blog) => (
+      <div key={blog._id} className="flex items-start flex-col space-y-4 pb-4 border-b border-gray-200 mb-4">
+        <Image
+          width={400}
+          height={140}
+          className="object-cover mb-2"
+          src={blog.images.imageUrl.original}
+          alt={blog.images.altText || 'Blog Image'}
+        />
+        <div>
+          <h3 className="text-lg font-semibold line-clamp-2">
+            <Link href={`/blogs/${blog.urlSlug}`} className="hover:text-red-700 transition">
+              {blog.title}
+            </Link>
+          </h3>
+          <p className="text-gray-800 dark:text-gray-300 text-sm line-clamp-2">
+            {blog.shortDescription}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+       
+              <div className="mt-2">
+                 <ContactExpert/>
               </div>
             </div>
+           
           </div>
         </section>
       </Layout>
@@ -335,26 +399,41 @@ export default function BlogDetail({ blog, blogList }: BlogDetailProps) {
   );
 }
 
+// ----------------------------------------------------------------------
+// Server-Side Props (Data Fetching and TOC Generation)
+// ----------------------------------------------------------------------
+
 export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   try {
-    const blog = await axios.get(
+    const blogResponse = await axios.get(
       `https://api.tablacuisine.com/api/website/activity/${params?.slug}?website=TABLACATERING`
     );
 
-    if (!blog.data?.['status']) {
+    if (!blogResponse.data?.['status']) {
       notFound();
     }
 
-    const blogDetails = await axios.get(
+    const blog: BlogData = blogResponse.data.data;
+    const toc: TocItem[] = blog.body.blocks
+     
+.filter(block => block.type === 'header' && block.data.text && block.data.level === 2)
+      .map(block => ({
+        id: block.id,
+        text: block.data.text || '',
+        level: block.data.level as number,
+      }));
+    // ----------------------------
+
+    const blogListResponse = await axios.get(
       `https://api.tablacuisine.com/api/website/activity?pagination=true&type=BLOG&page=1&limit=6&website=TABLACATERING`
     );
 
-    const blogList = blogDetails.data.data.filter(
-      (res: BlogData) => res._id !== blog.data.data._id
+    const blogList: BlogData[] = blogListResponse.data.data.filter(
+      (res: BlogData) => res._id !== blog._id
     );
 
     return {
-      props: { blog: blog.data.data, blogList: blogList },
+      props: { blog, blogList, toc }, // Pass the generated TOC array
     };
   } catch (error) {
     console.log(error);
