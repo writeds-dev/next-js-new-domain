@@ -1,23 +1,81 @@
 import "./index.scss";
-import Link from "next/link";
 import Image from "next/image";
-
+import Form from "@/shared/appForm"; 
+import {usePathname } from "next/navigation"; 
+import React, { useState } from "react"; 
+import { Dialog, DialogTitle, DialogContent, Box, IconButton, Typography } from "@mui/material"; 
+import CloseIcon from "@mui/icons-material/Close";
+import { MdOutlineMenuBook } from "react-icons/md";
 export interface ServiceData {
-  title?: string;
-  description?: string;
-  serviceImage: string;
-  logoAlt: string;
-  link: {
-    href: string;
-    label?: string;
-  };
+  title?: string;
+  description?: string;
+  serviceImage: string;
+  logoAlt: string;
+  link: {
+    href: string;
+    label?: string;
+  };
 }
 
 interface ServiceSectionProps {
-  data: ServiceData[];
+  data: ServiceData[];
 }
+const MainFormModal = ({ open, handleClose, serviceTitle }: { open: boolean, handleClose: () => void, serviceTitle: string }) => (
+    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+      <Box>
+        <Box
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
+          className="bg-[#a50d12] text-white"
+          gap={3}
+          px={2}
+          pt={1.2}
+          pb={1}
+        >
+          <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+            <MdOutlineMenuBook className="me-1" /> Inquiry for: {serviceTitle}
+          </DialogTitle>
+          <IconButton onClick={handleClose}>
+            <CloseIcon className="text-white" />
+          </IconButton>
+        </Box>
+        <DialogContent sx={{ py: 3 }}>
+          <Typography variant="h6" className="text-center mb-4">
+            Please fill out the form below.
+          </Typography>
+          <Form />
+        </DialogContent>
+      </Box>
+    </Dialog>
+);
+
+// ---
 
 export default function Service({ data }: ServiceSectionProps) {
+  // Use usePathname for current path in App Router
+  const currentPathname = usePathname(); 
+  const specialDealPath = "/special-deal-catering"; 
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState("");
+
+  const handleCloseModal = () => setIsModalOpen(false);
+
+  const handleButtonClick = (e: React.MouseEvent<HTMLAnchorElement>, item: ServiceData) => {
+    if (currentPathname === specialDealPath) { 
+      e.preventDefault(); 
+      e.stopPropagation(); 
+
+      setModalTitle(item.title || "Special Deal Service");
+      setIsModalOpen(true);
+      console.log(`Modal opened for: ${item.title}`);
+    }
+  };
+  
+  const isOnSpecialDealPage = currentPathname === specialDealPath;
+
+
   return (
     <>
       <section id="service" className="service-area pt-16 pb-8">
@@ -55,19 +113,28 @@ export default function Service({ data }: ServiceSectionProps) {
                     </p>
                   )}
                 </div>
+                
                 {item.link.label && (
-                  <Link
-                    className="w-full text-center block bg-red-800 mt-6 text-white py-2.5 px-4 rounded font-medium hover:bg-red-800 transition-colors duration-200"
-                    href={item.link.href} aria-label={`Explore Catering for ${item.title}`}
+                  <a
+                    className="w-full text-center block bg-red-800 mt-6 text-white py-2.5 px-4 rounded font-medium hover:bg-red-800 transition-colors duration-200 cursor-pointer"
+                    href={item.link.href} 
+                    onClick={(e) => handleButtonClick(e, item)}
+                    aria-label={isOnSpecialDealPage ? `Inquire about ${item.title}` : `Explore Catering for ${item.title}`}
                   >
                     {item.link.label}
-                  </Link>
+                  </a>
                 )}
               </div>
             ))}
           </div>
         </div>
       </section>
+      
+      <MainFormModal 
+        open={isModalOpen} 
+        handleClose={handleCloseModal} 
+        serviceTitle={modalTitle} 
+      />
     </>
   );
 }
