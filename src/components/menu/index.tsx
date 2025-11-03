@@ -14,12 +14,14 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
-import { Formik, Form } from "formik";
+import { Formik } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import { useRouter } from "next/router";
 import { downloadHomeMenu } from "@/shared/emailTemplate/homeMenu";
 import { PhoneNumberUtil } from 'google-libphonenumber';
+// Renaming the imported Form to MainForm to avoid collision with Formik's internal Form or native <form>
+import MainForm from "@/shared/appForm"; 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
 
@@ -38,6 +40,7 @@ const validationSchema = Yup.object({
       if (!value) return false;
       try {
         const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        // NOTE: You might want to adjust the country code if not only "US" numbers are expected
         return phoneUtil.isValidNumber(parsedNumber);
       } catch (error) {
         console.log(error, "This is error ...");
@@ -70,21 +73,83 @@ interface MenuProps {
 
 type SelectedMenu = { pdfUrl?: string; title?: string } | null;
 
+// --- Main Form Modal Component updated to fix prop error ---
+const MainFormModal = ({ open, handleClose }: { open: boolean, handleClose: () => void }) => (
+  <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+    <Box>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        className="bg-[#a50d12] text-white"
+        gap={3}
+        px={2}
+        pt={1.2}
+        pb={1}
+      >
+        <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+          <MdOutlineMenuBook className="me-1" /> Special Deal Inquiry
+        </DialogTitle>
+        <IconButton onClick={handleClose}>
+          <CloseIcon className="text-white" />
+        </IconButton>
+      </Box>
+      <DialogContent sx={{ py: 3 }}>
+        {/* FIX: Removed 'onClose={handleClose}' because the imported MainForm 
+           component does not accept this prop, causing the error. 
+           Your imported MainForm must handle closure/redirection internally 
+           after successful submission. 
+        */}
+        <MainForm /> 
+      </DialogContent>
+    </Box>
+  </Dialog>
+);
+// --------------------------------------------------------------------------
+
+
 export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
-  const [formModalOpen, setFormModalOpen] = useState(false);
+  const [downloadMenuModalOpen, setDownloadMenuModalOpen] = useState(false);
+  const [mainFormModalOpen, setMainFormModalOpen] = useState(false);
   const [selectedMenu, setSelectedMenu] = useState<SelectedMenu>(null);
   const router = useRouter();
 
-  const handleOpenForm = (
+  // 1. Identify the Special Route
+  const isSpecialDealRoute = router.pathname === "/special-deal-catering";
+
+  // Handlers for the Download Menu Form
+  const handleOpenDownloadMenuForm = (
     e: React.MouseEvent<HTMLButtonElement>,
     menu: SelectedMenu
   ) => {
     e.preventDefault();
     setSelectedMenu(menu);
-    setFormModalOpen(true);
+    setDownloadMenuModalOpen(true);
   };
 
-  const handleCloseForm = () => setFormModalOpen(false);
+  const handleCloseDownloadMenuForm = () => setDownloadMenuModalOpen(false);
+
+  // Handlers for the Main Form Modal
+  const handleOpenMainForm = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setMainFormModalOpen(true);
+  };
+
+  const handleCloseMainForm = () => setMainFormModalOpen(false);
+
+
+  // 3. Update main `handleOpenForm` to use the correct handler based on the route
+  const handleOpenForm = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    menu: SelectedMenu
+  ) => {
+    if (isSpecialDealRoute) {
+      handleOpenMainForm(e); // Open the Main Form on the special route
+    } else {
+      handleOpenDownloadMenuForm(e, menu); // Open the Download Menu form otherwise
+    }
+  };
+
 
   const handleSubmit = async (
     values: FormValues,
@@ -133,7 +198,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       });
 
       console.log("Forms API response:", resp.data);
-      setFormModalOpen(false);
+      setDownloadMenuModalOpen(false); // Close the download menu modal
       router.push("/thankyou");
 
     } catch (error: any) {
@@ -151,6 +216,10 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       setSubmitting(false);
     }
   };
+
+  const buttonLabel = isSpecialDealRoute ? "Inquire Now" : "View Full Menu";
+  const ariaLabelPrefix = isSpecialDealRoute ? "Inquire about Special Deal" : "View Full Menu";
+
   return (
     <section id="menu" className="catering-menu-wrapper py-20">
       <div className="max-w-6xl mx-auto px-6">
@@ -167,6 +236,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         <article key={index} className={`${section.bgClass} mb-20`}>
           <div className="max-w-6xl mx-auto px-6">
             <div className="flex flex-wrap items-center justify-center relative">
+              
               {index % 2 === 1 && (
                 <div className="image-area-width">
                   <div className="cat-left-onlyimg">
@@ -199,15 +269,16 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                         </li>
                       ))}
                     </ul>
+                    {/* The click handler remains handleOpenForm */}
                     <button
                       type="button"
                       onClick={(e) =>
                         handleOpenForm(e, { pdfUrl: section.pdfUrl, title: section.title })
                       }
                       className="cursor-pointer catering-menu_start-button bg-white font-semibold rounded py-2 px-3 text-red-900"
-                      aria-label={`View Full Menu – ${section.ariaLabel}`}
+                      aria-label={`${ariaLabelPrefix} – ${section.ariaLabel}`}
                     >
-                      View Full Menu
+                      {buttonLabel}
                     </button>
                   </div>
                 </div>
@@ -230,6 +301,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         </article>
       ))}
 
+      {/* Convention Plan section */}
       {conventionPlan && (
         <div className="relative py-10 px-6">
           <Image
@@ -260,7 +332,8 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         </div>
       )}
 
-      <Dialog open={formModalOpen} onClose={handleCloseForm} maxWidth="xs" fullWidth>
+      {/* --- Download Menu Dialog (for non-special-deal routes) --- */}
+      <Dialog open={downloadMenuModalOpen} onClose={handleCloseDownloadMenuForm} maxWidth="xs" fullWidth>
         <Box>
           <Box
             display="flex"
@@ -277,25 +350,23 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                 <MdOutlineMenuBook className="me-1" /> Download Menu
               </DialogTitle>
             </div>
-            <IconButton onClick={handleCloseForm}>
+            <IconButton onClick={handleCloseDownloadMenuForm}>
               <CloseIcon className="text-white" />
             </IconButton>
           </Box>
-
-
 
           <Formik<FormValues>
             initialValues={{ fullName: "", email: "", phone: "" }}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {({ values, errors, touched, handleChange, handleBlur, isSubmitting }) => (
-              <Form>
+            {/* FIX: Use Formik's render props for the form element and submission */}
+            {({ values, errors, touched, handleChange, handleBlur, isSubmitting, handleSubmit: formikHandleSubmit }) => (
+              // Use a standard HTML <form> and hook up Formik's submission handler
+              <form onSubmit={formikHandleSubmit}>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">
-                    <Typography variant="body2" mb={1}>
-                      Full Name
-                    </Typography>
+                    <Typography variant="body2" mb={1}>Full Name</Typography>
                     <TextField
                       label="Enter your Name"
                       type="text"
@@ -311,9 +382,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                   </div>
 
                   <div className="mb-4">
-                    <Typography variant="body2" mb={1}>
-                      Email ID
-                    </Typography>
+                    <Typography variant="body2" mb={1}>Email ID</Typography>
                     <TextField
                       label="Enter your Email ID"
                       type="email"
@@ -329,9 +398,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                   </div>
 
                   <div className="mb-4">
-                    <Typography variant="body2" mb={1}>
-                      Phone Number
-                    </Typography>
+                    <Typography variant="body2" mb={1}>Phone Number</Typography>
                     <TextField
                       label="Enter your Phone Number"
                       type="tel"
@@ -353,17 +420,20 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     variant="contained"
                     className="w-full"
                     type="submit"
-
+                    // isSubmitting is correctly available here
                     disabled={isSubmitting || !values.fullName || !values.email || !values.phone}
                   >
                     {isSubmitting ? 'Submitting...' : 'Submit'}
                   </Button>
                 </DialogActions>
-              </Form>
+              </form>
             )}
           </Formik>
         </Box>
       </Dialog>
+      
+      {/* --- Main Form Modal (for the /special-deal-catering route) --- */}
+      <MainFormModal open={mainFormModalOpen} handleClose={handleCloseMainForm} />
     </section>
   );
 }

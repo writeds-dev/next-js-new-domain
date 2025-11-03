@@ -34,35 +34,6 @@ export default function HeroBanner({ data }: HeroBannerProps) {
     imageAlt = "Hero background",
     logoAlt = "Logo icon",
   } = data;
-
-  const [open, setOpen] = React.useState(false);
-  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
-  const closeRef = React.useRef<HTMLButtonElement | null>(null);
-
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      setOpen(true);
-    }, 10000)
-    return () => clearTimeout(timer);
-  }, []);
-
-  React.useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
-
-  React.useEffect(() => {
-    if (open) {
-      closeRef.current?.focus();
-      document.documentElement.classList.add("overflow-hidden");
-    } else {
-      triggerRef.current?.focus();
-      document.documentElement.classList.remove("overflow-hidden");
-    }
-  }, [open]);
-
   return (
     <section
       id="home"
