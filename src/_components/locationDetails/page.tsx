@@ -134,7 +134,6 @@ export default async function InnerLocationDetails({
     {/* --- Case 2: Form Modal CTA --- */}
     {sec.cta.showFormModal && (
       <div>
-        asdsad
         <FormModal hideTitle={true} buttonLabel={sec.cta.text} />
       </div>
     )}
@@ -142,11 +141,10 @@ export default async function InnerLocationDetails({
     {/* --- Case 3: Download Menu Modal CTA --- */}
     {sec.cta.downloadMenu && (
       <div>
-        hiiiii
         <DownloadMenu
           pdfUrl={
             sec.cta.downloadMenu ||
-            "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
+            "https://stag.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
           }
           buttonLabel={sec.cta.text || "Download Menu"}
         />
