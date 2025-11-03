@@ -1,8 +1,7 @@
 import "./index.scss";
-import Link from "next/link";
 import Image from "next/image";
 import Form from "@/shared/appForm"; 
-import { useRouter, usePathname } from "next/navigation"; 
+import {  usePathname } from "next/navigation"; 
 import React, { useState } from "react"; 
 import { Dialog, DialogTitle, DialogContent, Box, IconButton, Typography } from "@mui/material"; 
 import CloseIcon from "@mui/icons-material/Close";
