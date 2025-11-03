@@ -53,7 +53,7 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Explore Packages",
-        url: "https://www.tablacatering.com/services/wedding-catering-service",
+        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
       },
     },
     {

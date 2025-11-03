@@ -6,6 +6,7 @@ import Link from "next/link";
 import React from "react";
 import { TiTick } from "react-icons/ti";
 import FormModal from "../FormModal";
+import DownloadMenu from "../downloadMenu";
 
 type HeroType = {
   images: {
@@ -24,7 +25,9 @@ type SectionType = {
   text: object;
   cta: {
     text: string;
-    url: string;
+    downloadMenu?: string;
+    showFormModal?: boolean;
+    url?: string;
   };
 };
 
@@ -115,20 +118,43 @@ export default async function InnerLocationDetails({
                 {Array.isArray(sec.text) && (sec.text as string[]).map((p, idx) => (
                   <p key={idx} className="text-gray-700 mt-4 dark:text-gray-200" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
-                {sec.cta && sec.cta.text &&
-                  <div className="mt-6">
-                    {sec.cta && !(sec.cta as any).showFormModal && <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
-                      <span className="relative z-10">{sec.cta.text}</span>
-                    </Link>}
+{sec.cta && sec.cta.text && (
+  <div className="mt-6">
+    {/* --- Case 1: Normal Link CTA --- */}
+    {sec.cta.url && !sec.cta.showFormModal && !sec.cta.downloadMenu && (
+      
+      <Link
+        href={sec.cta.url}
+        className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all hover:opacity-90"
+      >
+        <span className="relative z-10">{sec.cta.text}</span>
+      </Link>
+    )}
 
-                    {sec.cta && (sec.cta as any).showFormModal && 
-                    <div className="">
-                      <FormModal hideTitle={true} buttonLabel={sec.cta.text} />
-                    </div>
-                      }
+    {/* --- Case 2: Form Modal CTA --- */}
+    {sec.cta.showFormModal && (
+      <div>
+        asdsad
+        <FormModal hideTitle={true} buttonLabel={sec.cta.text} />
+      </div>
+    )}
 
-                  </div>
-                }
+    {/* --- Case 3: Download Menu Modal CTA --- */}
+    {sec.cta.downloadMenu && (
+      <div>
+        hiiiii
+        <DownloadMenu
+          pdfUrl={
+            sec.cta.downloadMenu ||
+            "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
+          }
+          buttonLabel={sec.cta.text || "Download Menu"}
+        />
+      </div>
+    )}
+  </div>
+)}
+
               </div>
             </div>
           </div>
@@ -157,9 +183,9 @@ export default async function InnerLocationDetails({
               </p>
             ))}
             <div className="mt-6">
-              <Link href="/contactus" className="px-5 py-3 bg-red-800 text-white rounded hover:bg-red-900 transition">
-                Contact Us
-              </Link>
+              <div className="">
+                      <FormModal hideTitle={true} buttonLabel="Contact Us" />
+                </div>
             </div>
           </div>
         </div>
