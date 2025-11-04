@@ -34,9 +34,6 @@ export default function HeroBanner({ data }: HeroBannerProps) {
     imageAlt = "Hero background",
     logoAlt = "Logo icon",
   } = data;
-
-  // REMOVED: Unused state (open, setOpen) and refs (triggerRef, closeRef).
-
   return (
     <section
       id="home"

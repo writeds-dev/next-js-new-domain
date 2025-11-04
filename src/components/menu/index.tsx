@@ -40,6 +40,7 @@ const validationSchema = Yup.object({
       if (!value) return false;
       try {
         const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        // NOTE: You might want to adjust the country code if not only "US" numbers are expected
         return phoneUtil.isValidNumber(parsedNumber);
       } catch (error) {
         console.log(error, "This is error ...");
@@ -129,7 +130,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
     menu: SelectedMenu
   ) => {
     if (isSpecialDealRoute) {
-      handleOpenMainForm(e);
+      handleOpenMainForm(e); // Open the Main Form on the special route
     } else {
       handleOpenDownloadMenuForm(e, menu);
     }
@@ -183,7 +184,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       });
 
       console.log("Forms API response:", resp.data);
-      setDownloadMenuModalOpen(false);
+      setDownloadMenuModalOpen(false); // Close the download menu modal
       router.push("/thankyou");
 
     } catch (error: any) {
@@ -400,6 +401,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     variant="contained"
                     className="w-full"
                     type="submit"
+                    // isSubmitting is correctly available here
                     disabled={isSubmitting || !values.fullName || !values.email || !values.phone}
                   >
                     {isSubmitting ? 'Submitting...' : 'Submit'}
@@ -410,6 +412,8 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           </Formik>
         </Box>
       </Dialog>
+      
+      {/* --- Main Form Modal (for the /special-deal-catering route) --- */}
       <MainFormModal open={mainFormModalOpen} handleClose={handleCloseMainForm} />
     </section>
   );

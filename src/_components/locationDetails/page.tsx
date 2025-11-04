@@ -1,10 +1,12 @@
-
 import AccordionList from "@/_components/accordionList";
 import Carousel from "@/_components/carousel";
 import Layout from "@/components/shared/layout";
 import Image from "next/image";
 import Link from "next/link";
+import React from "react";
 import { TiTick } from "react-icons/ti";
+import FormModal from "../FormModal";
+import DownloadMenu from "../downloadMenu";
 
 type HeroType = {
   images: {
@@ -18,11 +20,14 @@ type HeroType = {
 
 type SectionType = {
   image: string;
+  sectionId: any;
   title: string;
   text: object;
-   cta: {
+  cta: {
     text: string;
-    url: string;
+    downloadMenu?: string;
+    showFormModal?: boolean;
+    url?: string;
   };
 };
 
@@ -86,41 +91,68 @@ export default async function InnerLocationDetails({
 
       {/* Dynamic Sections */}
       <section className="about-area mb-14">
-        {sections.map((sec:{image: string, title: string, text: object,  cta: {text: string; url: string; }}, i:number) => (
+        {sections.map((sec, i) => (
           <div
-            key={i}
+            id={sec.sectionId}
+            key={sec.sectionId || i}
             className={`about-inner-area relative ${i % 2 === 1 ? "bg-gray-50 dark:bg-[#141414]" : ""}`}
           >
             <div className="flex flex-col lg:flex-row items-center justify-center md:gap-6 gap-6 pt-14 pb-14 max-w-6xl mx-auto px-6">
-              <div
-                className={`about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center`}
-              >
+              <div className="about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center">
                 <div className="loc-image-box">
-                <Image
-                  className="object-cover rounded-lg"
-                  src={sec.image}
-                  width={500}
-                  height={500}
-                  priority
-                  alt={sec.title}
-                />
-                <div className="line-left"></div>
-                <div className="line-right"></div>
+                  <Image
+                    className="object-cover rounded-lg"
+                    src={sec.image}
+                    width={500}
+                    height={500}
+                    priority
+                    alt={sec.title}
+                  />
+                  <div className="line-left"></div>
+                  <div className="line-right"></div>
                 </div>
               </div>
-              <div
-                className={`about-right w-full lg:w-1/2`}
-              >
+              <div className="about-right w-full lg:w-1/2">
                 <h2 className="text-3xl md:text-4xl text-red-800 font-semibold">{sec.title}</h2>
                 <div className="w-16 h-1 bg-red-900 mb-6 mt-2"></div>
-                {Array.isArray(sec.text) && sec.text.map((p: string, idx: number) => (
-                  <p key={idx} className="text-gray-700 mt-4 dark:text-white" dangerouslySetInnerHTML={{ __html: p }}></p>
+                {Array.isArray(sec.text) && (sec.text as string[]).map((p, idx) => (
+                  <p key={idx} className="text-gray-700 mt-4 dark:text-gray-200" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
-                {/* <div className="mt-6">
-                  <Link href={sec.cta.url} className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all">
-                    <span className="relative z-10">{sec.cta.text}</span>
-                  </Link>
-                </div> */}
+{sec.cta && sec.cta.text && (
+  <div className="mt-6">
+    {/* --- Case 1: Normal Link CTA --- */}
+    {sec.cta.url && !sec.cta.showFormModal && !sec.cta.downloadMenu && (
+      
+      <Link
+        href={sec.cta.url}
+        className="relative px-4 py-3 cursor-pointer items-center justify-center rounded overflow-hidden bg-red-800 text-white transition-all hover:opacity-90"
+      >
+        <span className="relative z-10">{sec.cta.text}</span>
+      </Link>
+    )}
+
+    {/* --- Case 2: Form Modal CTA --- */}
+    {sec.cta.showFormModal && (
+      <div>
+        <FormModal hideTitle={true} buttonLabel={sec.cta.text} />
+      </div>
+    )}
+
+    {/* --- Case 3: Download Menu Modal CTA --- */}
+    {sec.cta.downloadMenu && (
+      <div>
+        <DownloadMenu
+          pdfUrl={
+            sec.cta.downloadMenu ||
+            "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
+          }
+          buttonLabel={sec.cta.text || "Download Menu"}
+        />
+      </div>
+    )}
+  </div>
+)}
+
               </div>
             </div>
           </div>
@@ -142,16 +174,16 @@ export default async function InnerLocationDetails({
           <div className="location-choose-text md:w-1/2 md:pl-10">
             <h3 className="text-red-800 text-2xl font-bold mb-2">Why Choose Tabla Food Catering?</h3>
             <div className="w-16 h-1 bg-red-800 mb-4"></div>
-            {whyChooseUs.points.map((point:string, i:number) => (
-              <p key={i} className="text-gray-600 mb-2 flex items-start gap-2">
+            {whyChooseUs.points.map((point: string, i: number) => (
+              <p key={i} className="text-gray-600 dark:text-gray-200 mb-2 flex items-start gap-2">
                 <TiTick className="w-8 h-5 text-red-800 mt-1" />
                 {point}
               </p>
             ))}
             <div className="mt-6">
-              <Link href="contact" className="px-5 py-3 bg-red-800 text-white rounded hover:bg-red-900 transition">
-                Contact Us
-              </Link>
+              <div className="">
+                      <FormModal hideTitle={true} buttonLabel="Contact Us" />
+                </div>
             </div>
           </div>
         </div>
@@ -172,7 +204,7 @@ export default async function InnerLocationDetails({
             <div className="overlay-img text-white">
               <Image
                 className="w-full h-auto object-cover small-height"
-                 src={weddingCta.images.overlay}
+                src={weddingCta.images.overlay}
                 width={400}
                 height={250}
                 priority
@@ -180,11 +212,11 @@ export default async function InnerLocationDetails({
               />
               <div className="overlay-text">
                 <h2 className="text-xl md:text-2xl font-bold mb-2">
-                 {weddingCta.overlayTitle}
+                  {weddingCta.overlayTitle}
                 </h2>
                 <div className="border-t border-yellow-300 w-10 my-2"></div>
                 <p className="text-sm md:text-base mb-4" dangerouslySetInnerHTML={{ __html: weddingCta.overlayText }}>
-                 
+
                 </p>
               </div>
             </div>
@@ -197,6 +229,9 @@ export default async function InnerLocationDetails({
 
       {/* Accordion */}
       <AccordionList accordionData={accordion} />
+
+
+
     </Layout>
   );
 }

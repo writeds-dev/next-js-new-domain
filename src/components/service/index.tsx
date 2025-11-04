@@ -1,10 +1,10 @@
 "use client"
 import "./index.scss";
 import Image from "next/image";
-import Form from "@/shared/appForm"; 
-import {usePathname } from "next/navigation"; 
-import React, { useState } from "react"; 
-import { Dialog, DialogTitle, DialogContent, Box, IconButton, Typography } from "@mui/material"; 
+import Form from "@/shared/appForm";
+import {usePathname } from "next/navigation";
+import React, { useState } from "react";
+import { Dialog, DialogTitle, DialogContent, Box, IconButton, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
 export interface ServiceData {
@@ -17,7 +17,7 @@ export interface ServiceData {
   label?: string;
  };
 }
-
+ 
 interface ServiceSectionProps {
  data: ServiceData[];
 }
@@ -50,33 +50,33 @@ const MainFormModal = ({ open, handleClose, serviceTitle }: { open: boolean, han
       </Box>
     </Dialog>
 );
-
+ 
 // ---
-
+ 
 export default function Service({ data }: ServiceSectionProps) {
   // Use usePathname for current path in App Router
-  const currentPathname = usePathname(); 
-  const specialDealPath = "/special-deal-catering"; 
-
+  const currentPathname = usePathname();
+  const specialDealPath = "/special-deal-catering";
+ 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
-
+ 
   const handleCloseModal = () => setIsModalOpen(false);
-
+ 
   const handleButtonClick = (e: React.MouseEvent<HTMLAnchorElement>, item: ServiceData) => {
-    if (currentPathname === specialDealPath) { 
-      e.preventDefault(); 
-      e.stopPropagation(); 
-
+    if (currentPathname === specialDealPath) {
+      e.preventDefault();
+      e.stopPropagation();
+ 
       setModalTitle(item.title || "Special Deal Service");
       setIsModalOpen(true);
       console.log(`Modal opened for: ${item.title}`);
     }
   };
-  
+ 
   const isOnSpecialDealPage = currentPathname === specialDealPath;
-
-
+ 
+ 
   return (
     <>
       <section id="service" className="service-area pt-16 pb-8">
@@ -114,11 +114,11 @@ export default function Service({ data }: ServiceSectionProps) {
                     </p>
                   )}
                 </div>
-                
+               
                 {item.link.label && (
                   <a
                     className="w-full text-center block bg-red-800 mt-6 text-white py-2.5 px-4 rounded font-medium hover:bg-red-800 transition-colors duration-200 cursor-pointer"
-                    href={item.link.href} 
+                    href={item.link.href}
                     onClick={(e) => handleButtonClick(e, item)}
                     aria-label={isOnSpecialDealPage ? `Inquire about ${item.title}` : `Explore Catering for ${item.title}`}
                   >
@@ -130,12 +130,13 @@ export default function Service({ data }: ServiceSectionProps) {
           </div>
         </div>
       </section>
-      
-      <MainFormModal 
-        open={isModalOpen} 
-        handleClose={handleCloseModal} 
-        serviceTitle={modalTitle} 
+     
+      <MainFormModal
+        open={isModalOpen}
+        handleClose={handleCloseModal}
+        serviceTitle={modalTitle}
       />
     </>
   );
 }
+ 
