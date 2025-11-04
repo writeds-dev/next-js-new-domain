@@ -188,14 +188,14 @@ export default async function BlogDetail({ params }: BlogDetailPageProps) {
     if (blog.metaData?.faqSchema) {
       faqSchemaString = JSON.stringify(JSON.parse(String(blog.metaData.faqSchema)));
     }
-  } catch (e) { /* silent fail */ }
+  } catch (_) {  }
 
   let generalSchemaString = null;
   try {
     if (blog.metaData?.generalSchema) {
       generalSchemaString = JSON.stringify(JSON.parse(String(blog.metaData.generalSchema)));
     }
-  } catch (e) { /* silent fail */ }
+  } catch (_) { }
 
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
