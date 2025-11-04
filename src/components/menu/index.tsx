@@ -1,3 +1,4 @@
+"use client"
 import "./index.scss";
 import Image from "next/image";
 import React, { useState } from "react";
@@ -17,11 +18,10 @@ import { MdOutlineMenuBook } from "react-icons/md";
 import { Formik } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
-import { useRouter } from "next/router";
+import { useRouter, usePathname } from "next/navigation";
 import { downloadHomeMenu } from "@/shared/emailTemplate/homeMenu";
 import { PhoneNumberUtil } from 'google-libphonenumber';
-// Renaming the imported Form to MainForm to avoid collision with Formik's internal Form or native <form>
-import MainForm from "@/shared/appForm"; 
+import MainForm from "@/shared/appForm";
 const phoneUtil = PhoneNumberUtil.getInstance();
 
 
@@ -94,24 +94,18 @@ const MainFormModal = ({ open, handleClose }: { open: boolean, handleClose: () =
         </IconButton>
       </Box>
       <DialogContent sx={{ py: 3 }}>
-        <MainForm /> 
+        <MainForm />
       </DialogContent>
     </Box>
   </Dialog>
 );
-// --------------------------------------------------------------------------
-
-
 export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
   const [downloadMenuModalOpen, setDownloadMenuModalOpen] = useState(false);
   const [mainFormModalOpen, setMainFormModalOpen] = useState(false);
   const [selectedMenu, setSelectedMenu] = useState<SelectedMenu>(null);
   const router = useRouter();
-
-  // 1. Identify the Special Route
-  const isSpecialDealRoute = router.pathname === "/special-deal-catering";
-
-  // Handlers for the Download Menu Form
+  const pathname = usePathname();
+  const isSpecialDealRoute = pathname === "/special-deal-catering";
   const handleOpenDownloadMenuForm = (
     e: React.MouseEvent<HTMLButtonElement>,
     menu: SelectedMenu
@@ -130,9 +124,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
   };
 
   const handleCloseMainForm = () => setMainFormModalOpen(false);
-
-
-  // 3. Update main `handleOpenForm` to use the correct handler based on the route
   const handleOpenForm = (
     e: React.MouseEvent<HTMLButtonElement>,
     menu: SelectedMenu
@@ -140,7 +131,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
     if (isSpecialDealRoute) {
       handleOpenMainForm(e);
     } else {
-      handleOpenDownloadMenuForm(e, menu); 
+      handleOpenDownloadMenuForm(e, menu);
     }
   };
 
@@ -230,7 +221,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
         <article key={index} className={`${section.bgClass} mb-20`}>
           <div className="max-w-6xl mx-auto px-6">
             <div className="flex flex-wrap items-center justify-center relative">
-              
+
               {index % 2 === 1 && (
                 <div className="image-area-width">
                   <div className="cat-left-onlyimg">
@@ -263,7 +254,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                         </li>
                       ))}
                     </ul>
-                    {/* The click handler remains handleOpenForm */}
                     <button
                       type="button"
                       onClick={(e) =>
@@ -325,8 +315,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           </div>
         </div>
       )}
-
-      {/* --- Download Menu Dialog (for non-special-deal routes) --- */}
       <Dialog open={downloadMenuModalOpen} onClose={handleCloseDownloadMenuForm} maxWidth="xs" fullWidth>
         <Box>
           <Box
@@ -354,9 +342,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
           >
-            {/* FIX: Use Formik's render props for the form element and submission */}
             {({ values, errors, touched, handleChange, handleBlur, isSubmitting, handleSubmit: formikHandleSubmit }) => (
-              // Use a standard HTML <form> and hook up Formik's submission handler
               <form onSubmit={formikHandleSubmit}>
                 <DialogContent sx={{ pb: 1 }}>
                   <div className="mb-4">

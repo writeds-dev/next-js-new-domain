@@ -1,4 +1,4 @@
-// components/Faq/index.tsx
+"use client"
 import "./index.scss";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";

@@ -177,7 +177,7 @@ const cateringData = {
   },
   link: {
     href: "#home",
-    label: "Start Your Catering Order",
+    label: "Get a Free Catering Quote",
   },
 }
 

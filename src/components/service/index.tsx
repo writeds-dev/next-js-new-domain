@@ -1,3 +1,4 @@
+"use client"
 import "./index.scss";
 import Image from "next/image";
 import Form from "@/shared/appForm"; 
@@ -7,18 +8,18 @@ import { Dialog, DialogTitle, DialogContent, Box, IconButton, Typography } from 
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
 export interface ServiceData {
-  title?: string;
-  description?: string;
-  serviceImage: string;
-  logoAlt: string;
-  link: {
-    href: string;
-    label?: string;
-  };
+ title?: string;
+ description?: string;
+ serviceImage: string;
+ logoAlt: string;
+ link: {
+  href: string;
+  label?: string;
+ };
 }
 
 interface ServiceSectionProps {
-  data: ServiceData[];
+ data: ServiceData[];
 }
 const MainFormModal = ({ open, handleClose, serviceTitle }: { open: boolean, handleClose: () => void, serviceTitle: string }) => (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>

@@ -18,7 +18,6 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      // Dynamically load the Tawk.to script
       const s1 = document.createElement("script");
       s1.async = true;
       s1.src = "https://embed.tawk.to/6822578c8605b9190bc08ce7/1ir32bv91";
@@ -100,8 +99,6 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
-
-        {/* Userway Widget Script */}
         <Script
           id="userway-widget"
           strategy="afterInteractive"
