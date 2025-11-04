@@ -99,11 +99,6 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
-<<<<<<< HEAD
-=======
- 
-        {/* Userway Widget Script */}
->>>>>>> 1f7a3619ced957a569957c2ee56c54aab071a96b
         <Script
           id="userway-widget"
           strategy="afterInteractive"
