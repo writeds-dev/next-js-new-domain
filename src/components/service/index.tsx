@@ -4,7 +4,7 @@ import Image from "next/image";
 import Form from "@/shared/appForm";
 import {usePathname } from "next/navigation";
 import React, { useState } from "react";
-import { Dialog, DialogTitle, DialogContent, Box, IconButton, Typography } from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, Box, IconButton} from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
 export interface ServiceData {
