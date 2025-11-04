@@ -42,9 +42,6 @@ const MainFormModal = ({ open, handleClose, serviceTitle }: { open: boolean, han
           </IconButton>
         </Box>
         <DialogContent sx={{ py: 3 }}>
-          <Typography variant="h6" className="text-center mb-4">
-            Please fill out the form below.
-          </Typography>
           <Form />
         </DialogContent>
       </Box>
