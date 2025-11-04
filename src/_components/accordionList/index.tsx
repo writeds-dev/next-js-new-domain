@@ -12,7 +12,7 @@ export default function AccordionList({accordionData}:any) {
               {item.question}
               </h3>
             </summary>
-            <div className="mt-2 text-gray-700 dark:text-white" dangerouslySetInnerHTML={{ __html: item.answer }}></div>
+            <div className="mt-2 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: item.answer }}></div>
           </details>
         ))}
       </div>

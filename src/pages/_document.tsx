@@ -1,11 +1,11 @@
 import { Html, Head, Main, NextScript } from 'next/document';
-import Document, { DocumentContext } from 'next/document';
+import Document from 'next/document';
 
 class MyDocument extends Document {
-  static async getInitialProps(ctx: DocumentContext) {
-    const initialProps = await Document.getInitialProps(ctx);
-    return { ...initialProps };
-  }
+  // static async getInitialProps(ctx: DocumentContext) {
+  //   const initialProps = await Document.getInitialProps(ctx);
+  //   return { ...initialProps };
+  // }
 
   render() {
     return (
@@ -27,14 +27,14 @@ class MyDocument extends Document {
         <body>
 
           {/* Google Tag Manager (noscript) */}
-          <noscript>
+          {/* <noscript>
             <iframe
               src="https://www.googletagmanager.com/ns.html?id=GTM-5GXKZ9NX"
               height="0"
               width="0"
               style={{ display: 'none', visibility: 'hidden' }}
             ></iframe>
-          </noscript>
+          </noscript> */}
           {/* End Google Tag Manager (noscript) */}
 
           <Main />

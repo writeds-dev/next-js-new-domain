@@ -172,7 +172,7 @@ export default function Header() {
       {menuOpen && (
         <div className="lg:hidden bg-white shadow-md px-6 py-4 space-y-4">
           <Link
-            href="/#home"
+            href="/"
             className="block font-bold nav-link dark:text-gray-800"
           >
             Home

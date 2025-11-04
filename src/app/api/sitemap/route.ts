@@ -66,9 +66,9 @@ export async function GET(request: NextRequest) {
     { path: "/blogs" },
     { path: "/contactus" },
     { path: "/locations" },
-    { path: "/locations/catering-services-miami" },
-    { path: "/locations/catering-services-orlando" },
-    { path: "/locations/catering-services-jacksonville" }
+    { path: "/locations/full-service-catering-miami" },
+    { path: "/locations/full-service-catering-orlando" },
+    { path: "/locations/full-service-catering-jacksonville" }
   ];
 
   // Fetch blogs
