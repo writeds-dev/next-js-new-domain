@@ -14,7 +14,7 @@ const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
  
 export default function MyApp({ Component, pageProps }: AppProps) {
  
-  const router = useRouter();  // Use the router hook to get the current route
+  const router = useRouter();  
  
   useEffect(() => {
     if (typeof window !== "undefined") {
