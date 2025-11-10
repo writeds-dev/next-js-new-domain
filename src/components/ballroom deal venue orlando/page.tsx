@@ -1,44 +1,117 @@
-"use client";
-import { useState, useCallback } from "react";
+"use client"
 import Image from "next/image";
-import Link from "next/link";
-import { Formik } from "formik";
-import * as Yup from "yup";
-import Form from "@/shared/form"; 
-import Layout from "../shared/layout";
-import Dialog from "@mui/material/Dialog";
-import Box from "@mui/material/Box";
-import DialogTitle from "@mui/material/DialogTitle";
-import IconButton from "@mui/material/IconButton";
-import CloseIcon from "@mui/icons-material/Close"; 
+import React, { useState } from "react";
+import Layout from "@/components/shared/layout";
 import { FaCheck } from "react-icons/fa";
-import { AiOutlineFileSearch } from "react-icons/ai";
 import { BsTelephoneInbound } from "react-icons/bs";
+import { AiOutlineFileSearch } from "react-icons/ai";
+
+import {
+  Dialog,
+  DialogTitle,
+  Box,
+  IconButton,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
+import { Formik} from "formik";
+import Form from "@/shared/appForm";
+import * as Yup from "yup";
+import axios from "axios";
+import { downloadBallroomMenu } from "@/shared/emailTemplate/ballroom";
+import Link from "next/link";
+import { PhoneNumberUtil } from 'google-libphonenumber';
+const phoneUtil = PhoneNumberUtil.getInstance();
+
+
+
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+}
+
+const validationSchema = Yup.object({
+  fullName: Yup.string().required("Full Name is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
+  phone: Yup.string()
+    .required("Phone number is required")
+    .test("is-valid-phone", "Invalid phone number", (value) => {
+      if (!value) return false;
+      try {
+        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        return phoneUtil.isValidNumber(parsedNumber);
+      } catch (error) {
+        console.log(error, "This is error ...");
+        return false;
+      }
+    }),
+});
+
+
+
+const PDF_URL = "https://www.tablacatering.com/shared/Ballroom.pdf";
 const Ballroom = () => {
   const [expanded, setExpanded] = useState(false);
   const [formModalOpen, setFormModalOpen] = useState(false);
-  const handleOpenForm = useCallback(() => {
+  const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
     setFormModalOpen(true);
-  }, []);
-
-  const handleCloseForm = useCallback(() => {
-    setFormModalOpen(false);
-  }, []);
-  const validationSchema = Yup.object().shape({
-    name: Yup.string().required("Name is required"),
-    email: Yup.string().email("Invalid email").required("Email is required"),
-  });
-
-  const initialValues = {
-    name: "",
-    email: "",
-   
   };
-  
+  const handleCloseForm = () => {
+    setFormModalOpen(false);
+  };
+  const handleSubmit = async (
+    values: FormValues,
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  ) => {
+    setSubmitting(true);
+    const fullname = values.fullName?.trim() || "";
+    const email = values.email?.trim() || "";
+    if (!email || !fullname) {
+      setSubmitting(false);
+      return;
+    }
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser
+      ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE")
+      : "URL_NOT_AVAILABLE";
+
+    const websiteHost = isBrowser
+      ? (window.location.host || "unknown-host.com")
+      : "unknown-host.com";
+
+    try {
+      const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+      const formData = {
+        fullname,
+        email,
+        phone: values.phone?.trim() || "",
+        pdfLink: PDF_URL,
+        object: {
+          subject: "Your Tabla Ballroom Wedding & Event Venues in Orlando, FL",
+          html: emailTemplate,
+        },
+        fullUrl,
+        websiteHost,
+        type: "ballroom_menu_download",
+      };
+      await axios.post(
+        "https://api.gourmetchefsglobal.com/api/forms",
+        formData,
+        { headers: { "Content-Type": "application/json" } }
+      );
+
+      setFormModalOpen?.(false);
+      if (isBrowser) window.location.href = "/thankyou";
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return (
     <Layout>
-      {/* --- Banner Section --- */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
         <Image
           className="w-full h-full object-cover block md:hidden"
@@ -46,7 +119,6 @@ const Ballroom = () => {
           fill
           priority
           alt="Mobile Sub Banner for Catering service for ballroom"
-          sizes="(max-width: 768px) 100vw, 768px"
         />
         <Image
           className="w-full h-full object-cover hidden md:block lg:hidden"
@@ -54,7 +126,6 @@ const Ballroom = () => {
           fill
           priority
           alt="Tablet Sub Banner for Catering service for ballroom"
-          sizes="(max-width: 1280px) 100vw, 1280px"
         />
         <Image
           className="w-full h-full object-cover hidden lg:block"
@@ -62,7 +133,6 @@ const Ballroom = () => {
           fill
           priority
           alt="Desktop Sub Banner for Catering service for ballroom"
-          sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
@@ -73,7 +143,7 @@ const Ballroom = () => {
           </div>
         </div>
       </div>
-      {/* --- Ballroom About Section --- */}
+
       <section className="ballwoom-aboutarea py-12 relative">
         <div className="w-full max-w-6xl px-4 md:px-5 lg:px-5 mx-auto">
           <div className="w-full justify-start items-center gap-12 grid lg:grid-cols-2 grid-cols-1">
@@ -88,6 +158,7 @@ const Ballroom = () => {
                   alt={"ballroom venue in Orlando"}
                 />
               </div>
+
               <Image
                 className="rounded-xl object-cover other-img "
                 src={"/shared/ballroom/aboutus-2.webp"}
@@ -97,6 +168,7 @@ const Ballroom = () => {
                 alt={"ballroom orlando"}
               />
             </div>
+
             <div className="w-full flex-col justify-center lg:items-start items-center gap-10 inline-flex">
               <div className="w-full flex-col justify-center items-start gap-8 flex">
                 <div className="w-full flex-col justify-start lg:items-start items-center gap-3 flex">
@@ -104,14 +176,14 @@ const Ballroom = () => {
                     Tabla Ballroom Wedding & Event Venues in Orlando, FL
                   </h2>
                   <p className="text-gray-500 dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
-                    Tabla Ballroom Orlando is a few trips from Universal Studios,
-                    and stands among the top -ranked ball halls in FL. Whether
-                    you are planning a wedding, business meeting, birthday
-                    celebrations or social gathering, our new renovated location
-                    offers ideal surroundings. Designed with a mixture of modern
-                    elegance and functional layouts, Tabla is perfect for
-                    everything from intimate parties to large banquet halls in
-                    Orlando.
+                    Tabla Ballroom Orlando is a few trips from Universal
+                    Studios, and stands among the top -ranked ball halls in FL.
+                    Whether you are planning a wedding, business meeting,
+                    birthday celebrations or social gathering, our new renovated
+                    location offers ideal surroundings. Designed with a mixture
+                    of modern elegance and functional layouts, Tabla is perfect
+                    for everything from intimate parties to large banquet halls
+                    in Orlando.
                   </p>
                   <p className="text-gray-500 dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
                     As one of the most reliable wedding places in the center of
@@ -121,11 +193,12 @@ const Ballroom = () => {
                     and Thai. This makes us a top option for multicultural
                     weddings and events at Ballroom Orlando.
                   </p>
+
                   <h2 className="text-gray-500 dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
                     Modern Alternative to Traditional Banquet Halls in Orlando
                   </h2>
                   {expanded && (
-                    <p className="text-gray-500  dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
+                    <p className="text-gray-500  dark:text-gray-300 text-base font-normal leading-relaxed lg:text-start text-center">
                       Unlike traditional places, Tabla combines ballroom beauty
                       attraction with full service functions. As one of the most
                       reliable wedding places in the center of Florida, our
@@ -142,8 +215,8 @@ const Ballroom = () => {
                     {expanded ? "Show less" : "Read more..."}
                   </button>
                   <button
-                    onClick={handleOpenForm} // This now correctly opens the modal
-                    className="cursor-pointer text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+                    onClick={handleOpenForm}
+                    className="cursor-pointer text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
                   >
                     <AiOutlineFileSearch className="me-2" /> Book Your Event
                   </button>
@@ -154,7 +227,6 @@ const Ballroom = () => {
         </div>
       </section>
 
-      {/* --- Why Choose Section --- */}
       <section className="bg-dark-pink why-choose">
         <div className="max-w-6xl mx-auto px-6 py-12 flex flex-col lg:flex-row items-start gap-10 text-white">
           <div className="lg:w-1/2">
@@ -171,9 +243,11 @@ const Ballroom = () => {
                   Inclusive Packages
                 </h3>
                 <p className="">
-                  We simplify your planning by offering complete event solutions,
-                  from venue setup to{" "}
-                  <span className="font-bold">convention catering services.</span>
+                  We simplify your planning by offering complete event
+                  solutions, from venue setup to{" "}
+                  <span className="font-bold">
+                    convention catering services.
+                  </span>
                 </p>
               </div>
             </div>
@@ -186,8 +260,8 @@ const Ballroom = () => {
                   Grand Ballroom Capacity
                 </h3>
                 <p className="">
-                  Comfortably hosts up to 200 guests, with ample room for dining,
-                  a buffet, and a dance floor—perfect for large-
+                  Comfortably hosts up to 200 guests, with ample room for
+                  dining, a buffet, and a dance floor—perfect for large-
                   <span className="font-bold">
                     scale events or conventions.
                   </span>
@@ -252,7 +326,6 @@ const Ballroom = () => {
         </div>
       </section>
 
-      {/* --- Ballroom Details Section --- */}
       <section className="ballroom-sec max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-12">
         <div className="ballroom-list">
           <div className="img-part">
@@ -311,8 +384,8 @@ const Ballroom = () => {
               </li>
             </ul>
             <p className="text-gray-700 mt-4 dark:text-gray-300">
-              Our team also specializes in convention catering services and large
-              event catering services, ensuring every event—no matter the
+              Our team also specializes in convention catering services and
+              large event catering services, ensuring every event—no matter the
               size—is executed flawlessly.{" "}
             </p>
           </div>
@@ -411,6 +484,7 @@ const Ballroom = () => {
             <h3 className="text-xl font-semibold my-4 dark:text-white">
               Ballroom Packages to Suit Every Need:
             </h3>
+
             <ul className="space-y-2 text-sm text-gray-700 dark:text-white">
               <li className="flex items-start text-[15px] dark:text-gray-300">
                 <span className="text-red-800 mr-2 dark:text-white">
@@ -442,7 +516,6 @@ const Ballroom = () => {
         </div>
       </section>
 
-      {/* --- Contact Section --- */}
       <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
@@ -458,57 +531,53 @@ const Ballroom = () => {
             <div className="w-1/5 text-end contact-right">
               <Link
                 href="/contactus"
-                className="text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
+                className="text-white btn-bg-dark-pink  font-medium rounded-lg text-lg px-5 py-3   inline-flex items-center flex"
               >
                 <BsTelephoneInbound className="me-2" /> Contact Us
               </Link>
-
             </div>
           </div>
         </div>
       </section>
-<Dialog
-  open={formModalOpen} 
-  onClose={handleCloseForm} 
-  maxWidth="sm"
-  fullWidth
->
-  <Box>
-    <Box
-      display="flex"
-      justifyContent="space-between"
-      alignItems="center"
-      className="bg-[#a50d12] text-white"
-      gap={3}
-      px={2}
-      pt={1} 
-      pb={1}
-    >
-      <div>
-        <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center text-lg font-bold">
-          <MdOutlineMenuBook className="me-1" /> Book Your Event
-        </DialogTitle>
-      </div>
-      <IconButton onClick={handleCloseForm}>
-        <CloseIcon className="text-white" />
-      </IconButton>
-    </Box>
-    <Box sx={{ p: 5}}> 
-      <Formik
-        initialValues={initialValues}
-        validationSchema={validationSchema}
-        onSubmit={(values, { setSubmitting }) => {
-          console.log(values);
-          setSubmitting(false);
-          handleCloseForm(); 
-        }}
-      >
-        <Form /> 
-      </Formik>
-    </Box>
 
-  </Box>
-</Dialog>
+      <Dialog
+        open={formModalOpen}
+        onClose={handleCloseForm}
+        maxWidth="sm"
+        fullWidth
+      >
+        <Box padding={1}>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            className="bg-[#a50d12] text-white"
+            gap={3}
+            px={2}
+            pt={1.2}
+            pb={1}
+          >
+            <div>
+              <DialogTitle sx={{ p: 1 }} className="flex gap-1 items-center">
+                <MdOutlineMenuBook className="me-1" /> 
+              </DialogTitle>
+            </div>
+            <IconButton onClick={handleCloseForm}>
+              <CloseIcon className="text-white" />
+            </IconButton>
+          </Box>
+          <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit} 
+          >
+            {({ }) => (
+              <Form>
+              </Form>
+            )}
+          </Formik>
+        </Box>
+      </Dialog>
     </Layout>
   );
 };
