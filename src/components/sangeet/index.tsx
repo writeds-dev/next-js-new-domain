@@ -77,10 +77,6 @@ export default function Sangeet() {
         const fullUrl = isBrowser 
             ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
             : "URL_NOT_AVAILABLE";
-        
-        const websiteHost = isBrowser 
-            ? (window.location.host || "unknown-host.com") 
-            : "unknown-host.com";
 
         try {
             const emailTemplate = downloadSangeetMenu(fullname, PDF_URL);
@@ -94,7 +90,7 @@ export default function Sangeet() {
                     html: emailTemplate,
                 },
                 fullUrl,
-                websiteHost,
+                websiteHost: "www.tablacatering.com",
                 type: "sangeet_menu_download"
             };
 

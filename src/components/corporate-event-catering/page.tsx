@@ -125,10 +125,6 @@ const ServicesPage = () => {
     const fullUrl = isBrowser 
         ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
         : "URL_NOT_AVAILABLE";
-    
-    const websiteHost = isBrowser 
-        ? (window.location.host || "unknown-host.com") 
-        : "unknown-host.com";
 
     try {
         const emailTemplate = downloadWCorporateConventionMenu(fullname, PDF_URL);
@@ -143,7 +139,7 @@ const ServicesPage = () => {
                 html: emailTemplate,
             },
             fullUrl,
-            websiteHost,
+            websiteHost: "www.tablacatering.com",
             type: "corporate_menu_download", 
         };
         

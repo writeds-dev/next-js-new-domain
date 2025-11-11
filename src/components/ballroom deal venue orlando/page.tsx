@@ -77,10 +77,6 @@ const Ballroom = () => {
       ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE")
       : "URL_NOT_AVAILABLE";
 
-    const websiteHost = isBrowser
-      ? (window.location.host || "unknown-host.com")
-      : "unknown-host.com";
-
     try {
       const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
       const formData = {
@@ -93,7 +89,7 @@ const Ballroom = () => {
           html: emailTemplate,
         },
         fullUrl,
-        websiteHost,
+        websiteHost: "www.tablacatering.com",
         type: "ballroom_menu_download",
       };
       await axios.post(

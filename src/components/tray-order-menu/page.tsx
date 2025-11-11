@@ -126,10 +126,6 @@ const PDF_URL = "https://www.tablacatering.com/shared/TrayOrder.pdf";
     const fullUrl = isBrowser 
         ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") 
         : "URL_NOT_AVAILABLE";
-    
-    const websiteHost = isBrowser 
-        ? (window.location.host || "unknown-host.com") 
-        : "unknown-host.com";
 
     try {
         const emailTemplate = downloadTrayMenu(fullname, PDF_URL);
@@ -144,7 +140,7 @@ const PDF_URL = "https://www.tablacatering.com/shared/TrayOrder.pdf";
                 html: emailTemplate,
             },
             fullUrl,
-            websiteHost,
+            websiteHost: "www.tablacatering.com",
             type: "catering_tray_menu", 
         };
         
