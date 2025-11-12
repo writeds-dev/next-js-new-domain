@@ -24,10 +24,12 @@ type SectionType = {
   title: string;
   text: object;
   cta: {
+    templateType: any;
     text: string;
     downloadMenu?: string;
     showFormModal?: boolean;
     url?: string;
+    subject?: string;
   };
 };
 
@@ -148,6 +150,7 @@ export default async function InnerLocationDetails({
             "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
           }
           buttonLabel={sec.cta.text || "Download Menu"}
+          templateName= {sec.cta.templateType}
         />
       </div>
     )}

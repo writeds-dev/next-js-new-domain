@@ -21,6 +21,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { downloadWeddingPrivateMenu } from "@/shared/emailTemplate/weddingprivate";
 import { PhoneNumberUtil } from "google-libphonenumber";
+import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
@@ -48,7 +49,9 @@ const validationSchema = Yup.object({
     }),
 });
 
-export default function DownloadMenu({ pdfUrl, buttonLabel }: Props) {
+type DownloadMenuProps = Props & { templateName?: string; subject?: string };
+
+export default function DownloadMenu({ pdfUrl, buttonLabel, templateName, subject }: DownloadMenuProps) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
@@ -78,7 +81,16 @@ export default function DownloadMenu({ pdfUrl, buttonLabel }: Props) {
       : "URL_NOT_AVAILABLE";
 
     try {
-      const emailTemplate = downloadWeddingPrivateMenu(fullname, pdfUrl);
+      let emailTemplate = pdfUrl;
+      
+      if(templateName === 'wedding'){
+        emailTemplate = downloadWeddingPrivateMenu(fullname, pdfUrl);
+      }else if(templateName === 'tray'){
+        emailTemplate = downloadTrayMenu(fullname, pdfUrl);
+      }else if(templateName === 'tray'){
+        emailTemplate = downloadTrayMenu(fullname, pdfUrl);
+      }
+
 
       const formData = {
         fullname,
@@ -86,7 +98,7 @@ export default function DownloadMenu({ pdfUrl, buttonLabel }: Props) {
         phone: values.phone?.trim() || "",
         pdfLink: encodeURI(pdfUrl),
         object: {
-          subject: "Your Tabla Wedding & Event Venues in Orlando, FL",
+          subject,
           html: emailTemplate,
         },
         fullUrl,
