@@ -143,7 +143,8 @@ export default async function InnerLocationDetails({
       <div>
         <DownloadMenu
           pdfUrl={
-            sec.cta.downloadMenu ||
+            sec.cta.downloadMenu
+             ||
             "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
           }
           buttonLabel={sec.cta.text || "Download Menu"}

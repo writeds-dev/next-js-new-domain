@@ -109,8 +109,8 @@ export default async function CateringServicesOrlando() {
       "image": "/shared/location/Tray-Order-Menu-Section.webp",
       "reverse": false,
       cta: {
-        text: "",
-        url: "",
+        text: "Explore Packages",
+        downloadMenu: "https://www.tablacatering.com/shared/TrayOrder.pdf"
       },
     },
     {
@@ -123,9 +123,9 @@ export default async function CateringServicesOrlando() {
       ],
       "image": "/shared/location/Restaurant-Buyout.webp",
       "reverse": true,
-      cta: {
-        text: "",
-        url: "",
+       cta: {
+        text: "Explore Packages",
+        downloadMenu: "https://www.tablacatering.com/shared/RestaurantBuyout.pdf"
       },
     }
   ];
