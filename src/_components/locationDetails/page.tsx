@@ -24,7 +24,7 @@ type SectionType = {
   title: string;
   text: object;
   cta: {
-    templateType: any;
+    templateType?: any;
     text: string;
     downloadMenu?: string;
     showFormModal?: boolean;
