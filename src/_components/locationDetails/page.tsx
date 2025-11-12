@@ -151,6 +151,7 @@ export default async function InnerLocationDetails({
           }
           buttonLabel={sec.cta.text || "Download Menu"}
           templateName= {sec.cta.templateType}
+            subject= {sec.cta.subject}
         />
       </div>
     )}
