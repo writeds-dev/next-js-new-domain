@@ -112,7 +112,9 @@ export default async function CateringServicesOrlando() {
       "reverse": false,
       cta: {
         text: "Explore Packages",
-        downloadMenu: "https://www.tablacatering.com/shared/TrayOrder.pdf"
+        downloadMenu: "https://www.tablacatering.com/shared/TrayOrder.pdf",
+           templateType: "tray",
+        subject: "Your Tabla Catering Tray Order Menu in Orlando, FL"
       },
     },
     {
@@ -127,7 +129,9 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
        cta: {
         text: "Explore Packages",
-        downloadMenu: "https://www.tablacatering.com/shared/RestaurantBuyout.pdf"
+        downloadMenu: "https://www.tablacatering.com/shared/RestaurantBuyout.pdf",
+           templateType: "restaurant",
+        subject: "Your Tabla Restaurant Buyout in Orlando, FL"
       },
     }
   ];

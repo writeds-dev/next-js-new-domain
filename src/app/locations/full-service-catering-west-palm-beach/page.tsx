@@ -69,7 +69,9 @@ export default async function CateringServicesOrlando() {
       "reverse": true,
       cta: {
         text: "Explore packages",
-        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf"
+        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf",
+          templateType: "wedding",
+        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
       },
     },
     {

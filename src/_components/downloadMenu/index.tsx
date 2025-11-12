@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 import { downloadWeddingPrivateMenu } from "@/shared/emailTemplate/weddingprivate";
 import { PhoneNumberUtil } from "google-libphonenumber";
 import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
+import { restaurantBuyoutMenu } from "@/shared/emailTemplate/restaurantbuyout";
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
@@ -87,8 +88,8 @@ export default function DownloadMenu({ pdfUrl, buttonLabel, templateName, subjec
         emailTemplate = downloadWeddingPrivateMenu(fullname, pdfUrl);
       }else if(templateName === 'tray'){
         emailTemplate = downloadTrayMenu(fullname, pdfUrl);
-      }else if(templateName === 'tray'){
-        emailTemplate = downloadTrayMenu(fullname, pdfUrl);
+      }else if(templateName === 'restaurant'){
+        emailTemplate = restaurantBuyoutMenu(fullname, pdfUrl);
       }
 
 
