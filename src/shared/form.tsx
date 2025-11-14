@@ -11,7 +11,7 @@ import { useFormik } from 'formik';
 import * as Yup from "yup";
 import axios from 'axios';
 import { PhoneNumberUtil } from "google-libphonenumber";
-import { useRouter } from "next/router";
+import { useRouter } from 'next/navigation';
 import SnackbarAlert from "../shared/alert";
 const phoneUtil = PhoneNumberUtil.getInstance();
 
