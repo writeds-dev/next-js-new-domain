@@ -15,7 +15,7 @@ export default async function CateringServicesJacksonville() {
   const sections = [
     {
        "sectionId": "",
-      "title": "Full Catering Services in Jacksonville for Every Occasion ",
+      "title": "Catering Services in Jacksonville for Every Occasion ",
       "text": [
         "Finding quality catering companies in Jacksonville, FL that will ensure your occasion is memorable. We are Tabla Catering, where creative presentation, uninterrupted service, and bold flavors join to create the ideal dining experience. Be it BBQ catering service in Jacksonville, FL, grand wedding ceremonies, or a small family on the go, our menus are sure to impress. Our authentic Indian spreads to world cuisines; our chefs help design your cuisine to align with your event theme, tastes, and budget.  ",
         "We are honored to be a reliable wedding catering company, a corporate catering associate, and a connected personal occasion catering associate. Whether it is tray orders, restaurant buys, or customized packages, our people take care of all the details - from setup to cleaners - and you may enjoy celebrating the occasion. ",
@@ -208,9 +208,9 @@ export default async function CateringServicesJacksonville() {
 }
 
 export const metadata: Metadata = {
-  title: "Full-Service Catering in Jacksonville | Tabla Indian Catering",
+  title: "Jacksonville, FL Catering Services | Indian Catering for Weddings & Events",
   description:
-    "Choose Tabla Indian Catering for full-service catering in Jacksonville. We bring authentic flavors, flawless presentation, and exceptional service to every event.",
+    "Looking for Jacksonville catering services? Enjoy authentic Indian catering for weddings and events with fresh flavors and smooth service. Reserve your date now.",
   keywords: [
     "Indian catering Jacksonville",
     "Wedding catering Jacksonville",
@@ -227,9 +227,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
   },
   openGraph: {
-    title: "Full-Service Catering in Jacksonville | Tabla Indian Catering",
+    title: "Jacksonville, FL Catering Services | Indian Catering for Weddings & Events",
     description:
-      "Choose Tabla Indian Catering for full-service catering in Jacksonville. We bring authentic flavors, flawless presentation, and exceptional service to every event.",
+      "Looking for Jacksonville catering services? Enjoy authentic Indian catering for weddings and events with fresh flavors and smooth service. Reserve your date now.",
     url: "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
     siteName: "Tabla Indian Catering",
     images: [
