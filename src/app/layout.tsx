@@ -1,10 +1,9 @@
-import "@/app/globals.scss"; // Global styles
+import "@/app/globals.scss";
 import { PostHogProvider } from "../components/PostHogProvider";
 import Script from "next/script";
 import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
 import { headers } from "next/headers";
-
 const schemas = [
   {
     url: "/wedding-party-favours",
@@ -1627,7 +1626,6 @@ const schemas = [
   }
 
 ];
-
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();
   const path = headersList.get("x-original-uri") || "/";
@@ -1635,14 +1633,26 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const matchedSchema = schemas.find((schema) => schema.url === path);
   const canonicalUrl = `https://www.tablacatering.com${path}`;
 
+  const isHomePage = path === "/" || path === "";
+
   return (
-    <html lang="en">   {/* This replaces <Html> from old _document.tsx */}
-      <head>            {/* This replaces <Head> from old _document.tsx */}
+    <html lang="en">
+      <head>
+        {isHomePage && (
+          <>
+            <title>Tabla Catering – Premium Catering Services</title>
+            <meta
+              name="description"
+              content="Tabla Catering offers premium catering services with delicious handcrafted dishes for weddings, corporate events, and celebrations."
+            />
+            <meta
+              name="keywords"
+              content="Tabla Catering, Catering Services, Best Catering, Event Catering, Food Catering"
+            />
+          </>
+        )}
 
-        {/* ===== Your old _document.tsx structure is now inserted here ===== */}
-        {/* Nothing else needed — App Router handles Main + NextScript internally */}
-
-        {/* Facebook Pixel - Lazy Loaded */}
+        {/* Facebook Pixel */}
         <Script
           id="facebook-pixel"
           strategy="afterInteractive"
@@ -1662,25 +1672,23 @@ export default async function Layout({ children }: { children: React.ReactNode }
           }}
         />
 
-        {/* Facebook Pixel NoScript Tag */}
         <noscript>
           <Image
             height="1"
             width="1"
-            style={{ display: 'none' }}
+            style={{ display: "none" }}
             src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
             alt="Facebook Pixel"
           />
         </noscript>
 
-        {/* Google Tag Manager (gtag.js) - Load only once */}
+        {/* Google Tag Manager */}
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
           async
         />
 
-        {/* Google Tag Manager Initialization */}
         <Script
           id="gtm-init"
           strategy="afterInteractive"
@@ -1694,7 +1702,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           }}
         />
 
-        {/* Schema Markup Injection */}
+        {/* Schema Markup */}
         {matchedSchema && (
           <>
             {matchedSchema.local_schema && (
@@ -1730,9 +1738,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <link rel="canonical" href={canonicalUrl} />
       </head>
 
-      <body> {/* This replaces <body> from old _document.tsx */}
-
-        {/* Google Tag Manager NoScript */}
+      <body>
+        {/* NoScript for GTM */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5GXKZ9NX"
@@ -1744,9 +1751,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
         <PixelScripts />
 
-        <PostHogProvider>
-          {children}  
-        </PostHogProvider>
+        <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
   );
