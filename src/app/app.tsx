@@ -9,12 +9,14 @@ import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+
+const GTM_ID = 'GTM-5GXKZ9NX'; 
  
 const PixelTracker = dynamic(() => import("../shared/pixel"), { ssr: false });
  
 export default function MyApp({ Component, pageProps }: AppProps) {
  
-  const router = useRouter();  
+  const router = useRouter();  
  
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -23,12 +25,8 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       s1.src = "https://embed.tawk.to/6822578c8605b9190bc08ce7/1ir32bv91";
       s1.charset = "UTF-8";
       s1.setAttribute("crossorigin", "*");
- 
-      // Event listener to check once the script is fully loaded
       s1.onload = () => {
-        console.log("Tawk script loaded successfully.");
- 
-        // Function to check if Tawk widget should be hidden or shown based on scroll position
+        console.log("Tawk script loaded successfully .");
         const checkWidgetVisibility = () => {
           const bannerElement = document.querySelector("#home");
  
@@ -96,9 +94,31 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   return (
     <PostHogProvider client={posthog}>
       <>
+        <Script
+          id="google-tag-manager"
+          strategy="beforeInteractive" 
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${GTM_ID}');`,
+          }}
+        />
+
         <Head>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          ></iframe>
+        </noscript>
+
+        {/* UserWay Widget Script */}
         <Script
           id="userway-widget"
           strategy="afterInteractive"
@@ -110,7 +130,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
               s.setAttribute("src", "https://cdn.userway.org/widget.js");
               (d.body || d.head).appendChild(s);
             })(document);
-          `,
+            `,
           }}
         />
         <noscript>
@@ -137,8 +157,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         {/* Google Analytics Script */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
+          strategy="afterInteractive"
         />
-        <Script id="google-analytics">
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

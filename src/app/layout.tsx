@@ -1627,6 +1627,7 @@ const schemas = [
   }
 
 ];
+
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();
   const path = headersList.get("x-original-uri") || "/";
@@ -1635,8 +1636,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const canonicalUrl = `https://www.tablacatering.com${path}`;
 
   return (
-    <html lang="en">
-      <head>
+    <html lang="en">   {/* This replaces <Html> from old _document.tsx */}
+      <head>            {/* This replaces <Head> from old _document.tsx */}
+
+        {/* ===== Your old _document.tsx structure is now inserted here ===== */}
+        {/* Nothing else needed — App Router handles Main + NextScript internally */}
+
         {/* Facebook Pixel - Lazy Loaded */}
         <Script
           id="facebook-pixel"
@@ -1689,7 +1694,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           }}
         />
 
-        {/* Schema Markup Injection (If matched schema is found) */}
+        {/* Schema Markup Injection */}
         {matchedSchema && (
           <>
             {matchedSchema.local_schema && (
@@ -1721,12 +1726,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </>
         )}
 
-        {/* Canonical Link */}
+        {/* Canonical */}
         <link rel="canonical" href={canonicalUrl} />
       </head>
 
-      <body>
-        {/* Google Tag Manager NoScript for users with JS disabled */}
+      <body> {/* This replaces <body> from old _document.tsx */}
+
+        {/* Google Tag Manager NoScript */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5GXKZ9NX"
@@ -1735,9 +1741,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        {/* Pixel Scripts */}
+
         <PixelScripts />
-        <PostHogProvider>{children}</PostHogProvider>
+
+        <PostHogProvider>
+          {children}  
+        </PostHogProvider>
       </body>
     </html>
   );
