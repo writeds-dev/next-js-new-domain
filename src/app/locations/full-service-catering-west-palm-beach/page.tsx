@@ -4,8 +4,8 @@ import { Metadata } from "next";
 export default async function CateringServicesOrlando() {
 
   const hero = {
-    "title": "Catering Services West Palm Beach",
-    "breadcrumb": "Home / Full Catering Services in West Palm Beach",
+    "title": "Catering Services in Palm Beach",
+    "breadcrumb": "Home / Catering Services in Palm Beach",
     "images": {
       "mobile": "/shared/palm/banner-768-by-400.jpg",
       "tablet": "/shared/palm/banner-1280-by-500.jpg",
@@ -199,9 +199,9 @@ export default async function CateringServicesOrlando() {
 
 
 export const metadata: Metadata = {
-  title: "Indian & Wedding Catering Services in West Palm Beach | Tabla ",
+  title: "Palm Beach, FL Catering Services | Premium Indian Catering for Events",
   description:
-    "Tabla Catering offers premium Indian and wedding catering services in West Palm Beach. Delight your guests with authentic flavors and exquisite menus.",
+    "Get the best Indian catering in Palm Beach for weddings and events. Authentic flavors, elegant menus, and reliable service for any celebration. Book now.",
   keywords: [
     "Wedding catering West Palm Beach", 
     "Tabla catering West Palm Beach", 
@@ -217,9 +217,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/full-service-catering-west-palm-beach",
   },
   openGraph: {
-    title: "Indian & Wedding Catering Services in West Palm Beach | Tabla ",
+    title: "Palm Beach, FL Catering Services | Premium Indian Catering for Events",
     description:
-      "Tabla Catering offers premium Indian and wedding catering services in West Palm Beach. Delight your guests with authentic flavors and exquisite menus.",
+      "Get the best Indian catering in Palm Beach for weddings and events. Authentic flavors, elegant menus, and reliable service for any celebration. Book now.",
     url: "https://www.tablacatering.com/locations/full-service-catering-west-palm-beach",
     siteName: "Tabla Indian Catering",
     images: [

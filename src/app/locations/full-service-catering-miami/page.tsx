@@ -3,8 +3,8 @@ import { Metadata } from "next";
 
 export default async function CateringServicesMiami() {
   const hero = {
-    "title": "Full-Service Catering in Miami",
-    "breadcrumb": "Home / Full-Service Catering in Miami",
+    "title": "Catering Services in Miami",
+    "breadcrumb": "Home / Catering Services in Miami",
     "images": {
       "mobile": "/shared/miami/banner-768-by-400.webp",
       "tablet": "/shared/miami/banner-1280-by-500.webp",
@@ -266,9 +266,9 @@ export default async function CateringServicesMiami() {
 
 
 export const metadata: Metadata = {
-  title: "Full-Service Catering in Miami | Tabla Indian Catering",
+  title: "Miami, FL Catering Services | Authentic Indian Catering for Weddings & Events",
   description:
-    "Enjoy exceptional full-service catering in Miami with Tabla Indian Catering. From weddings to corporate events, we deliver authentic flavors and seamless service.",
+    "Looking for Miami catering services? Tabla Catering offers authentic Indian catering for weddings, corporate events, and parties. Fresh flavors, reliable service, and custom menus. Book your Miami event catering today!",
   keywords: [
     "Indian catering Miami",
     "Wedding catering Miami",
@@ -285,9 +285,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/full-service-catering-miami",
   },
   openGraph: {
-    title: "Full-Service Catering in Miami | Tabla Indian Catering",
+    title: "Miami, FL Catering Services | Authentic Indian Catering for Weddings & Events",
     description:
-      "Enjoy exceptional full-service catering in Miami with Tabla Indian Catering. From weddings to corporate events, we deliver authentic flavors and seamless service.",
+      "Looking for Miami catering services? Tabla Catering offers authentic Indian catering for weddings, corporate events, and parties. Fresh flavors, reliable service, and custom menus. Book your Miami event catering today!",
     url: "https://www.tablacatering.com/locations/full-service-catering-miami",
     siteName: "Tabla Indian Catering",
     images: [
