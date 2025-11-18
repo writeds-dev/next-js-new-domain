@@ -14,7 +14,7 @@ export default async function CateringServicesMiami() {
   const sections = [
     {
       "sectionId": "",
-      "title": "Full Catering Services for Every Occasion in Miami",
+      "title": "Catering Services for Every Occasion in Miami",
       "text": [
         "In search of the <strong>best catering services for events in Miami?</strong> Tabla Miami offers high-quality food and hospitality services at every event. It can be a wedding, a business party, or any other small event; our food catering around Miami, FL, is set to make your event stress-free and memorable. ",
         "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>What We Offer: </h3> ",

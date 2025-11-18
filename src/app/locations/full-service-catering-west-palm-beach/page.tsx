@@ -15,7 +15,7 @@ export default async function CateringServicesOrlando() {
   const sections = [
     {
         "sectionId": "",
-      "title": "Full Catering Services in West Palm Beach, FL for Every Occasion",
+      "title": "Catering Services in West Palm Beach, FL for Every Occasion",
       "text": [
         "Searching West Palm Beach catering that is both tasteful and sensitive? Tabla Indian Catering gives your event a taste of culinary magic. We offer <strong>full catering services in West Palm Beach, FL.</strong> Our menu has both the local Indian cuisine as well as international delicacies, prepared and presented very freshly.",
         "Whether it is a small family affair or a special occasion or a company event, we take our kitchen everywhere. The food delights all the guests and turns each meal into a wonderful experience."
