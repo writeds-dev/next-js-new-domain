@@ -1,9 +1,10 @@
-import "@/app/globals.scss";
+import "@/app/globals.scss"; 
 import { PostHogProvider } from "../components/PostHogProvider";
 import Script from "next/script";
 import Image from "next/image";
 import PixelScripts from "@/components/pixelScripts";
 import { headers } from "next/headers";
+
 const schemas = [
   {
     url: "/wedding-party-favours",
@@ -1633,22 +1634,39 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const matchedSchema = schemas.find((schema) => schema.url === path);
   const canonicalUrl = `https://www.tablacatering.com${path}`;
 
-  const isHomePage = path === "/" || path === "";
+  const isHomePage = path === "/";
+
+ 
+  const homeSEO = {
+    title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+    description:
+      "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
+    keywords:
+      "catering services, breakfast catering, indian food caterers, indian caterers, lunch catering, brunch catering, corporate lunch catering, party catering, boxed lunch catering, chinese food catering, halal catering",
+    image: "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
+    url: "https://www.tablacatering.com/",
+  };
 
   return (
     <html lang="en">
       <head>
+
+        {/* Inject Homepage SEO */}
         {isHomePage && (
           <>
-            <title>Tabla Catering – Premium Catering Services</title>
-            <meta
-              name="description"
-              content="Tabla Catering offers premium catering services with delicious handcrafted dishes for weddings, corporate events, and celebrations."
-            />
-            <meta
-              name="keywords"
-              content="Tabla Catering, Catering Services, Best Catering, Event Catering, Food Catering"
-            />
+            <title>{homeSEO.title}</title>
+            <meta name="description" content={homeSEO.description} />
+            <meta name="keywords" content={homeSEO.keywords} />
+            <link rel="canonical" href={homeSEO.url} />
+
+            <meta property="og:title" content={homeSEO.title} />
+            <meta property="og:description" content={homeSEO.description} />
+            <meta property="og:image" content={homeSEO.image} />
+            <meta property="og:url" content={homeSEO.url} />
+
+            <meta name="twitter:title" content={homeSEO.title} />
+            <meta name="twitter:description" content={homeSEO.description} />
+            <meta name="twitter:image" content={homeSEO.image} />
           </>
         )}
 
@@ -1676,7 +1694,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <Image
             height="1"
             width="1"
-            style={{ display: "none" }}
+            style={{ display: 'none' }}
             src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
             alt="Facebook Pixel"
           />
@@ -1734,12 +1752,10 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </>
         )}
 
-        {/* Canonical */}
         <link rel="canonical" href={canonicalUrl} />
       </head>
 
       <body>
-        {/* NoScript for GTM */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5GXKZ9NX"
@@ -1750,7 +1766,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
         </noscript>
 
         <PixelScripts />
-
         <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
