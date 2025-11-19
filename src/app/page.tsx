@@ -73,20 +73,22 @@ export default function Home() {
   );
 }
 const heroData = {
-  backgroundImage: "/shared/catering-hero.webp",
-  logoImage: "/shared/svg.png",
-  heading: "Premium Indian Catering Services in USA",
-  description:
-    "Tabla offers premium Indian catering services in Florida and across the USA, ideal for weddings, birthdays, corporate events, and private gatherings. We serve gourmet, made-from-scratch North Indian, South Indian, and Indo-Chinese and International fusions, with customizable menus to meet all dietary needs.",
-  subheading: "Choose Tabla Catering:",
-  bulletPoints: [
-    "<strong>98% client satisfaction</strong> rate across all event types.",
-    "Serving 10,000+ guests monthly nationwide.",
-    "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
-    "Suitable for small parties and large-scale events.",
-  ],
-  imageAlt: "catering services",
-  logoAlt: "logo icons",
+ backgroundImage: "/shared/catering-hero.webp",
+ logoImage: "/shared/svg.png",
+ cornerImage: "/Diwali/ai.png", 
+ cornerImageAlt: "A decorative corner icon", 
+ heading: "Premium Indian Catering Services in USA",
+ description:
+  "Tabla offers premium Indian catering services in Florida and across the USA, ideal for weddings, birthdays, corporate events, and private gatherings. We serve gourmet, made-from-scratch North Indian, South Indian, and Indo-Chinese and International fusions, with customizable menus to meet all dietary needs.",
+ subheading: "Choose Tabla Catering:",
+ bulletPoints: [
+  "<strong>98% client satisfaction</strong> rate across all event types.",
+  "Serving 10,000+ guests monthly nationwide.",
+  "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
+  "Suitable for small parties and large-scale events.",
+ ],
+ imageAlt: "catering services",
+ logoAlt: "logo icons",
 } as const;
 
 

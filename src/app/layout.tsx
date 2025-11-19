@@ -1,10 +1,45 @@
-import "@/app/globals.scss"; // Global styles
-import { PostHogProvider } from "../components/PostHogProvider";
-import Script from "next/script";
-import Image from "next/image";
-import PixelScripts from "@/components/pixelScripts";
+import "@/app/globals.scss";
 import { headers } from "next/headers";
+import PixelScripts from "@/components/pixelScripts";
+import AppGlobalProviders from "./Providers/AppGlobalProviders";
 
+export const metadata = {
+  title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+  description:
+    "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
+  keywords:
+    "catering services, breakfast catering, indian food caterers, indian caterers, lunch catering, brunch catering, corporate lunch catering, party catering, boxed lunch catering, chinese food catering, halal catering",
+
+  openGraph: {
+    title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+    description:
+      "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
+    url: "https://www.tablacatering.com/",
+    type: "website",
+    images: [
+      {
+        url: "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Tabla Catering",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+    description:
+      "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
+    images: [
+      "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
+    ],
+  },
+
+  alternates: {
+    canonical: "https://www.tablacatering.com/",
+  },
+};
 const schemas = [
   {
     url: "/wedding-party-favours",
@@ -628,7 +663,7 @@ const schemas = [
 
   // Inner Locations Schemas
   {
-    url: "/locations/catering-services-miami",
+    url: "/locations/full-service-catering-miami",
     local_schema:
     {
       "@context": "https://schema.org",
@@ -639,9 +674,9 @@ const schemas = [
 
       "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
 
-      "@id": "https://www.tablacatering.com/catering-services-miami/#catering",
+      "@id": "https://www.tablacatering.com/full-service-catering-miami/#catering",
 
-      "url": "https://www.tablacatering.com/catering-services-miami/#catering ",
+      "url": "https://www.tablacatering.com/full-service-catering-miami/#catering ",
 
       "telephone": "+1 407-726-4020",
 
@@ -980,10 +1015,10 @@ const schemas = [
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-miami",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-miami",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.tablacatering.com/locations/catering-services-miami?search={search_term_string}",
+        "target": "https://www.tablacatering.com/locations/full-service-catering-miami?search={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -992,7 +1027,7 @@ const schemas = [
       "@type": "Organization",
       "name": "Tabla Catering",
       "alternateName": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-miami",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-miami",
       "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
       "sameAs": [
         "https://m.facebook.com/tablaindiancatering",
@@ -1002,7 +1037,7 @@ const schemas = [
 
   },
   {
-    url: "/locations/catering-services-orlando",
+    url: "/locations/full-service-catering-orlando",
     local_schema:
     {
 
@@ -1014,9 +1049,9 @@ const schemas = [
 
       "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
 
-      "@id": "https://www.tablacatering.com/catering-services-orlando/#restaurant",
+      "@id": "https://www.tablacatering.com/full-service-catering-orlando/#restaurant",
 
-      "url": "https://www.tablacatering.com/catering-services-orlando",
+      "url": "https://www.tablacatering.com/full-service-catering-orlando",
 
       "telephone": "+1 407-726-4020",
 
@@ -1188,10 +1223,10 @@ const schemas = [
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-orlando",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-orlando",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.tablacatering.com/locations/catering-services-orlando?search={search_term_string}",
+        "target": "https://www.tablacatering.com/locations/full-service-catering-orlando?search={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -1200,7 +1235,7 @@ const schemas = [
       "@type": "Organization",
       "name": "Tabla Catering",
       "alternateName": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-orlando",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-orlando",
       "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
       "sameAs": [
         "https://m.facebook.com/tablaindiancatering",
@@ -1210,7 +1245,7 @@ const schemas = [
 
   },
   {
-    url: "/locations/catering-services-jacksonville",
+    url: "/locations/full-service-catering-jacksonville",
     local_schema: {
       "@context": "https://schema.org",
 
@@ -1220,9 +1255,9 @@ const schemas = [
 
       "image": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
 
-      "@id": "https://www.tablacatering.com/locations/catering-services-jacksonville/#restaurant",
+      "@id": "https://www.tablacatering.com/locations/full-service-catering-jacksonville/#restaurant",
 
-      "url": "https://www.tablacatering.com/locations/catering-services-jacksonville",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
 
       "telephone": "+1 407-726-4020",
 
@@ -1429,10 +1464,10 @@ const schemas = [
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-jacksonville",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.tablacatering.com/locations/catering-services-jacksonville?search={search_term_string}",
+        "target": "https://www.tablacatering.com/locations/full-service-catering-jacksonville?search={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
@@ -1441,7 +1476,7 @@ const schemas = [
       "@type": "Organization",
       "name": "Tabla Catering",
       "alternateName": "Tabla Indian Catering",
-      "url": "https://www.tablacatering.com/locations/catering-services-jacksonville",
+      "url": "https://www.tablacatering.com/locations/full-service-catering-jacksonville",
       "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=384&q=75",
       "sameAs": [
         "https://m.facebook.com/tablaindiancatering",
@@ -1449,109 +1484,228 @@ const schemas = [
       ]
     }
 
+  },
+  {
+    url: "/locations/full-service-catering-west-palm-beach",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [
+
+        {
+
+          "@type": "Question",
+
+          "name": "What types of catering services do you offer in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Tabla Catering offers complete catering services including weddings, corporate events, private celebrations, brunch, and dinner in West Palm Beach, FL."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer Indian food catering in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes — Tabla provides high-quality Indian cuisine using fresh ingredients. Our Indian catering menu includes both classic and modern dishes for any event."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "How can I book catering in West Palm Beach, FL?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "You can book catering by calling or visiting Tabla Catering's website and speaking with our team. We will handle all details and secure the date of your event."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you provide wedding catering in Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Absolutely. Our wedding catering services include buffet, plated meals, and multi-day events to make your celebration unforgettable."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer breakfast catering options in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, we provide breakfast and brunch catering for business meetings, retreats, and morning gatherings of any size."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Are corporate catering services available in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes — local businesses rely on our professional catering services for full-service corporate events that leave a lasting impression."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer lunch catering in West Palm Beach?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, our lunch catering menu includes a variety of vegetarian, non-vegetarian, and fusion dishes, perfect for corporate or social events."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Can you cater for events outside West Palm Beach, FL?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, we also provide catering to nearby Florida areas. Contact us to check availability for your location."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer customizable catering menus in Florida?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, every menu can be customized to match your event theme, guest preferences, and dietary requirements."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Why choose Tabla Palm Beach catering services?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "We bring heart, flavor, and professionalism to every event — ensuring each meal feels special and every guest leaves happy."
+
+          }
+
+        }                              
+
+      ]
+
+  },
+
   }
 
 ];
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const headersList = await headers();
   const path = headersList.get("x-original-uri") || "/";
-  
-  const matchedSchema = schemas.find((schema) => schema.url === path);
   const canonicalUrl = `https://www.tablacatering.com${path}`;
+
+  const matchedSchema = schemas.find((schema) => schema.url === path);
 
   return (
     <html lang="en">
       <head>
-        {/* Facebook Pixel - Lazy Loaded */}
-        <Script
-          id="facebook-pixel"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s){
-                if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-                n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-                n.queue=[];t=b.createElement(e);t.async=!0;
-                t.src=v;s=b.getElementsByTagName(e)[0];
-                s.parentNode.insertBefore(t,s)}(window, document,'script',
-                'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '1434023414642911');
-              fbq('track', 'PageView');
-            `,
-          }}
-        />
-        
-        {/* Facebook Pixel NoScript Tag */}
-        <noscript>
-          <Image
-            height="1"
-            width="1"
-            style={{ display: 'none' }}
-            src="https://www.facebook.com/tr?id=1434023414642911&ev=PageView&noscript=1"
-            alt="Facebook Pixel"
+        {/* Canonical URL */}
+        <link rel="canonical" href={canonicalUrl} />
+
+        {/* Schema Injection */}
+        {matchedSchema?.local_schema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(matchedSchema.local_schema),
+            }}
           />
-        </noscript>
-
-        {/* Google Tag Manager (gtag.js) - Load only once */}
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-JHW6867LNN"
-          async
-        />
-        
-        {/* Google Tag Manager Initialization */}
-        <Script
-          id="gtm-init"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-JHW6867LNN');
-            `,
-          }}
-        />
-
-        {/* Schema Markup Injection (If matched schema is found) */}
-        {matchedSchema && (
-          <>
-            {matchedSchema.local_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.local_schema),
-                }}
-              />
-            )}
-
-            {matchedSchema.organization_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.organization_schema),
-                }}
-              />
-            )}
-
-            {matchedSchema.faq_schema && (
-              <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                  __html: JSON.stringify(matchedSchema.faq_schema),
-                }}
-              />
-            )}
-          </>
         )}
 
-        {/* Canonical Link */}
-        <link rel="canonical" href={canonicalUrl} />
+        {matchedSchema?.organization_schema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(matchedSchema.organization_schema),
+            }}
+          />
+        )}
+
+        {matchedSchema?.faq_schema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(matchedSchema.faq_schema),
+            }}
+          />
+        )}
       </head>
 
       <body>
-        {/* Google Tag Manager NoScript for users with JS disabled */}
+        {/* GTM noscript */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5GXKZ9NX"
@@ -1560,9 +1714,15 @@ export default async function Layout({ children }: { children: React.ReactNode }
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        {/* Pixel Scripts */}
+
+        {/* Old pixel scripts (if any custom) */}
         <PixelScripts />
-        <PostHogProvider>{children}</PostHogProvider>
+
+        {/* Now wrap everything inside AppProvider */}
+        <AppGlobalProviders>
+          {children}
+        </AppGlobalProviders>
+
       </body>
     </html>
   );

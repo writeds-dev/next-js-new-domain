@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { AiOutlineFileSearch } from "react-icons/ai";
 import {
   Dialog,
   DialogTitle,
@@ -15,38 +14,33 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
+import { AiOutlineFileSearch } from "react-icons/ai";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import { useRouter } from "next/navigation";
+import { PhoneNumberUtil } from "google-libphonenumber";
+
+// Email templates
 import { downloadWeddingPrivateMenu } from "@/shared/emailTemplate/weddingprivate";
 import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 import { restaurantBuyoutMenu } from "@/shared/emailTemplate/restaurantbuyout";
-import { PhoneNumberUtil } from "google-libphonenumber";
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
 type Props = { pdfUrl: string; buttonLabel: string };
+type FormValues = { fullName: string; email: string; phone: string };
 type DownloadMenuProps = Props & { templateName?: string; subject?: string };
 
-type FormValues = {
-  fullName: string;
-  email: string;
-  phone: string;
-};
-
-// ----------- FIXED VALIDATION (INTERNATIONAL COMPATIBLE) ------------
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string().email("Invalid email format").required("Email is required"),
   phone: Yup.string()
     .required("Phone number is required")
-    .test("valid-phone", "Invalid phone number", (value) => {
+    .test("is-valid-phone", "Invalid phone number", (value) => {
       if (!value) return false;
-
       try {
-        // Auto-detect country if possible
-        const parsed = phoneUtil.parseAndKeepRawInput(value);
+        const parsed = phoneUtil.parseAndKeepRawInput(value, "US");
         return phoneUtil.isValidNumber(parsed);
       } catch {
         return false;
@@ -54,85 +48,83 @@ const validationSchema = Yup.object({
     }),
 });
 
-// --------------------------------------------------------------------
-
 export default function DownloadMenu({
   pdfUrl,
   buttonLabel,
   templateName,
   subject,
 }: DownloadMenuProps) {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
-  const handleOpen = () => setOpen(true);
+  const handleOpen = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setOpen(true);
+  };
+
   const handleClose = () => setOpen(false);
 
-  // -------------------- FIXED SUBMIT HANDLER ------------------------
   const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: { setSubmitting: (s: boolean) => void }
   ) => {
     setSubmitting(true);
 
+    const fullname = values.fullName.trim();
+    const email = values.email.trim();
+    const phone = values.phone.trim();
+
+    // Capture UTM URL
+    const fullUrl =
+      typeof window !== "undefined"
+        ? localStorage.getItem("initial_url") || window.location.href
+        : "URL_NOT_AVAILABLE";
+
+    // Select template
+    let emailTemplate = "";
+    if (templateName === "wedding")
+      emailTemplate = downloadWeddingPrivateMenu(fullname, pdfUrl);
+    else if (templateName === "tray")
+      emailTemplate = downloadTrayMenu(fullname, pdfUrl);
+    else if (templateName === "restaurant")
+      emailTemplate = restaurantBuyoutMenu(fullname, pdfUrl);
+    else
+      emailTemplate = `<p>Hello ${fullname},</p><p>Your requested menu is ready.</p>`;
+
+    // FINAL FIXED PAYLOAD
+    const payload = {
+      name: fullname,
+      email,
+      phone,
+      pdf: pdfUrl,
+      subject: subject || "Menu Download",
+      template: emailTemplate, 
+      initialUrl: fullUrl,
+      type: "menu_download",
+    };
+
+    console.log(" Sending Payload:", payload);
+
     try {
-      const fullname = values.fullName.trim();
-      const email = values.email.trim();
-      const phone = values.phone.trim();
+      const res = await axios.post(
+        "https://api.gourmetchefsglobal.com/api/forms",
+        payload,
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
 
-      // SAFE fallback for URL tracking
-      const initialUrl =
-        typeof window !== "undefined"
-          ? localStorage.getItem("initial_url") || window.location.href
-          : "URL_NOT_AVAILABLE";
-
-      // ---------- EMAIL TEMPLATE LOGIC FIX ----------
-      let emailHTML;
-
-      switch (templateName) {
-        case "wedding":
-          emailHTML = downloadWeddingPrivateMenu(fullname, pdfUrl);
-          break;
-        case "tray":
-          emailHTML = downloadTrayMenu(fullname, pdfUrl);
-          break;
-        case "restaurant":
-          emailHTML = restaurantBuyoutMenu(fullname, pdfUrl);
-          break;
-        default:
-          emailHTML = pdfUrl; // fallback
-      }
-
-      const payload = {
-        fullname,
-        email,
-        phone,
-        pdfLink: encodeURI(pdfUrl),
-        object: {
-          subject: subject || "Menu Download",
-          html: emailHTML,
-        },
-        fullUrl: initialUrl,
-        websiteHost: "www.tablacatering.com",
-        type: "menu_download",
-      };
-
-      await axios.post("https://api.gourmetchefsglobal.com/api/forms", payload, {
-        headers: { "Content-Type": "application/json" },
-      });
+      console.log("✅ API Success:", res.data);
 
       setOpen(false);
-
-      // ------------ FIXED REDIRECT (100% WORKING) ------------
-      setTimeout(() => router.push("/thankyou"), 50);
-    } catch (error) {
-      console.error("FORM ERROR:", error);
+      router.push("/thankyou");
+    } catch (error: any) {
+      console.error(" API Error:", error.response?.data || error.message);
+      alert("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
-
-  // --------------------------------------------------------------------
 
   return (
     <>
@@ -140,19 +132,17 @@ export default function DownloadMenu({
         onClick={handleOpen}
         className="cursor-pointer text-white btn-bg-dark-pink mt-4 font-medium rounded-lg text-lg px-5 py-3 inline-flex items-center"
       >
-        <AiOutlineFileSearch className="me-2" />
-        {buttonLabel}
+        <AiOutlineFileSearch className="me-2" /> {buttonLabel}
       </button>
 
       <Dialog open={open} onClose={handleClose} maxWidth="xs" fullWidth>
         <Box>
-          {/* ---------- HEADER ---------- */}
+          {/* Header */}
           <Box
             display="flex"
             justifyContent="space-between"
             alignItems="center"
             className="bg-[#a50d12] text-white"
-            gap={3}
             px={2}
             pt={1.2}
             pb={1}
@@ -160,13 +150,12 @@ export default function DownloadMenu({
             <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
               <MdOutlineMenuBook className="me-1" /> Download Menu
             </DialogTitle>
-
             <IconButton onClick={handleClose}>
               <CloseIcon className="text-white" />
             </IconButton>
           </Box>
 
-          {/* --------- FORM --------- */}
+          {/* Form */}
           <Formik<FormValues>
             initialValues={{ fullName: "", email: "", phone: "" }}
             validationSchema={validationSchema}
@@ -189,8 +178,8 @@ export default function DownloadMenu({
                     </Typography>
                     <TextField
                       label="Enter your Name"
-                      name="fullName"
                       fullWidth
+                      name="fullName"
                       value={values.fullName}
                       onChange={handleChange}
                       onBlur={handleBlur}
@@ -205,10 +194,9 @@ export default function DownloadMenu({
                       Email ID
                     </Typography>
                     <TextField
-                      label="Enter your Email ID"
-                      name="email"
-                      type="email"
+                      label="Enter your Email"
                       fullWidth
+                      name="email"
                       value={values.email}
                       onChange={handleChange}
                       onBlur={handleBlur}
@@ -224,9 +212,8 @@ export default function DownloadMenu({
                     </Typography>
                     <TextField
                       label="Enter your Phone Number"
-                      name="phone"
-                      type="tel"
                       fullWidth
+                      name="phone"
                       value={values.phone}
                       onChange={handleChange}
                       onBlur={handleBlur}
