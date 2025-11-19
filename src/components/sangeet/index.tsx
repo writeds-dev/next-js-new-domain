@@ -57,8 +57,6 @@ export default function Sangeet() {
     const handleCloseForm = () => {
         setFormModalOpen(false);
     };
-    
-    // NOTE: The handleSubmit logic is unchanged, as the fix is in the UI (Step 2)
     const handleSubmit = async (
         values: FormValues,
         { setSubmitting }: { setSubmitting: (s: boolean) => void }
@@ -105,7 +103,6 @@ export default function Sangeet() {
         } catch (error) {
             console.error("Error sending email:", error);
         } finally {
-            // This runs after API fails OR after redirection if redirection doesn't exit the process.
             setSubmitting(false);
         }
     };

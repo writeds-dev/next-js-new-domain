@@ -1,18 +1,121 @@
+"use client";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Layout from "@/components/shared/layout";
 import { IoArrowForwardOutline } from "react-icons/io5";
 import { BsTelephoneInbound } from "react-icons/bs";
-
+import { MdOutlineMenuBook } from "react-icons/md";
+import CloseIcon from "@mui/icons-material/Close";
 import Carousel from "@/_components/carousel";
 import AccordionList from "@/_components/accordionList";
 import Sangeet from "../sangeet";
-import DownloadMenu from "@/_components/downloadMenu";
+import axios from "axios";
+import { Formik, Form, FormikHelpers } from "formik";
+import * as Yup from "yup";
+import { PhoneNumberUtil } from "google-libphonenumber";
+import { downloadWeddingPrivateMenu } from "@/shared/emailTemplate/weddingprivate";
 
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  IconButton,
+  Typography,
+  TextField,
+  Box,
+} from "@mui/material";
 
+const phoneUtil = PhoneNumberUtil.getInstance();
 const PDF_URL = "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf";
 
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+};
+
+const validationSchema = Yup.object({
+  fullName: Yup.string().required("Full Name is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
+  phone: Yup.string()
+    .required("Phone number is required")
+    .test("is-valid-phone", "Invalid phone number", (value) => {
+      if (!value) return false;
+      try {
+        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        return phoneUtil.isValidNumber(parsedNumber);
+      } catch {
+        // Error variable removed here to fix the linting issue
+        return false;
+      }
+    }),
+});
+
 const ServicesPage = () => {
+  const [formModalOpen, setFormModalOpen] = useState(false);
+  const router = useRouter();
+  const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setFormModalOpen(true);
+  };
+
+  const handleCloseForm = () => {
+    setFormModalOpen(false);
+  };
+
+  const handleSubmit = async (
+    values: FormValues,
+    { setSubmitting }: FormikHelpers<FormValues>
+  ) => {
+    setSubmitting(true);
+    const fullname = values.fullName?.trim() || "";
+    const email = values.email?.trim() || "";
+
+    if (!email || !fullname) {
+      setSubmitting(false);
+      return;
+    }
+
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser
+      ? localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE"
+      : "URL_NOT_AVAILABLE";
+
+    try {
+      const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL);
+
+      const formData = {
+        fullname,
+        email,
+        phone: values.phone?.trim() || " ",
+        pdfLink: PDF_URL,
+        object: {
+          subject: "Your Tabla Wedding & Private Events Packages",
+          html: emailTemplate,
+        },
+        fullUrl,
+        websiteHost: "www.tablacatering.com",
+        type: "wedding_menu_download",
+      };
+
+      await axios.post("https://api.gourmetchefsglobal.com/api/forms", formData, {
+        headers: { "Content-Type": "application/json" },
+      });
+
+      setFormModalOpen(false);
+      router.push("/thankyou"); 
+    } catch (error) {
+      console.error("Error sending email:", error);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // --- DATA ---
   const slides = [
     "/shared/wedding/lets-make-slide1.webp",
     "/shared/wedding/lets-make-slide2.webp",
@@ -21,69 +124,54 @@ const ServicesPage = () => {
 
   const accordionData = [
     {
-      question:
-        "Do you provide full-service Indian wedding catering for all events?",
-      answer:
-        "Absolutely! We specialize in Indian wedding catering for all types of wedding celebrations—from the Haldi and Sangeet to the main wedding ceremony and the wedding reception catering. Whether you need buffet-style service or plated dinners, our team ensures a smooth and flavorful experience.",
+      question: "Do you provide full-service Indian wedding catering for all events?",
+      answer: "Absolutely! We specialize in Indian wedding catering for all types of wedding celebrations...",
     },
     {
-      question:
-        " Can you help us connect with other wedding vendors and Indian wedding planners?",
-      answer:
-        "Yes, we work closely with a network of trusted wedding vendors and Indian wedding planners to ensure your event is perfectly coordinated. We can help you connect with decorators, photographers, DJs, and more to match your theme and culture.",
+      question: "Can you help us connect with other wedding vendors and Indian wedding planners?",
+      answer: "Yes, we work closely with a network of trusted wedding vendors...",
     },
     {
       question: "Do you offer catering at Indian wedding venues?",
-      answer:
-        "Definitely. We are familiar with many popular Indian wedding venues in the area and can easily coordinate with them to provide seamless service. Whether your celebration is in a banquet hall or an outdoor setting, our team adapts to the venue layout for a perfect catering setup.",
+      answer: "Definitely. We are familiar with many popular Indian wedding venues...",
     },
     {
       question: "Do you offer private event catering for smaller gatherings?",
-      answer:
-        "Yes, we provide private event catering for engagement parties, mehndi nights, anniversaries, and more. Whether it’s an intimate family gathering or a lively pre-wedding bash, we’ll tailor the menu and service to fit your occasion.",
+      answer: "Yes, we provide private event catering for engagement parties...",
     },
     {
       question: "Are your wedding catering packages affordable?",
-      answer:
-        "We offer affordable wedding catering options without compromising on quality. As affordable caterers for weddings, we design custom packages to fit different budgets, guest sizes, and menu preferences—always with premium ingredients and exceptional service.",
+      answer: "We offer affordable wedding catering options without compromising on quality...",
     },
     {
-      question:
-        "Can we customize our wedding menu based on regional Indian cuisine?",
-      answer:
-        "Of course! We offer custom wedding menus that include a wide range of regional flavors—North Indian, South Indian, Gujarati, and more. You can also add halal wedding catering, vegan, or gluten-free options depending on your needs.",
+      question: "Can we customize our wedding menu based on regional Indian cuisine?",
+      answer: "Of course! We offer custom wedding menus that include a wide range...",
     },
     {
       question: "What types of food do you serve for wedding receptions?",
-      answer:
-        "For your wedding reception, we can create everything from traditional marriage food to modern fusion dishes. Think flavorful curries, Indo-Chinese starters, tandoori platters, desserts like Gulab Jamun—and even live cooking stations for added flair.",
+      answer: "For your wedding reception, we can create everything from traditional marriage food...",
     },
     {
       question: "Do you collaborate with other catering vendors?",
-      answer:
-        "Yes, if you're working with multiple catering vendors or need specific dietary services, we’re happy to coordinate. Our goal is to ensure your guests enjoy a unified and seamless food experience, no matter the size or scale of your event.",
+      answer: "Yes, if you're working with multiple catering vendors...",
     },
     {
-      question:
-        "What makes Tabla Catering different from other wedding caterers?",
-      answer:
-        "We combine over 15 years of experience, passion for Indian cuisine, and attention to detail to deliver unmatched wedding food catering. Our personalized service, cultural understanding, and dedication to excellence make us a preferred choice among wedding caterers in the area.",
+      question: "What makes Tabla Catering different from other wedding caterers?",
+      answer: "We combine over 15 years of experience, passion for Indian cuisine...",
     },
     {
-      question:
-        "Do you offer wedding catering services in multiple areas of Florida?",
-      answer:
-        "A: Yes! Tabla Catering proudly provides wedding catering services across many areas of Florida, including Miami, Jacksonville, Gainesville, Daytona Beach, Kissimmee, Winter Park, Lake Nona, Oviedo, Clearwater Beach, and Fort Lauderdale.",
+      question: "Do you offer wedding catering services in multiple areas of Florida?",
+      answer: "Yes! Tabla Catering proudly provides wedding catering services across many areas...",
     },
     {
       question: "How do we get started with planning our catering services?",
-      answer:
-        "It's easy! Just contact us with your event details. We’ll schedule a consultation to discuss your vision, budget, and food preferences. From there, we’ll craft a tailored plan to make your Indian wedding catering stress-free and delicious.",
+      answer: "It's easy! Just contact us with your event details...",
     },
   ];
 
   return (
     <Layout>
+      {/* --- BANNER SECTION --- */}
       <div className="relative w-full h-[150px] md:h-[250px] lg:h-[400px] overflow-hidden">
         <Image
           className="w-full h-full object-cover block md:hidden"
@@ -119,6 +207,7 @@ const ServicesPage = () => {
         </div>
       </div>
 
+      {/* --- ABOUT SECTION --- */}
       <section className="about-area max-w-6xl mx-auto px-6 pt-8 pb-0 md:pt-16 md:pb-8">
         <div className="flex flex-col md:flex-row items-start justify-between about-top-header md:gap-6 gap-6">
           <div className="w-full md:w-1/2 relative">
@@ -139,7 +228,7 @@ const ServicesPage = () => {
               Our deep roots in Indian and multicultural cuisine ensure that
               every dish we prepare carries authenticity, flavor, and meaning.
             </p>
-            <p className="text-gray-700 mt-3 dark:text-gray-300">
+            <p className="text-gray-700 mt-3 dark:text-gray-300 mb-6">
               From intimate pre-wedding events to lavish, multi-day wedding
               celebrations, our expert team of chefs, planners, and service
               professionals proudly caters weddings across Florida—including
@@ -148,13 +237,18 @@ const ServicesPage = () => {
               we are honored to offer wedding catering services across the USA.
             </p>
 
-            {/* Client-side form trigger */}
-            <DownloadMenu pdfUrl={PDF_URL} buttonLabel="Explore Packages" />
+            {/* --- CUSTOM BUTTON --- */}
+            <button
+              onClick={handleOpenForm}
+              className="bg-[#a50d12] hover:bg-[#8a0a0e] text-white font-semibold py-3 px-6 rounded transition duration-300 flex items-center"
+            >
+              Explore Packages <IoArrowForwardOutline className="ml-2" />
+            </button>
           </div>
         </div>
 
         <div className="flex flex-col lg:flex-row items-center justify-center">
-          <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center lg:justify-start justify-center md:gap-6 gap-6">
+          <div className="about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center lg:justify-start justify-center md:gap-6 gap-6">
             <Image
               className="w-50 h-100 object-cover rounded sm:rounded-[100px] about-long"
               src={"/shared/wedding/what-we-do-large.webp"}
@@ -212,6 +306,7 @@ const ServicesPage = () => {
 
       <Sangeet />
 
+      {/* --- WHY TABLA SECTION --- */}
       <section className="about-area max-w-6xl mx-auto px-6 py-16 flex flex-col lg:flex-row items-center justify-center md:gap-6 gap-6">
         <div className="about-right w-full lg:w-1/2">
           <div className="text-sm text-red-800 font-semibold uppercase">
@@ -240,7 +335,7 @@ const ServicesPage = () => {
             in the USA.
           </p>
         </div>
-        <div className="about-left flex flex-col sm:flex-row w-full  lg:w-1/2  items-center  justify-center">
+        <div className="about-left flex flex-col sm:flex-row w-full lg:w-1/2 items-center justify-center">
           <Image
             className="object-cover rounded-lg"
             src={"/shared/wedding/Why-Tabla-Trusted-USA-area.webp"}
@@ -252,6 +347,7 @@ const ServicesPage = () => {
         </div>
       </section>
 
+      {/* --- CAROUSEL SECTION --- */}
       <section className="wedding-area pb-16">
         <div className="flex flex-col md:flex-row w-full wedding-inner">
           <div className="relative w-full md:w-1/2 wedding-list">
@@ -294,6 +390,7 @@ const ServicesPage = () => {
         </div>
       </section>
 
+      {/* --- SERVICES LIST SECTION --- */}
       <section className="service-area max-w-6xl mx-auto px-6 pb-12 space-y-8 md:space-y-15">
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center flex-col md:flex-row md:justify-between gap-2">
@@ -307,7 +404,7 @@ const ServicesPage = () => {
             </div>
             <Link
               href="/contactus"
-              className="text-[#a50d12] text-nowrap border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition  font-medium rounded text-lg px-4 py-2   inline-flex items-center flex"
+              className="text-[#a50d12] text-nowrap border border-[#a50d12] hover:bg-[#a50d12] hover:text-white transition font-medium rounded text-lg px-4 py-2 inline-flex items-center flex"
             >
               Request a Callback <IoArrowForwardOutline className="ms-3" />
             </Link>
@@ -419,6 +516,7 @@ const ServicesPage = () => {
         </div>
       </section>
 
+      {/* --- CONTACT CTA SECTION --- */}
       <section className="contact-sec bg-gray-100 dark:bg-zinc-900">
         <div className="py-8 px-4 lg:py-10 lg:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-5 items-center justify-center lg:justify-between">
@@ -443,6 +541,127 @@ const ServicesPage = () => {
       </section>
 
       <AccordionList accordionData={accordionData} />
+
+      {/* --- MODAL POPUP FORM (MUI) --- */}
+      <Dialog
+        open={formModalOpen}
+        onClose={handleCloseForm}
+        maxWidth="xs"
+        fullWidth
+      >
+        <Box>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            className="bg-[#a50d12] text-white"
+            gap={3}
+            px={2}
+            pt={1.2}
+            pb={1}
+          >
+            <div>
+              <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+                <MdOutlineMenuBook className="me-1" /> Download Menu
+              </DialogTitle>
+            </div>
+            <IconButton onClick={handleCloseForm}>
+              <CloseIcon className="text-white" />
+            </IconButton>
+          </Box>
+
+          <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit}
+          >
+            {({
+              values,
+              errors,
+              touched,
+              handleChange,
+              handleBlur,
+              isSubmitting,
+            }) => (
+              <Form>
+                <DialogContent sx={{ pb: 1 }}>
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Full Name
+                    </Typography>
+                    <TextField
+                      label="Enter your Name"
+                      type="text"
+                      fullWidth
+                      variant="outlined"
+                      name="fullName"
+                      value={values.fullName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.fullName && Boolean(errors.fullName)}
+                      helperText={touched.fullName && errors.fullName}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Email ID
+                    </Typography>
+                    <TextField
+                      label="Enter your Email ID"
+                      type="email"
+                      fullWidth
+                      variant="outlined"
+                      name="email"
+                      value={values.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.email && Boolean(errors.email)}
+                      helperText={touched.email && errors.email}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>
+                      Phone Number
+                    </Typography>
+                    <TextField
+                      label="Enter your Phone Number"
+                      type="tel"
+                      fullWidth
+                      variant="outlined"
+                      name="phone"
+                      value={values.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.phone && Boolean(errors.phone)}
+                      helperText={touched.phone && errors.phone}
+                    />
+                  </div>
+                </DialogContent>
+
+                <DialogActions sx={{ px: 3, pb: 2 }}>
+                  <Button
+                    color="success"
+                    variant="contained"
+                    className="w-full"
+                    type="submit"
+                    disabled={
+                      isSubmitting ||
+                      !values.fullName ||
+                      !values.email ||
+                      !values.phone
+                    }
+                    sx={{ bgcolor: "#1b5e20", "&:hover": { bgcolor: "#144718" } }}
+                  >
+                    {isSubmitting ? "Submitting..." : "Submit"}
+                  </Button>
+                </DialogActions>
+              </Form>
+            )}
+          </Formik>
+        </Box>
+      </Dialog>
     </Layout>
   );
 };

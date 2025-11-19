@@ -80,7 +80,6 @@ export default function DownloadMenu({
         ? localStorage.getItem("initial_url") || window.location.href
         : "URL_NOT_AVAILABLE";
 
-    // Select template
     let emailTemplate = "";
     if (templateName === "wedding")
       emailTemplate = downloadWeddingPrivateMenu(fullname, pdfUrl);
@@ -91,18 +90,19 @@ export default function DownloadMenu({
     else
       emailTemplate = `<p>Hello ${fullname},</p><p>Your requested menu is ready.</p>`;
 
-    // FINAL FIXED PAYLOAD
     const payload = {
-      name: fullname,
-      email,
-      phone,
-      pdf: pdfUrl,
-      subject: subject || "Menu Download",
-      template: emailTemplate, 
-      initialUrl: fullUrl,
-      type: "menu_download",
-    };
-
+  fullname: fullname,      
+  email,
+  phone,
+  pdfLink: pdfUrl,               
+  object: {
+    subject: subject || "Your Menu Download",
+    html: emailTemplate,
+  },
+  fullUrl: fullUrl,             
+  websiteHost: "www.gourmetchefsglobal.com", 
+  type: templateName || "menu_download",   
+};
     console.log(" Sending Payload:", payload);
 
     try {
@@ -114,7 +114,7 @@ export default function DownloadMenu({
         }
       );
 
-      console.log("✅ API Success:", res.data);
+      console.log(" API Success:", res.data);
 
       setOpen(false);
       router.push("/thankyou");
