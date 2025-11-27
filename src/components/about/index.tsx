@@ -77,15 +77,15 @@ export default function About({ data }: AboutProps) {
 
             <div className="mt-3 text-[14px] leading-6 text-gray-700 dark:text-gray-300">
               {initialParagraphs.map((para, index) => (
-                <p key={index} className="mt-3">
-                  {para}
+                <p key={index} className="mt-3" dangerouslySetInnerHTML={{ __html: para }}>
+                  {/* {para} */}
                 </p>
               ))}
 
               {isExpanded &&
                 expandableParagraphs?.map((para, index) => (
-                  <p key={`exp-${index}`} className="mt-3">
-                    {para}
+                  <p key={`exp-${index}`} className="mt-3" dangerouslySetInnerHTML={{ __html: para }}>
+                    {/* {para} */}
                   </p>
                 ))}
 
