@@ -65,10 +65,6 @@ export default function Locations() {
                                                       {/* <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Gainesville</Link></li>
                                                       <li className="relative ps-7"><Link href="/locations/full-service-catering-west-palm-beach" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Palm Beach</Link></li>
                                                       {/* <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Clearwater Beach</Link></li>  */}
-                                                      
-                                                      {/* <li className="relative ps-7"><Link href="/locations/tempa" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Tempa</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/boston" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Boston</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/grepvine" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Grepvine</Link></li> */}
                                                 </ul>
                                           </div>
 
