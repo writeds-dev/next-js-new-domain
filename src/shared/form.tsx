@@ -90,6 +90,7 @@ export default function Form() {
                     subFields: {
                         address: values.location,
                         eventDate: values.eventDate,
+                        eventType: values.eventType,
                         url: currentUrl
                     }
                 }
@@ -200,7 +201,7 @@ export default function Form() {
                         helperText: formik.touched.eventDate && formik.errors.eventDate,
                     },
                 }}
-            />
+            />1
 
 
             <Button disabled={isSubmitForm} type="submit" className="button-green mt-2" variant="contained">
