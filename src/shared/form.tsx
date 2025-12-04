@@ -132,8 +132,8 @@ export default function Form() {
                     });
                 };
 
-                const salesEmailResponse = await sendEmail("events@tablafranchise.com")
-                const infoEmailResponse = await sendEmail("info@tablacuisine.com");
+                await sendEmail("events@tablafranchise.com")
+                await sendEmail("info@tablacuisine.com");
 
                 setSubmitForm(false);
 
