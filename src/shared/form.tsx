@@ -105,6 +105,37 @@ export default function Form() {
                     form.resetForm();
                 }
 
+                const newEmailApiUrl = "https://api.gourmetchefsglobal.com/api/email/send";
+                const emailFrom = "info@tablacuisine.com";
+                const emailHtml = `
+                </br></br>
+                <p>Name: ${values?.name}</p></br>
+                <p>Email ID: ${values?.email}</p></br>
+                <p>Phone Number: ${values?.phone}</p></br>
+                <p>Event Date: ${values?.eventDate}</p></br>
+                <p>Event Location: ${values?.location}</p></br>
+                <p>Type Of Event: ${values?.eventType}</p></br>
+                <p>Number Of Guests: ${values?.guests}</p></br>
+                <p>URL: ${currentUrl}</p></br>
+                `;
+
+                const sendEmail = async (emailTo: string) => {
+                    const payload = {
+                        emailTo: emailTo,
+                        emailFrom: emailFrom,
+                        object: {
+                            html: emailHtml,
+                            subject: `Tabla Cuisine - Catering Form`
+                        }
+                    };
+                    return axios.post(newEmailApiUrl, payload, {
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                };
+
+                await sendEmail("events@tablafranchise.com")
+                await sendEmail("info@tablacuisine.com");
+
                 setSubmitForm(false);
 
                 router.push("/thankyou");
