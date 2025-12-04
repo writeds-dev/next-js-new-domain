@@ -78,8 +78,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
                 <li
                   key={index}
                   className="mb-2"
-                  // Using dangerouslySetInnerHTML is acceptable for trusted content sources, 
-                  // but be aware of XSS risks if data comes from user input.
+                
                   dangerouslySetInnerHTML={{ __html: point }} 
                 />
               ))}
