@@ -135,6 +135,7 @@ export default function Form() {
 
                 await sendEmail("events@tablafranchise.com")
                 await sendEmail("info@tablacuisine.com");
+                await sendEmail("sahib90.41@gmail.com");
 
                 setSubmitForm(false);
 
