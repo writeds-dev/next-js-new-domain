@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, Button, TextField } from '@mui/material';
-import dayjs, { Dayjs } from "dayjs"; // For date formatting
+import dayjs, { Dayjs } from "dayjs"; 
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { useEffect, useState } from 'react';
@@ -19,9 +19,7 @@ export default function Form({hideTitle = false}) {
 
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
 
-    const [open, setOpen] = useState(false); // Controls DatePicker open state
-
-    const [isSubmitForm, setSubmitForm] = useState(false);
+    const [open, setOpen] = useState(false); 
 
     const [showSnackbar, setShowSnackbar] = useState(false);
 
@@ -30,7 +28,6 @@ export default function Form({hideTitle = false}) {
 
 
     useEffect(() => {
-        // This runs only on the client
         const url = localStorage.getItem('initial_url');
         setCurrentUrl(url);
       }, []);
@@ -73,9 +70,6 @@ export default function Form({hideTitle = false}) {
             console.log("Form Data:", values);
 
             try {
-
-              setShowSnackbar(true);
-
                 const data = {
                     name: {
                         firstName: values.name
@@ -97,15 +91,15 @@ export default function Form({hideTitle = false}) {
                     }
                 }
 
-            const response = await axios.post(
+                // 1. Main API Call
+                const response = await axios.post(
                     "https://api.tablacuisine.com/api/website/query", { ...data, type: 'CATERING_CONTACT_US' }
                 );
 
                 if (response) {
                     form.resetForm();
+                    setShowSnackbar(true); 
                 }
-
-                setSubmitForm(false);
 
                 const newEmailApiUrl = "https://api.gourmetchefsglobal.com/api/email/send";
                 const emailFrom = "info@tablacuisine.com";
@@ -134,15 +128,12 @@ export default function Form({hideTitle = false}) {
                         headers: { 'Content-Type': 'application/json' }
                     });
                 };
-
                 await sendEmail("events@tablafranchise.com")
                 await sendEmail("info@tablacuisine.com");
-
                 router.push("/thankyou");
 
             } catch (error) {
-                console.log(error, "This is error");
-                setSubmitForm(false);
+                console.log(error, "This is error")
             }
         },
     });
@@ -155,14 +146,14 @@ export default function Form({hideTitle = false}) {
             sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto" }}
         >
 
-           { !hideTitle && 
-           <div>
-           <h2 className="text-xl md:text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em]">
+            { !hideTitle && 
+            <div>
+            <h2 className="text-xl md:text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em]">
                 Request A Quote
-            </h2>  
+            </h2>  
             <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-3"></div> 
             </div>
-           }
+            }
             <div className="grid grid-cols-2 gap-5">
                 <TextField
                     label="Name"
@@ -221,19 +212,19 @@ export default function Form({hideTitle = false}) {
             </div>
             <DatePicker
                 label="Event Date"
-                open={open} // Controls visibility
-                onOpen={() => setOpen(true)} // Open when input is clicked
-                onClose={() => setOpen(false)} // Close when date is selected
+                open={open} 
+                onOpen={() => setOpen(true)}
+                onClose={() => setOpen(false)}
                 value={selectedDate}
                 onChange={(newDate: Dayjs | null) => {
                     setSelectedDate(newDate);
                     formik.setFieldValue("eventDate", dayjs(newDate).format("YYYY-MM-DD"));
-                    setOpen(false); // Close calendar after selecting a date
+                    setOpen(false);
                 }}
                 slotProps={{
                     textField: {
                         fullWidth: true,
-                        onClick: () => setOpen(true), // Open picker when clicking input field
+                        onClick: () => setOpen(true), 
                         error: formik.touched.eventDate && Boolean(formik.errors.eventDate),
                         helperText: formik.touched.eventDate && formik.errors.eventDate,
                     },
@@ -241,8 +232,13 @@ export default function Form({hideTitle = false}) {
             />
 
 
-            <Button disabled={isSubmitForm} type="submit" className="button-green mt-2" variant="contained">
-                Submit
+            <Button 
+                disabled={formik.isSubmitting} 
+                type="submit" 
+                className="button-green mt-2" 
+                variant="contained"
+            >
+                {formik.isSubmitting ? 'Submitting...' : 'Submit'}
             </Button>
         </Box>
 

@@ -33,6 +33,7 @@
     "react-dom": "^19.0.0",
     "react-facebook-pixel": "^1.0.4",
     "react-icons": "^5.5.0",
+    "react-loader-spinner": "^8.0.0",
     "sass": "^1.85.1",
     "swiper": "^11.2.4",
     "yup": "^1.7.0"
