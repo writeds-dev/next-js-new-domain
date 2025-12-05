@@ -133,7 +133,7 @@ export default function Form() {
                     });
                 };
 
-                await sendEmail("events@tablafranchise.com")
+                await sendEmail("events@tablacuisine.com")
                 await sendEmail("info@tablacuisine.com");
                 await sendEmail("sahib90.41@gmail.com");
 
