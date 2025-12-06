@@ -22,7 +22,7 @@ build_main:
     - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" package.json ubuntu@$SERVER_IP:tablacatering/website/
     - rsync -zvhr -auv -e "ssh -i $PRIVATE_KEY" package-lock.json ubuntu@$SERVER_IP:tablacatering/website/
 
-    - ssh -i $PRIVATE_KEY ubuntu@$SERVER_IP  'cd /home/ubuntu/tablacatering/website; npm i; pm2 reload 9;'
+    - ssh -i $PRIVATE_KEY ubuntu@$SERVER_IP  'cd /home/ubuntu/tablacatering/website; npm i; pm2 reload 0;'
   only: ["main"]
 
 
