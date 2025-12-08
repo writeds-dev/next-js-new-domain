@@ -128,7 +128,7 @@ export default function Form({hideTitle = false}) {
                         headers: { 'Content-Type': 'application/json' }
                     });
                 };
-                await sendEmail("events@tablafranchise.com")
+                await sendEmail("events@tablacuisine.com")
                 await sendEmail("info@tablacuisine.com");
                 router.push("/thankyou");
 
