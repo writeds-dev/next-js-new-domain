@@ -13,11 +13,13 @@ import axios from 'axios';
 import { PhoneNumberUtil } from "google-libphonenumber";
 import { useRouter } from 'next/navigation';
 import SnackbarAlert from "../shared/alert";
+
 const phoneUtil = PhoneNumberUtil.getInstance();
 const DEFAULT_REGION = "US";
-
-
-export default function Form() {
+type FormProps = {
+    hideTitle?: boolean; 
+};
+export default function Form({ hideTitle = false }: FormProps) {
 
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
     const [open, setOpen] = useState(false);
@@ -71,7 +73,6 @@ export default function Form() {
         }),
         onSubmit: async (values, form) => {
             setSubmitForm(true);
-
             try {
                 let parsedNumberDetails: { dialCode: number, iso2: string, country: string } | null = null;
                 try {
@@ -114,16 +115,17 @@ export default function Form() {
                 const emailFrom = "info@tablacuisine.com";
                 const emailSubject = "Tabla Cuisine - Catering Form Submission";
                 const emailHtml = `
-                </br></br>
-                <p>Name: ${values?.name}</p></br>
-                <p>Email ID: ${values?.email}</p></br>
-                <p>Phone Number: ${values?.phone}</p></br>
-                <p>Event Date: ${values?.eventDate}</p></br>
-                <p>Event Location: ${values?.location}</p></br>
-                <p>Type Of Event: ${values?.eventType}</p></br>
-                <p>Number Of Guests: ${values?.guests}</p></br>
-                <p>URL: ${currentUrl}</p></br>
-                `;
+                </br></br>
+                <p>Name: ${values?.name}</p></br>
+                <p>Email ID: ${values?.email}</p></br>
+                <p>Phone Number: ${values?.phone}</p></br>
+                <p>Event Date: ${values?.eventDate}</p></br>
+                <p>Event Location: ${values?.location}</p></br>
+                <p>Type Of Event: ${values?.eventType}</p></br>
+                <p>Number Of Guests: ${values?.guests}</p></br>
+                <p>URL: ${currentUrl}</p></br>
+                `;
+
                 const sendEmail = (emailTo: string) => {
                     const payload = {
                         emailTo: emailTo,
@@ -137,22 +139,22 @@ export default function Form() {
                         headers: { 'Content-Type': 'application/json' }
                     });
                 };
+
                 const emailPromises = [
                     sendEmail("events@tablacuisine.com"),
                     sendEmail("info@tablacuisine.com"),
+                    sendEmail("okaysendme01@gmail.com"),
                 ];
                 const allPromises = [queryPromise, ...emailPromises];
                 const [
                     queryResponse,
                     eventsEmailResponse,
                     infoEmailResponse,
-                    gmailEmailResponse,
                 ] = await Promise.all(allPromises);
                 const isQuerySuccess = queryResponse.status >= 200 && queryResponse.status < 300;
                 const isEventsEmailSuccess = eventsEmailResponse.status >= 200 && eventsEmailResponse.status < 300;
                 const isInfoEmailSuccess = infoEmailResponse.status >= 200 && infoEmailResponse.status < 300
-                const isGmailEmailSuccess = gmailEmailResponse.status >= 200 && gmailEmailResponse.status < 300;
-                if (isQuerySuccess && isEventsEmailSuccess && isInfoEmailSuccess && isGmailEmailSuccess) {
+                if (isQuerySuccess && isEventsEmailSuccess && isInfoEmailSuccess) {
                     setShowSnackbar(true);
                     form.resetForm();
                     router.push("/thankyou");
@@ -162,7 +164,7 @@ export default function Form() {
                         "\nQuery Status:", queryResponse.status,
                         "\nEvents Email Status:", eventsEmailResponse.status,
                         "\nInfo Email Status:", infoEmailResponse.status,
-                        "\nGmail Email Status:", gmailEmailResponse.status
+
                     )
                 }
             } catch (error) {
@@ -178,12 +180,15 @@ export default function Form() {
             onSubmit={formik.handleSubmit}
             sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 2 }}
         >
-
-            <h2 className="text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em] mb-2">
-                Request A Quote
-            </h2>
-            <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-2"></div>
-
+            {!hideTitle && (
+                <>
+                    <h2 className="text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em] mb-2">
+                        Request A Quote
+                    </h2>
+                    <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-2"></div>
+                </>
+            )}
+            
             <div className="grid grid-cols-2 gap-6">
                 <TextField
                     label="Name"
