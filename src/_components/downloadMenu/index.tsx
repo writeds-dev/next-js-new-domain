@@ -77,7 +77,7 @@ export default function DownloadMenu({
     // Capture UTM URL
     const fullUrl =
       typeof window !== "undefined"
-        ? localStorage.getItem("initial_url") || window.location.href
+        ? localStorage.getItem("initial_url") || window?.location?.href
         : "URL_NOT_AVAILABLE";
 
     let emailTemplate = "";

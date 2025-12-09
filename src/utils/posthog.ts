@@ -24,7 +24,7 @@ export const initPostHog = async (): Promise<any> => {
   }
 
   // Check domain
-  if (!window.location.hostname.includes("tablacatering.com")) {
+  if (!window?.location?.hostname?.includes("tablacatering.com")) {
     return null;
   }
 
@@ -67,10 +67,10 @@ export const trackPageView = async (url?: string) => {
   const posthog = await initPostHog();
   if (!posthog || typeof posthog.capture !== "function") return;
 
-  const currentUrl = url || window.location.href;
+  const currentUrl = url || window?.location?.href;
   posthog.capture("$pageview", {
     $current_url: currentUrl,
-    $pathname: window.location.pathname,
+    $pathname: window?.location?.pathname,
   });
 };
 

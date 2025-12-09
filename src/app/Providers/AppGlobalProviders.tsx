@@ -46,8 +46,8 @@ export default function AppGlobalProviders({
     if (typeof window === "undefined") return;
 
     const existing = localStorage.getItem("initial_url");
-    if (!existing && window.location.href.includes("utm_")) {
-      localStorage.setItem("initial_url", window.location.href);
+    if (!existing && window?.location?.href?.includes("utm_")) {
+      localStorage.setItem("initial_url", window?.location?.href);
     }
   }, []);
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function AppGlobalProviders({
     script.onload = () => {
       const checkVisibility = () => {
         const banner = document.querySelector("#home");
-        const path = window.location.pathname;
+        const path = window?.location?.pathname;
 
         const homePages = [
           "/",

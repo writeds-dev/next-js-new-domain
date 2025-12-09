@@ -98,8 +98,8 @@ const Ballroom = () => {
         { headers: { "Content-Type": "application/json" } }
       );
 
-      setFormModalOpen?.(false);
-      if (isBrowser) window.location.href = "/thankyou";
+      setFormModalOpen(false);
+      if (isBrowser){window.location.href = "/thankyou";}
     } catch (err) {
       console.error(err);
     } finally {
