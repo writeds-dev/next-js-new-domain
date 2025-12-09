@@ -143,7 +143,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                 const emailPromises = [
                     sendEmail("events@tablacuisine.com"),
                     sendEmail("info@tablacuisine.com"),
-                    sendEmail("okaysendme01@gmail.com"),
                 ];
                 const allPromises = [queryPromise, ...emailPromises];
                 const [
