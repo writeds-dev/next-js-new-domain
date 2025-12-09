@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Box, Dialog, DialogTitle, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
-import Form from "@/shared/appForm";
+import Form from "@/shared/form";
 
 type Props = {
   buttonClassName?: string;
@@ -49,7 +49,7 @@ export default function FormModal({
           </Box>
 
           <div className="p-4">
-            <Form hideTitle={hideTitle} />
+           <Form hideTitle={hideTitle} />
           </div>
         </Box>
       </Dialog>

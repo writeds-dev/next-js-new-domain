@@ -15,8 +15,10 @@ import { useRouter } from 'next/navigation';
 import SnackbarAlert from "../shared/alert";
 const phoneUtil = PhoneNumberUtil.getInstance();
 
-
-export default function Form() {
+interface FormProps {
+    hideTitle?: boolean; 
+}
+export default function Form({ hideTitle = false }: FormProps) {
 
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
     const [open, setOpen] = useState(false); 
@@ -102,7 +104,6 @@ export default function Form() {
                     setShowSnackbar(true);
                     form.resetForm();
                 }
-
                 const newEmailApiUrl = "https://api.gourmetchefsglobal.com/api/email/send";
                 const emailFrom = "info@tablacuisine.com";
                 const emailHtml = `
@@ -131,7 +132,7 @@ export default function Form() {
                     });
                 };
 
-                await sendEmail("events@tablafranchise.com")
+                await sendEmail("events@tablacuisine.com")
                 await sendEmail("info@tablacuisine.com");
                 setSubmitForm(false);
 
@@ -146,106 +147,107 @@ export default function Form() {
 
     return (<LocalizationProvider dateAdapter={AdapterDayjs}>
 
-         <Box
-            component="form"
-            onSubmit={formik.handleSubmit}
-            sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 2 }} 
+          <Box
+  component="form"
+  onSubmit={formik.handleSubmit}
+  sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 2 }} 
         >
        
-            <h2 className="text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em] mb-2"> 
-                Request A Quote
-            </h2>
-            <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-2"></div> 
-            
-            <div className="grid grid-cols-2 gap-6">
-                <TextField
-                    label="Name"
-                    variant="outlined"
-                    fullWidth
-                    size="medium"  
-                    {...formik.getFieldProps("name")}
-                    error={formik.touched.name && Boolean(formik.errors.name)}
-                    helperText={formik.touched.name && formik.errors.name}
-                />
+  <h2 className="text-2xl font-bold text-red-900 text-center uppercase tracking-[.08em] mb-2"> 
+      Request A Quote
+  </h2>
+  <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-2"></div> 
+  
+  <div className="grid grid-cols-2 gap-6">
+      <TextField
+label="Name"
+variant="outlined"
+fullWidth
+size="medium"  
+{...formik.getFieldProps("name")}
+error={formik.touched.name && Boolean(formik.errors.name)}
+helperText={formik.touched.name && formik.errors.name}
+      />
 
-                <TextField
-                    label="Location of Event"
-                    variant="outlined"
-                    fullWidth
-                    size="medium" 
-                    {...formik.getFieldProps("location")}
-                    error={formik.touched.location && Boolean(formik.errors.location)}
-                    helperText={formik.touched.location && formik.errors.location}
-                />
+      <TextField
+label="Location of Event"
+variant="outlined"
+fullWidth
+size="medium" 
+{...formik.getFieldProps("location")}
+error={formik.touched.location && Boolean(formik.errors.location)}
+helperText={formik.touched.location && formik.errors.location}
+      />
 
-                <TextField
-                    label="Email"
-                    variant="outlined"
-                    fullWidth
-                    size="medium" 
-                    {...formik.getFieldProps("email")}
-                    error={formik.touched.email && Boolean(formik.errors.email)}
-                    helperText={formik.touched.email && formik.errors.email}
-                />
+      <TextField
+label="Email"
+variant="outlined"
+fullWidth
+size="medium" 
+{...formik.getFieldProps("email")}
+error={formik.touched.email && Boolean(formik.errors.email)}
+helperText={formik.touched.email && formik.errors.email}
+      />
 
-                <TextField
-                    label="Phone Number"
-                    variant="outlined"
-                    fullWidth
-                    size="medium" 
-                    {...formik.getFieldProps("phone")}
-                    error={formik.touched.phone && Boolean(formik.errors.phone)}
-                    helperText={formik.touched.phone && formik.errors.phone}
-                />
+      <TextField
+label="Phone Number"
+variant="outlined"
+fullWidth
+size="medium" 
+{...formik.getFieldProps("phone")}
+error={formik.touched.phone && Boolean(formik.errors.phone)}
+helperText={formik.touched.phone && formik.errors.phone}
+      />
 
-                <TextField
-                    label="Type of Event"
-                    variant="outlined"
-                    fullWidth
-                    size="medium" 
-                    {...formik.getFieldProps("eventType")}
-                    error={formik.touched.eventType && Boolean(formik.errors.eventType)}
-                    helperText={formik.touched.eventType && formik.errors.eventType}
-                />
+      <TextField
+label="Type of Event"
+variant="outlined"
+fullWidth
+size="medium" 
+{...formik.getFieldProps("eventType")}
+error={formik.touched.eventType && Boolean(formik.errors.eventType)}
+helperText={formik.touched.eventType && formik.errors.eventType}
+      />
 
-                <TextField
-                    label="Number of Guests"
-                    variant="outlined"
-                    type="number"
-                    fullWidth
-                    size="medium" 
-                    {...formik.getFieldProps("guests")}
-                    error={formik.touched.guests && Boolean(formik.errors.guests)}
-                    helperText={formik.touched.guests && formik.errors.guests}
-                />
-            </div>
-            <DatePicker
-                label="Event Date"
-                open={open} 
-                onOpen={() => setOpen(true)} 
-                onClose={() => setOpen(false)} 
-                value={selectedDate}
-                onChange={(newDate: Dayjs | null) => {
-                    setSelectedDate(newDate);
-                    formik.setFieldValue("eventDate", dayjs(newDate).format("YYYY-MM-DD"));
-                    setOpen(false); 
-                }}
-                slotProps={{
-                    textField: {
-                        fullWidth: true,
-                        size: 'medium', 
-                        onClick: () => setOpen(true), 
-                        error: formik.touched.eventDate && Boolean(formik.errors.eventDate),
-                        helperText: formik.touched.eventDate && formik.errors.eventDate,
-                    },
-                }}
-            />
+      <TextField
+label="Number of Guests"
+variant="outlined"
+type="number"
+fullWidth
+size="medium" 
+{...formik.getFieldProps("guests")}
+error={formik.touched.guests && Boolean(formik.errors.guests)}
+helperText={formik.touched.guests && formik.errors.guests}
+      />
+  </div>
+  <DatePicker
+      label="Event Date"
+      open={open} 
+      onOpen={() => setOpen(true)} 
+      onClose={() => setOpen(false)} 
+      value={selectedDate}
+      onChange={(newDate: Dayjs | null) => {
+setSelectedDate(newDate);
+formik.setFieldValue("eventDate", dayjs(newDate).format("YYYY-MM-DD"));
+setOpen(false); 
+      }}
+      slotProps={{
+textField: {
+    fullWidth: true,
+    size: 'medium', 
+    onClick: () => setOpen(true), 
+    error: formik.touched.eventDate && Boolean(formik.errors.eventDate),
+    helperText: formik.touched.eventDate && formik.errors.eventDate,
+},
+      }}
+  />
 
 
-            <Button disabled={isSubmitForm} type="submit" className="button-green mt-2" variant="contained">
-                {isSubmitForm ? 'Submitting...' : 'Submit'}
-            </Button>
+  <Button disabled={isSubmitForm} type="submit" className="button-green mt-2" variant="contained">
+      {isSubmitForm ? 'Submitting...' : 'Submit'}
+  </Button>
         </Box>
+
 
         {showSnackbar && <SnackbarAlert message="Query Sent Successfully!" />}
 
