@@ -20,7 +20,6 @@ const DEFAULT_REGION = "US";
 type FormProps = {
     hideTitle?: boolean; 
 };
-
 export default function Form({ hideTitle = false }: FormProps) {
 
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);

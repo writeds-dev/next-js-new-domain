@@ -5,7 +5,7 @@ import { IoCheckmarkDoneOutline } from "react-icons/io5";
 export default function ThankYou() {
     return (
         <Layout>
-            <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-indigo-50 to-purple-100 p-4">
+            <div className="flex items-center justify-center min-h-screen bg-white p-4">
                 <div className="bg-white p-10 sm:p-12 rounded-3xl shadow-2xl text-center max-w-sm w-full transform transition duration-500 hover:scale-[1.02] border border-gray-100">
                     
                     
@@ -18,7 +18,7 @@ export default function ThankYou() {
                         Success! 
                     </h1>
                     <p className="text-lg text-gray-500 mb-8 leading-relaxed">
-                        Your submission has been successfully processed. We'll be in touch with you shortly!
+                        Your submission has been successfully processed. We&apos;ll be in touch with you shortly!
                     </p>
                     <Link 
                         href="/" 
