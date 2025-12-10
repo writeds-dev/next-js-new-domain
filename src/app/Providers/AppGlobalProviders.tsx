@@ -24,11 +24,10 @@ export default function AppGlobalProviders({
       posthog = mod.default;
 
       posthog.init(
-        process.env.NEXT_PUBLIC_POSTHOG_KEY ||
           "phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft",
         {
           api_host:
-            process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
+           "https://us.i.posthog.com",
           capture_pageview: true,
           person_profiles: "identified_only",
           session_recording: {
