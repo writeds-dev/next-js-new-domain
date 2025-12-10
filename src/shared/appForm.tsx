@@ -15,16 +15,18 @@ import { useRouter } from 'next/navigation';
 import SnackbarAlert from "../shared/alert";
 
 const phoneUtil = PhoneNumberUtil.getInstance();
-const DEFAULT_REGION = "US";
+const DEFAULT_REGION = "US"; 
+
 type FormProps = {
     hideTitle?: boolean; 
 };
+
 export default function Form({ hideTitle = false }: FormProps) {
 
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
     const [open, setOpen] = useState(false);
     const [isSubmitForm, setSubmitForm] = useState(false);
-    const [showSnackbar, setShowSnackbar] = useState(false);
+    const [showSnackbar, setShowSnackbar] = useState(false); 
     const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
     const router = useRouter();
@@ -36,8 +38,6 @@ export default function Form({ hideTitle = false }: FormProps) {
         const url = sessionStorage.getItem("initial_url");
         setCurrentUrl(url || "https://www.tablacuisine.com");
     }, []);
-
-
     const formik = useFormik({
         initialValues: {
             name: "",
@@ -47,6 +47,7 @@ export default function Form({ hideTitle = false }: FormProps) {
             eventType: "",
             guests: "",
             eventDate: "",
+            message: "", 
         },
         validationSchema: Yup.object({
             name: Yup.string().required("Name is required"),
@@ -70,9 +71,11 @@ export default function Form({ hideTitle = false }: FormProps) {
                 .integer("Must be a whole number")
                 .required("Number of guests is required"),
             eventDate: Yup.date().required("Event date is required"),
+            message: Yup.string().max(500, "Message cannot be longer than 500 characters"), 
         }),
         onSubmit: async (values, form) => {
             setSubmitForm(true);
+            setShowSnackbar(false); 
             try {
                 let parsedNumberDetails: { dialCode: number, iso2: string, country: string } | null = null;
                 try {
@@ -87,7 +90,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                 } catch (e) {
                     console.error("Phone parsing failed before API call:", e);
                 }
-
                 const apiData = {
                     name: { firstName: values.name },
                     contact: {
@@ -99,7 +101,7 @@ export default function Form({ hideTitle = false }: FormProps) {
                             number: values.phone
                         },
                     },
-                    message: "",
+                    message: values.message,
                     subFields: {
                         address: values.location,
                         eventDate: values.eventDate,
@@ -123,9 +125,9 @@ export default function Form({ hideTitle = false }: FormProps) {
                 <p>Event Location: ${values?.location}</p></br>
                 <p>Type Of Event: ${values?.eventType}</p></br>
                 <p>Number Of Guests: ${values?.guests}</p></br>
+                <p>Message/Additional Details: ${values?.message || 'N/A'}</p></br>
                 <p>URL: ${currentUrl}</p></br>
                 `;
-
                 const sendEmail = (emailTo: string) => {
                     const payload = {
                         emailTo: emailTo,
@@ -153,21 +155,23 @@ export default function Form({ hideTitle = false }: FormProps) {
                 const isQuerySuccess = queryResponse.status >= 200 && queryResponse.status < 300;
                 const isEventsEmailSuccess = eventsEmailResponse.status >= 200 && eventsEmailResponse.status < 300;
                 const isInfoEmailSuccess = infoEmailResponse.status >= 200 && infoEmailResponse.status < 300
+                
                 if (isQuerySuccess && isEventsEmailSuccess && isInfoEmailSuccess) {
-                    setShowSnackbar(true);
-                    form.resetForm();
-                    router.push("/thankyou");
+                     form.resetForm();
+                    router.push("/thankyou"); 
                 } else {
                     console.error(
-                        "One or more API/Email calls returned a non-success status.",
+                        " API/Email calls.",
                         "\nQuery Status:", queryResponse.status,
                         "\nEvents Email Status:", eventsEmailResponse.status,
                         "\nInfo Email Status:", infoEmailResponse.status,
-
-                    )
+                    );
+                    setShowSnackbar(true); 
                 }
             } catch (error) {
+
                 console.error("Form submission error:", error);
+                setShowSnackbar(true); 
             } finally {
                 setSubmitForm(false);
             }
@@ -177,7 +181,7 @@ export default function Form({ hideTitle = false }: FormProps) {
         <Box
             component="form"
             onSubmit={formik.handleSubmit}
-            sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 2 }}
+            sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 1 }}
         >
             {!hideTitle && (
                 <>
@@ -187,7 +191,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-2"></div>
                 </>
             )}
-            
             <div className="grid grid-cols-2 gap-6">
                 <TextField
                     label="Name"
@@ -208,7 +211,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.location && Boolean(formik.errors.location)}
                     helperText={formik.touched.location && formik.errors.location}
                 />
-
                 <TextField
                     label="Email"
                     variant="outlined"
@@ -218,7 +220,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.email && Boolean(formik.errors.email)}
                     helperText={formik.touched.email && formik.errors.email}
                 />
-
                 <TextField
                     label="Phone Number"
                     variant="outlined"
@@ -228,7 +229,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.phone && Boolean(formik.errors.phone)}
                     helperText={formik.touched.phone && formik.errors.phone}
                 />
-
                 <TextField
                     label="Type of Event"
                     variant="outlined"
@@ -238,7 +238,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.eventType && Boolean(formik.errors.eventType)}
                     helperText={formik.touched.eventType && formik.errors.eventType}
                 />
-
                 <TextField
                     label="Number of Guests"
                     variant="outlined"
@@ -271,12 +270,24 @@ export default function Form({ hideTitle = false }: FormProps) {
                     },
                 }}
             />
+            
+            <TextField
+                label="Message / Additional Details"
+                variant="outlined"
+                fullWidth
+                multiline
+                rows={4} 
+                size="medium"
+                {...formik.getFieldProps("message")}
+                error={formik.touched.message && Boolean(formik.errors.message)}
+                helperText={formik.touched.message && formik.errors.message}
+            />
+            
             <Button disabled={isSubmitForm} type="submit" className="button-green mt-2" variant="contained">
                 {isSubmitForm ? 'Submitting...' : 'Submit'}
             </Button>
         </Box>
-
-        {showSnackbar && <SnackbarAlert message="Query Sent Successfully!" />}
+        {showSnackbar && <SnackbarAlert message="Submission Failed. Please try again." />}
 
     </LocalizationProvider>
     )
