@@ -13,177 +13,182 @@ import axios from 'axios';
 import { PhoneNumberUtil } from "google-libphonenumber";
 import { useRouter } from 'next/navigation';
 import SnackbarAlert from "../shared/alert";
+
 const phoneUtil = PhoneNumberUtil.getInstance();
 const DEFAULT_REGION = "US"; 
 
 type FormProps = {
-    hideTitle?: boolean; 
+    hideTitle?: boolean; 
 };
 export default function Form({ hideTitle = false }: FormProps) {
-    const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
-    const [open, setOpen] = useState(false);
-    const [isSubmitForm, setSubmitForm] = useState(false);
-    const [showSnackbar, setShowSnackbar] = useState(false); 
-    const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
-    const router = useRouter();
+    const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
+    const [open, setOpen] = useState(false);
+    const [isSubmitForm, setSubmitForm] = useState(false);
+    const [showSnackbar, setShowSnackbar] = useState(false); 
+    const [currentUrl, setCurrentUrl] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (!sessionStorage.getItem("initial_url")) {
-            sessionStorage.setItem("initial_url", window.location.href);
-        }
-        const url = sessionStorage.getItem("initial_url");
-        setCurrentUrl(url || "https://www.tablacuisine.com");
-    }, []);
-    const formik = useFormik({
-        initialValues: {
-            name: "",
-            location: "",
-            email: "",
-            phone: "",
-            eventType: "",
-            guests: "",
-            eventDate: "",
-            message: "", 
-        },
-        validationSchema: Yup.object({
-            name: Yup.string().required("Name is required"),
-            location: Yup.string().required("Location is required"),
-            email: Yup.string().email("Invalid email").required("Email is required"),
-            phone: Yup.string()
-                .required("Phone number is required")
-                .test("is-valid-phone", "Invalid phone number", (value) => {
-                    if (!value) return false;
-                    try {
-                        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, DEFAULT_REGION);
-                        return phoneUtil.isValidNumber(parsedNumber);
-                    } catch (error) {
-                        console.error("error in the phone parse", error);
-                        return false;
-                    }
-                }),
-            eventType: Yup.string().required("Event type is required"),
-            guests: Yup.number()
-                .positive("Must be a positive number")
-                .integer("Must be a whole number")
-                .required("Number of guests is required"),
-            eventDate: Yup.date().required("Event date is required"),
-            message: Yup.string().max(500, "Message cannot be longer than 500 characters"), 
-        }),
-        onSubmit: async (values, form) => {
-            setSubmitForm(true);
-            setShowSnackbar(false); 
-            try {
-                let parsedNumberDetails: { dialCode: number, iso2: string, country: string } | null = null;
-                try {
-                    const parsed = phoneUtil.parseAndKeepRawInput(values.phone, DEFAULT_REGION);
-                    if (phoneUtil.isValidNumber(parsed)) {
-                        parsedNumberDetails = {
-                            dialCode: parsed.getCountryCode() || 1,
-                            iso2: phoneUtil.getRegionCodeForNumber(parsed) || DEFAULT_REGION,
-                            country: phoneUtil.getRegionCodeForNumber(parsed) || DEFAULT_REGION,
-                        };
-                    }
-                } catch (e) {
-                    console.error("Phone parsing failed before API call:", e);
-                }
-                const apiData = {
-                    name: { firstName: values.name },
-                    contact: {
-                        email: values.email,
-                        phone: {
-                            dialCode: parsedNumberDetails?.dialCode || 1,
-                            iso2: parsedNumberDetails?.iso2 || DEFAULT_REGION,
-                            country: parsedNumberDetails?.country || DEFAULT_REGION,
-                            number: values.phone
-                        },
-                    },
-                    message: values.message,
-                    subFields: {
-                        address: values.location,
-                        eventDate: values.eventDate,
-                        eventType: values.eventType,
-                        guests: values.guests,
-                        url: currentUrl
-                    }
-                }
-                const queryPromise = axios.post(
-                    "https://api.tablacuisine.com/api/website/query", { ...apiData, type: 'CATERING_CONTACT_US' }
-                );
-                
-                const newEmailApiUrl = "https://api.gourmetchefsglobal.com/api/email/send";
-                const emailFrom = "info@tablacuisine.com";
-                const emailSubject = "Tabla Cuisine - Catering Form Submission";
-                
-                const emailHtml = `
-                </br></br>
-                <p>Name: ${values?.name}</p></br>
-                <p>Email ID: ${values?.email}</p></br>
-                <p>Phone Number: ${values?.phone}</p></br>
-                <p>Event Date: ${values?.eventDate}</p></br>
-                <p>Event Location: ${values?.location}</p></br>
-                <p>Type Of Event: ${values?.eventType}</p></br>
-                <p>Number Of Guests: ${values?.guests}</p></br>
-                <p>Message/Additional Details: ${values?.message || 'N/A'}</p></br>
-                <p>URL: ${currentUrl}</p></br>
-                `;
+    const router = useRouter();
 
-                const sendEmail = (emailTo: string) => {
-                    const payload = {
-                        emailTo: emailTo,
-                        emailFrom: emailFrom,
-                        object: {
-                            html: emailHtml,
-                            subject: emailSubject
-                        }
-                    };
-                    return axios.post(newEmailApiUrl, payload, {
-                        headers: { 'Content-Type': 'application/json' }
-                    });
-                };
-
-                const emailPromises = [
-                    sendEmail("events@tablacuisine.com"),
-                    sendEmail("info@tablacuisine.com"),
-                    sendEmail("okaysendme01@gmail.com"),
-                ];
-                
-                const allPromises = [queryPromise, ...emailPromises];
-                const [
-                    queryResponse,
-                    eventsEmailResponse,
-                    infoEmailResponse,
-                ] = await Promise.all(allPromises);
-                
-                const isQuerySuccess = queryResponse.status >= 200 && queryResponse.status < 300;
-                const isEventsEmailSuccess = eventsEmailResponse.status >= 200 && eventsEmailResponse.status < 300;
-                const isInfoEmailSuccess = infoEmailResponse.status >= 200 && infoEmailResponse.status < 300
-                
-                if (isQuerySuccess && isEventsEmailSuccess && isInfoEmailSuccess) {
-                    form.resetForm();
-                    router.push("/thankyou"); 
-                } else {
-                    console.error(
-                        "One or more API/Email calls returned a non-success status.",
-                        "\nQuery Status:", queryResponse.status,
-                        "\nEvents Email Status:", eventsEmailResponse.status,
-                        "\nInfo Email Status:", infoEmailResponse.status,
-                    );
-                    setShowSnackbar(true); 
-                }
-            } catch (error) {
-                console.error("Form submission error:", error);
-                setShowSnackbar(true); 
-            } finally {
-                setSubmitForm(false);
+    useEffect(() => {
+        if (!sessionStorage.getItem("initial_url")) {
+            sessionStorage.setItem("initial_url", window.location.href);
+        }
+        const url = sessionStorage.getItem("initial_url");
+        setCurrentUrl(url || "https://www.tablacuisine.com");
+    }, []);
+    
+    const formik = useFormik({
+        initialValues: {
+            name: "",
+            location: "",
+            email: "",
+            phone: "",
+            eventType: "",
+            guests: "",
+            eventDate: "",
+            message: "", 
+        },
+        validationSchema: Yup.object({
+            name: Yup.string().required("Name is required"),
+            location: Yup.string().required("Location is required"),
+            email: Yup.string().email("Invalid email").required("Email is required"),
+            phone: Yup.string()
+                .required("Phone number is required")
+                .test("is-valid-phone", "Invalid phone number", (value) => {
+                    if (!value) return false;
+                    try {
+                        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, DEFAULT_REGION);
+                        return phoneUtil.isValidNumber(parsedNumber);
+                    } catch (error) {
+                        console.error("error in the phone parse", error);
+                        return false;
+                    }
+                }),
+            eventType: Yup.string().required("Event type is required"),
+            guests: Yup.number()
+                .positive("Must be a positive number")
+                .integer("Must be a whole number")
+                .required("Number of guests is required"),
+            eventDate: Yup.date().required("Event date is required"),
+            message: Yup.string().required("Message is Required"), 
+        }),
+        validateOnBlur: true,
+        validateOnChange: true, 
+        onSubmit: async (values, form) => {
+            if (Object.keys(formik.errors).length > 0) {
+                console.error("Client-side validation failed:", formik.errors);
+                return;
             }
-        },
-    });
-    return (<LocalizationProvider dateAdapter={AdapterDayjs}>
-        <Box
+
+            setSubmitForm(true);
+            setShowSnackbar(false); 
+            try {
+                let parsedNumberDetails: { dialCode: number, iso2: string, country: string } | null = null;
+                try {
+                    const parsed = phoneUtil.parseAndKeepRawInput(values.phone, DEFAULT_REGION);
+                    if (phoneUtil.isValidNumber(parsed)) {
+                        parsedNumberDetails = {
+                            dialCode: parsed.getCountryCode() || 1,
+                            iso2: phoneUtil.getRegionCodeForNumber(parsed) || DEFAULT_REGION,
+                            country: phoneUtil.getRegionCodeForNumber(parsed) || DEFAULT_REGION,
+                        };
+                    }
+                } catch (e) {
+                    console.error("Phone parsing failed before API call:", e);
+                }
+                const apiData = {
+                    name: { firstName: values.name },
+                    contact: {
+                        email: values.email,
+                        phone: {
+                            dialCode: parsedNumberDetails?.dialCode || 1,
+                            iso2: parsedNumberDetails?.iso2 || DEFAULT_REGION,
+                            country: parsedNumberDetails?.country || DEFAULT_REGION,
+                            number: values.phone
+                        },
+                    },
+                    message: values.message,
+                    subFields: {
+                        address: values.location,
+                        eventDate: values.eventDate,
+                        eventType: values.eventType,
+                        guests: values.guests,
+                        url: currentUrl
+                    }
+                }
+                const queryPromise = axios.post(
+                    "https://api.tablacuisine.com/api/website/query", { ...apiData, type: 'CATERING_CONTACT_US' }
+                );
+                const newEmailApiUrl = "https://api.gourmetchefsglobal.com/api/email/send";
+                const emailFrom = "info@tablacuisine.com";
+                const emailSubject = "Tabla Cuisine - Catering Form Submission";
+                const emailHtml = `
+                </br></br>
+                <p>Name: ${values?.name}</p></br>
+                <p>Email ID: ${values?.email}</p></br>
+                <p>Phone Number: ${values?.phone}</p></br>
+                <p>Event Date: ${values?.eventDate}</p></br>
+                <p>Event Location: ${values?.location}</p></br>
+                <p>Type Of Event: ${values?.eventType}</p></br>
+                <p>Number Of Guests: ${values?.guests}</p></br>
+                <p>Message/Additional Details: ${values?.message || 'N/A'}</p></br>
+                <p>URL: ${currentUrl}</p></br>
+                `;
+                const sendEmail = (emailTo: string) => {
+                    const payload = {
+                        emailTo: emailTo,
+                        emailFrom: emailFrom,
+                        object: {
+                            html: emailHtml,
+                            subject: emailSubject
+                        }
+                    };
+                    return axios.post(newEmailApiUrl, payload, {
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                };
+
+                const emailPromises = [
+                    sendEmail("events@tablacuisine.com"),
+                    sendEmail("info@tablacuisine.com"),
+                ];
+                const allPromises = [queryPromise, ...emailPromises];
+                const [
+                    queryResponse,
+                    eventsEmailResponse,
+                    infoEmailResponse,
+                ] = await Promise.all(allPromises);
+                const isQuerySuccess = queryResponse.status >= 200 && queryResponse.status < 300;
+                const isEventsEmailSuccess = eventsEmailResponse.status >= 200 && eventsEmailResponse.status < 300;
+                const isInfoEmailSuccess = infoEmailResponse.status >= 200 && infoEmailResponse.status < 300
+                
+                if (isQuerySuccess && isEventsEmailSuccess && isInfoEmailSuccess) {
+                     form.resetForm();
+                    router.push("/thankyou"); 
+                } else {
+                    console.error(
+                        " API/Email calls failed.",
+                        "\nQuery Status:", queryResponse.status,
+                        "\nEvents Email Status:", eventsEmailResponse.status,
+                        "\nInfo Email Status:", infoEmailResponse.status,
+                    );
+                    setShowSnackbar(true); 
+                }
+            } catch (error) {
+
+                console.error("Form submission error:", error);
+                setShowSnackbar(true); 
+            } finally {
+                setSubmitForm(false);
+            }
+        },
+    });
+    return (<LocalizationProvider dateAdapter={AdapterDayjs}>
+        <Box
             component="form"
             onSubmit={formik.handleSubmit}
-            sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 2 }}
+            sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 0 }}
         >
             {!hideTitle && (
                 <>
@@ -213,7 +218,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.location && Boolean(formik.errors.location)}
                     helperText={formik.touched.location && formik.errors.location}
                 />
-
                 <TextField
                     label="Email"
                     variant="outlined"
@@ -223,7 +227,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.email && Boolean(formik.errors.email)}
                     helperText={formik.touched.email && formik.errors.email}
                 />
-
                 <TextField
                     label="Phone Number"
                     variant="outlined"
@@ -233,7 +236,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.phone && Boolean(formik.errors.phone)}
                     helperText={formik.touched.phone && formik.errors.phone}
                 />
-
                 <TextField
                     label="Type of Event"
                     variant="outlined"
@@ -243,7 +245,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     error={formik.touched.eventType && Boolean(formik.errors.eventType)}
                     helperText={formik.touched.eventType && formik.errors.eventType}
                 />
-
                 <TextField
                     label="Number of Guests"
                     variant="outlined"
@@ -255,7 +256,6 @@ export default function Form({ hideTitle = false }: FormProps) {
                     helperText={formik.touched.guests && formik.errors.guests}
                 />
             </div>
-            
             <DatePicker
                 label="Event Date"
                 open={open}
@@ -294,8 +294,8 @@ export default function Form({ hideTitle = false }: FormProps) {
                 {isSubmitForm ? 'Submitting...' : 'Submit'}
             </Button>
         </Box>
-        {showSnackbar && <SnackbarAlert message="Submission Failed. Please try again." />}
+        {showSnackbar && <SnackbarAlert message="Submission Failed. Please try again." />}
 
-    </LocalizationProvider>
-    )
+    </LocalizationProvider>
+    )
 }
