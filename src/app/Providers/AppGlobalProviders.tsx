@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { PostHogProvider } from "posthog-js/react";
 import { useRouter } from "next/navigation";
-
-let posthog: any = null;
 
 const PixelTracker = dynamic(() => import("../../shared/pixel"), { ssr: false });
 
@@ -15,32 +13,30 @@ export default function AppGlobalProviders({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const [posthog, setPosthog] = useState<any>(null);
+
   useEffect(() => {
     async function loadPosthog() {
       if (typeof window === "undefined") return;
       if (posthog) return;
 
       const mod = await import("posthog-js");
-      posthog = mod.default;
+      const ph = mod.default;
 
-      posthog.init(
-          "phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft",
-        {
-          api_host:
-           "https://us.i.posthog.com",
-          capture_pageview: true,
-          person_profiles: "identified_only",
-          session_recording: {
-            enabled: true,
-            maskAllInputs: true,
-          },
-        }
-      );
-
-      (window as any).posthog = posthog;
+     ph.init("phc_UO3EGu4jbmLbD6swRLS02ZwpKPI1WOejnWTvTCLvaft", {
+  api_host: "https://us.i.posthog.com",
+  capture_pageview: true,
+  person_profiles: "identified_only",
+  session_recording: {
+    maskAllInputs: true,
+  },
+});
+      (window as any).posthog = ph;
+      setPosthog(ph); 
     }
     loadPosthog();
   }, []);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -49,6 +45,7 @@ export default function AppGlobalProviders({
       localStorage.setItem("initial_url", window?.location?.href);
     }
   }, []);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -101,7 +98,11 @@ export default function AppGlobalProviders({
   return (
     <>
       <PixelTracker />
-      <PostHogProvider client={posthog}>{children}</PostHogProvider>
+      {posthog ? (
+        <PostHogProvider client={posthog}>{children}</PostHogProvider>
+      ) : (
+        children
+      )}
     </>
   );
 }
