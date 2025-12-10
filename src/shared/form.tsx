@@ -188,7 +188,7 @@ export default function Form({ hideTitle = false }: FormProps) {
         <Box
             component="form"
             onSubmit={formik.handleSubmit}
-            sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p: 1 }}
+            sx={{ display: "flex", flexDirection: "column", gap: 2, maxWidth: 450, mx: "auto", p:0 }}
         >
             {!hideTitle && (
                 <>
@@ -198,7 +198,7 @@ export default function Form({ hideTitle = false }: FormProps) {
                     <div className="w-16 h-1 bg-red-900 mx-auto mt-0 mb-2"></div>
                 </>
             )}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-4">
                 <TextField
                     label="Name"
                     variant="outlined"
@@ -284,13 +284,13 @@ export default function Form({ hideTitle = false }: FormProps) {
                 fullWidth
                 multiline
                 rows={4}
-                size="medium"
+                size="small"
                 {...formik.getFieldProps("message")}
                 error={formik.touched.message && Boolean(formik.errors.message)}
                 helperText={formik.touched.message && formik.errors.message}
             />
 
-            <Button disabled={isSubmitForm} type="submit" className="button-green mt-2" variant="contained">
+            <Button disabled={isSubmitForm} type="submit" className="button-green mt-2 " variant="contained">
                 {isSubmitForm ? 'Submitting...' : 'Submit'}
             </Button>
         </Box>

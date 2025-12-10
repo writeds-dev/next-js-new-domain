@@ -40,7 +40,6 @@ const validationSchema = Yup.object({
       if (!value) return false;
       try {
         const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
-        // NOTE: You might want to adjust the country code if not only "US" numbers are expected
         return phoneUtil.isValidNumber(parsedNumber);
       } catch (error) {
         console.log(error, "This is error ...");
@@ -178,9 +177,8 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       const resp = await axios.post(url, formData, {
         headers: { "Content-Type": "application/json" },
       });
-
       console.log("Forms API response:", resp.data);
-      setDownloadMenuModalOpen(false); // Close the download menu modal
+      setDownloadMenuModalOpen(false);
       router.push("/thankyou");
 
     } catch (error: any) {
