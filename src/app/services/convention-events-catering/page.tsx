@@ -2,8 +2,8 @@
 import ServicesPage from "@/components/convention-events-catering/page";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Convention Catering Services | Tabla Catering",
-  description: `Make your convention unforgettable with Tabla Catering's professional services. Flavorful Indian cuisine, seamless service, and custom menus for any size event.`,
+  title: "Professional Convention & Event Catering in Orlando, Miami, Tampa & Atlanta",
+  description: `Professional convention and event catering in Orlando, Miami, Tampa & Atlanta by Tabla. Customized menus and seamless service for conferences & corporate events.`,
   keywords: [
     "Convention catering services",
     "Corporate event catering",

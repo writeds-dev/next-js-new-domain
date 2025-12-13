@@ -2,8 +2,8 @@
 import ServicesPage from "@/components/corporate-event-catering/page";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "Catering Services for Corporate Events & Lunches | Tabla Catering",
-  description: `Tabla Catering offers professional catering services for corporate events, office lunches, and meetings with delicious menus and reliable service.`,
+  title: "Professional Corporate Event Catering in Orlando, Miami, Tampa & Atlanta",
+  description: `Tabla Catering provides professional corporate catering in Orlando, Miami, Tampa, Jacksonville & Atlanta for office lunches, meetings, conferences & events.`,
   keywords: [
     "catering for corporate events",
     "corporate lunch catering",
