@@ -2,78 +2,90 @@
 import "./index.scss";
 import Image from "next/image";
 import Form from "@/shared/appForm";
-import {usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
-import { Dialog, DialogTitle, DialogContent, Box, IconButton} from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, Box, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { MdOutlineMenuBook } from "react-icons/md";
+
+// Interface definitions (kept for context)
 export interface ServiceData {
- title?: string;
- description?: string;
- serviceImage: string;
- logoAlt: string;
- link: {
-  href: string;
-  label?: string;
- };
+  title?: string;
+  description?: string;
+  serviceImage: string;
+  logoAlt: string;
+  link: {
+    href: string;
+    label?: string;
+  };
 }
- 
+
 interface ServiceSectionProps {
- data: ServiceData[];
+  data: ServiceData[];
 }
+
+// Modal Component (kept as is)
 const MainFormModal = ({ open, handleClose, serviceTitle }: { open: boolean, handleClose: () => void, serviceTitle: string }) => (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <Box>
-        <Box
-          display="flex"
-          justifyContent="space-between"
-          alignItems="center"
-          className="bg-[#a50d12] text-white"
-          gap={3}
-          px={2}
-          pt={1.2}
-          pb={1}
-        >
-          <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
-            <MdOutlineMenuBook className="me-1" /> Inquiry for: {serviceTitle}
-          </DialogTitle>
-          <IconButton onClick={handleClose}>
-            <CloseIcon className="text-white" />
-          </IconButton>
-        </Box>
-        <DialogContent sx={{ py: 3 }}>
-          <Form />
-        </DialogContent>
+  <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+    <Box>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        className="bg-[#a50d12] text-white"
+        gap={3}
+        px={2}
+        pt={1.2}
+        pb={1}
+      >
+        <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+          <MdOutlineMenuBook className="me-1" /> Inquiry for: {serviceTitle}
+        </DialogTitle>
+        <IconButton onClick={handleClose}>
+          <CloseIcon className="text-white" />
+        </IconButton>
       </Box>
-    </Dialog>
+      <DialogContent sx={{ py: 3 }}>
+        <Form />
+      </DialogContent>
+    </Box>
+  </Dialog>
 );
- 
+
 // ---
- 
+// Main Service Component
+// ---
+
 export default function Service({ data }: ServiceSectionProps) {
   // Use usePathname for current path in App Router
   const currentPathname = usePathname();
   const specialDealPath = "/special-deal-catering";
- 
+  const specialDealPath2 = "/special-offer-indian-food"; // The new path
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
- 
+
   const handleCloseModal = () => setIsModalOpen(false);
- 
+
+  // Combine the paths into a single check
+  const isOnSpecialDealPage = currentPathname === specialDealPath || currentPathname === specialDealPath2;
+
   const handleButtonClick = (e: React.MouseEvent<HTMLAnchorElement>, item: ServiceData) => {
-    if (currentPathname === specialDealPath) {
+    // Check if the current path is EITHER of the special deal pages
+    if (isOnSpecialDealPage) {
       e.preventDefault();
       e.stopPropagation();
- 
+
       setModalTitle(item.title || "Special Deal Service");
       setIsModalOpen(true);
       console.log(`Modal opened for: ${item.title}`);
     }
+    // If not on the special deal page, allow the default link behavior
   };
- 
-  const isOnSpecialDealPage = currentPathname === specialDealPath;
- 
- 
+  
+  // Note: The original code had two separate variables for the paths, 
+  // which is less efficient. I've consolidated it using isOnSpecialDealPage.
+
   return (
     <>
       <section id="service" className="service-area pt-16 pb-8">
@@ -111,7 +123,7 @@ export default function Service({ data }: ServiceSectionProps) {
                     </p>
                   )}
                 </div>
-               
+                
                 {item.link.label && (
                   <a
                     className="w-full text-center block bg-red-800 mt-6 text-white py-2.5 px-4 rounded font-medium hover:bg-red-800 transition-colors duration-200 cursor-pointer"
@@ -127,7 +139,7 @@ export default function Service({ data }: ServiceSectionProps) {
           </div>
         </div>
       </section>
-     
+      
       <MainFormModal
         open={isModalOpen}
         handleClose={handleCloseModal}
@@ -136,4 +148,3 @@ export default function Service({ data }: ServiceSectionProps) {
     </>
   );
 }
- 
