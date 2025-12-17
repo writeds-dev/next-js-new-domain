@@ -42,13 +42,15 @@ const validationSchema = Yup.object({
   email: Yup.string().email("Invalid email format").required("Email is required"),
   phone: Yup.string()
     .required("Phone number is required")
-    .test("is-valid-phone", "Invalid phone number", (value) => {
+    .test("is-valid-phone", "Please Enter Valid Number", (value) => {
       if (!value) return false;
       try {
         const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
-        return phoneUtil.isValidNumber(parsedNumber);
-      } catch {
-        // Error variable removed here to fix the linting issue
+        const isValid = phoneUtil.isValidNumber(parsedNumber);
+        const regionCode = phoneUtil.getRegionCodeForNumber(parsedNumber);
+        return isValid && regionCode === "US";
+      } catch (error) {
+        console.log("Validation Error:", error);
         return false;
       }
     }),
