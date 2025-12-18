@@ -1,0 +1,389 @@
+"use client"
+import "./index.scss";
+import Image from "next/image";
+import React, { useState } from "react";
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextField,
+  Button,
+  Typography,
+  Box,
+  IconButton,
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import { MdOutlineMenuBook } from "react-icons/md";
+import { Formik } from "formik";
+import * as Yup from "yup";
+import axios from "axios";
+import { useRouter, usePathname } from "next/navigation";
+import { downloadHomeMenu } from "@/shared/emailTemplate/homeMenu";
+import { PhoneNumberUtil } from 'google-libphonenumber';
+import MainForm from "@/shared/appForm";
+const phoneUtil = PhoneNumberUtil.getInstance();
+
+
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+}
+
+const validationSchema = Yup.object({
+  fullName: Yup.string().required("Full Name is required"),
+  email: Yup.string().email("Invalid email format").required("Email is required"),
+  phone: Yup.string()
+    .required("Phone number is required")
+    .test("is-valid-phone", "Invalid phone number", (value) => {
+      if (!value) return false;
+      try {
+        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        return phoneUtil.isValidNumber(parsedNumber);
+      } catch (error) {
+        console.log(error, "This is error ...");
+        return false;
+      }
+    }),
+});
+
+
+interface MenuSection {
+  pdfUrl?: string;
+  title: string;
+  description: string[];
+  bgClass: string;
+  bgBoxClass: string;
+  ariaLabel: string;
+  leftImage: { src: string; alt: string };
+  rightImage: { src: string; alt: string };
+  buttonLabel?: string;
+}
+
+interface MenuProps {
+  sections: MenuSection[];
+  subHeading?: string;
+  conventionPlan?: {
+    pdfUrl?: string;
+    label?: string;
+    innerText?: string;
+  };
+}
+
+type SelectedMenu = { pdfUrl?: string; title?: string } | null;
+
+const MainFormModal = ({ open, handleClose }: { open: boolean, handleClose: () => void }) => (
+  <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
+    <Box>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        className="bg-[#a50d12] text-white"
+        gap={3}
+        px={2}
+        pt={1.2}
+        pb={1}
+      >
+        <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+          <MdOutlineMenuBook className="me-1" /> Special Deal Inquiry
+        </DialogTitle>
+        <IconButton onClick={handleClose}>
+          <CloseIcon className="text-white" />
+        </IconButton>
+      </Box>
+      <DialogContent sx={{ py: 3 }}>
+        <MainForm />
+      </DialogContent>
+    </Box>
+  </Dialog>
+);
+
+export default function Menu({ sections, subHeading, conventionPlan }: MenuProps) {
+  const [downloadMenuModalOpen, setDownloadMenuModalOpen] = useState(false);
+  const [mainFormModalOpen, setMainFormModalOpen] = useState(false);
+  const [selectedMenu, setSelectedMenu] = useState<SelectedMenu>(null);
+  const router = useRouter();
+  const pathname = usePathname();
+  const isSpecialDealRoute = pathname === "/special-deal-catering";
+
+  const handleOpenDownloadMenuForm = (menu: SelectedMenu) => {
+    setSelectedMenu(menu);
+    setDownloadMenuModalOpen(true);
+  };
+
+  const handleCloseDownloadMenuForm = () => setDownloadMenuModalOpen(false);
+  
+  const handleOpenMainForm = () => {
+    setMainFormModalOpen(true);
+  };
+
+  const handleCloseMainForm = () => setMainFormModalOpen(false);
+
+  const handleOpenForm = (menu: SelectedMenu) => {
+    if (isSpecialDealRoute) {
+      handleOpenMainForm();
+    } else {
+      handleOpenDownloadMenuForm(menu);
+    }
+  };
+
+
+  const handleSubmit = async (
+    values: FormValues,
+    { setSubmitting }: { setSubmitting: (s: boolean) => void }
+  ) => {
+    setSubmitting(true);
+
+    const fullname = values.fullName?.trim() || "";
+    const email = values.email?.trim() || "";
+
+    if (!email || !fullname) {
+      setSubmitting(false);
+      return;
+    }
+
+    const isBrowser = typeof window !== "undefined";
+    const fullUrl = isBrowser
+      ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE")
+      : "URL_NOT_AVAILABLE";
+
+    try {
+      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {});
+
+      const formData = {
+        fullname,
+        email,
+        phone: values.phone?.trim() || "",
+        pdfLink: selectedMenu?.pdfUrl ?? null,
+        object: {
+          subject: "Your Tabla Catering Menu",
+          html: emailTemplate,
+        },
+        fullUrl,
+        websiteHost: "www.tablacatering.com",
+        type: "home_catering_menu",
+      };
+
+      const url = "https://api.gourmetchefsglobal.com/api/forms";
+      await axios.post(url, formData, {
+        headers: { "Content-Type": "application/json" },
+      });
+      setDownloadMenuModalOpen(false);
+      router.push("/thankyou");
+
+    } catch (error: any) {
+      console.error("Error sending form:", error);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const ariaLabelPrefix = isSpecialDealRoute ? "Inquire about Special Deal" : "View Full Menu";
+
+  return (
+    <section id="menu" className="catering-menu-wrapper py-20">
+      <div className="max-w-6xl mx-auto px-6">
+        <h2 className="text-3xl font-bold text-center text-red-900 dark:text-white uppercase">A World of Flavors, Crafted for Every Event </h2>
+        <div className="w-16 h-1 bg-red-900 mx-auto mb-12 mt-2"></div>
+        {subHeading && (
+          <h3 className="text-lg text-center max-w-4xl mx-auto mb-12 mt-[-20]">
+            {subHeading}
+          </h3>
+        )}
+      </div>
+
+      {sections.map((section, index) => (
+        <article 
+          key={index} 
+          onClick={() => handleOpenForm({ pdfUrl: section.pdfUrl, title: section.title })}
+          className={`${section.bgClass} mb-20 cursor-pointer group transition-all duration-300`}
+        >
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="flex flex-wrap items-center justify-center relative">
+
+              {index % 2 === 1 && (
+                <div className="image-area-width  rounded-lg">
+                  <div className="cat-left-onlyimg transition-transform duration-500 group-hover:scale-105">
+                    <Image
+                      src={section.rightImage.src}
+                      alt={section.rightImage.alt}
+                      width={550}
+                      height={370}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="text-area-width">
+                <div className={`${section.bgBoxClass} bg-red flex text-white group-hover:shadow-2xl transition-shadow duration-300`}>
+                  <Image
+                    src={section.leftImage.src}
+                    alt={section.leftImage.alt}
+                    width={200}
+                    height={100}
+                  />
+                  <div className="catering-menu_decs">
+                    <h2 className="catering-menu_heading text-[28px] font-bold mb-2 group-hover:text-yellow-200 transition-colors">
+                      {section.title}
+                    </h2>
+                    <ul className="mb-5 menu-list">
+                      {section.description.map((point, idx) => (
+                        <li key={idx} className="mb-2">
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                    <div
+                      className="inline-block text-lg catering-menu_start-button bg-white font-semibold rounded py-2 px-5 text-red-900 group-hover:bg-red-900 group-hover:text-white transition-all duration-300"
+                      aria-label={`${ariaLabelPrefix} – ${section.ariaLabel}`}
+                    >
+                      {isSpecialDealRoute
+                        ? "Inquire Now"
+                        : section.buttonLabel ?? `View ${section.title} Menu`}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {index % 2 === 0 && (
+                <div className="image-area-width  rounded-lg">
+                  <div className="cat-right-onlyimg transition-transform duration-500 group-hover:scale-105">
+                    <Image
+                      src={section.rightImage.src}
+                      alt={section.rightImage.alt}
+                      width={550}
+                      height={370}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+      {conventionPlan && (
+        <div 
+          className="relative py-10 px-6 cursor-pointer group "
+          onClick={() => handleOpenForm({ pdfUrl: conventionPlan.pdfUrl, title: conventionPlan.label })}
+        >
+          <Image
+            src="/shared/indian/download.webp"
+            alt="Wedding Catering"
+            fill
+            className="object-cover object-center -z-10 transition-transform duration-700 group-hover:scale-110"
+            priority
+          />
+          <div className="absolute inset-0 bg-red-900/30 -z-10 group-hover:bg-red-900/50 transition-colors duration-300"></div>
+          <div className="max-w-xl mx-auto bg-red-50/20 backdrop-blur-sm rounded-2xl py-8 px-4 text-center shadow-lg border border-white/20">
+            <h2 className="text-white text-2xl md:text-3xl font-semibold mb-6">
+              {conventionPlan.innerText}
+            </h2>
+            <div
+              className="inline-flex items-center gap-2 bg-yellow-200 group-hover:bg-white text-red-900 font-semibold py-3 px-6 rounded-full shadow-md transition duration-300 ease-in-out"
+            >
+              {conventionPlan.label}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Download Menu Form Modal */}
+      <Dialog open={downloadMenuModalOpen} onClose={handleCloseDownloadMenuForm} maxWidth="xs" fullWidth>
+        <Box>
+          <Box
+            display="flex"
+            justifyContent="space-between"
+            alignItems="center"
+            className="bg-[#a50d12] text-white"
+            gap={3}
+            px={2}
+            pt={1.2}
+            pb={1}
+          >
+            <DialogTitle sx={{ p: 0 }} className="flex gap-1 items-center">
+              <MdOutlineMenuBook className="me-1" /> Download Menu
+            </DialogTitle>
+            <IconButton onClick={handleCloseDownloadMenuForm}>
+              <CloseIcon className="text-white" />
+            </IconButton>
+          </Box>
+
+          <Formik<FormValues>
+            initialValues={{ fullName: "", email: "", phone: "" }}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit}
+          >
+            {({ values, errors, touched, handleChange, handleBlur, isSubmitting, handleSubmit: formikHandleSubmit }) => (
+              <form onSubmit={formikHandleSubmit}>
+                <DialogContent sx={{ pb: 1 }}>
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>Full Name</Typography>
+                    <TextField
+                      label="Enter your Name"
+                      type="text"
+                      fullWidth
+                      variant="outlined"
+                      name="fullName"
+                      value={values.fullName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.fullName && Boolean(errors.fullName)}
+                      helperText={touched.fullName && errors.fullName}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>Email ID</Typography>
+                    <TextField
+                      label="Enter your Email ID"
+                      type="email"
+                      fullWidth
+                      variant="outlined"
+                      name="email"
+                      value={values.email}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.email && Boolean(errors.email)}
+                      helperText={touched.email && errors.email}
+                    />
+                  </div>
+
+                  <div className="mb-4">
+                    <Typography variant="body2" mb={1}>Phone Number</Typography>
+                    <TextField
+                      label="Enter your Phone Number"
+                      type="tel"
+                      fullWidth
+                      variant="outlined"
+                      name="phone"
+                      value={values.phone}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      error={touched.phone && Boolean(errors.phone)}
+                      helperText={touched.phone && errors.phone}
+                    />
+                  </div>
+                </DialogContent>
+
+                <DialogActions sx={{ px: 3, pb: 2 }}>
+                  <Button
+                    color="success"
+                    variant="contained"
+                    className="w-full"
+                    type="submit"
+                    disabled={isSubmitting || !values.fullName || !values.email || !values.phone}
+                  >
+                    {isSubmitting ? 'Submitting...' : 'Submit'}
+                  </Button>
+                </DialogActions>
+              </form>
+            )}
+          </Formik>
+        </Box>
+      </Dialog>
+      <MainFormModal open={mainFormModalOpen} handleClose={handleCloseMainForm} />
+    </section>
+  );
+}

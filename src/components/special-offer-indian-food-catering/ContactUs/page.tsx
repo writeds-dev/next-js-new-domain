@@ -56,11 +56,11 @@ export default function NationwideCateringAlt() {
             {/* CTA Button */}
             <button
               onClick={() => setOpenForm(true)}
-              className="inline-flex mt-6 bg-red-800 px-6 py-4 rounded-xl 
+              className="inline-flex mt-6 bg-red-800 px-12 py-4 rounded-xl 
                          font-semibold text-white transition 
-                         hover:bg-red-900"
+                         hover:bg-red-900 cursor-pointer text-xl md:text-2xl lg:text-xl"
             >
-              Check availability in your city →
+              Check availability in your city 
             </button>
           </div>
 

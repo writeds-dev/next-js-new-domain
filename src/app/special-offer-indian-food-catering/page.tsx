@@ -1,19 +1,20 @@
 
-import Faq from "@/components/special-offer-indian-food/Faq/page";
-import HeroBanner from "@/components/home-banner";
-import Menu from "@/components/menu";
+import Faq from "@/components/special-offer-indian-food-catering/Faq/page";
+import HeroBanner from "@/components/special-offer-indian-food-catering/home-banner";
+import Menu from "@/components/special-offer-indian-food-catering/menu";
 import { SEO } from "@/components/shared/seo";
 import { StructuredData } from "@/components/shared/structuredData";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import "@/app/globals.scss"; 
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
-import Service from "@/components/service";
+import Service from "@/components/special-offer-indian-food-catering/service";
 import Head from "next/head";
-import TestimonialSection from "@/components/special-offer-indian-food/Testimonial/page";
-import EventCTA from "@/components/special-offer-indian-food/Calltoaction/page";
-import ContactUs from "@/components/special-offer-indian-food/ContactUs/page";
-import CustomizableCatering from "@/components/special-offer-indian-food/Customizable Catering/page";
+import TestimonialSection from "@/components/special-offer-indian-food-catering/Testimonial/page";
+import EventCTA from "@/components/special-offer-indian-food-catering/Calltoaction/page";
+import ContactUs from "@/components/special-offer-indian-food-catering/ContactUs/page";
+import CustomizableCatering from "@/components/special-offer-indian-food-catering/Customizable Catering/page";
+import WhyChooseTabla from "@/components/special-offer-indian-food-catering/whychoose/page";
 
 export default function Home() {
   return (
@@ -30,8 +31,10 @@ export default function Home() {
 
         <Service data={serviceData}></Service>
       <ContactUs/>
+  
 
         <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
+      <WhyChooseTabla/>
         <CustomizableCatering/>
         <TestimonialSection/>
         <Faq items={faqData} ></Faq>
@@ -70,8 +73,8 @@ const heroData = {
   logoImage: "/shared/svg.png",
   heading: "Premium Indian Catering Services in USA",
   description:
-    "Tabla offers premium Indian catering services in Florida and across the USA, ideal for weddings, birthdays, corporate events, and private gatherings. We serve gourmet, made-from-scratch North Indian, South Indian, and Indo-Chinese and International fusions, with customizable menus to meet all dietary needs.",
-  subheading: "Choose Tabla Catering:",
+    "Tabla Catering brings premium Indian cuisine catering to weddings, corporate events, private celebrations, conventions, and family gatherings — with fresh, made-from-scratch gourmet dishes crafted by expert chefs. As one of the best Indian food caterers in the USA, we make planning effortless with customizable menus, professional staff, flexible service styles, and a smooth, stress-free experience from start to finish.",
+  subheading: "Authentic flavors. Seamless service. Unforgettable events. ",
   bulletPoints: [
     "<strong>98% client satisfaction</strong> rate across all event types.",
     "Serving 10,000+ guests monthly nationwide.",
@@ -119,121 +122,103 @@ const serviceData = [
       logoAlt: "Convention-Catering",
       link: { href: "/services/restaurant-buyout", label: "Request a Quote" },
     },
-  ]
+]
 
-const menuData ={
- records:[
-  {
-    title: "NORTH INDIAN",
-    description: [
-      "Represents the rich culinary traditions of Northern India.",
-      "Known for iconic tandoori and korma dishes.",
-      "Bold, creamy, and spiced gravies with widespread use of dairy (cream, ghee, paneer).",
-      "A signature of culinary excellence with every dish prepared by expert chefs.",
-      "Best dishes: Butter Chicken, Paneer Tikka, Dal Makhani, Naan, Tandoori Roti.",
-    ],
-    bgClass: "pink-area",
-     bgBoxClass: "cat-left-img",
-    pdfUrl: "https://www.tablacatering.com/shared/NORTH+INDIAN.pdf",
-    ariaLabel: "North View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/NORTH INDIAN 2.png",
-      alt: "indian food caterers",
+const menuData = {
+  records: [
+    {
+      title: "North Indian Classics",
+      buttonLabel: "View North Indian Menu",
+      description: [
+  "Rich, indulgent flavors crafted for true celebration dining",
+"Signature classics like Butter Chicken and Dal Makhani",
+"Freshly baked naan served hot from the tandoor",
+"A selection of authentic tandoori specialties",
+"A preferred menu choice for weddings and corporate galas"
+      ],
+      bgClass: "pink-area",
+      bgBoxClass: "cat-left-img",
+      pdfUrl: "https://www.tablacatering.com/shared/NORTH+INDIAN.pdf",
+      ariaLabel: "North Indian menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/NORTH INDIAN 2.png",
+        alt: "indian food caterers",
+      },
+      rightImage: {
+        src: "/shared/NORTH INDIAN.png",
+        alt: "NORTH INDIAN",
+      },
     },
-    rightImage: {
-      src: "/shared/NORTH INDIAN.png",
-      alt: "NORTH INDIAN",
-    },
-  },
-  {
-    title: "SOUTH INDIAN",
-    description: [
-      "Originates from the southern states of Andhra Pradesh, Karnataka, Kerala, Tamil Nadu, and Telangana.",
-      "Utilizes spices, tamarind, rice and coconut in several forms. Known for its fermented dishes, Dosa, Idli, Vada, Uttapam.",
-      "Normally accompanied by Sambar, coconut and Tomato Chutney and spicy powders. Balanced, tangy, spicy and savoury flavours.",
-    ],
-    bgClass: "green-area",
-     bgBoxClass: "cat-right-img",
-    pdfUrl: "https://www.tablacatering.com/shared/SOUTH+INDIAN.pdf",
-    ariaLabel: "South View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/SOUTH INDIAN 2.png",
-      alt: "lunch catering",
-    },
-    rightImage: {
-      src: "/shared/SOUTH INDIAN.png",
-      alt: "SOUTH INDIAN",
-    },
-  },
-  {
-    title: "GUJARATI",
-    description: [
-      "Mostly vegetarian, representing the food culture of Gujarat in Western India.",
-      "Famous for its careful spice levels, and sweetness associated with almost all dishes.",
-      "Typical thali consists of a meal including Daal, Bhat (rice), Shak (vegetables), Roti/Puri, and a dessert.",
-      "Popular desserts include Keri no ras (A mango pulp), Shrikhand, Gajar Halwa, and Gulab Jamun.",
-      "Provides a nutritious, delicious experience at every meal.",
-    ],
-    bgClass: "pink-area",
-     bgBoxClass: "cat-left-img",
-    pdfUrl: "https://www.tablacatering.com/shared/Gujarati.pdf",
-    ariaLabel: "Gujarati View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/GUJARATI 2.png",
-      alt: "corporate lunch catering",
-    },
-    rightImage: {
-      src: "/shared/GUJARATI.png",
-      alt: "GUJARATI",
-    },
-  },
-  {
-    title: "INDO CHINESE",
-    description: [
-      "A combination of Indian and Chinese eating experiences and flavours.",
-      "The ‘Indian Chinese’ flavors come from ingredients like soy sauce, garlic, ginger and chili, and are arranged in ways that can create greedy and tangy, spicy, and packed snacks and dishes, like Chili Paneer, Hakka Noodles Manchurian and fried rice.",
-      "Very popular in street stall and party menu items due to its bold dark, salty flavours and quick cooking process.",
-      "Helps to appeal to both Indian eating people and people inclined toward Southeast Asian flavours.",
-    ],
-    bgClass: "green-area",
-     bgBoxClass: "cat-right-img",
-    pdfUrl: "https://www.tablacatering.com/shared/Indo-Chinese.pdf",
-    ariaLabel: "Indo Chinese View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/INDO CHINESE 2.png",
-      alt: "party catering",
-    },
-    rightImage: {
-      src: "/shared/INDO CHINESE.png",
-      alt: "INDO CHINESE",
-    },
-  },
-  {
-    title: "INTERNATIONAL FUSION",
-    description: [
-      "A hybrid of mixing worldwide ingredients with Indian/Asia, Thai and Mexican cooking styles.",
-      "An innovative take on traditional flavours (from all over the globe!).",
-      "Well recognised for their unique deep flavour, vibrancy of colour and artistic plate presentation.",
-      "Can be overwhelmed and broadened, by fusing Asian aspects into Western, Mediterranean or Latin dishes.",
-      "Perfect for occasions that require contemporary and culturally diverse menus.",
-    ],
-    bgClass: "pink-area",
-     bgBoxClass: "cat-left-img",
-    pdfUrl: "https://www.tablacatering.com/shared/INTERNATIONAL+FUSION.pdf",
-    ariaLabel: "International-fusion View menu, opens in a new tab",
-    leftImage: {
-      src: "/shared/INTERNATIONAL FUSION 2.png",
-      alt: "chinese food catering",
-    },
-    rightImage: {
-      src: "/shared/INTERNATIONAL FUSION.png",
-      alt: "INTERNATIONAL FUSION",
-    },
-  },
-],
-}
 
-// Combined and cleaned FAQ data
+    {
+      title: "South Indian Specialties",
+      buttonLabel: "Explore South Indian Catering ",
+      description: [
+"Light, flavorful, and comforting",
+"Featuring dosas, idlis, and vadas",
+"Served with traditional sambars and fresh chutneys",
+"Perfect for brunch catering and corporate lunches",
+"An ideal choice for health-conscious events"
+      ],
+      bgClass: "green-area",
+      bgBoxClass: "cat-right-img",
+      pdfUrl: "https://www.tablacatering.com/shared/SOUTH+INDIAN.pdf",
+      ariaLabel: "South Indian menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/SOUTH INDIAN 2.png",
+        alt: "lunch catering",
+      },
+      rightImage: {
+        src: "/shared/SOUTH INDIAN.png",
+        alt: "SOUTH INDIAN",
+      },
+    },
+    {
+      title: "Indo-Chinese Favorites ",
+      buttonLabel: "See Indo-Chinese Menu ",
+      description: [
+ "Bold, crowd-pleasing dishes like Chili Paneer, Manchurian, and Hakka Noodles",
+"Ideal for cocktail receptions and conventions",
+"Perfect for events that call for high-energy flavors"
+      ],
+      bgClass: "green-area",
+      bgBoxClass: "cat-right-img",
+      pdfUrl: "https://www.tablacatering.com/shared/Indo-Chinese.pdf",
+      ariaLabel: "Indo Chinese menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/INDO CHINESE 2.png",
+        alt: "party catering",
+      },
+      rightImage: {
+        src: "/shared/INDO CHINESE.png",
+        alt: "INDO CHINESE",
+      },
+    },
+    {
+      title: "Fusion & Contemporary Creations",
+      buttonLabel: "Request the Fusion Catering Menu",
+      description: [
+"Modern Indian cuisine with a global twist",
+"Thoughtfully designed for upscale corporate events",
+"Perfect for destination weddings and premium celebrations",
+"An unforgettable experience for hosts who want something truly distinctive"
+      ],
+      bgClass: "pink-area",
+      bgBoxClass: "cat-left-img",
+      pdfUrl: "https://www.tablacatering.com/shared/INTERNATIONAL+FUSION.pdf",
+      ariaLabel: "International fusion menu, opens in a new tab",
+      leftImage: {
+        src: "/shared/INTERNATIONAL FUSION 2.png",
+        alt: "chinese food catering",
+      },
+      rightImage: {
+        src: "/shared/INTERNATIONAL FUSION.png",
+        alt: "INTERNATIONAL FUSION",
+      },
+    },
+  ],
+};
+
 const faqData = [
     {
         question: "What makes Tabla one of the best Indian cuisine catering companies in the USA?",

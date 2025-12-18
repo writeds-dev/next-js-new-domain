@@ -14,10 +14,6 @@ export default function EventCTA() {
         <section className="relative overflow-hidden  py-10 px-6  ">
             <div 
                 className="absolute inset-0 opacity-10" 
-                style={{
-                    backgroundImage: "repeating-linear-gradient(45deg, #a00000 0, #a00000 1px, transparent 0, transparent 50%)",
-                    backgroundSize: "10px 10px"
-                }}
             />
             <div className="absolute" />
 
@@ -25,7 +21,7 @@ export default function EventCTA() {
                 <span className="inline-block mb-6 px-5 py-2 rounded-full bg-white/10 text-black dark:text-white text-sm font-semibold border border-yellow-300/50 uppercase tracking-wider">
                     Exclusive Service
                 </span>
-                <h2 className="text-4xl sm:text-6xl font-extrabold text-gray dark:text-white mb-4 leading-tight">
+                <h2 className="text-3xl sm:text-6xl md:text-4xl lg:text-4xl font-extrabold text-gray dark:text-white mb-4 leading-tight">
                     Make Your Event <span className="text-red-800 drop-shadow-lg">Effortless</span>
                     <br className="hidden sm:block" /> and Truly Exceptional
                 </h2>
@@ -36,7 +32,7 @@ export default function EventCTA() {
                 <button
                     onClick={handleOpenForm}
                     className="inline-flex items-center gap-3 
-                                bg-red-800 text-white 
+                                bg-red-800 text-white mb-10 
                                 px-14 sm:px-20 py-5 text-md md:text-md lg:text-xl font-bold
                                 rounded-full cursor-pointer
                                 transition-all duration-300 
