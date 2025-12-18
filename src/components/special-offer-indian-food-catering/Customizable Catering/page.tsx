@@ -81,9 +81,7 @@ export default function CustomizableCatering() {
             {options.map((item, i) => (
               <div
                 key={i}
-                // --- CLICKABLE CARD LOGIC START ---
                 onClick={() => setIsFormOpen(true)}
-                // --- CLICKABLE CARD LOGIC END ---
                 className="group flex items-start gap-4 p-5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-red-100 transition-all duration-300 cursor-pointer"
               >
                 <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-800 flex items-center justify-center text-white transition-transform group-hover:scale-110 duration-300">
