@@ -28,15 +28,16 @@ export default function Home() {
 
       <Layout>
         <HeroBanner data={heroData}></HeroBanner>
-
+        <WhyChooseTabla/>
         <Service data={serviceData}></Service>
-      <ContactUs/>
-  
-
-        <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
-      <WhyChooseTabla/>
-        <CustomizableCatering/>
         <TestimonialSection/>
+      
+      <CustomizableCatering/>
+        <Menu subHeading={undefined} conventionPlan={undefined} sections={menuData.records}></Menu>
+        <ContactUs/>
+     
+   
+       
         <Faq items={faqData} ></Faq>
         <EventCTA/>
 
@@ -71,15 +72,12 @@ export default function Home() {
 const heroData = {
   backgroundImage: "/shared/catering-hero.webp",
   logoImage: "/shared/svg.png",
-  heading: "Premium Indian Catering Services in USA",
+  heading: "Premium Indian Cuisine Catering Across the USA",
   description:
     "Tabla Catering brings premium Indian cuisine catering to weddings, corporate events, private celebrations, conventions, and family gatherings — with fresh, made-from-scratch gourmet dishes crafted by expert chefs. As one of the best Indian food caterers in the USA, we make planning effortless with customizable menus, professional staff, flexible service styles, and a smooth, stress-free experience from start to finish.",
   subheading: "Authentic flavors. Seamless service. Unforgettable events. ",
   bulletPoints: [
-    "<strong>98% client satisfaction</strong> rate across all event types.",
-    "Serving 10,000+ guests monthly nationwide.",
-    "Catering services in U.S. cities including Orlando, Tampa, Miami, Dallas and Chicago.",
-    "Suitable for small parties and large-scale events.",
+" Our calendar fills up quickly — especially during peak event seasons.If you want guaranteed availability, lock in your date now before slots run out. "
   ],
   imageAlt: "catering services",
   logoAlt: "logo icons",
@@ -92,35 +90,35 @@ const serviceData = [
       description: "Create an unforgettable celebration with premium Indian cuisine catering crafted for your special day. From elegant plated dinners to luxurious buffet spreads, our chefs design menus that match your theme and delight every guest. Expect flawless service, beautiful presentation, and flavors that feel yours authentically.",
       serviceImage: "/shared/Wedding-Catering.svg",
       logoAlt: "Wedding-Catering",
-      link: { href: "/services/wedding-catering-service", label: "Request a Quote" },
+      link: { href: "/services/wedding-catering-service", label: "Explore Wedding Catering " },
     },
     {
       title: "Private Catering",
       description: "Whether it’s an intimate gathering or a milestone celebration, our private catering services bring restaurant-quality dishes directly to your event. Enjoy chef-curated menus, elevated plating, and personalized service that transforms any occasion into something memorable.",
         serviceImage: "/shared/Private-Catering.svg",
       logoAlt: "Private-Catering",
-      link: { href: "/services/private-event-catering", label: "Request a Quote" },
+      link: { href: "/services/private-event-catering", label: "View Private Catering" },
     },
     {
       title: "Corporate Catering",
       description: "Give your team or clients a dining experience that impresses you. We deliver professional, reliable Indian catering services for meetings, conferences, trainings, and corporate celebrations — always fresh, flavorful, and on time.",
         serviceImage: "/shared/Corporate-Catering.svg",
       logoAlt: "Corporate-Catering",
-      link: { href: "/services/corporate-event-catering", label: "Request a Quote" },
+      link: { href: "/services/corporate-event-catering", label: "Plan Corporate Catering " },
     },
     {
       title: "Convention Catering",
       description: "Large-scale events deserve precision and creativity. Our high-volume catering solutions are designed for conventions, expos, and multi-day gatherings, offering consistent quality, streamlined service, and crowd-pleasing menus from start to finish.",
         serviceImage: "/shared/Convention-Catering.svg",
       logoAlt: "Convention-Catering",
-      link: { href: "/services/convention-events-catering", label: "Request a Quote" },
+      link: { href: "/services/convention-events-catering", label: "Book Convention Catering " },
     },
        {
       title: "Restaurant Buyout",
       description: "Host your next celebration in an exclusive, private dining atmosphere. A restaurant buyout gives you full access to the space, a customized menu, and dedicated staff — perfect for intimate weddings, corporate dinners, or special milestones. ",
         serviceImage: "/shared/Convention-Catering.svg",
       logoAlt: "Convention-Catering",
-      link: { href: "/services/restaurant-buyout", label: "Request a Quote" },
+      link: { href: "/services/restaurant-buyout", label: "Book Restaurant Buyout" },
     },
 ]
 

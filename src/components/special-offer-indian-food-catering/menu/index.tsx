@@ -205,7 +205,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
 
               {index % 2 === 1 && (
                 <div className="image-area-width  rounded-lg">
-                  <div className="cat-left-onlyimg transition-transform duration-500 group-hover:scale-105">
+                  <div className="cat-left-onlyimg">
                     <Image
                       src={section.rightImage.src}
                       alt={section.rightImage.alt}
@@ -217,7 +217,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
               )}
 
               <div className="text-area-width">
-                <div className={`${section.bgBoxClass} bg-red flex text-white group-hover:shadow-2xl transition-shadow duration-300`}>
+                <div className={`${section.bgBoxClass} bg-red flex text-white`}>
                   <Image
                     src={section.leftImage.src}
                     alt={section.leftImage.alt}
@@ -225,7 +225,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                     height={100}
                   />
                   <div className="catering-menu_decs">
-                    <h2 className="catering-menu_heading text-[28px] font-bold mb-2 group-hover:text-yellow-200 transition-colors">
+                    <h2 className="catering-menu_heading text-[20px] sm:text-lg md:text-md lg:text-xl font-bold mb-2 group-hover:text-yellow-200 transition-colors">
                       {section.title}
                     </h2>
                     <ul className="mb-5 menu-list">
@@ -236,7 +236,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
                       ))}
                     </ul>
                     <div
-                      className="inline-block text-lg catering-menu_start-button bg-white font-semibold rounded py-2 px-5 text-red-900 group-hover:bg-red-900 group-hover:text-white transition-all duration-300"
+                      className="inline-block text-lg catering-menu_start-button bg-white  rounded py-2 px-5 text-red-900 group-hover:bg-red-900 group-hover:text-white transition-all duration-300"
                       aria-label={`${ariaLabelPrefix} – ${section.ariaLabel}`}
                     >
                       {isSpecialDealRoute
@@ -249,7 +249,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
 
               {index % 2 === 0 && (
                 <div className="image-area-width  rounded-lg">
-                  <div className="cat-right-onlyimg transition-transform duration-500 group-hover:scale-105">
+                  <div className="cat-right-onlyimg">
                     <Image
                       src={section.rightImage.src}
                       alt={section.rightImage.alt}
