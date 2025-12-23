@@ -21,7 +21,7 @@ import { PhoneNumberUtil } from 'google-libphonenumber';
 import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 
 const phoneUtil = PhoneNumberUtil.getInstance();
-const PDF_URL = "https://www.tablacatering.com/shared/TrayOrder.pdf";
+const PDF_URL = "https://www.tablacatering.com/shared/ADpage/Tray-order-new.pdf";
 
 type FormValues = {
   fullName: string;

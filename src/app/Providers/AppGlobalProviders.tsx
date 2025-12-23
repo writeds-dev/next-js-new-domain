@@ -64,6 +64,7 @@ export default function AppGlobalProviders({
           "/",
           "/special-offer-catering",
           "/special-offer-indian-wedding-catering",
+          "/special-offer-indian-food-catering",
         ];
 
         const isHomePage = homePages.includes(path);

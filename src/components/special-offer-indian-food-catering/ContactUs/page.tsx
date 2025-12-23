@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Globe, Rocket, X } from "lucide-react";
+import { MapPin, Globe, X } from "lucide-react";
 import Form from "@/shared/appForm";
 
 export default function NationwideCateringAlt() {
@@ -14,7 +14,7 @@ export default function NationwideCateringAlt() {
         {/* Header Section */}
         <div className="max-w-3xl mb-10 sm:mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-tight sm:leading-[1.1]">
-            Nationwide <span className="text-red-700">Indian</span> <br />
+            Nationwide <span className="text-red-700">Indian Restaurant</span> <br />
             Catering <span className="text-gray-900 text-2xl sm:text-3xl md:text-5xl lg:text-6xl">USA-Wide</span>
           </h2>
           <p className="mt-4 sm:mt-5 md:mt-6 text-base sm:text-lg md:text-xl text-gray-600 font-medium leading-relaxed">
@@ -38,11 +38,6 @@ export default function NationwideCateringAlt() {
                 title: "Major Cities",
                 desc: "Dallas, Chicago, and other major metropolitan areas across the U.S."
               },
-              {
-                icon: <Rocket className="text-red-700 w-5 h-5 sm:w-6 sm:h-6" />,
-                title: "Logistics Excellence",
-                desc: "We manage travel and setup to deliver seamless catering anywhere in the country."
-              }
             ].map((item, i) => (
               <div 
                 key={i} 
@@ -67,9 +62,9 @@ export default function NationwideCateringAlt() {
             <div className="pt-2 sm:pt-3 md:pt-4">
               <button
                 onClick={() => setOpenForm(true)}
-                className="group relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-red-700 px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 rounded-lg cursor-pointer text-white transition-all active:scale-95 shadow-lg shadow-red-200 w-full sm:w-auto text-sm sm:text-base font-medium"
+                className="group relative inline-flex items-center justify-center gap-2 sm:gap-3 bg-red-800 px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 font-bold rounded-lg cursor-pointer text-white transition-all active:scale-95 shadow-lg shadow-red-200 w-full sm:w-auto text-sm sm:text-base font-medium"
               >
-                Check availability in your city
+                Check Availability In Your City
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </button>
             </div>
@@ -80,7 +75,7 @@ export default function NationwideCateringAlt() {
             <div className="absolute -top-6 sm:-top-8 md:-top-10 -right-6 sm:-right-8 md:-right-10 w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 bg-red-100 rounded-full blur-3xl opacity-50 -z-10" />
             <div className="relative rounded-3xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.01]">
               <img
-                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=700&fit=crop"
+                src="/shared/jacksonville/lets-make-large2.webp"
                 alt="Indian catering spread"
                 className="object-cover w-full h-[350px] sm:h-[400px] md:h-[500px] lg:h-[600px]"
               />

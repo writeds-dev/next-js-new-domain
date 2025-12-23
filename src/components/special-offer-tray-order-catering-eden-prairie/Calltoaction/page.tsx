@@ -1,70 +1,84 @@
 "use client";
 
-import React, { useState } from "react";
-import Form from "@/shared/appForm"; 
-import { ArrowRight, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ArrowRight, UtensilsCrossed, X } from "lucide-react";
+// Shared form import
+import Form from "@/shared/appForm";
 
-export default function EventCTA() {
-    const [isFormOpen, setIsFormOpen] = useState(false);
+export default function EdenPrairieCTA() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const handleOpenForm = () => setIsFormOpen(true);
-    const handleCloseForm = () => setIsFormOpen(false);
+  // Background scroll prevent karne ke liye
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => { document.body.style.overflow = "unset"; };
+  }, [isModalOpen]);
 
-    return (
-        <section className="relative overflow-hidden  py-10 px-6  ">
-            <div 
-                className="absolute inset-0 opacity-10" 
-            />
-            <div className="absolute" />
+  return (
+    <section className="py-20 px-6 bg-white relative">
+      <div className="max-w-4xl mx-auto text-center">
+        {/* Icon Section */}
+        <div className="flex justify-center mb-6">
+          <div className="p-3 bg-gray-100 rounded-full">
+            <UtensilsCrossed className="w-8 h-8 text-red-800" />
+          </div>
+        </div>
 
-            <div className="relative max-w-5xl mx-auto text-center">
-                <span className="inline-block mb-6 px-5 py-2 rounded-full bg-white/10 text-black dark:text-white text-sm font-semibold border border-yellow-300/50 uppercase tracking-wider">
-                    Exclusive Service
-                </span>
-                <h2 className="text-3xl sm:text-6xl md:text-4xl lg:text-4xl font-extrabold text-gray dark:text-white mb-4 leading-tight">
-                    Make Your Event <span className="text-red-800 drop-shadow-lg">Effortless</span>
-                    <br className="hidden sm:block" /> and Truly Exceptional
-                </h2>
-                <p className="text-xl  dark:text-red-100  max-w-3xl mx-auto mb-12">
-                    Tabla Catering is highly sought after for weddings, corporate events, and grand gatherings. 
-                    Secure your preferred date now before our calendar fills up.
-                </p>
-                <button
-                    onClick={handleOpenForm}
-                    className="inline-flex items-center gap-3 
-                                bg-red-800 text-white mb-10 
-                                px-14 sm:px-20 py-5 text-md md:text-md lg:text-xl font-bold
-                                rounded-full cursor-pointer
-                                transition-all duration-300 
-                                hover:bg-red-700 hover:shadow-yellow-500/60 hover:scale-[1.05]"
-                >
-                    Request Your Catering Quote
-                    <ArrowRight className="w-6 h-6" />
-                </button>
+        {/* Heading Section */}
+        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+          Order Indian Food Tray Catering in <span className="text-red-800">Eden Prairie Today</span>
+        </h2>
+
+        {/* Text Section */}
+        <p className="text-gray-700 text-lg md:text-xl max-w-2xl mx-auto mb-4">
+          Skip the stress. Serve something everyone loves.
+        </p>
+
+        <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto mb-10">
+          Tabla&apos;s <span className="text-gray-900 font-medium">Indian food tray order in Eden Prairie</span> brings
+          restaurant-quality flavor straight to your table — fast, fresh, and hassle-free.
+        </p>
+
+        {/* CTA Button triggers the Pop-up */}
+        <button
+          onClick={() => setIsModalOpen(true)}
+          className="group bg-red-800 cursor-pointer hover:bg-red-900 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 inline-flex items-center gap-2 shadow-lg"
+        >
+          Request the Tray Order Menu & Availability Now
+          <ArrowRight className="group-hover:translate-x-1 transition-transform duration-300" size={20} />
+        </button>
+      </div>
+
+      {/* --- FORM POP-UP MODAL --- */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          {/* Backdrop/Overlay */}
+          <div 
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" 
+            onClick={() => setIsModalOpen(false)}
+          ></div>
+          
+          {/* Modal Container */}
+          <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto z-10 animate-in fade-in zoom-in duration-300">
+            {/* Close Button */}
+            <button 
+              onClick={() => setIsModalOpen(false)} 
+              className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full z-20"
+            >
+              <X className="w-8 h-8 text-red-600" />
+            </button>
+
+            {/* Rendered Shared Form */}
+            <div className="p-8">
+              <Form />
             </div>
-            {isFormOpen && (
-                <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm transition-opacity duration-300 cursor-pointer"
-                    onClick={handleCloseForm}
-                >
-                    <div
-                        className="relative bg-white rounded-2xl shadow-2xl shadow-red-900/50 w-full max-w-2xl max-h-[90vh] overflow-y-auto p-8 sm:p-10 transition-transform duration-300 transform scale-100"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <button
-                            onClick={handleCloseForm}
-                            className="absolute top-4 right-4 text-white hover:text-white cursor-pointer bg-red-800 transition-colors"
-                            aria-label="Close form"
-                        >
-                            <X className="w-7 h-7" />
-                        </button>
-                        <h3 className="text-3xl font-extrabold text-gray-900 mb-2 text-center">
-                            Get Your Custom Catering Quote
-                        </h3>
-                        <Form />
-                    </div>
-                </div>
-            )}
-        </section>
-    );
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }

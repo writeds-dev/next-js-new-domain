@@ -72,9 +72,9 @@ export default function Home() {
 const heroData = {
   backgroundImage: "/shared/catering-hero.webp",
   logoImage: "/shared/svg.png",
-  heading: "Premium Indian Cuisine Catering Across the USA",
+  heading: "Table Catering — Premium Indian Cuisine Catering Across the USA",
   description:
-    "Tabla Catering brings premium Indian cuisine catering to weddings, corporate events, private celebrations, conventions, and family gatherings — with fresh, made-from-scratch gourmet dishes crafted by expert chefs. As one of the best Indian food caterers in the USA, we make planning effortless with customizable menus, professional staff, flexible service styles, and a smooth, stress-free experience from start to finish.",
+    "Tabla Catering brings premium Indian cuisine catering to weddings, corporate events, private celebrations, conventions, and family gatherings — with fresh, made-from-scratch gourmet dishes crafted by expert chefs. As one of the best Indian food caterers in the USA, we make planning effortless with customizable menus, professional staff, flexible service styles, and a smooth, stress-free experience from start to finish. ",
   subheading: "Authentic flavors. Seamless service. Unforgettable events. ",
   bulletPoints: [
 " Our calendar fills up quickly — especially during peak event seasons.If you want guaranteed availability, lock in your date now before slots run out. "
@@ -116,7 +116,7 @@ const serviceData = [
        {
       title: "Restaurant Buyout",
       description: "Host your next celebration in an exclusive, private dining atmosphere. A restaurant buyout gives you full access to the space, a customized menu, and dedicated staff — perfect for intimate weddings, corporate dinners, or special milestones. ",
-        serviceImage: "/shared/Convention-Catering.svg",
+        serviceImage: "/Diwali/bar-service.png",
       logoAlt: "Convention-Catering",
       link: { href: "/services/restaurant-buyout", label: "Book Restaurant Buyout" },
     },
@@ -126,7 +126,7 @@ const menuData = {
   records: [
     {
       title: "North Indian Classics",
-      buttonLabel: "View North Indian Menu",
+      buttonLabel: "View North Indian Catering Options ",
       description: [
   "Rich, indulgent flavors crafted for true celebration dining",
 "Signature classics like Butter Chicken and Dal Makhani",
@@ -239,36 +239,7 @@ const faqData = [
         answer: "Yes — we specialize in inclusive Indian food catering services with Halal, vegan, Jain, dairy-free, and gluten-free menu options.",
     },
     {
-        question: "Do you travel outside of Florida for catering?",
-        answer: "Yes! We provide USA-wide catering, including Dallas, Chicago, Miami, Orlando, and more.",
-    },
-    {
         question: "Do you offer restaurant-style Indian catering for small groups?",
         answer: "Yes — with tray orders and private packages, you can enjoy Indian restaurant catering at home, office, or private gatherings.",
-    },
-    {
-        question: "What types of events do you cover under Indian Catering Services?",
-        answer: "We cater to private events such as birthday parties, baby showers, and anniversaries, as well as wedding ceremonies like haldi, sangeet, and reception, corporate events, and conventions.",
-        cta: { label: "INQUIRE TODAY", href: "#inquire" },
-    },
-    {
-        question: "How far in advance should I book catering services?",
-        answer: "We recommend booking at least four weeks in advance. For weddings and large events, early booking is preferred.",
-    },
-    {
-        question: "Do you offer tastings before finalizing the menu?",
-        answer: "Yes! You can schedule a complimentary tasting to sample our dishes before finalizing your booking.",
-    },
-    {
-        question: "How can I book your catering services?",
-        answer: "Visit our website & fill out a form, call us at 407-726-4020, or email us at events@tablacuisine.com to reach us and secure our services for your special day!",
-    },
-    {
-        question: "What cities does Tabla Catering serve?",
-        answer: "We provide catering services in Miami, Jacksonville, Gainesville, Daytona Beach, Kissimmee, Winter Park, Lake Nona, Oviedo, Clearwater Beach and Fort Lauderdale, offering customized menus for weddings, corporate events, and private parties.",
-    },
-    {
-        question: "How early should I book catering for my event?",
-        answer: "We recommend booking at least 4–6 weeks in advance for weddings and large events, while small gatherings can be arranged with 1–2 weeks’ notice.",
-    },
+    },  
 ];
