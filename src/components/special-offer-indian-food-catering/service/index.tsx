@@ -22,12 +22,11 @@ const MainFormModal = ({ open, handleClose, serviceTitle }: { open: boolean, han
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div 
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         onClick={handleClose}
       ></div>
-      
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md md:max-w-lg max-h-[90vh] overflow-hidden z-10 flex flex-col">
         <div className="bg-[#a50d12] text-white px-4 sm:px-5 py-3 sm:py-4 flex items-center gap-2 sm:gap-3 min-h-[56px] sm:min-h-[64px] flex-shrink-0">
           <Menu className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
@@ -53,7 +52,7 @@ const MainFormModal = ({ open, handleClose, serviceTitle }: { open: boolean, han
   );
 };
 
-export default function Service({ data }: ServiceSectionProps) {
+export default function Service({ data = [] }: ServiceSectionProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState("");
 
@@ -63,30 +62,6 @@ export default function Service({ data }: ServiceSectionProps) {
     setModalTitle(title);
     setIsModalOpen(true);
   };
-
-  const sampleData = data || [
-    {
-      title: "Wedding Catering",
-      description: "Elevate your special day with our exquisite wedding catering services featuring authentic Indian cuisine.",
-      serviceImage: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=100&h=100&fit=crop",
-      logoAlt: "Wedding Catering",
-      link: { href: "#", label: "Enquire Now" }
-    },
-    {
-      title: "Corporate Events",
-      description: "Professional catering solutions for corporate meetings, conferences, and business gatherings.",
-      serviceImage: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=100&h=100&fit=crop",
-      logoAlt: "Corporate Events",
-      link: { href: "#", label: "Enquire Now" }
-    },
-    {
-      title: "Private Parties",
-      description: "Make your celebrations memorable with our customized menu options for intimate gatherings.",
-      serviceImage: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=100&h=100&fit=crop",
-      logoAlt: "Private Parties",
-      link: { href: "#", label: "Enquire Now" }
-    }
-  ];
 
   return (
     <>
@@ -100,7 +75,7 @@ export default function Service({ data }: ServiceSectionProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
-            {sampleData.map((item, index) => (
+            {data.map((item, index) => (
               <div 
                 key={index} 
                 onClick={() => openForm(item.title || "Service")}
@@ -109,7 +84,7 @@ export default function Service({ data }: ServiceSectionProps) {
                            hover:bg-white/[0.08] hover:border-red-800/40 hover:-translate-y-2 
                            cursor-pointer min-h-[340px] sm:min-h-[360px] md:min-h-[380px]"
               >
-                <div className="mb-4 sm:mb-5 md:mb-6 p-3 sm:p-3.5 md:p-4 bg-red-800/10 rounded-lg sm:rounded-xl group-hover:bg-red-800/20 transition-colors flex-shrink-0">
+                <div className="mb-4 sm:mb-5 md:mb-6 p-3 sm:p-3.5 md:p-4 bg-white text-red-800 rounded-lg sm:rounded-xl group-hover:bg-red-800/20 transition-colors flex-shrink-0">
                   <img 
                     width={45}
                     height={45}
@@ -151,7 +126,7 @@ export default function Service({ data }: ServiceSectionProps) {
               className="relative h-full min-h-[340px] sm:min-h-[360px] md:min-h-[380px] rounded-xl sm:rounded-2xl overflow-hidden group shadow-2xl cursor-pointer"
             >
               <img 
-                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=600&fit=crop"
+                src="/shared/jacksonville/lets-make-small1.webp"
                 alt="Contact Us" 
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
@@ -178,7 +153,7 @@ export default function Service({ data }: ServiceSectionProps) {
         </div>
       </section>
 
-      <div className="p-3 sm:p-4 md:p-5">
+      <div className="">
         <MainFormModal 
           open={isModalOpen}
           handleClose={handleCloseModal}

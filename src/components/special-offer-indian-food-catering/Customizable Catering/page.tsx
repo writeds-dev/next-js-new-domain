@@ -6,7 +6,6 @@ import {
   Heart, 
   Users, 
   Sparkles, 
-  ClipboardCheck,
   X 
 } from "lucide-react";
 import Form from "@/shared/appForm";
@@ -20,24 +19,20 @@ export default function CustomizableCatering() {
       icon: <Flame className="w-5 h-5 sm:w-6 sm:h-6" />,
     },
     {
-      title: "Regional Indian Menus",
+      title: "Regional Indian Menus North Indian, South Indian, Gujarati, Fusion",
       icon: <Map className="w-5 h-5 sm:w-6 sm:h-6" />,
     },
     {
-      title: "Dietary Accommodations",
+      title: "Vegan, gluten-free, Jain & Halal accommodations ",
       icon: <Heart className="w-5 h-5 sm:w-6 sm:h-6" />,
     },
     {
-      title: "Live Stations & Experiences",
+      title: "Live chaat stations, dessert counters & tandoor grills ",
       icon: <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />,
     },
     {
-      title: "Service Style Flexibility",
+      title: "Buffet, plated, or hybrid service styles",
       icon: <Users className="w-5 h-5 sm:w-6 sm:h-6" />,
-    },
-    {
-      title: "Customized Portions",
-      icon: <ClipboardCheck className="w-5 h-5 sm:w-6 sm:h-6" />,
     },
   ];
 
@@ -77,11 +72,11 @@ export default function CustomizableCatering() {
                 onClick={() => setIsFormOpen(true)}
                 className="group flex items-start gap-3 sm:gap-4 p-4 sm:p-5 bg-white rounded-xl sm:rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-red-100 transition-all duration-300 cursor-pointer"
               >
-                <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-red-800 flex items-center justify-center text-white transition-transform group-hover:scale-110 duration-300">
+                <div className="flex-shrink-0  w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-red-800 flex items-center justify-center text-white transition-transform group-hover:scale-110 duration-300">
                   {item.icon}
                 </div>
                 <div className="flex-1 ">
-                  <h3 className="font-bold text-sm sm:text-base text-gray-900 group-hover:text-[#8b1d22] transition-colors text-center leading-tight">
+                  <h3 className="font-bold text-sm items-center sm:text-base text-gray-900 group-hover:text-[#8b1d22] transition-colors text-center leading-tight">
                     {item.title}
                   </h3>
                 </div>
@@ -94,10 +89,10 @@ export default function CustomizableCatering() {
 
           <div className="lg:col-span-5 relative h-[400px] sm:h-[450px] md:h-[500px] mt-8 sm:mt-10 lg:mt-0">
             <div className="absolute top-0 right-0 sm:right-4 md:right-0 w-[85%] h-[250px] sm:h-[280px] md:h-[320px] rounded-3xl sm:rounded-[40px] overflow-hidden shadow-2xl z-0 border-4 sm:border-6 md:border-8 border-white">
-              <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=600&fit=crop" alt="Food spread" className="w-full h-full object-cover" />
+              <img src="/shared/miami/lets-make-small1.webp" alt="Food spread" className="w-full h-full object-cover" />
             </div>
             <div className="absolute bottom-0 sm:bottom-4 left-0 sm:left-4 md:left-0 w-[90%] h-[230px] sm:h-[270px] md:h-[300px] rounded-3xl sm:rounded-[40px] overflow-hidden shadow-2xl z-10 border-4 sm:border-6 md:border-8 border-white">
-              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=600&fit=crop" alt="Chef serving" className="w-full h-full object-cover" />
+              <img src="/shared/miami/lets-make-small2.webp" alt="Chef serving" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>

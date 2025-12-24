@@ -20,12 +20,12 @@ const WhyChooseTabla = () => {
         {/* Header Section */}
         <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-12 lg:mb-16">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black text-gray-800 leading-tight mb-4 sm:mb-6 px-2">
-            Why Choose Tabla's{' '}
+            Why Choose Tabla&apo;s{' '}
             <span className="text-red-800 block sm:inline mt-1 sm:mt-0">Indian Catering?</span>
           </h2>
           <p className="text-gray-700 text-base sm:text-lg lg:text-xl leading-relaxed px-2 sm:px-4">
             Trusted nationwide by families, wedding planners, and corporate teams,{' '}
-            <span className="font-bold text-gray-900">Tabla</span> is known for delivering authentic Indian catering services at scale — from intimate dinners to 1,000+ guest events. Whether you're hosting in Orlando, Tampa, Miami, Dallas, Chicago, or anywhere in the USA, our catering team brings restaurant-quality Indian cuisine directly to your venue.
+            <span className="font-bold text-gray-900">Tabla</span> is known for delivering authentic Indian catering services at scale — from intimate dinners to 1,000+ guest events. Whether you&apo;re hosting in Orlando, Tampa, Miami, Dallas, Chicago, or anywhere in the USA, our catering team brings restaurant-quality Indian cuisine directly to your venue.
           </p>
         </div>
 
@@ -39,7 +39,7 @@ const WhyChooseTabla = () => {
             {/* Main Image Container */}
             <div className="relative z-10 w-full">
               <img 
-                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=600&fit=crop"
+                src="/shared/ADpage/2.webp"
                 alt="Indian Wedding Catering" 
                 className="rounded-2xl sm:rounded-3xl shadow-2xl w-full h-64 sm:h-96 lg:h-[500px] xl:h-[600px] object-cover"
               />
@@ -63,7 +63,7 @@ const WhyChooseTabla = () => {
             <div className="mb-6 sm:mb-8 lg:mb-10 p-4 sm:p-5 bg-white rounded-xl sm:rounded-2xl border-l-4 border-blue-600 flex gap-3 sm:gap-4 items-start sm:items-center shadow-md">
               <MapPin className="text-blue-600 flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 mt-0.5 sm:mt-0" />
               <p className="text-gray-800 font-medium text-sm sm:text-base lg:text-lg leading-snug">
-                Serving <span className="text-red-800 font-bold">Orlando, Tampa, Miami, Dallas, Chicago,</span> or anywhere in the USA.
+                Serving <span className="text-red-800 font-bold">Orlando, Tampa, Miami, Dallas, Chicago,</span> or anywhere in the USA.Our catering team brings restaurant-quality Indian cuisine directly to your venue. 
               </p>
             </div>
 
@@ -83,7 +83,7 @@ const WhyChooseTabla = () => {
             <div className="pt-6 sm:pt-8 border-t border-gray-200">
               <button 
                 onClick={() => setShowForm(true)}
-                className="w-full sm:w-auto bg-red-800 hover:bg-red-900 text-white px-6 sm:px-8 lg:px-12 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg lg:text-xl flex items-center justify-center gap-3 sm:gap-4 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1 group mx-auto"
+                className="w-full sm:w-auto bg-red-800 hover:bg-red-900 text-white px-6 sm:px-8 lg:px-12 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg lg:text-xl flex items-center justify-center gap-3 sm:gap-4 transition-all duration-300 cursor-pointer shadow-xl hover:shadow-2xl hover:-translate-y-1 group mx-auto"
               >
                 Get Pricing Now
                 <div className="bg-white/20 p-1 rounded-full group-hover:rotate-45 transition-transform">
@@ -108,12 +108,14 @@ const WhyChooseTabla = () => {
               {/* Close Button */}
               <button 
                 onClick={() => setShowForm(false)}
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 hover:bg-gray-100 rounded-full transition-colors z-20 bg-white shadow-md"
+                className="absolute top-1 right-2 sm:top-6 sm:right-6 p-2 hover:bg-gray-100 rounded-full transition-colors z-20 bg-white shadow-md"
                 aria-label="Close form"
               >
                 <X className="w-6 h-6 sm:w-8 sm:h-8 text-red-800" />
               </button>
-              <Form/>
+            <div className='p-5'>
+            <Form/>
+            </div>
             </div>
          
           </div>

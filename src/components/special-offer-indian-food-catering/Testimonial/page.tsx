@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from 'react';
+import React, {useState, TouchEvent } from 'react'; 
 import { ChevronLeft, ChevronRight, X, Menu } from 'lucide-react';
 import Form from '@/shared/appForm';
 
@@ -13,7 +13,7 @@ const InquiryModal = ({ open, handleClose }: { open: boolean, handleClose: () =>
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8">
       <div 
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={handleClose}
@@ -45,6 +45,12 @@ const InquiryModal = ({ open, handleClose }: { open: boolean, handleClose: () =>
 const TestimonialSection: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  // -- NEW: Swipe State Variables --
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const minSwipeDistance = 50; // Itna pixel move hone par hi swipe maana jayega
+
   const handleOpenModal = () => setIsModalOpen(true);
   const handleCloseModal = () => setIsModalOpen(false);
 
@@ -74,6 +80,31 @@ const TestimonialSection: React.FC = () => {
     setCurrentSlide((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
+  // -- NEW: Touch Handlers --
+  const onTouchStart = (e: TouchEvent) => {
+    setTouchEnd(null); // Reset
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) {
+      nextSlide(); // Left swipe kiya matlab next slide dikhao
+    }
+    if (isRightSwipe) {
+      prevSlide(); // Right swipe kiya matlab pichli slide dikhao
+    }
+  };
+
   return (
     <section className="py-12 sm:py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -90,7 +121,7 @@ const TestimonialSection: React.FC = () => {
               What Guests Say About <span className="text-red-800">Tabla</span>
             </h2>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base text-gray-400 max-w-lg">
-              Over 10,000+ guests serving and counting. Tabla Catering is the go-to choice for authentic Indian cuisine catering nationwide — and our calendar fills quickly. Lock in your date before it's gone. 
+              Over 10,000+ guests serving and counting. Tabla Catering is the go-to choice for authentic Indian cuisine catering nationwide — and our calendar fills quickly. Lock in your date before it&apo;s gone. 
             </p>
           </div>
 
@@ -111,14 +142,22 @@ const TestimonialSection: React.FC = () => {
         </div>
 
         <div className="relative">
-          <div className="overflow-hidden">
+          {/* KEY CHANGE: Added onTouch handlers here.
+            Ab jab user is div ke andar touch karega, events fire honge.
+          */}
+          <div 
+            className="overflow-hidden touch-pan-y" 
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+          >
             <div 
-              className="flex transition-transform duration-500 ease-in-out"
+              className="flex w-full transition-transform duration-500 ease-in-out"
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
               {testimonials.map((item, index) => (
-                <div key={index} className="w-full flex-shrink-0 px-2 sm:px-4">
-                  <div className="flex flex-col gap-4 sm:gap-5 md:gap-6 items-start py-4">
+                <div key={index} className="w-full min-w-full flex-shrink-0 px-2 sm:px-4 box-border">
+                  <div className="flex flex-col gap-4 sm:gap-5 md:gap-6 items-start py-4 select-none"> {/* select-none added to prevent text selection while swiping */}
                     <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#FF6B35] rounded-full flex items-center justify-center text-white shadow-lg flex-shrink-0">
                       <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.154c-2.433.914-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />

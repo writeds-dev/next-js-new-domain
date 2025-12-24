@@ -179,7 +179,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       setDownloadMenuModalOpen(false);
       router.push("/thankyou");
 
-    } catch (error: any) {
+    } catch (error:any) {
       console.error("Error sending form:", error);
       if (error?.response) {
         console.error(

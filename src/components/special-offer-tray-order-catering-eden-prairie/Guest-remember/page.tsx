@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from "react";
 import { HiOutlineArrowNarrowRight } from "react-icons/hi";
-import DownloadMenuModal from "../Tray-Order-Menu/Page";
+import DownloadMenuModal from "../Tray-Order-Download-Menu/Page";
 
 export default function TrayMenuAbout() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -47,7 +47,7 @@ export default function TrayMenuAbout() {
               className="group flex items-center bg-red-800 cursor-pointer gap-3 border border-slate-300 px-6 py-4 hover:bg-red-800 transition-all duration-300"
             >
               <span className="text-sm font-bold uppercase bg-red-800 text-white tracking-wider text-black group-hover:text-white transition-colors">
-                Get the Full Tray Order Menu
+              Open the Tray Order Menu 
               </span>
               <HiOutlineArrowNarrowRight className="text-lg transition-transform group-hover:translate-x-1 group-hover:text-white" />
             </button>
