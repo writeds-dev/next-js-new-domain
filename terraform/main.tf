@@ -50,7 +50,7 @@ resource "aws_iam_role_policy_attachment" "ecr_access" {
 # App Runner Autoscaling Configuration
 # -------------------------------------------------
 resource "aws_apprunner_auto_scaling_configuration_version" "this" {
-  auto_scaling_configuration_name = "tablacuisine-autoscaling"
+  auto_scaling_configuration_name = "tabla-catering-autoscaling"
 
   max_concurrency = 50
   min_size        = 1

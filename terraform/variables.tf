@@ -3,5 +3,5 @@ variable "region" {
 }
 
 variable "app_name" {
-  default = "tablacuisine-catering"
+  default = "tabla-catering"
 }
