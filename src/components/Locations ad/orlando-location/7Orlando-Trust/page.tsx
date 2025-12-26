@@ -80,7 +80,7 @@ const Trust = () => {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
             </button>
             <p className="text-zinc-500 text-sm max-w-[200px] leading-relaxed">
-              "Indian catering in Orlando done with precision."
+              Indian catering in Orlando done with precision.
             </p>
           </div>
         </motion.div>
@@ -153,7 +153,7 @@ const Trust = () => {
               className="relative bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2.5rem] shadow-2xl z-10"
             >
               <div className="sticky top-0 bg-white p-6 border-b border-zinc-100 flex justify-between items-center z-20">
-                <h3 className="text-2xl font-serif text-zinc-900">Let's Plan Your Event</h3>
+                <h3 className="text-2xl font-serif text-zinc-900">Let&apso;s Plan Your Event</h3>
                 <button 
                   onClick={() => setIsModalOpen(false)}
                   className="p-3 bg-zinc-50 hover:bg-red-50 text-zinc-400 hover:text-red-800 rounded-full transition-all"
