@@ -1,33 +1,60 @@
 "use client"
-import { Star } from "lucide-react"
-import "./index.scss"
+import { Sparkles } from "lucide-react"
+import { motion } from "framer-motion"
+
 export function MarqueeBanner() {
   return (
-    <div className="relative w-full overflow-hidden bg-red-800 py-3 pb-10 md:py-4 shadow-lg border-y border-red-700/50">
-      {/* Subtle overlay for depth */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-10 pointer-events-none"></div>
+    <div className="relative w-full overflow-hidden bg-red-900 py-4 md:py-6 border-y border-red-800 shadow-[0_10px_30px_rgba(153,27,27,0.2)]">
       
-      <div className="flex animate-marquee whitespace-nowrap">
-        {/* We use a helper component for cleaner code */}
-        <MarqueeGroup />
-        <MarqueeGroup />
-        <MarqueeGroup />
+      {/* Subtle Mesh Gradient Overlay */}
+      <div className="absolute inset-0 opacity-30 pointer-events-none bg-[radial-gradient(circle_at_50%_-20%,#ffedd5,transparent)]"></div>
+
+      {/* Main Marquee Wrapper */}
+      <div className="flex whitespace-nowrap overflow-hidden">
+        {/* Continuous Loop using Framer Motion for smoother performance */}
+        <motion.div 
+          initial={{ x: 0 }}
+          animate={{ x: "-100%" }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          className="flex items-center shrink-0"
+        >
+          <MarqueeContent />
+          <MarqueeContent />
+        </motion.div>
+
+        <motion.div 
+          initial={{ x: 0 }}
+          animate={{ x: "-100%" }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          className="flex items-center shrink-0"
+        >
+          <MarqueeContent />
+          <MarqueeContent />
+        </motion.div>
       </div>
     </div>
   )
 }
 
-function MarqueeGroup() {
+function MarqueeContent() {
   return (
-    <div className="flex shrink-0 items-center gap-12 px-6">
-      {[1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex items-center gap-8">
-          <span className="text-sm font-bold text-white md:text-base lg:text-lg tracking-wider uppercase flex items-center gap-3">
-            <span className="text-red-300/60">Tabla</span> 
-            Catering in Orlando is Available
-          </span>
-          {/* Elegant Separator */}
-          <Star className="w-4 h-4 text-yellow-500 fill-yellow-500 opacity-80" />
+    <div className="flex items-center gap-16 px-8">
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="flex items-center gap-16">
+          <div className="flex items-center gap-4">
+            <span className="text-xl md:text-2xl font-serif italic text-red-200/90 tracking-tight">
+              Tabla
+            </span>
+            <span className="text-lg md:text-xl font-bold text-white uppercase tracking-[0.2em] font-sans">
+              Indian Catering <span className="text-red-300/50 mx-2">•</span> Orlando
+            </span>
+          </div>
+          
+          {/* Unique Elegant Icon */}
+          <div className="flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
+            <Sparkles className="w-4 h-4 text-amber-400 fill-amber-400" />
+
+          </div>
         </div>
       ))}
     </div>
