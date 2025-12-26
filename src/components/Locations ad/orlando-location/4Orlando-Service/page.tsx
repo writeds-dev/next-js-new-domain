@@ -1,80 +1,173 @@
-import React from 'react';
-import { CheckCircle2,Award } from 'lucide-react';
+"use client"
+import React, { useState } from 'react';
+import { CheckCircle2, Award, ArrowRight, X, UtensilsCrossed } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Form from '@/shared/appForm';
 
 const AboutSection = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const points = [
-    "Slow-cooked curries ",
-    "Aromatic rice & biryanis ",
-    "Tandoor-grilled specialties",
-    "Freshly prepared breads ",
-    "Robust vegetarian options "
+    "Slow-cooked curries with heritage spices",
+    "Aromatic saffron rice & hand-pulled biryanis",
+    "Live Tandoor-grilled artisanal specialties",
+    "Freshly stone-baked traditional breads",
+    "Robust & vibrant vegetarian selections"
   ];
 
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
+
   return (
-    <section className="max-w-7xl mx-auto py-20 font-sans">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        {/* Left Image Section (1/3rd width approx) */}
-        <div className="lg:col-span-4 relative">
-          <div className="rounded-lg overflow-hidden h-[500px]">
-            <img 
-              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80" 
-              alt="Modern Villa" 
-              className="w-full h-full object-cover"
-            />
+    <section className="relative py-24 lg:py-32 bg-[#050505] overflow-hidden">
+      {/* Decorative Background Texture */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none"
+        style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/dark-matter.png')` }} />
+
+      {/* Dynamic Glows */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-900/10 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-zinc-800/20 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
+
+          {/* Left Side: The Creative Composition */}
+          <div className="lg:col-span-5 relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1 }}
+              className="relative z-20 rounded-t-[10rem] rounded-b-2xl overflow-hidden border border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]"
+            >
+              <img
+                src="/shared/wedding/reception-area.webp"
+                alt="Tabla Culinary Arts"
+                className="w-full aspect-[4/6] object-cover hover:scale-105 transition-transform duration-1000"
+              />
+            </motion.div>
+
+            {/* Floating Stats Card */}
+            <motion.div
+              initial={{ x: -50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="absolute -bottom-10 -right-6 lg:-right-12 z-30 bg-zinc-900/90 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl"
+            >
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-red-800 rounded-full">
+                  <Award className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-white font-serif text-2xl leading-none">17+</p>
+                  <p className="text-zinc-400 text-xs uppercase tracking-widest mt-1">Years of Legacy</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Decorative Frame */}
+            <div className="absolute top-10 -left-6 w-full h-full border border-red-800/20 rounded-t-[10rem] rounded-b-2xl -z-10" />
+          </div>
+
+          {/* Right Side: Editorial Content */}
+          <div className="lg:col-span-7 space-y-10">
+            <div className="space-y-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                className="flex items-center gap-3"
+              >
+                <UtensilsCrossed className="w-5 h-5 text-red-700" />
+                <span className="text-red-700 font-bold tracking-[0.3em] uppercase text-xs">The Art of Catering</span>
+              </motion.div>
+
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-white text-5xl lg:text-7xl font-serif font-medium leading-[1.1]"
+              >
+             A Catering Menu Guests Remember  <br />
+
+              </motion.h2>
+
+              <motion.p
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="text-zinc-400 text-lg lg:text-xl leading-relaxed max-w-2xl"
+              >
+               Tabla’s catering menu features Indian dishes that balance <span className="text-white border-b border-red-800">comfort, flavor,</span> and presentation.
+              </motion.p>
+            </div>
+
+            <div className="space-y-4">
+              {points.map((point, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 + (index * 0.1) }}
+                  className="flex items-center gap-4 group"
+                >
+                  <div className="w-2 h-2 rounded-full bg-red-800 group-hover:scale-150 transition-transform duration-300" />
+                  <span className="text-zinc-300 text-lg font-sans group-hover:text-white transition-colors">{point}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+              className="pt-6"
+            >
+              <button
+                onClick={toggleModal}
+                className="group relative inline-flex items-center gap-4 bg-transparent border border-white/20 text-white px-12 py-5 rounded-full hover:bg-white hover:text-black transition-all duration-500 overflow-hidden"
+              >
+                <span className="relative z-10 font-bold tracking-wider">Discover the Full Menu</span>
+                <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-2 transition-transform" />
+              </button>
+            </motion.div>
           </div>
         </div>
-
-        {/* Center Content Section */}
-        <div className="lg:col-span-4 flex flex-col gap-6 pt-4">
-          <div className="space-y-2">
-            <h1 className="text-white text-4xl font-bold leading-tight">
-            A Catering Menu Guests Remember 
-            </h1>
-          </div>
-
-          <h3 className="text-white font-semibold text-lg leading-relaxed">
-          Tabla’s catering menu features Indian dishes that balance comfort, flavor, and presentation. 
-          </h3>
-
-
-
-          <ul className="space-y-3">
-            {points.map((point, index) => (
-              <li key={index} className="flex items-center gap-3 text-white font-medium">
-                <CheckCircle2 className="w-5 h-5 text-red-800" />
-                {point}
-              </li>
-            ))}
-          </ul>
-
-          <button className="bg-white text-black text-xl px-8 py-3 w-fit rounded-sm transition-colors mt-4">
-          View the Indian Catering Menu 
-          </button>
-        </div>
-
-        {/* Right Image & Stats Section */}
-        <div className="lg:col-span-4 relative">
-          
-          {/* Circular Badge - Top Right */}
-          <div className="absolute -top-16 right-10 z-20 w-32 h-32 flex items-center justify-center">
-
-             <div className="bg-white rounded-full p-3 shadow-lg border border-blue-100">
-                <Award className="w-8 h-8 text-blue-600" />
-             </div>
-          </div>
-
-          {/* Right Image */}
-          <div className="rounded-lg overflow-hidden h-[350px] mb-6">
-            <img 
-              src="/shared/jacksonville/lets-make-small2.webp" 
-              alt="Pool side villa" 
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-
       </div>
+    
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={toggleModal}
+              className="absolute inset-0 bg-black/90 backdrop-blur-xl"
+            />
+
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="relative bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden z-[110]"
+            >
+              <div className="p-4 flex justify-end">
+                <button
+                  onClick={toggleModal}
+                  className="p-3 bg-zinc-100 hover:bg-red-800 hover:text-white text-zinc-500 rounded-full transition-all"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="px-8 pb-12 lg:px-12 max-h-[80vh] overflow-y-auto">
+                <div className="text-center mb-8">
+                  <h3 className="text-3xl font-serif text-black">Catering Inquiry</h3>
+                  <p className="text-zinc-500 mt-2">Let's make your next event legendary.</p>
+                </div>
+                <Form />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

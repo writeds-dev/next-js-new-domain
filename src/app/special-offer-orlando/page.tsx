@@ -27,8 +27,8 @@ export default function Home() {
         <MarqueeBanner/>
         <CateringMenu/>
         <Trust/>
-        <Orlandoservice/>
         <Professionalcatering/>
+        <Orlandoservice/>
         <Servingarea/>
         <BookingCta/>
 

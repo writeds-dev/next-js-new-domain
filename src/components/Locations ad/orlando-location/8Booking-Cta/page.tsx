@@ -1,81 +1,134 @@
-"use client" 
+"use client"
 import { useState } from "react"
-import { CalendarCheck, ArrowRight, X } from "lucide-react"
+import { ArrowRight, X } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
 import Form from "@/shared/appForm";
+
+// --- Sub-component: Animated Clock ---
+const AnimatedClock = () => {
+  return (
+    <div className="relative w-20 h-20 md:w-24 md:h-24 flex items-center justify-center">
+      {/* Outer Pulse Rings */}
+      <div className="absolute inset-0 bg-red-800 rounded-full animate-ping opacity-20" />
+      <div className="absolute inset-0 bg-red-800 rounded-full animate-pulse opacity-10" />
+
+      {/* Clock Face */}
+      <div className="relative w-16 h-16 md:w-20 md:h-20 bg-white rounded-full border-4 border-red-800 shadow-xl flex items-center justify-center">
+        {/* Clock Hands */}
+        <div className="absolute w-[2px] h-7 bg-red-800 origin-bottom bottom-1/2 rounded-full animate-[spin_3s_linear_infinite]" />
+        <div className="absolute w-[2px] h-5 bg-zinc-400 origin-bottom bottom-1/2 rounded-full animate-[spin_12s_linear_infinite]" />
+        {/* Center Point */}
+        <div className="w-2 h-2 bg-red-900 rounded-full z-10" />
+        {[...Array(4)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-[2px] bg-zinc-200"
+            style={{ transform: `rotate(${i * 90}deg) translateX(30px)` }}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function BookingCta() {
   const [isOpen, setIsOpen] = useState(false);
-
   const toggleModal = () => setIsOpen(!isOpen);
 
   return (
-    <section className="bg-white py-16 md:py-24 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="relative overflow-hidden bg-white rounded-3xl shadow-2xl border border-stone-200">
-          <div className="absolute top-0 right-0 -mt-20 -mr-20 w-64 h-64 bg-red-50 rounded-full blur-3xl opacity-50" />
-          
-          <div className="relative p-8 md:p-12 lg:p-16 flex flex-col items-center text-center">
-            <div className="mb-8 relative">
-              <div className="absolute inset-0 bg-red-800 blur-xl opacity-20 rounded-full"></div>
-              <div className="relative bg-gradient-to-br from-red-700 to-red-900 text-white rounded-2xl p-4 shadow-lg">
-                <CalendarCheck className="w-8 h-8 md:w-10 md:h-10" />
-              </div>
+    <section className="bg-white py-20 px-4 overflow-hidden relative">
+      {/* Decorative Background Elements */}
+      <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+        <div className="absolute top-1/4 -left-20 w-80 h-80 bg-red-100 rounded-full blur-[100px] opacity-60" />
+        <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-orange-50 rounded-full blur-[100px] opacity-60" />
+      </div>
+
+      <div className="max-w-7xl mx-auto relative">
+        <div className="bg-white rounded-[2.5rem] p-8 md:p-16 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] border border-zinc-100 relative overflow-hidden">
+
+          <div className="flex flex-col items-center text-center space-y-8">
+            <div className="mb-2">
+              <AnimatedClock />
             </div>
 
-            <h2 className="text-3xl md:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight mb-6">
-              Limited Availability — <span className="text-red-800">Book Early</span>
-            </h2>
+            <div className="space-y-4">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-800 text-sm font-bold tracking-wide uppercase">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                </span>
+                High Demand Period
+              </span>
 
-            <div className="max-w-2xl space-y-4 mb-10">
-              <p className="text-md md:text-xl text-stone-600 font-medium">
-                To maintain quality, we accept a limited number of catering events per day.
-              </p>
-              <p className="text-base md:text-lg text-stone-500">
-                Peak dates book quickly — especially holidays and weekends in Orlando.
+              <h2 className="text-4xl md:text-4xl lg:text-5xl font-serif text-zinc-900 tracking-tight leading-[1.1]">
+                Limited Availability <br />
+                <span className="text-red-800 font-light">Book Your Date Early</span>
+              </h2>
+            </div>
+
+            <div className="max-w-xl">
+              <p className="text-lg md:text-xl text-zinc-500 leading-relaxed font-sans">
+                To maintain our signature quality, we limit catering to a select number of events daily. <span className="text-zinc-900 font-medium">Secure your spot today.</span>
               </p>
             </div>
 
-            {/* Click to Open Modal */}
-            <button 
+            {/* Premium CTA Button */}
+            <button
               onClick={toggleModal}
-              className="group relative bg-red-800 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-red-900 transition-all duration-300 shadow-[0_10px_20px_-10px_rgba(153,27,27,0.5)] hover:-translate-y-1 flex items-center gap-2"
+              className="group relative flex items-center gap-3 bg-zinc-900 text-white px-12 py-5 rounded-full text-lg font-bold overflow-hidden transition-all hover:bg-red-800 active:scale-95 shadow-2xl"
             >
-              Secure Your Catering Date
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>    
+              <span className="relative z-10">Check Availability</span>
+              <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-2 transition-transform" />
+            </button>
+
+            {/* Trust Badges */}
+            <div className="pt-4 flex flex-wrap justify-center gap-6 text-zinc-400 text-sm font-medium uppercase tracking-widest">
+              <span className="flex items-center gap-2">● Fast Response</span>
+              <span className="flex items-center gap-2">● Flexible Menu</span>
+              <span className="flex items-center gap-2">● Expert Setup</span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* --- MODAL POPUP --- */}
-      {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-          {/* Backdrop (Background Blur) */}
-          <div 
-            className="absolute inset-0 bg-stone-900/60 backdrop-blur-sm transition-opacity"
-            onClick={toggleModal} 
-          />
+      {/* --- MODAL POPUP WITH FRAMER MOTION --- */}
+      <AnimatePresence>
+        {isOpen && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-zinc-900/80 backdrop-blur-md"
+              onClick={toggleModal}
+            />
 
-          {/* Modal Content Card */}
-          <div className="relative bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
-            {/* Header with Close Button */}
-            <div className="flex items-center justify-between p-6 border-b border-stone-100">
-              <h3 className="text-xl font-bold text-stone-900">Book Your Catering</h3>
-              <button 
-                onClick={toggleModal}
-                className="p-2 hover:bg-stone-100 rounded-full transition-colors"
-              >
-                <X className="w-6 h-6 text-stone-500" />
-              </button>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative bg-white w-full max-w-2xl rounded-[2rem] shadow-2xl overflow-hidden z-10"
+            >
+              <div className="flex items-center justify-between p-8 border-b border-zinc-100">
+                <div>
+                  <h3 className="text-2xl font-serif text-zinc-900">Reserve Your Spot</h3>
+                  <p className="text-sm text-zinc-500">Quick response guaranteed within 24 hours.</p>
+                </div>
+                <button
+                  onClick={toggleModal}
+                  className="p-3 bg-zinc-50 hover:bg-red-50 text-zinc-400 hover:text-red-800 rounded-full transition-all"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
 
-            {/* Form Container */}
-            <div className="p-6 max-h-[80vh] overflow-y-auto">
-              <Form /> {/* Aapka shared form component yahan render hoga */}
-            </div>
+              <div className="p-8 max-h-[75vh] overflow-y-auto">
+                <Form />
+              </div>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </section>
   )
 }
