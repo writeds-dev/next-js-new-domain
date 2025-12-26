@@ -115,7 +115,7 @@ const Servingarea = () => {
             <div className="p-8 sm:p-12 font-sans">
               <div className="mb-6">
                 <h3 className="text-3xl font-serif text-slate-900">Inquire Now</h3>
-                <p className="text-slate-500">Tell us about your event and we'll handle the rest.</p>
+                <p className="text-slate-500">Tell us about your event and we&apos;ll handle the rest.</p>
               </div>
               <Form />
             </div>

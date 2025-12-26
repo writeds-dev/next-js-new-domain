@@ -1,6 +1,6 @@
 "use client"
 import React, { useState } from 'react';
-import { CheckCircle2, Award, ArrowRight, X, UtensilsCrossed } from 'lucide-react';
+import { Award, ArrowRight, X, UtensilsCrossed } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Form from '@/shared/appForm';
 
@@ -160,7 +160,7 @@ const AboutSection = () => {
               <div className="px-8 pb-12 lg:px-12 max-h-[80vh] overflow-y-auto">
                 <div className="text-center mb-8">
                   <h3 className="text-3xl font-serif text-black">Catering Inquiry</h3>
-                  <p className="text-zinc-500 mt-2">Let's make your next event legendary.</p>
+                  <p className="text-zinc-500 mt-2">Let&apos;s make your next event legendary.</p>
                 </div>
                 <Form />
               </div>
