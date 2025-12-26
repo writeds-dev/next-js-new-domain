@@ -12,6 +12,7 @@ import Orlandoservice from "@/components/Locations ad/orlando-location/4Orlando-
 import Professionalcatering from "@/components/Locations ad/orlando-location/5Professional-catering/page";
 import Servingarea from "@/components/Locations ad/orlando-location/6Serving-Area/page";
 import Trust from "@/components/Locations ad/orlando-location/7Orlando-Trust/page";
+import { BookingCta } from "@/components/Locations ad/orlando-location/8Booking-Cta/page";
 export default function Home() {
   return (
     <>
@@ -25,10 +26,11 @@ export default function Home() {
         <Whyorlando/>
         <MarqueeBanner/>
         <CateringMenu/>
-        <Orlandoservice/>
         <Trust/>
+        <Orlandoservice/>
         <Professionalcatering/>
         <Servingarea/>
+        <BookingCta/>
 
 
 

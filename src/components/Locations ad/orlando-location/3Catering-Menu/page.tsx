@@ -1,6 +1,6 @@
 "use client"
 import React, { useState } from "react";
-import { Calendar, Users, Heart, Church, Building2, ChevronRight } from "lucide-react";
+import { Calendar, Users, Heart, Church, Building2, Plus } from "lucide-react";
 
 export function CateringMenu() {
   const [activeTab, setActiveTab] = useState(0);
@@ -9,108 +9,121 @@ export function CateringMenu() {
     {
       icon: Building2,
       title: "Corporate & Office",
-      description: "Impress clients and energize teams with authentic flavors and professional service.",
+      description: "Impress clients and energize teams with professional service.",
+      image: "/shared/corporate/what-we-do-small1.webp",
     },
     {
       icon: Heart,
       title: "Weddings & Pre-Wedding",
-      description: "Create memorable culinary experiences for your special day with elegant setups.",
+      description: "Create memorable culinary experiences for your special day.",
+      image: "/shared/wedding/wedding.webp",
     },
     {
       icon: Users,
       title: "Private Parties",
-      description: "Celebrate with delicious Indian cuisine for intimate gatherings and birthdays.",
+      description: "Celebrate with delicious Indian cuisine for intimate gatherings.",
+      image: "/shared/private/lets-make1.webp",
     },
     {
       icon: Church,
       title: "Religious & Cultural",
-      description: "Honor traditions with authentic, respectful food service tailored to your needs.",
+      description: "Honor traditions with authentic, respectful food service.",
+      image: "/shared/favours/lets-make-large-1.webp",
     },
     {
       icon: Calendar,
-      title: "Community & large-scale events",
-      description: "Serve massive crowds with quality, consistency, and style without compromise.",
+      title: "Community & Large-scale",
+      description: "Serve massive crowds with quality, consistency, and style.",
+      image: "/shared/convention/why-choose-slide1.webp",
     },
   ];
 
   return (
-    <section className="bg-white py-16 px-6 sm:py-24">
+    <section className="bg-stone-50 py-20 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        {/* Simple & Strong Header */}
-        <div className="mb-16 border-b border-gray-100 pb-10">
-          <h2 className="text-4xl md:text-6xl font-bold text-slate-900 mb-6 tracking-tight">
-            Catering <span className="text-red-800">For Every Occasion.</span>
-          </h2>
-          <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-          Whether you need Indian food catering near me for a corporate lunch or a private celebration, Tabla is ready. 
-          </p>
-        </div>
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
 
-        <div className="flex flex-col lg:flex-row gap-16 items-start">
-          {/* Left Side: Interactive List */}
-          <div className="w-full lg:w-3/5 space-y-2">
-            {occasions.map((occasion, index) => {
-              const Icon = occasion.icon;
-              const isActive = activeTab === index;
-              return (
-                <div
-                  key={index}
-                  onMouseEnter={() => setActiveTab(index)}
-                  className={`group p-6 rounded-2xl transition-all cursor-pointer border-l-4 ${
-                    isActive 
-                    ? "bg-slate-50 border-red-800 shadow-sm" 
-                    : "bg-transparent border-transparent hover:bg-gray-50"
-                  }`}
-                >
-                  <div className="flex items-start gap-6">
-                    <div className={`p-3 rounded-xl transition-colors ${
-                      isActive ? "bg-red-800 text-white" : "bg-gray-100 text-slate-600"
-                    }`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <h4 className={`text-xl font-bold transition-colors ${
-                          isActive ? "text-red-800" : "text-slate-800"
-                        }`}>
+          {/* Left Side: Modern Typography List */}
+          <div className="order-2 lg:order-1">
+            <div className="mb-12">
+              <h2 className="text-5xl md:text-4xl lg:text-4xl font-light text-stone-900 mb-6 tracking-tight">
+                Indian Catering Services in Orlando   <br />
+                <span className="font-serif  text-red-900">For Every Occasion</span>
+              </h2>
+              <div className="w-20 h-1 bg-red-800 mb-8" />
+            </div>
+
+            <div className="space-y-0">
+              {occasions.map((occasion, index) => {
+                const isActive = activeTab === index;
+                return (
+                  <div
+                    key={index}
+                    onMouseEnter={() => setActiveTab(index)}
+                    className="group py-6 border-b border-stone-200 cursor-pointer transition-all duration-300"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-6">
+                        <span className={`text-xs font-mono transition-colors ${isActive ? "text-red-800" : "text-stone-400"}`}>
+                          0{index + 1}
+                        </span>
+                        <h4 className={`text-2xl md:text-3xl transition-all duration-300 ${isActive ? "text-stone-900 translate-x-2" : "text-stone-400 group-hover:text-stone-600"
+                          }`}>
                           {occasion.title}
                         </h4>
-                        <ChevronRight className={`w-5 h-5 transition-transform ${
-                          isActive ? "translate-x-1 text-red-800" : "opacity-0"
-                        }`} />
                       </div>
-                      <p className={`mt-2 leading-relaxed transition-all ${
-                        isActive ? "text-slate-700" : "text-slate-500"
+                      <Plus className={`w-6 h-6 transition-transform duration-500 ${isActive ? "rotate-45 text-red-800" : "text-stone-300"}`} />
+                    </div>
+
+                    {/* Expandable Description */}
+                    <div className={`grid transition-all duration-500 ease-in-out ${isActive ? "grid-rows-[1fr] opacity-100 pt-4" : "grid-rows-[0fr] opacity-0"
                       }`}>
-                        {occasion.description}
-                      </p>
+                      <div className="overflow-hidden pl-10">
+                        <p className="text-stone-600 max-w-sm text-lg leading-relaxed">
+                          {occasion.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right Side: Floating Image Frame */}
+          <div className="order-1 lg:order-2 relative flex justify-center items-center">
+            {/* Background Decorative Element */}
+            <div className="absolute inset-0 bg-red-800/5 rounded-[60px] -rotate-6 scale-95" />
+
+            <div className="relative w-full aspect-[4/5] md:aspect-square lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+              {occasions.map((occ, idx) => (
+                <div
+                  key={idx}
+                  className={`absolute inset-0 transition-all duration-1000 ease-in-out ${activeTab === idx ? "opacity-100 scale-100 visible" : "opacity-0 scale-110 invisible"
+                    }`}
+                >
+                  <img
+                    src={occ.image}
+                    alt={occ.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+
+                  {/* Image Badge */}
+                  <div className="absolute bottom-10 left-10">
+                    <div className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl">
+                      <div className="flex items-center gap-3 text-white mb-2">
+                        <occ.icon className="w-5 h-5" />
+                        <span className="text-xs uppercase tracking-widest font-bold">In-House Quality</span>
+                      </div>
+                      <h5 className="text-white text-xl font-bold">Professional Setups</h5>
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Right Side: Visual CTA Card (Sticky) */}
-          <div className="w-full lg:w-2/5 lg:sticky lg:top-10">
-            <div className="bg-slate-700 rounded-[32px] p-8 md:p-12 text-white overflow-hidden relative">
-              {/* Decorative Circle */}
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-red-800/20 rounded-full blur-3xl"></div>
-              
-              <div className="relative z-10">
-                <h3 className="text-3xl font-bold mb-6 leading-tight">
-                  Need something specific for your event?
-                </h3>
-                <p className="text-slate-400 mb-10 text-lg leading-relaxed">
-                Our Indian food catering services in Orlando are designed to impress diverse guest lists. 
-                </p>
-                <button className="w-full bg-red-800 hover:bg-red-900 text-white cursor-pointer font-bold py-4 rounded-xl transition-all shadow-lg active:scale-[0.98]">
-                Request Event Catering in Orlando 
-                </button>
-    
-              </div>
+              ))}
             </div>
           </div>
+
         </div>
       </div>
     </section>

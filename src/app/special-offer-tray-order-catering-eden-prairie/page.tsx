@@ -73,7 +73,7 @@ export default function Home() {
 const heroData = {
   backgroundImage: "/shared/indian/banner.webp",
   logoImage: "/shared/svg.png",
-  heading: "Restaurant-Quality Indian Food Tray Orders in Eden Prairie for Any Occasion ",
+  heading: "Celebrate Every Occasion with Top-Quality Indian Food Tray Orders in Minneapolis ",
   description:"",
   subheading: "Authentic flavors. Seamless service. Unforgettable events. ",
   bulletPoints: [
@@ -82,7 +82,8 @@ const heroData = {
     "All dishes are prepared fresh and ready for pickup or delivery.",
     "Perfect for office lunches, family celebrations, or last-minute events.",
     "Bold Indian flavors without the hassle of full-service catering.",
-    "Popular dates and lunch slots fill fast in Eden Prairie—secure yours now."
+    "Popular dates and lunch slots fill fast in Eden Prairie—secure yours now.",
+    "Serving Eden Prairie, Chanhassen, Chaska, Shakopee, and Edina with convenient tray order catering."
   ],
   imageAlt: "catering services",
   logoAlt: "logo icons",
@@ -103,7 +104,7 @@ const faqData = [
   },
   {
     question: "How many people does one tray serve?",
-    answer: "Tray sizes vary, but most trays serve small to large groups. Our team can help you choose the right quantity based on your guest count.",
+    answer: "Tray sizes vary; half trays serve 4-6 people, and full trays serve 8-10. Our team can help you choose the right quantity based on your guest count. ",
   },
   {
     question: "Is this different from full catering services?",
