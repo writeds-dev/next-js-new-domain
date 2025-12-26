@@ -28,26 +28,28 @@ export default function TrayMenuAbout() {
             {/* Description Text */}
             <div className="max-w-2xl space-y-4 text-slate-500 text-lg leading-relaxed">
               <p>
-                Our trays are inspired by the most loved dishes from our Indian restaurant kitchen — 
+                Our trays are inspired by the most loved dishes from our Indian restaurant kitchen —
                 bold, comforting, and crowd-pleasing.
               </p>
               <p>
-                Every bulk food tray order is designed to travel well, serve beautifully, 
-                and taste incredible from the first bite to the last. Some items are 
-                available <span className="text-[#1a1a1a] font-medium">only through tray orders</span>. 
-                Don’t miss out.
+                Creamy classics like Butter Chicken, Paneer Butter Masala & Dal Makhani
+                Bold regional curries including Andhra Chicken Curry & Gongura specialties
+                Aromatic biryanis like Chicken Dum Biryani, Veg Dum Biryani & Egg Biryani
+                Flavor-packed vegetarian favorites such as Chana Masala, Paneer dishes & mixed veg curries
+                Freshly baked naan & breads that complete every tray perfectly.
               </p>
+              <p className="text-black items-center flex flex-col justify-center">Available across Eden Prairie, Chanhassen, Chaska, Shakopee, and Edina for convenient tray order catering. </p>
             </div>
           </div>
 
           {/* Outlined Button - Trigger for Modal */}
           <div className="pb-2">
-            <button 
+            <button
               onClick={() => setIsModalOpen(true)}
               className="group flex items-center bg-red-800 cursor-pointer gap-3 border border-slate-300 px-6 py-4 hover:bg-red-800 transition-all duration-300"
             >
               <span className="text-sm font-bold uppercase bg-red-800 text-white tracking-wider text-black group-hover:text-white transition-colors">
-              Open the Tray Order Menu 
+                Open the Tray Order Menu
               </span>
               <HiOutlineArrowNarrowRight className="text-lg transition-transform group-hover:translate-x-1 group-hover:text-white" />
             </button>
@@ -72,9 +74,9 @@ export default function TrayMenuAbout() {
 
       {/* Pop-up Modal Integration */}
       {isModalOpen && (
-        <DownloadMenuModal 
-          open={isModalOpen} 
-          onClose={() => setIsModalOpen(false)} 
+        <DownloadMenuModal
+          open={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
         />
       )}
     </section>

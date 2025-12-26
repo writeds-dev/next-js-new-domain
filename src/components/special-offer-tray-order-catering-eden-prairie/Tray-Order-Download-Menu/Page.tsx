@@ -20,8 +20,8 @@ import axios from "axios";
 import { PhoneNumberUtil } from 'google-libphonenumber';
 import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 
-const phoneUtil = PhoneNumberUtil.getInstance();
-const PDF_URL = "https://www.tablacatering.com/shared/ADpage/Tray-order-new.pdf";
+const phoneUtil =PhoneNumberUtil.getInstance();
+const PDF_URL = "/shared/ADpage/Tray-New-Menu.pdf";
 
 type FormValues = {
   fullName: string;

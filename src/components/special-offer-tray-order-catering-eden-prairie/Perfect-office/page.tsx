@@ -55,7 +55,7 @@ const OfficeCateringSection = () => {
               </h2>
 
               <p className="text-white text-lg leading-relaxed mb-8">
-                Planning a work lunch or meeting? Our office catering tray order in Eden Prairie is a favorite among teams who want something flavorful, filling, and professional. 
+              Planning a work lunch or meeting? Our office catering tray order in Minneapolis is a favorite among teams who want something flavorful, filling, and professional.  
               </p>
 
               <div className="space-y-4 mb-10">

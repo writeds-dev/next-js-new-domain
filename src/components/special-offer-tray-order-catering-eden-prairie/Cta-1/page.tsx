@@ -28,7 +28,7 @@ export default function CTA() {
     <section className="bg-black py-24 px-6 relative overflow-hidden">
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
-          Don&apos;t Wait — Eden Prairie <br />
+          Don&apos;t Wait —  Minneapolis<br />
           <span className="text-red-800">Tray Orders Book Fast</span>
         </h2>
         <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">

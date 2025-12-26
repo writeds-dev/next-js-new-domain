@@ -60,7 +60,7 @@ const Servingarea = () => {
         <div className='flex justify-center'>
           <button 
             onClick={toggleModal}
-            className='bg-red-800 text-white px-8 py-4 font-bold  tracking-wider hover:bg-red-900 transition-all shadow-lg active:scale-95 cursor-pointer'
+            className='bg-red-800 text-white px-8 py-4 text-xl  tracking-wider hover:bg-red-900 transition-all shadow-lg active:scale-95 cursor-pointer'
           >
             Find Indian Catering Near Your Location  
           </button>

@@ -58,7 +58,7 @@ export default function EdenPrairieCatering() {
           <div className="flex flex-col space-y-8 z-10">
             <div>
               <h2 className="text-4xl md:text-6xl font-bold text-[#1A1D21] leading-tight mb-8">
-                Why Eden Prairie Chooses <span className="text-red-800"> Tabla</span> for Tray Order Catering 
+                Why Minneapolis Chooses <span className="text-red-800"> Tabla</span> for Tray Order Catering 
               </h2>
               <p className="text-gray-500 text-lg leading-relaxed max-w-xl">
                 Tabla isn’t just another Indian restaurant — we’re trusted for bulk food tray order solutions that balance quality, quantity, and consistency.
