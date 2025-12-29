@@ -75,7 +75,7 @@ const Ballroom = () => {
       : "URL_NOT_AVAILABLE";
 
     try {
-      const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+      const emailTemplate = downloadBallroomMenu(fullname, PDF_URL,values.phone);
       const formData = {
         fullname,
         email,

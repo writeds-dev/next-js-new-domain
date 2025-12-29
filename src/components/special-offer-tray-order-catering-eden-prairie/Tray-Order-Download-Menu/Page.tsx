@@ -59,7 +59,7 @@ const DownloadMenuModal: React.FC<DownloadMenuModalProps> = ({ open, onClose }) 
     const fullUrl = isBrowser ? (localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE") : "URL_NOT_AVAILABLE";
 
     try {
-      const emailTemplate = downloadTrayMenu(fullname, PDF_URL);
+      const emailTemplate = downloadTrayMenu(fullname, PDF_URL,values.phone);
       const formData = {
         fullname,
         email,

@@ -150,7 +150,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       : "URL_NOT_AVAILABLE";
 
     try {
-      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {});
+      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {},values.phone);
 
       const formData = {
         fullname,

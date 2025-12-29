@@ -10,10 +10,6 @@ import { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
-// ----------------------------------------------------------------------
-// Utility For Dynamic Headings
-// ----------------------------------------------------------------------
-
 const FaCheckCircle = ({ size }: { size: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
@@ -83,9 +79,6 @@ interface BlogDetailProps {
   params: Promise<{ slug: string }>;
 }
 
-// ----------------------------------------------------------------------
-// Dynamic Heading Component
-// ----------------------------------------------------------------------
 
 const DynamicHeading = ({ level, id, text }: { level: number; id: string; text: string }) => {
   const headingLevel = Math.min(Math.max(level, 1), 6);
@@ -119,9 +112,6 @@ const DynamicHeading = ({ level, id, text }: { level: number; id: string; text: 
   }
 };
 
-// ----------------------------------------------------------------------
-// Table of Contents
-// ----------------------------------------------------------------------
 
 const TableOfContents = ({ toc }: { toc: TocItem[] }) => {
   if (toc.length <= 1) return null;
@@ -161,9 +151,6 @@ const TableOfContents = ({ toc }: { toc: TocItem[] }) => {
   );
 };
 
-// ----------------------------------------------------------------------
-// Data Fetching
-// ----------------------------------------------------------------------
 
 async function getBlogData(slug: string): Promise<FetchedData> {
   try {
@@ -203,9 +190,6 @@ async function getBlogData(slug: string): Promise<FetchedData> {
   }
 }
 
-// ----------------------------------------------------------------------
-// Metadata Generation
-// ----------------------------------------------------------------------
 
 export async function generateMetadata({ params }: BlogDetailProps): Promise<Metadata> {
   const { slug } = await params;
@@ -251,9 +235,6 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
   };
 }
 
-// ----------------------------------------------------------------------
-// Main Page Component
-// ----------------------------------------------------------------------
 
 export default async function BlogDetail({ params }: BlogDetailProps) {
   const { slug } = await params;
@@ -338,7 +319,6 @@ export default async function BlogDetail({ params }: BlogDetailProps) {
 
         <section id="blog-details" className="blogdetails-area pb-6 pt-6">
           <div className="max-w-7xl px-4 mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 detail-outer">
-            {/* Blog Main Section */}
             <div className="md:col-span-2 blog-left">
               <div className="content-img relative mb-4">
                 <Image
@@ -353,8 +333,6 @@ export default async function BlogDetail({ params }: BlogDetailProps) {
                   <span className="month text-sm">{monthNames[new Date(blog?.activityDate).getMonth()]}</span>
                 </div>
               </div>
-
-              {/* Render Blog Body */}
               {blog?.body?.blocks.map((elem) => {
                 switch (elem.type) {
                   case "header": {
@@ -413,7 +391,6 @@ export default async function BlogDetail({ params }: BlogDetailProps) {
                 }
               })}
 
-              {/* Author Info */}
               <div className="comments-area my-4 p-4 bg-gray-200 rounded-lg flex items-start">
                 <Image
                   width={50}
@@ -427,14 +404,10 @@ export default async function BlogDetail({ params }: BlogDetailProps) {
                   <p className="text-gray-700 text-[14px]">{blog?.writer?.description}</p>
                 </div>
               </div>
-
-              {/* Form */}
               <div className="blog-form bg-white dark:pt-1 dark:pb-6 dark:px-6 dark:rounded">
                 <Form />
               </div>
             </div>
-
-            {/* Sidebar */}
             <div className="p-0 pt-0 blog-right h-full">
               <TableOfContents toc={toc} />
               <div className="featured-posts">

@@ -1,5 +1,5 @@
-export const downloadSangeetMenu = (name: string, pdfUrl: string) => {
-return `
+export const downloadSangeetMenu = (name: string, pdfUrl: string, phone: string) => {
+   return `
 <!DOCTYPE html>
 <html lang="en">
    <head>
@@ -18,6 +18,9 @@ return `
                            <tr>
                               <td>
                                  <div style="margin: 0 0 20px 0; font-size: 20px;"> Hi <strong style="color: #a50d12;">${name}</strong>, </div>
+                                  <p style="margin: 0 0 20px 0; font-size: 16px; color: #555;">
+                                     <strong>Phone:</strong> ${phone}
+                                  </p
                                  <p style="margin: 0 0 20px 0; font-size: 17px;"> Thanks for your interest in <strong>Tabla’s Sangeet Event</strong>! </p>
                               </td>
                            </tr>

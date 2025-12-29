@@ -7,7 +7,7 @@ import Recognized from "@/components/recognized";
 import { SEO } from "@/components/shared/seo";
 import { StructuredData } from "@/components/shared/structuredData";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
-import "@/app/globals.scss"; // Global styles
+import "@/app/globals.scss"; 
 import Layout from "@/components/shared/layout";
 import Link from "next/link";
 import Service from "@/components/service";
