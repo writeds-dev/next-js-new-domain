@@ -55,16 +55,13 @@ const validationSchema = Yup.object({
 const WeddingEventForm = () => {
   const [formModalOpen, setFormModalOpen] = useState(false);
   const router = useRouter();
-
   const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setFormModalOpen(true);
   };
-
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
-
   const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: FormikHelpers<FormValues>
@@ -77,14 +74,13 @@ const WeddingEventForm = () => {
       setSubmitting(false);
       return;
     }
-
     const isBrowser = typeof window !== "undefined";
     const fullUrl = isBrowser
       ? localStorage.getItem("initial_url") || "URL_NOT_AVAILABLE"
       : "URL_NOT_AVAILABLE";
 
     try {
-      const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL,values.phone);
+      const emailTemplate = downloadWeddingPrivateMenu(fullname, PDF_URL, values.phone);
 
       const formData = {
         fullname,
