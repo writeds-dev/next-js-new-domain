@@ -90,7 +90,7 @@ export default function DownloadMenu({
     else
       emailTemplate = `<p>Hello ${fullname},</p><p>Your requested menu is ready.</p>`;
 
-    const payload = {
+    const payload = {   
   fullname: fullname,      
   email,
   phone,
