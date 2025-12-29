@@ -2,13 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { ArrowRight, UtensilsCrossed, X } from "lucide-react";
-// Shared form import
-import Form from "@/shared/appForm";
 
+import Form from "@/shared/appForm";
 export default function EdenPrairieCTA() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  // Background scroll prevent karne ke liye
   useEffect(() => {
     if (isModalOpen) {
       document.body.style.overflow = "hidden";
