@@ -27,7 +27,7 @@ export default function EdenPrairieCTA() {
 
         {/* Heading Section */}
         <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-          Order Indian Food Tray Catering in <span className="text-red-800">Eden Prairie Today</span>
+          Order Indian Food Tray Catering in <span className="text-red-800"> Minneapolis</span>
         </h2>
 
         {/* Text Section */}
@@ -36,7 +36,7 @@ export default function EdenPrairieCTA() {
         </p>
 
         <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto mb-10">
-          Tabla&apos;s <span className="text-gray-900 font-medium">Indian food tray order in Eden Prairie</span> brings
+          Tabla&apos;s <span className="text-gray-900 font-medium">Indian food tray order in Minneapolis</span> brings
           restaurant-quality flavor straight to your table — fast, fresh, and hassle-free.
         </p>
 

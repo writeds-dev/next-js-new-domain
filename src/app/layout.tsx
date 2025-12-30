@@ -1724,9 +1724,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        {/* Old pixel scripts (if any custom) */}
         <PixelScripts />
-        {/* Now wrap everything inside AppProvider */}
+
         <AppGlobalProviders>
           {children}
         </AppGlobalProviders>
