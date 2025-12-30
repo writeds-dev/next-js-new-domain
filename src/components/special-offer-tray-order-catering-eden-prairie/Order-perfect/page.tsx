@@ -33,7 +33,7 @@ export default function TrayOrderHero() {
         <div className="order-2 lg:order-1">
           <span className="inline-block bg-red-50 text-red-800 px-4 py-1.5 rounded-full
            text-sm font-bold uppercase tracking-wider mb-4">
-            Eden Prairie Catering
+            Minneapolis Catering
           </span>
           
           <h1 className="text-4xl md:text-4xl font-bold text-gray-900 leading-tight">
