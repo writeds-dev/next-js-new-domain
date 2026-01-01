@@ -1653,13 +1653,583 @@ const schemas = [
 
           }
 
-        }                              
+        }
 
       ]
 
+    },
+
+  },
+  {
+    url: "/locations/catering-services-winter-park",
+    faq_schema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What catering services do you offer in Winter Park?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We handle complete catering for weddings, plus business gatherings or personal get-togethers - birthdays, morning meetups, midday meals, and similar occasions. Besides that, you can grab tray setups or take over the whole restaurant if needed."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer customizable catering packages in Winter Park?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yep! Every menu can be changed however you like - pick meals that fit your party vibe, what guests enjoy, or specific eating needs."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How far in advance should I book catering in Winter Park?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For weddings or big gatherings, it’s best to book around 1 to 3 months ahead. When it comes to smaller get-togethers, you might snag a spot faster - it depends on what's open."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you provide on-site staff for catering events?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. Our professional staff handles setup, service, and cleanup to ensure a seamless experience."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Can you handle corporate catering orders for Winter Park offices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — we specialize in Winter Park corporate catering, offering breakfast, lunch, and dinner packages suitable for any workplace event."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer delivery and setup for catering events?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yep. We’ll bring it to you, get everything ready, or even handle serving - based on what you need for your event."
+        }
+      }, {
+        "@type": "Question",
+        "name": "What cuisines are included in your Winter Park catering menu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our menu includes Indian cuisine, Indo-Chinese, fusion dishes, vegetarian and vegan options, halal-friendly choices, and special grill items."
+        }
+      }]
+    },
+    website_schema: {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "Tabla Indian Catering",
+      "url": "https://www.tablacatering.com/locations/catering-services-winter-park",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.tablacatering.com/locations/catering-services-winter-park{search_term_string}https://www.tablacatering.com/locations/catering-services-winter-park",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "Organization",
+
+      "name": "Premium Catering Services in Winter Park, FL",
+
+      "alternateName": "Tabla Indian Catering",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-winter-park",
+
+      "logo": "https://www.tablacatering.com/locations/catering-services-winter-park"
+
+    }
+  },
+  {
+    url: "/locations/catering-services-schaumburg",
+    faq_schema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What catering services do you offer in Schaumburg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We cater to weddings, corporations, private events, small parties, breakfast and lunch, grill menus, and personalized packages to suit any occasion."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Can I customize my catering menu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. We develop customizable menus relevant to your event theme, nutritional requirements, dishes tastes, and number of guests."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer breakfast and lunch catering in Schaumburg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we do cater full breakfast service, hot lunch buffets and lunch boxes and corporate lunch menus in offices and events."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you provide grill catering services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our grill catering menu in Schaumburg has tandoori, kebabs, paneer skewers, and personalized life grills."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you handle corporate catering for Schaumburg offices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we offer meetings, conferences, training, holiday lunches, and office celebrations at a flexible menu and timely service."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How early should I book catering in Schaumburg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For weddings and large events, book 2–3 months ahead. For corporate or small gatherings, advance notice of 5–7 days is recommended."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer private catering for small parties?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — we specialize in small party catering for birthdays, family celebrations, home events, and intimate gatherings of all sizes."
+        }
+      }]
+    },
+    website_schema: {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "Catering Services in Schaumburg, IL",
+      "url": "https://www.tablacatering.com/locations/catering-services-schaumburg",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.tablacatering.com/locations/catering-services-schaumburg{search_term_string}https://www.tablacatering.com/locations/catering-services-schaumburg",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Catering Services in Schaumburg, IL",
+      "alternateName": "Tabla Indian Catering",
+      "url": "https://www.tablacatering.com/locations/catering-services-schaumburg",
+      "logo": ""
+    }
   },
 
+  {
+    url: "/locations/catering-services-richmond",
+    faq_schema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What are your catering services in Richmond, KY?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We offer wedding catering, corporate events, small parties, birthdays, and small gatherings, breakfast catering, lunch catering, grill catering, and large celebrations."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Is my catering menu customizable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. Every menu is customized to your event theme, diet, favorite flavors and the number of guests."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you provide breakfast and lunch catering in Richmond?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes--we have a breakfast and lunch delivery system available to offices, schools, individual events, and weekend parties."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you provide grill catering services in Richmond?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Our grill catering service comprises tandoori, skewers, kebabs, paneer tikka, and fusion grill items- ideal in both outdoor and casual events."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you handle corporate catering in Richmond, KY?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indeed, we serve regional workplaces alongside company gatherings, workshops, or conferences - offering adaptable dining solutions marked by professionalism. While meeting diverse needs efficiently."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How far in advance should I book catering in Richmond?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We suggest reserving your spot 2–4 weeks ahead. When it’s a wedding or big gathering, doing so sooner means better options for food choices plus staffing."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer private catering for small parties?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indeed, our focus is on compact gatherings in Richmond, delivering tailored meal options for cozy occasions, children's birthdays, or household festivities."
+        }
+      }]
+    },
+    website_schema: {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "Tabla Indian Catering",
+      "url": "https://www.tablacatering.com/locations/catering-services-richmond",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.tablacatering.com/locations/catering-services-richmond{search_term_string}https://www.tablacatering.com/locations/catering-services-richmond",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Premium Catering Services in Richmond, KY",
+      "alternateName": "Tabla Indian Catering",
+      "url": "https://www.tablacatering.com/locations/catering-services-richmond",
+      "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=256&q=75"
+    }
+  },
+
+  {
+    url: "/locations/catering-services-the-colony",
+    faq_schema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What catering services do you offer in The Colony, TX?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our services include wedding catering, corporate catering, private parties catering, breakfast and lunch catering, grill catering, and tailor-made event menus in The Colony."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Can I customize my catering menu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Our menus are all adjustable according to the size of the event, cuisine, dietary requirements, and style of service."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer breakfast and lunch catering in The Colony?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. We offer breakfast spreads, buffet lunches, and office-friendly lunch programmes at meetings and functions."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you have grill catering services in The Colony?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The grill menu is best suited to the outdoor special events, parties, and celebrations requiring bold crowd-appealing flavors."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer corporate catering for The Colony Business?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We cater to both small-scale special events, like office lunches, and big company projects, like events with high levels of professionalism and reliability."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How early should I book catering in The Colony?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We suggest making a reservation for at least 2- 4 weeks. Larger occasions like weddings might require faster bookings to ensure that they are available."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer private catering for small parties?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Our small party catering services are ideal for home events, family gatherings, and intimate celebrations."
+        }
+      }]
+    },
+    website_schema: {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "Tabla Indian Catering",
+      "url": "https://tablacatering.com/locations/catering-services-the-colony",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://tablacatering.com/locations/catering-services-the-colony{search_term_string}https://tablacatering.com/locations/catering-services-the-colony",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Premium Catering Services in The Colony, TX",
+      "alternateName": "Tabla Indian Catering",
+      "url": "https://tablacatering.com/locations/catering-services-the-colony",
+      "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=256&q=75",
+      "sameAs": [
+        "https://m.facebook.com/tablaindiancatering",
+        "https://www.instagram.com/tablaindiancatering"
+      ]
+    }
+
+  },
+
+  {
+    url: "/locations/catering-gainesville",
+    faq_schema: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": " What catering services do you provide in Gainesville, FL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We provide full catering in Gainesville - whether it’s a wedding, business gathering, brunch or morning meal; for private events, we adjust the menu depending on guest count."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer custom-made catering services in Gainesville?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All the packages are completely customizable: select menus, portion sizes, service style, and dietary options to accommodate your event."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you provide breakfast or brunch catering in Gainesville, FL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. We cater to breakfast and brunch services at corporate events, meetings, and other personal gatherings with light and hearty menu choices."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Why is Tabla one of the best catering companies in Gainesville?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We are one of the most trusted catering companies in Gainesville because of our link to Tabla Indian Restaurant, good quality of food, custom packages, and service delivery."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you provide wedding catering in Gainesville?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Our specialty lies in wedding and celebration catering, elegant menus, professional service, and a customized experience on your big day."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Do you offer food services for personal events or get-togethers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indeed. Our team provides personalized meal arrangements alongside intimate event dining across Gainesville - ideal for celebrations like birthdays or milestones, also suitable for reunions and personal gatherings."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How far in advance should I book catering in Gainesville, FL?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We suggest arranging catering around 2-3 weeks ahead. When it’s a wedding or big gathering, reserving sooner means better chances of getting what you need while making things easier overall."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Could you share your Gainesville catering options for us to look over?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indeed. Our Gainesville catering selection features Indian dishes, brunch offerings, breakfast packages, also flexible choices. Reach out to see available menus or receive tailored suggestions."
+        }
+      }]
+    },
+    website_schema: {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "Tabla Catering",
+      "url": "https://www.tablacatering.com/locations/catering-gainesville",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.tablacatering.com/locations/catering-gainesville{search_term_string}https://www.tablacatering.com/locations/catering-gainesville",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    organization_schema: {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Catering Gainesville FL for Events & Parties",
+      "alternateName": "Tabla Indian Catering",
+      "url": "https://www.tablacatering.com/locations/catering-gainesville",
+      "logo": "https://www.tablacatering.com/_next/image?url=%2Fshared%2Flogo.webp&w=256&q=75",
+      "sameAs": [
+        "https://m.facebook.com/tablaindiancatering",
+        "https://www.instagram.com/tablaindiancatering"
+      ]
+    }
+  },
+
+  {
+    url: "/locations/catering-services-tampa",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [
+
+        {
+
+          "@type": "Question",
+
+          "name": "Which catering options are available in Tampa?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "We offer complete catering services in Tampa, FL, including catering for weddings, brunch events, corporate gatherings, private parties, and large celebrations. Every menu can be customized to suit your event style, guest count, and preferences."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Are wedding catering options available in Tampa?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes. Our Tampa wedding catering services include curated menus, tasting sessions, premium presentation, and full on-site team support to ensure a flawless wedding experience."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Can I book breakfast or brunch catering in Tampa?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Absolutely. We provide breakfast and brunch catering in Tampa for corporate offices, retreats, social gatherings, and private events, offering flexible menu options to meet diverse needs."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer customizable catering menus in Tampa, FL?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes, all our Tampa catering menus are fully customizable. You can choose your preferred cuisine, accommodate dietary requirements, adjust spice levels, and select the style of service based on your event."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "How early should I book catering services in Tampa?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "For weddings, we recommend booking 2 to 6 months in advance. Corporate events and private gatherings typically require 1 to 4 weeks’ notice, depending on the event size and requirements."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you provide on-site staff and setup for Tampa events?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes. We offer delivery, professional setup, servers, buffet attendants, and complete on-site support to ensure a smooth and stress-free catering experience in Tampa."
+
+          }
+
+        },
+
+        {
+
+          "@type": "Question",
+
+          "name": "Do you offer catering for small private gatherings in Tampa?",
+
+          "acceptedAnswer": {
+
+            "@type": "Answer",
+
+            "text": "Yes. Our small party catering packages in Tampa are ideal for intimate home gatherings, birthday celebrations, and family dinners."
+
+          }
+
+        }
+
+      ]
+
+    },
+    website_schema: {
+
+      "@context": "https://schema.org/",
+
+      "@type": "WebSite",
+
+      "name": "Tabla Indian Catering",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-tampa",
+
+      "potentialAction": {
+
+        "@type": "SearchAction",
+
+        "target": "https://www.tablacatering.com/locations/catering-services-tampa{search_term_string}https://www.tablacatering.com/locations/catering-services-tampa",
+
+        "query-input": "required name=search_term_string"
+
+      }
+
+    },
+    organization_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "Organization",
+
+      "name": "Premium Catering Services in Tampa, FL",
+
+      "alternateName": "Tabla Indian Catering",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-tampa",
+
+      "logo": "https://www.tablacuisine.com/logo.webp"
+
+    }
   }
+
 
 ];
 export default async function Layout({ children }: { children: React.ReactNode }) {
