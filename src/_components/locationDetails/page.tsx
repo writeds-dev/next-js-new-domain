@@ -3,7 +3,6 @@ import Carousel from "@/_components/carousel";
 import Layout from "@/components/shared/layout";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 import { TiTick } from "react-icons/ti";
 import FormModal from "../FormModal";
 import DownloadMenu from "../downloadMenu";
