@@ -74,3 +74,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+
+// added the re-direction
