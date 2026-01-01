@@ -35,7 +35,7 @@ const WhyChooseTabla = () => {
           <div className="relative w-full lg:w-1/2 px-4 sm:px-0">
             {/* Decorative Border - Hidden on mobile, visible on md+ */}
             <div className="absolute top-6 sm:top-8 lg:top-10 right-4 sm:right-8 lg:right-0 w-48 h-56 sm:w-60 sm:h-72 lg:w-72 lg:h-80 border-2 border-orange-500 rounded-2xl sm:rounded-3xl hidden md:block z-0"></div>
-            
+            {/* open */}
             {/* Main Image Container */}
             <div className="relative z-10 w-full">
               <img 
