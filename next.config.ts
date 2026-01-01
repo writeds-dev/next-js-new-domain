@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {  
+const nextConfig: NextConfig = {
+  distDir: 'build',
+  productionBrowserSourceMaps: true,
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -49,7 +51,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-
   async rewrites() {
     return [
       {

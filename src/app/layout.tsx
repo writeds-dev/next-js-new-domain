@@ -1,15 +1,13 @@
 import "@/app/globals.scss";
-import { headers } from "next/headers";
 import PixelScripts from "@/components/pixelScripts";
 import AppGlobalProviders from "./Providers/AppGlobalProviders";
-
+import SchemaScript from "@/Schema/page";
 export const metadata = {
   title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
   description:
     "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
   keywords:
     "catering services, breakfast catering, indian food caterers, indian caterers, lunch catering, brunch catering, corporate lunch catering, party catering, boxed lunch catering, chinese food catering, halal catering",
-
   openGraph: {
     title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
     description:
@@ -25,7 +23,6 @@ export const metadata = {
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
     title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
@@ -35,11 +32,11 @@ export const metadata = {
       "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
     ],
   },
-
   alternates: {
     canonical: "https://www.tablacatering.com/",
   },
 };
+
 const schemas = [
   {
     url: "/wedding-party-favours",
@@ -663,7 +660,7 @@ const schemas = [
 
   // Inner Locations Schemas
   {
-    url: "/locations/full-service-catering-miami",
+    url: "/locations/catering-services-miami",
     local_schema:
     {
       "@context": "https://schema.org",
@@ -1037,7 +1034,7 @@ const schemas = [
 
   },
   {
-    url: "/locations/full-service-catering-orlando",
+    url: "/locations/catering-services-orlando",
     local_schema:
     {
 
@@ -1245,7 +1242,7 @@ const schemas = [
 
   },
   {
-    url: "/locations/full-service-catering-jacksonville",
+    url: "/locations/catering-services-jacksonville",
     local_schema: {
       "@context": "https://schema.org",
 
@@ -2232,18 +2229,12 @@ const schemas = [
 
 
 ];
-export default async function Layout({ children }: { children: React.ReactNode }) {
-  const headersList = await headers();
-  const path = headersList.get("x-original-uri") || "/";
-  const canonicalUrl = `https://www.tablacatering.com${path}`;
-
-  const matchedSchema = schemas.find((schema) => schema.url === path);
-
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        {/* Canonical URL */}
-        <link rel="canonical" href={canonicalUrl} />
+        <SchemaScript schemas={schemas} />
+
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -2253,36 +2244,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
             })(window,document,'script','dataLayer','GTM-ND9VSD6G');`,
           }}
         />
-        {/* --- END GOOGLE TAG MANAGER (GTM-ND9VSD6G) --- */}
-
-
-        {/* Schema Injection */}
-        {matchedSchema?.local_schema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(matchedSchema.local_schema),
-            }}
-          />
-        )}
-
-        {matchedSchema?.organization_schema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(matchedSchema.organization_schema),
-            }}
-          />
-        )}
-
-        {matchedSchema?.faq_schema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(matchedSchema.faq_schema),
-            }}
-          />
-        )}
       </head>
 
       <body>
@@ -2299,8 +2260,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <AppGlobalProviders>
           {children}
         </AppGlobalProviders>
-
       </body>
     </html>
   );
 }
+
+// fixed the schema issue for the tabla-internal locations
