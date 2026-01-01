@@ -2264,3 +2264,5 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
+
+// fixed the schema issue for the tabla-internal locations
