@@ -36,13 +36,15 @@ const validationSchema = Yup.object({
   email: Yup.string().email("Invalid email format").required("Email is required"),
   phone: Yup.string()
     .required("Phone number is required")
-    .test("is-valid-phone", "Invalid phone number", (value) => {
+    .test("is-valid-phone", "Please Enter Valid Number", (value) => {
       if (!value) return false;
       try {
         const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
-        return phoneUtil.isValidNumber(parsedNumber);
+        const isValid = phoneUtil.isValidNumber(parsedNumber);
+        const regionCode = phoneUtil.getRegionCodeForNumber(parsedNumber);
+        return isValid && regionCode === "US";
       } catch (error) {
-        console.log(error, "This is error ...");
+        console.log("Validation Error:", error);
         return false;
       }
     }),
@@ -71,8 +73,6 @@ interface MenuProps {
 }
 
 type SelectedMenu = { pdfUrl?: string; title?: string } | null;
-
-// --- Main Form Modal Component updated to fix prop error ---
 const MainFormModal = ({ open, handleClose }: { open: boolean, handleClose: () => void }) => (
   <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
     <Box>
@@ -116,8 +116,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
   };
 
   const handleCloseDownloadMenuForm = () => setDownloadMenuModalOpen(false);
-
-  // Handlers for the Main Form Modal
   const handleOpenMainForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setMainFormModalOpen(true);
@@ -129,7 +127,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
     menu: SelectedMenu
   ) => {
     if (isSpecialDealRoute) {
-      handleOpenMainForm(e); // Open the Main Form on the special route
+      handleOpenMainForm(e); 
     } else {
       handleOpenDownloadMenuForm(e, menu);
     }
@@ -157,7 +155,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       : "URL_NOT_AVAILABLE";
 
     try {
-      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {});
+      const emailTemplate = downloadHomeMenu(fullname, selectedMenu ?? {},values.phone);
 
       const formData = {
         fullname,
@@ -181,7 +179,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       setDownloadMenuModalOpen(false);
       router.push("/thankyou");
 
-    } catch (error: any) {
+    } catch (error:any) {
       console.error("Error sending form:", error);
       if (error?.response) {
         console.error(
@@ -279,8 +277,6 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
           </div>
         </article>
       ))}
-
-      {/* Convention Plan section */}
       {conventionPlan && (
         <div className="relative py-10 px-6">
           <Image

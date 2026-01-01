@@ -82,15 +82,15 @@ export default function DownloadMenu({
 
     let emailTemplate = "";
     if (templateName === "wedding")
-      emailTemplate = downloadWeddingPrivateMenu(fullname, pdfUrl);
+      emailTemplate = downloadWeddingPrivateMenu(fullname, pdfUrl,phone);
     else if (templateName === "tray")
-      emailTemplate = downloadTrayMenu(fullname, pdfUrl);
+      emailTemplate = downloadTrayMenu(fullname, pdfUrl,phone);
     else if (templateName === "restaurant")
-      emailTemplate = restaurantBuyoutMenu(fullname, pdfUrl);
+      emailTemplate = restaurantBuyoutMenu(fullname, pdfUrl,phone);
     else
       emailTemplate = `<p>Hello ${fullname},</p><p>Your requested menu is ready.</p>`;
 
-    const payload = {
+    const payload = {   
   fullname: fullname,      
   email,
   phone,

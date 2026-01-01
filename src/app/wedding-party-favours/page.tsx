@@ -46,37 +46,37 @@ export default function PartyFavours() {
       answer:
         "The minimum order depends on your requirements, but generally, we cater to bulk orders of custom wedding party favor boxes to ensure consistency in design and quality.",
     },
-      {
+    {
       question:
         "Do you provide luxury wedding favor gift boxes for couples?",
       answer:
         "Yes. We design luxury wedding favor gift boxes for couples, featuring elegant packaging and premium items like dry fruits, artisanal sweets, and keepsakes that guests will treasure. ",
     },
-      {
+    {
       question:
         "Can I order small wedding party gift box favours? ",
       answer:
         "Of course! We offer small wedding party gift box favours that are perfect for intimate gatherings, bridal showers, or as thoughtful thank-you gifts for close friends and family.",
     },
-      {
+    {
       question:
         "Is it possible to buy custom wedding party favour boxes online?",
       answer:
         "Yes. You can easily place your order for custom wedding party favour boxes online through our website. Our team will help you with personalization, design, and delivery.",
     },
-      {
+    {
       question:
         "Do you offer wedding party favor boxes filled with sweets?",
       answer:
         "Absolutely! We provide wedding party favor boxes filled with sweets, including traditional Bengali sweets and other customizable options to suit your celebration.",
     },
-      {
+    {
       question:
         "Can we get bride and groom favour boxes separately?",
       answer:
         "Yes. We create bride and groom favour boxes with unique designs and packaging that reflect their individual styles while still fitting the overall wedding theme. ",
     },
-      {
+    {
       question:
         " Do you provide personalized wedding party favours for guests? ",
       answer:
@@ -126,7 +126,7 @@ export default function PartyFavours() {
             Best Gifts
           </div>
           <h2 className="text-2xl md:text-3xl font-bold mt-2 mb-5">
-            Unique Personalized Wedding Party Gift Boxes for Weddings & Engagements 
+            Unique Personalized Wedding Party Gift Boxes for Weddings & Engagements
           </h2>
 
           <p className="text-gray-700 dark:text-gray-300 mb-3">
@@ -224,7 +224,7 @@ export default function PartyFavours() {
 
             <div className="lg:col-span-6 lg:col-start-7 lg:order-2 mt-8 lg:mt-0">
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white">
-                Why Choose Our Personalized Wedding Party Gift Boxes? 
+                Why Choose Our Personalized Wedding Party Gift Boxes?
               </h2>
 
               <div className="grid gap-4 mt-4 md:mt-8">
@@ -247,7 +247,7 @@ export default function PartyFavours() {
                     <RiPoliceBadgeFill className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
                       <p className="text-lg font-semibold text-gray-800 dark:text-white">
-                      Premium Quality
+                        Premium Quality
                       </p>
                       <p className="text-gray-700 dark:text-gray-300 mt-1">
                         Every detail matters. Our wedding box favors are carefully filled with premium items and styled with elegant packaging that leaves a lasting impression.
@@ -275,10 +275,10 @@ export default function PartyFavours() {
                     <MdDeliveryDining className="shrink-0 size-6 md:size-7 text-gray-800 dark:text-white mt-1" />
                     <div>
                       <p className="text-lg font-semibold text-gray-800 dark:text-white">
-                      Delivery Locations
+                        Delivery Locations
                       </p>
                       <p className="text-gray-700 dark:text-gray-300 mt-1">
-                       From single sets to bulk shipments, our team ensures timely delivery of your custom wedding favor boxes right to your doorstep.
+                        From single sets to bulk shipments, our team ensures timely delivery of your custom wedding favor boxes right to your doorstep.
                       </p>
                     </div>
                   </div>

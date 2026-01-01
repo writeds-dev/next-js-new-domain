@@ -23,32 +23,29 @@ import Link from "next/link";
 import { PhoneNumberUtil } from 'google-libphonenumber';
 const phoneUtil = PhoneNumberUtil.getInstance();
 
-
-
 type FormValues = {
   fullName: string;
   email: string;
   phone: string;
 }
-
 const validationSchema = Yup.object({
   fullName: Yup.string().required("Full Name is required"),
   email: Yup.string().email("Invalid email format").required("Email is required"),
   phone: Yup.string()
     .required("Phone number is required")
-    .test("is-valid-phone", "Invalid phone number", (value) => {
+    .test("is-valid-phone", "Please Enter Valid Number", (value) => {
       if (!value) return false;
       try {
         const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
-        return phoneUtil.isValidNumber(parsedNumber);
+        const isValid = phoneUtil.isValidNumber(parsedNumber);
+        const regionCode = phoneUtil.getRegionCodeForNumber(parsedNumber);
+        return isValid && regionCode === "US";
       } catch (error) {
-        console.log(error, "This is error ...");
+        console.log("Validation Error:", error);
         return false;
       }
     }),
 });
-
-
 
 const PDF_URL = "https://www.tablacatering.com/shared/Ballroom.pdf";
 const Ballroom = () => {
@@ -78,7 +75,7 @@ const Ballroom = () => {
       : "URL_NOT_AVAILABLE";
 
     try {
-      const emailTemplate = downloadBallroomMenu(fullname, PDF_URL);
+      const emailTemplate = downloadBallroomMenu(fullname, PDF_URL,values.phone);
       const formData = {
         fullname,
         email,

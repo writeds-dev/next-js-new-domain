@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  distDir: 'build',
-  productionBrowserSourceMaps: true,
-  
+const nextConfig: NextConfig = {  
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -32,6 +30,26 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/locations/full-service-catering-miami',
+        destination: '/locations/catering-services-miami',
+        permanent: true,
+      },
+      {
+        source: '/locations/full-service-catering-orlando',
+        destination: '/locations/catering-services-orlando',
+        permanent: true,
+      },
+      {
+        source: '/locations/full-service-catering-jacksonville',
+        destination: '/locations/catering-services-jacksonville',
+        permanent: true,
+      },
+    ];
+  },
+
   async rewrites() {
     return [
       {
@@ -52,7 +70,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  skipTrailingSlashRedirect: true,
 };
 
 export default nextConfig;
