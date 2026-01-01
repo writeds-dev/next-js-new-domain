@@ -49,21 +49,19 @@ export default function EdenPrairieCTA() {
           <ArrowRight className="group-hover:translate-x-1 transition-transform duration-300" size={20} />
         </button>
       </div>
-
-      {/* --- FORM POP-UP MODAL --- */}
       {isModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           {/* Backdrop/Overlay */}
-          <div 
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" 
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
             onClick={() => setIsModalOpen(false)}
           ></div>
-          
+
           {/* Modal Container */}
           <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto z-10 animate-in fade-in zoom-in duration-300">
             {/* Close Button */}
-            <button 
-              onClick={() => setIsModalOpen(false)} 
+            <button
+              onClick={() => setIsModalOpen(false)}
               className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full z-20"
             >
               <X className="w-8 h-8 text-red-600" />
