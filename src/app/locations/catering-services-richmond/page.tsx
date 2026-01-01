@@ -211,7 +211,7 @@ export default async function CateringServicesRichmond() {
 }
 
 export const metadata: Metadata = {
-  title: "Best Catering Services in Richmond, KY | Tabla Catering",
+  title: "Best Catering Services in Richmond, KY | Tabla Indian Catering",
   description:
     "Enjoy premium catering services in Richmond, KY with Tabla Catering. Perfect for weddings, corporate events, breakfast, lunch, and private gatherings.",
   keywords: [
@@ -232,7 +232,7 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-richmond",
   },
   openGraph: {
-    title: "Best Catering Services in Richmond, KY | Tabla Catering",
+    title: "Best Catering Services in Richmond, KY | Tabla Indian Catering",
     description:
       "Enjoy premium catering services in Richmond, KY with Tabla Catering. Perfect for weddings, corporate events, breakfast, lunch, and private gatherings.",
     url: "https://www.tablacatering.com/locations/catering-services-richmond",
