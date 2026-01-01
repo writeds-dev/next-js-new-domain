@@ -98,10 +98,10 @@ const TestimonialSection: React.FC = () => {
     const isRightSwipe = distance < -minSwipeDistance;
 
     if (isLeftSwipe) {
-      nextSlide(); // Left swipe kiya matlab next slide dikhao
+      nextSlide();
     }
     if (isRightSwipe) {
-      prevSlide(); // Right swipe kiya matlab pichli slide dikhao
+      prevSlide(); 
     }
   };
 
@@ -121,7 +121,7 @@ const TestimonialSection: React.FC = () => {
               What Guests Say About <span className="text-red-800">Tabla</span>
             </h2>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base text-gray-400 max-w-lg">
-              Over 10,000+ guests serving and counting. Tabla Catering is the go-to choice for authentic Indian cuisine catering nationwide — and our calendar fills quickly. Lock in your date before it&apo;s gone. 
+              Over 10,000+ guests serving and counting. Tabla Catering is the go-to choice for authentic Indian cuisine catering nationwide — and our calendar fills quickly. Lock in your date before it&apos;s gone. 
             </p>
           </div>
 

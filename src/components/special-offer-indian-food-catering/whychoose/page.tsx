@@ -25,7 +25,7 @@ const WhyChooseTabla = () => {
           </h2>
           <p className="text-gray-700 text-base sm:text-lg lg:text-xl leading-relaxed px-2 sm:px-4">
             Trusted nationwide by families, wedding planners, and corporate teams,{' '}
-            <span className="font-bold text-gray-900">Tabla</span> is known for delivering authentic Indian catering services at scale — from intimate dinners to 1,000+ guest events. Whether you&apo;re hosting in Orlando, Tampa, Miami, Dallas, Chicago, or anywhere in the USA, our catering team brings restaurant-quality Indian cuisine directly to your venue.
+            <span className="font-bold text-gray-900">Tabla</span> is known for delivering authentic Indian catering services at scale — from intimate dinners to 1,000+ guest events. Whether you&apos;re hosting in Orlando, Tampa, Miami, Dallas, Chicago, or anywhere in the USA, our catering team brings restaurant-quality Indian cuisine directly to your venue.
           </p>
         </div>
 
