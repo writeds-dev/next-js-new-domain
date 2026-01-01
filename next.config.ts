@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
+
 const nextConfig: NextConfig = {
   distDir: 'build',
   productionBrowserSourceMaps: true,
-const nextConfig: NextConfig = {  
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -51,7 +51,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-
   async rewrites() {
     return [
       {
@@ -75,6 +74,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
-
-// added the re-direction
