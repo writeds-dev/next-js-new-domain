@@ -7,9 +7,9 @@ export default async function CateringServicesOrlando() {
     "title": "Catering Services in Palm Beach",
     "breadcrumb": "Home / Catering Services in Palm Beach",
     "images": {
-      "mobile": "/shared/palm/banner-768-by-400.jpg",
-      "tablet": "/shared/palm/banner-1280-by-500.jpg",
-      "desktop": "/shared/palm/banner-1920-by-800.jpg"
+      "mobile": "/shared/locations/palm/banner-768-by-400.jpg",
+      "tablet": "/shared/locations/palm/banner-1280-by-500.jpg",
+      "desktop": "/shared/locations/palm/banner-1920-by-800.jpg"
     }
   };
   const sections = [
@@ -20,7 +20,7 @@ export default async function CateringServicesOrlando() {
         "Searching West Palm Beach catering that is both tasteful and sensitive? Tabla Indian Catering gives your event a taste of culinary magic. We offer <strong>full catering services in West Palm Beach, FL.</strong> Our menu has both the local Indian cuisine as well as international delicacies, prepared and presented very freshly.",
         "Whether it is a small family affair or a special occasion or a company event, we take our kitchen everywhere. The food delights all the guests and turns each meal into a wonderful experience."
       ],
-      "image": "/shared/palm/Full-Catering-ServicesFull-Catering-Services-for-Every-Occasion-in-Palm-beach.webp",
+      "image": "/shared/locations/palm/Full-Catering-ServicesFull-Catering-Services-for-Every-Occasion-in-Palm-beach.webp",
       "reverse": false,
       cta: {
         text: "Book Now",
@@ -35,7 +35,7 @@ export default async function CateringServicesOrlando() {
         "Indian cuisine is not just a plate of food — it is fragrance, color, and diversity. <strong>Tabla Indian Catering</strong> brings that magic to West Palm Beach with food prepared using fresh and quality ingredients. ",
         "We do not only make meals, but we also bring experience. Be it an appetizing curry buffet, a biryani, or a tandoor, our team will design a custom Indian catering menu to fit your event theme and the tastes of your guests. With our professional catering services, we serve your table with heart, heritage, and hospitality! Our Indian food catering range spans everything from gorgeous weddings to lively birthdays and corporate luncheons."
       ],
-      "image": "/shared/palm/Authentic-Indian-Catering.webp",
+      "image": "/shared/locations/palm/Authentic-Indian-Catering.webp",
       "reverse": true,
       cta: {
         text: "",
@@ -50,7 +50,7 @@ export default async function CateringServicesOrlando() {
         "Whether you are organizing a business meeting, conference, or just an office party, we serve extraordinary dishes, such as hearty or revitalizing breakfast-spreads to big-hearted buffets which are time-bound and neatly served.",
         "We handle installing, serving, and cleaning because you have other things to do with guests and getting the experience done. "
       ],
-      "image": "/shared/palm/Brunch-&-corporate-catering.webp",
+      "image": "/shared/locations/palm/Brunch-&-corporate-catering.webp",
       "reverse": false,
       cta: {
         text: "",
@@ -63,9 +63,9 @@ export default async function CateringServicesOrlando() {
       "text": [
         "A wedding is not just a feast; it is a love story. And each of these great stories needs an unforgettable feast.",
         "Tabla’s wedding caterers in Palm Beach can make your event an extraordinary meal filled with happiness, culture, and taste. Our chefs work with you to devise a menu that reflects your taste, culture, and vision — whether it’s a grand buffet, plated dinner, or elegant cocktail arrangement.",
-        "During rehearsal dinners and the actual wedding, our <a href='https://www.tablacatering.com/services/wedding-catering-service' target='_blank'>wedding caterers</a> take care of the food, serving, and continuity, allowing you to enjoy the most important aspects of the celebration: your love. "
+        "During rehearsal dinners and the actual wedding, our <a href='https://www.tablacatering.com/services/wedding-catering-service' target='_blank'  class='text-red-800 hover:underline'>wedding caterers</a> take care of the food, serving, and continuity, allowing you to enjoy the most important aspects of the celebration: your love. "
       ],
-      "image": "/shared/palm/Wedding-food-catering-that-creates-memories.webp",
+      "image": "/shared/locations/palm/Wedding-food-catering-that-creates-memories.webp",
       "reverse": true,
       cta: {
         text: "Explore packages",
@@ -82,7 +82,7 @@ export default async function CateringServicesOrlando() {
         "Our team makes every meal inclusive, delicious, and homemade, working according to the dietary requests (halal, vegan, or gluten-free).",
         "It can be a wedding, a business lunch, or even an evening party. We provide our <strong>Palm Beach</strong> catering service that lets people connect one dish after the other. "
       ],
-      "image": "/shared/palm/Hallal-&--Chinese.webp",
+      "image": "/shared/locations/palm/Hallal-&--Chinese.webp",
       "reverse": false,
       cta: {
         text: "",
@@ -96,7 +96,7 @@ export default async function CateringServicesOrlando() {
         "Great food is too good to celebrate too small. Be it a family dinner, your children’s birthday, or simply a get-together, Tabla’s special occasion catering services provide a unique twist to your gathering, small-party style.",
         "Our chefs prepare crowd favorites along with innovative bites of any size to satisfy every guest, including finger foods and spreads. Even if your party is outside the city, we bring our exceptional flavor and perfect service wherever your celebration takes place."
       ],
-      "image": "/shared/palm/Birthday-Parties.webp",
+      "image": "/shared/locations/palm/Birthday-Parties.webp",
       "reverse": true,
       cta: {
         text: "",
@@ -111,7 +111,7 @@ export default async function CateringServicesOrlando() {
         "Our West Palm Beach catering crew has a history of being professional, presentation dazzlers, and lovers of good cuisine. We can have everything going on the way, set it up, and clean it up, so you can sit back with your event and relax in peace.",
         "At Tabla we do not simply serve food, but we leave unforgettable impressions. "
       ],
-      "image": "/shared/palm/Trusted-by-famlies.webp",
+      "image": "/shared/locations/palm/Trusted-by-famlies.webp",
       "reverse": false,
       cta: {
         text: "",
@@ -120,7 +120,7 @@ export default async function CateringServicesOrlando() {
     }
   ];
   const whyChooseUs = {
-    "image": "/shared/palm/Why-Choose-Tabla-Food-Catering.webp",
+    "image": "/shared/locations/palm/Why-Choose-Tabla-Food-Catering.webp",
     "points": [
       "Both authentic Indian and international cuisines based on fresh, quality-based ingredients",
       "Full-service catering for weddings, company parties and individual events ",
@@ -133,20 +133,20 @@ export default async function CateringServicesOrlando() {
   const weddingCta = {
     "overlayTitle": "Let’s Make Your Event Delicious! ",
     "overlayText": [
-      "Weddings, brunch, corporate lunch, and birthday party, <a href='https://www.tablacatering.com/' target='_blank'>Tabla Indian Catering</a> will deliver to your table the <strong>best catering in West Palm Beach.</strong>", 
+      "Weddings, brunch, corporate lunch, and birthday party, <a href='https://www.tablacatering.com/' target='_blank' class='font-semibold underline'>Tabla Indian Catering</a> will deliver to your table the <strong>best catering in West Palm Beach.</strong>", 
       "We are in this place to ensure that your event is stress-free, tasty, and very memorable. Call and order your menu or get a quote as well; today: It is time to make your next celebration an event of remembrance."
     ],
     "images": {
-      "left": "/shared/palm/lets-make-small1.webp",
-      "overlay": "/shared/palm/lets-make-small2.webp"
+      "left": "/shared/locations/palm/lets-make-small1.webp",
+      "overlay": "/shared/locations/palm/lets-make-small2.webp"
     }
   }
 
   const carousel = {
     "slides": [
-      "/shared/palm/lets-make-large1.webp",
-      "/shared/palm/lets-make-large2.webp",
-      "/shared/palm/lets-make-large3.webp"
+      "/shared/locations/palm/lets-make-large1.webp",
+      "/shared/locations/palm/lets-make-large2.webp",
+      "/shared/locations/palm/lets-make-large3.webp"
     ]
   };
   const accordion = [

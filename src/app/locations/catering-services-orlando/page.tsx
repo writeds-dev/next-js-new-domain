@@ -7,9 +7,9 @@ export default async function CateringServicesOrlando() {
     "title": "Catering Services in Orlando",
     "breadcrumb": "Home / Full Catering Services in Orlando, FL for Every Occasion",
     "images": {
-      "mobile": "/shared/location/banner-768-by-400.webp",
-      "tablet": "/shared/location/banner-1280-by-500.webp",
-      "desktop": "/shared/location/banner-1920-by-800.webp"
+      "mobile": "/shared/locations/orlando/banner-768-by-400.webp",
+      "tablet": "/shared/locations/orlando/banner-1280-by-500.webp",
+      "desktop": "/shared/locations/orlando/banner-1920-by-800.webp"
     }
   };
   const sections = [
@@ -20,7 +20,7 @@ export default async function CateringServicesOrlando() {
         "We are all fond of Indian cuisine, but the real question is where to find the best one in Orlando. This is where Tabla’s full catering services in Orlando, FL, come into the picture. With core and classic Indian food, simply bringing exotic flavors made from fresh ingredients, we turn every celebration into an unforgettable one. From weddings, corporate events, to small family functions, we cater to every occasion. Whether it is rich, flavorful curries or fresh biryanis, our goal is to provide you with a custom menu catered to your event and make this a memorable one.",
         "Our focus is on customizing a menu according to your theme, nutrition, and the size of the event. This way, we ensure you feel every single bite mouth-watering and unforgettable."
       ],
-      "image": "/shared/location/Authentic-Indian-Catering-Services.webp",
+      "image": "/shared/locations/orlando/Authentic-Indian-Catering-Services.webp",
       "reverse": false,
       cta: {
         text: "Book Now",
@@ -35,7 +35,7 @@ export default async function CateringServicesOrlando() {
         "Hosting a weekend retreat or a business meeting? Our brunch catering and corporate catering in Orlando, FL, make everyone happy and well-fed. We provide draw-up menus, in the vegetarian, vegan, and non-vegetarian options, so they are best suited to small parties or to us.",
         "Breakfast buffets, hot lunch Buffets, we serve them easily to impress Clients or treat your team. We take care of everything, setting up, delivering, and organizing your corporate event, and making it a smooth and stress-free experience."
       ],
-      "image": "/shared/location/Brunch-&-Corporate-Catering.webp",
+      "image": "/shared/locations/orlando/Brunch-&-Corporate-Catering.webp",
       "reverse": true,
       cta: {
         text: "",
@@ -49,7 +49,7 @@ export default async function CateringServicesOrlando() {
         "Your marriage day should have a feast as beautiful as the rest of your celebration. Our professional wedding caterers in Orlando collaborate with you to develop a menu that reflects your love story. Wedding BBQ catering to classy buffets and plated meals, we welcome flavors that every guest would rave about — enjoy the moment and leave the details to us.",
         "We also host multi-day parties, cocktail events, and rehearsal dinners, ensuring each wedding is catered to throughout from beginning to end."
       ],
-      "image": "/shared/location/Wedding-Food-Catering.webp",
+      "image": "/shared/locations/orlando/Wedding-Food-Catering.webp",
       "reverse": false,
       cta: {
         text: "Explore Packages",
@@ -65,7 +65,7 @@ export default async function CateringServicesOrlando() {
         "Looking for variety? We are proud to provide halal catering and Chinese food catering services, so all guests have something to adore. With Customizable menus, we establish a dining experience that fits your event, regardless of the occasion, and is freshly prepared.",
         "This allows you to easily match various tastes and dietary requirements to have a well-rounded and inclusive menu when it comes to weddings, corporate outings, and family celebrations."
       ],
-      "image": "/shared/location/Option-1-Chinese-Food-Catering-Buffet.webp",
+      "image": "/shared/locations/orlando/Option-1-Chinese-Food-Catering-Buffet.webp",
       "reverse": true,
       cta: {
         text: "",
@@ -79,7 +79,7 @@ export default async function CateringServicesOrlando() {
         "Whether it is a family dinner or a birthday event, we cater to all kinds of kids' parties and birthday parties of any scale. Whether you are hosting children on a theme-based menu or a large party catering, we are confident that each celebration will be delicious and entertaining.",
         "Our chefs prepare crowd-pleasing favorites, including finger foods and snacks, and full meal packages, so you can host while we do the food."
       ],
-      "image": "/shared/location/Small-Parties-&-Birthdays.webp",
+      "image": "/shared/locations/orlando/Small-Parties-&-Birthdays.webp",
       "reverse": false,
       cta: {
         text: "",
@@ -94,7 +94,7 @@ export default async function CateringServicesOrlando() {
         "We dedicate each occasion with top-notch service, quality, and presentation, ensuring you just relax and sit back while we handle everything.",
         "Driving a mission to ensure not just quality food but also a memorable experience for special guests. Our consistency, professionalism, and smooth operating capabilities are what make our customers connect with us."
       ],
-      "image": "/shared/location/Trusted-by-Families-&-Businesses-Alike-Section.webp",
+      "image": "/shared/locations/orlando/Trusted-by-Families-&-Businesses-Alike-Section.webp",
       "reverse": true,
       cta: {
         text: "",
@@ -108,7 +108,7 @@ export default async function CateringServicesOrlando() {
         "Feel like having restaurant-quality food at your door? With our tray order menu, you can easily prepare mouth-watering meals at home, in the office, or for your upcoming event. Select from our vegetarian, halal Indian food, and chef's special dishes - all prepared fresh and served with care. Always a great choice when you have a last-minute party, office luncheon, or family dinner - just give us your order, and we will do the rest.",
         "Place an order tray so that you can enjoy hassle-free and tasty catering!"
       ],
-      "image": "/shared/location/Tray-Order-Menu-Section.webp",
+      "image": "/shared/locations/orlando/Tray-Order-Menu-Section.webp",
       "reverse": false,
       cta: {
         text: "Explore Packages",
@@ -125,7 +125,7 @@ export default async function CateringServicesOrlando() {
         "It is perfect for an intimate wedding, a private corporate event, and any other special occasion where you need a venue that is fully dedicated to you.",
         "Let Tabla Catering host your next private event at the restaurant!"
       ],
-      "image": "/shared/location/Restaurant-Buyout.webp",
+      "image": "/shared/locations/orlando/Restaurant-Buyout.webp",
       "reverse": true,
        cta: {
         text: "Explore Packages",
@@ -136,7 +136,7 @@ export default async function CateringServicesOrlando() {
     }
   ];
   const whyChooseUs = {
-    "image": "/shared/location/Why-choose-us.webp",
+    "image": "/shared/locations/orlando/Why-choose-us.webp",
     "points": [
       "Original Indian food catering and world cuisines.",
       "Weddings, corporate, and private parties: flexible menus.",
@@ -152,16 +152,16 @@ export default async function CateringServicesOrlando() {
       "Make your next party a feast to remember - you can book your event with Tabla Catering just by giving us a call or requesting a quote."
     ],
     "images": {
-      "left": "/shared/location/lets-make-small1.webp",
-      "overlay": "/shared/location/lets-make-small2.webp"
+      "left": "/shared/locations/orlando/lets-make-small1.webp",
+      "overlay": "/shared/locations/orlando/lets-make-small2.webp"
     }
   }
 
   const carousel = {
     "slides": [
-      "/shared/location/lets-make-large1.webp",
-      "/shared/location/lets-make-large2.webp",
-      "/shared/location/lets-make-large3.webp"
+      "/shared/locations/orlando/lets-make-large1.webp",
+      "/shared/locations/orlando/lets-make-large2.webp",
+      "/shared/locations/orlando/lets-make-large3.webp"
     ]
   };
   const accordion = [

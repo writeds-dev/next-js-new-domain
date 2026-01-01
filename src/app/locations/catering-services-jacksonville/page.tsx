@@ -7,9 +7,9 @@ export default async function CateringServicesJacksonville() {
     "title": "Catering Services in Jacksonville",
     "breadcrumb": "Home / Catering Services in Jacksonville",
     "images": {
-      "mobile": "/shared/jacksonville/banner-768-by-400.webp",
-      "tablet": "/shared/jacksonville/banner-1280-by-500.webp",
-      "desktop": "/shared/jacksonville/banner-1920-by-800.webp"
+      "mobile": "/shared/locations/jacksonville/banner-768-by-400.webp",
+      "tablet": "/shared/locations/jacksonville/banner-1280-by-500.webp",
+      "desktop": "/shared/locations/jacksonville/banner-1920-by-800.webp"
     }
   };
   const sections = [
@@ -21,7 +21,7 @@ export default async function CateringServicesJacksonville() {
         "We are honored to be a reliable wedding catering company, a corporate catering associate, and a connected personal occasion catering associate. Whether it is tray orders, restaurant buys, or customized packages, our people take care of all the details - from setup to cleaners - and you may enjoy celebrating the occasion. ",
         "Book Tabla Catering for weddings, parties, or corporate events and learn why we are rated among the best catering companies in Jacksonville, FL. "
       ],
-      "image": "/shared/jacksonville/Full-Catering-Services-in-Jacksonville-for-Every-Occasion.webp",
+      "image": "/shared/locations/jacksonville/Full-Catering-Services-in-Jacksonville-for-Every-Occasion.webp",
       "reverse": false,
       cta: {
         text: "Book Now",
@@ -39,7 +39,7 @@ export default async function CateringServicesJacksonville() {
         "Tabla is one of the best caterers in Jacksonville, whether you have a wedding reception, corporate lunch, or family celebration. We also offer baby shower catering options and <strong>wedding shower catering near me</strong>, so that all milestones are well taken care of. ",
         "With us, it’s more than just catering food—it’s about creating a memorable dining experience for your guests. "
       ],
-      "image": "/shared/jacksonville/Authentic Indian Catering Services in Jacksonville.webp",
+      "image": "/shared/locations/jacksonville/Authentic Indian Catering Services in Jacksonville.webp",
       "reverse": true,
       cta: {
        text: "",
@@ -53,9 +53,9 @@ export default async function CateringServicesJacksonville() {
         "Hosting office meetings, weekend brunch, or all-day conferences? Our crew will provide breakfast catering, brunch catering, and <strong>lunch catering in Jacksonville, FL,</strong> ensuring your guests are active and happy. ",
         "We know that corporate catering must be professional, on time, and customized. That's why we offer:",
         "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>New, personalized menus for every diet. </li><li>International and Indian cuisines. </li><li>Simple tray orders for smaller events and groups. </li></ul> ",
-        "With healthy catering services and fancy brunch delights, we assist companies and families in making any occasion delicious and stress-free. Be it a Sunday party or a working lunch, <a href='https://www.tablacatering.com/' target='_blank' class='text-red-800 hover:text-underline'>Tabla Catering</a> is a go-to scale when it comes to catering companies that deliver quality and comfort at a single cost. "
+        "With healthy catering services and fancy brunch delights, we assist companies and families in making any occasion delicious and stress-free. Be it a Sunday party or a working lunch, <a href='https://www.tablacatering.com/' target='_blank' class='text-red-800 hover:underline'>Tabla Catering</a> is a go-to scale when it comes to catering companies that deliver quality and comfort at a single cost. "
       ],
-      "image": "/shared/jacksonville/Brunch-&-Corporate-Catering-Made-Easy-in-Jacksonville.webp",
+      "image": "/shared/locations/jacksonville/Brunch-&-Corporate-Catering-Made-Easy-in-Jacksonville.webp",
       "reverse": false,
       cta: {
         text: "",
@@ -72,7 +72,7 @@ export default async function CateringServicesJacksonville() {
         "Unlike most <strong>catering companies in Jacksonville, FL,</strong> we blend both authenticity and creativity in the health of food we serve based on your theme, culture, and budget. With rehearsal dinners and receptions, our team takes care of you and your guests to a level of perfection in terms of presentation and service. ",
         "Your wedding feast will be as unforgettable as your vows with Tabla Catering. "
       ],
-      "image": "/shared/jacksonville/Jacksonville-Wedding-Catering-That-Creates-Memories.webp",
+      "image": "/shared/locations/jacksonville/Jacksonville-Wedding-Catering-That-Creates-Memories.webp",
       "reverse": true,
       cta: {
         text: "Explore Packages",
@@ -90,7 +90,7 @@ export default async function CateringServicesJacksonville() {
         "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Grills, rice, and halal-friendly Indian curries </li><li>Typical Chinese delights to have on a mixed meal </li><li>Flexible trays and buffet-style service. </li></ul>",
         "This sets us as one of the most versatile <strong>catering companies in Jacksonville, FL,</strong> reliable for both small and large parties. Be it private catering for a family party or multicultural weddings, you can find that our chefs provide menus that honor diversity without compromising on taste. "
       ],
-      "image": "/shared/jacksonville/Halal-&-Chinese-Food-Catering-Options-in-Jacksonville.webp",
+      "image": "/shared/locations/jacksonville/Halal-&-Chinese-Food-Catering-Options-in-Jacksonville.webp",
       "reverse": false,
       cta: {
         text: "",
@@ -106,7 +106,7 @@ export default async function CateringServicesJacksonville() {
         "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Kid-friendly menus for children’s parties </li><li>Healthy and luxury catering services. </li><li>Customizable event packages of all sizes.  </li></ul>",
         "Our team provides guests with a personal touch to each event, unlike other ordinary catering restaurants, where people feel valued. With delicious food and professional service, we can transform any small celebration into a large one. "
       ],
-      "image": "/shared/jacksonville/Catering-for-Small-Parties-&-Birthdays-in-Jacksonville.webp",
+      "image": "/shared/locations/jacksonville/Catering-for-Small-Parties-&-Birthdays-in-Jacksonville.webp",
       "reverse": true,
       cta: {
         text: "",
@@ -122,7 +122,7 @@ export default async function CateringServicesJacksonville() {
         "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Best ingredients and original recipes  </li><li>Fluent delivery and smooth presentation  </li><li>One-on-one service on any occasion.   </li></ul>",
         "We are more than a choice of catering restaurants — a company where employees and customers realize that food and experiences matter. That is why we have families back who invite us to celebrations, and businesses approach us to conduct professional events. "
       ],
-      "image": "/shared/jacksonville/Trusted-by-Families-&-Businesses-Alike.webp",
+      "image": "/shared/locations/jacksonville/Trusted-by-Families-&-Businesses-Alike.webp",
       "reverse": false,
       cta: {
         text: "",
@@ -131,7 +131,7 @@ export default async function CateringServicesJacksonville() {
     }
   ];
   const whyChooseUs = {
-    "image": "/shared/location/Why-choose-us.webp",
+    "image": "/shared/locations/jacksonville/Why-Choose-Tabla-Food-Catering.webp",
     "points": [
       "Original Indian food catering and world cuisines.",
       "Weddings, corporate, and private parties: flexible menus.",
@@ -147,15 +147,15 @@ export default async function CateringServicesJacksonville() {
       "Call now to book your catering service with Tabla Catering! "
     ],
     "images": {
-      "left": "/shared/jacksonville/lets-make-small1.webp",
-      "overlay": "/shared/jacksonville/lets-make-small2.webp"
+      "left": "/shared/locations/jacksonville/lets-make-small1.webp",
+      "overlay": "/shared/locations/jacksonville/lets-make-small2.webp"
     }
   };
   const carousel = {
     "slides": [
-      "/shared/jacksonville/lets-make-large1.webp",
-      "/shared/jacksonville/lets-make-large2.webp",
-      "/shared/jacksonville/lets-make-large3.webp"
+      "/shared/locations/jacksonville/lets-make-large1.webp",
+      "/shared/locations/jacksonville/lets-make-large2.webp",
+      "/shared/locations/jacksonville/lets-make-large3.webp"
     ]
   };
   const accordion = [
