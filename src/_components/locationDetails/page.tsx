@@ -32,11 +32,11 @@ type SectionType = {
   };
 };
 
-type WhyChooseUsType = any; // Replace with actual type if available
-type WeddingCtaType = any; // Replace with actual type if available
-type CarouselType = any; // Replace with actual type if available
-type AccordionType = any; // Replace with actual type if available
-type MetaDataType = any; // Replace with actual type if available
+type WhyChooseUsType = any; 
+type WeddingCtaType = any; 
+type CarouselType = any; 
+type AccordionType = any; 
+type MetaDataType = any; 
 
 interface InnerLocationDetailsProps {
   hero: HeroType;
