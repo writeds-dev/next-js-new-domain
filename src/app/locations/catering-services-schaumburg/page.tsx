@@ -210,7 +210,7 @@ export default async function CateringServicesSchaumburg() {
 
 
 export const metadata: Metadata = {
-  title: "Top Catering Services in Schaumburg, IL for All Occasions | Tabla Catering",
+  title: "Top Catering Services in Schaumburg, IL for All Occasions | Tabla Indian Catering",
   description:
     "Tabla Catering offers top catering services in Schaumburg, IL for weddings, corporate events, and parties. Enjoy customizable menus, fresh flavors, and expert service. ",
   keywords: [
@@ -232,7 +232,7 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-schaumburg",
   },
   openGraph: {
-    title: "Top Catering Services in Schaumburg, IL for All Occasions | Tabla Catering",
+    title: "Top Catering Services in Schaumburg, IL for All Occasions | Tabla Indian Catering",
     description:
       "Tabla Catering offers top catering services in Schaumburg, IL for weddings, corporate events, and parties. Enjoy customizable menus, fresh flavors, and expert service. ",
     url: "https://www.tablacatering.com/locations/catering-services-schaumburg",
