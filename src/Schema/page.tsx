@@ -50,3 +50,4 @@ export default function SchemaScript({ schemas }: { schemas: any[] }) {
 }
 
 // added this file for matching the url with location schemas so that it will get the schemas for location pages
+// tabla locations schema is working -now  - dev 
