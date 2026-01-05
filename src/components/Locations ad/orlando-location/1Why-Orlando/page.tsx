@@ -53,15 +53,15 @@ const TablaCatering = () => {
                         <div className="absolute top-0 left-0 w-[90%] sm:w-[85%] h-[85%] sm:h-[90%] border border-black/10 rounded-[40px] sm:rounded-[60px] -z-0 -translate-x-2 -translate-y-2"></div>
 
                         <div className="absolute top-0 left-0 w-[85%] sm:w-[80%] h-[70%] sm:h-[75%] md:h-[80%] z-10 rounded-[30px] sm:rounded-[50px] overflow-hidden border-[6px] sm:border-[10px] border-white shadow-xl">
-                            <img src="/shared/location/lets-make-large2.webp" alt="Catering" className="w-full h-full object-cover" />
+                            <img src="/shared/locations/orlando/lets-make-small1.webp" alt="Catering" className="w-full h-full object-cover" />
                         </div>
 
                         <div className="absolute top-[8%] right-0 w-[48%] sm:w-[45%] h-[40%] sm:h-[45%] z-20 rounded-[25px] sm:rounded-[40px] overflow-hidden border-[6px] sm:border-[10px]  shadow-2xl">
-                            <img src="/shared/location/Authentic-Indian-Catering-Services.webp" alt="Chef" className="w-full h-full object-cover" />
+                            <img src="/shared/locations/orlando/lets-make-small2.webp" alt="Chef" className="w-full h-full object-cover" />
                         </div>
 
                         <div className="absolute bottom-0 left-[15%] sm:left-[20%] w-[60%] sm:w-[55%] h-[40%] sm:h-[45%] z-30 rounded-[30px] sm:rounded-[50px] overflow-hidden border-[6px] sm:border-[10px] border-white shadow-2xl">
-                            <img src="/shared/location/lets-make-small1.webp" alt="Setup" className="w-full h-full object-cover" />
+                            <img src="/shared/locations/orlando/lets-make-large1.webp" alt="Setup" className="w-full h-full object-cover" />
                         </div>
                     </div>
 

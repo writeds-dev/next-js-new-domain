@@ -9,11 +9,11 @@ const Trust = () => {
   const [isModalOpen, setIsModalOpen] = useState(false); 
 
   const images = [
-    "/shared/location/lets-make-small2.webp",
-    "/shared/location/lets-make-large2.webp", 
-    "/shared/miami/lets-make-large3.webp",  
-    "/shared/location/Wedding-Food-Catering.webp" , 
-    "/shared/miami/Why-Miami-Chooses-Tabla-Catering.webp"  
+    "/shared/locations/orlando/lets-make-small2.webp",
+    "/shared/locations/orlando/lets-make-large2.webp", 
+    "/shared/locations/miami/lets-make-large3.webp",  
+    "/shared/locations/orlando/Wedding-Food-Catering.webp" , 
+    "/shared/locations/miami/Why-Miami-Chooses-Tabla-Catering.webp"  
   ];
 
   const specs = [

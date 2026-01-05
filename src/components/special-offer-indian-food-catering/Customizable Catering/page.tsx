@@ -89,10 +89,10 @@ export default function CustomizableCatering() {
 
           <div className="lg:col-span-5 relative h-[400px] sm:h-[450px] md:h-[500px] mt-8 sm:mt-10 lg:mt-0">
             <div className="absolute top-0 right-0 sm:right-4 md:right-0 w-[85%] h-[250px] sm:h-[280px] md:h-[320px] rounded-3xl sm:rounded-[40px] overflow-hidden shadow-2xl z-0 border-4 sm:border-6 md:border-8 border-white">
-              <img src="/shared/miami/lets-make-small1.webp" alt="Food spread" className="w-full h-full object-cover" />
+              <img src="/shared/locations/miami/lets-make-small1.webp" alt="Food spread" className="w-full h-full object-cover" />
             </div>
             <div className="absolute bottom-0 sm:bottom-4 left-0 sm:left-4 md:left-0 w-[90%] h-[230px] sm:h-[270px] md:h-[300px] rounded-3xl sm:rounded-[40px] overflow-hidden shadow-2xl z-10 border-4 sm:border-6 md:border-8 border-white">
-              <img src="/shared/miami/lets-make-small2.webp" alt="Chef serving" className="w-full h-full object-cover" />
+              <img src="/shared/locations/miami/lets-make-small2.webp" alt="Chef serving" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
