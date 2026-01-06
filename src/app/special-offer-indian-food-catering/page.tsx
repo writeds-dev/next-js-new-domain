@@ -113,13 +113,14 @@ const serviceData = [
       logoAlt: "Convention-Catering",
       link: { href: "/services/convention-events-catering", label: "Book Convention Catering " },
     },
-       {
+    {
       title: "Restaurant Buyout",
       description: "Host your next celebration in an exclusive, private dining atmosphere. A restaurant buyout gives you full access to the space, a customized menu, and dedicated staff — perfect for intimate weddings, corporate dinners, or special milestones. ",
         serviceImage: "/Diwali/bar-service.png",
       logoAlt: "Convention-Catering",
       link: { href: "/services/restaurant-buyout", label: "Book Restaurant Buyout" },
     },
+    
 ]
 
 const menuData = {
