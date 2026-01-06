@@ -164,7 +164,7 @@ export default function Footer() {
           </div>
 
           <div className="border-t border-gray-700 mt-8 pt-4 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
-            <p>© 2025 Tabla Cuisine ®. All rights reserved</p>
+            <p>© {new Date().getFullYear()} Tabla Cuisine ®. All rights reserved</p>
             <div className="flex space-x-4">
               <Link
                 target="_blank"
