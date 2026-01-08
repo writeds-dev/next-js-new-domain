@@ -54,17 +54,19 @@ export default function Form({ hideTitle = false }: FormProps) {
             location: Yup.string().required("Location is required"),
             email: Yup.string().email("Invalid email").required("Email is required"),
             phone: Yup.string()
-                .required("Phone number is required")
-                .test("is-valid-phone", "Invalid phone number", (value) => {
-                    if (!value) return false;
-                    try {
-                        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, DEFAULT_REGION);
-                        return phoneUtil.isValidNumber(parsedNumber);
-                    } catch (error) {
-                        console.error("error in the phone parse", error);
-                        return false;
-                    }
-                }),
+    .required("Phone number is required")
+    .test("is-valid-phone", "Please Enter Valid Number", (value) => {
+      if (!value) return false;
+      try {
+        const parsedNumber = phoneUtil.parseAndKeepRawInput(value, "US");
+        const isValid = phoneUtil.isValidNumber(parsedNumber);
+        const regionCode = phoneUtil.getRegionCodeForNumber(parsedNumber);
+        return isValid && regionCode === "US";
+      } catch (error) {
+        console.log("Validation Error:", error);
+        return false;
+      }
+    }),
             eventType: Yup.string().required("Event type is required"),
             guests: Yup.number()
                 .positive("Must be a positive number")
