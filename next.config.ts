@@ -1,9 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  productionBrowserSourceMaps: true,
+  experimental: {
+    optimizePackageImports: [
+      '@mui/material',
+      '@mui/icons-material',
+      '@mui/x-date-pickers',
+      'lucide-react',
+      'react-icons',
+      'lodash',
+      'date-fns',
+      'dayjs',
+      "swiper"
+    ],
+  },
+  productionBrowserSourceMaps: false, 
+
   images: {
-    unoptimized: true,
+    unoptimized: false, 
     remotePatterns: [
       {
         protocol: 'https',
@@ -31,6 +45,7 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+
   async redirects() {
     return [
       {
@@ -50,6 +65,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
   async rewrites() {
     return [
       {
@@ -67,6 +83,27 @@ const nextConfig: NextConfig = {
       {
         source: '/sitemap.xml',
         destination: '/api/sitemap',
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+          {
+            key: 'X-XSS-Protection',
+            value: '1; mode=block',
+          },
+        ],
       },
     ];
   },

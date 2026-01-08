@@ -1,41 +1,8 @@
 import "@/app/globals.scss";
+import Script from "next/script";
 import PixelScripts from "@/components/pixelScripts";
 import AppGlobalProviders from "./Providers/AppGlobalProviders";
 import SchemaScript from "@/Schema/page";
-export const metadata = {
-  title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
-  description:
-    "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
-  keywords:
-    "catering services, breakfast catering, indian food caterers, indian caterers, lunch catering, brunch catering, corporate lunch catering, party catering, boxed lunch catering, chinese food catering, halal catering",
-  openGraph: {
-    title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
-    description:
-      "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
-    url: "https://www.tablacatering.com/",
-    type: "website",
-    images: [
-      {
-        url: "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Tabla Catering",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
-    description:
-      "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
-    images: [
-      "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
-    ],
-  },
-  alternates: {
-    canonical: "https://www.tablacatering.com/",
-  },
-};
 
 const schemas = [
   {
@@ -2229,24 +2196,64 @@ const schemas = [
 
 
 ];
+
+export const metadata = {
+  title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+  description:
+    "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
+  keywords:
+    "catering services, breakfast catering, indian food caterers, indian caterers, lunch catering, brunch catering, corporate lunch catering, party catering, boxed lunch catering, chinese food catering, halal catering",
+  openGraph: {
+    title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+    description:
+      "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
+    url: "https://www.tablacatering.com/",
+    type: "website",
+    images: [
+      {
+        url: "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Tabla Catering",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Indian Food Catering for Offices, Events, Parties | Tabla Catering",
+    description:
+      "Tabla Catering offers professional Indian food catering for offices, parties & events. Enjoy fresh, authentic flavors and reliable service tailored to make every celebration memorable.",
+    images: [
+      "https://www.tablacatering.com/shared/cateringNationwideLogo.jpg",
+    ],
+  },
+  alternates: {
+    canonical: "https://www.tablacatering.com/",
+  },
+};
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <SchemaScript schemas={schemas} />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-ND9VSD6G');`,
-          }}
-        />
+        {/* Schema JSON-LD is fine here as it doesn't block rendering */}
+        <SchemaScript schemas={schemas} /> 
       </head>
 
       <body>
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-ND9VSD6G');
+            `,
+          }}
+        />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-ND9VSD6G"
@@ -2255,6 +2262,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
+
         <PixelScripts />
 
         <AppGlobalProviders>
@@ -2264,5 +2272,3 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
-
-// fixed the schema issue for the tabla-internal locations

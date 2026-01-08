@@ -68,7 +68,10 @@ export async function GET(request: NextRequest) {
     { path: "/locations" },
     { path: "/locations/full-service-catering-miami" },
     { path: "/locations/full-service-catering-orlando" },
-    { path: "/locations/full-service-catering-jacksonville" }
+    { path: "/locations/full-service-catering-jacksonville" },
+    { path: "/special-offer-indian-food-catering" },
+    { path: "/special-offer-orlando" },
+    { path: "/special-offer-tray-order-catering-eden-prairie" },
   ];
 
   // Fetch blogs
