@@ -15,9 +15,9 @@ export default async function CateringServicesGainesville() {
   const sections = [
     {
        "sectionId": "",
-      "title": "Catering in Gainesville, FL for Every Occasion ",
+      "title": "Indian Catering in Gainesville, FL for Every Occasion",
       "text": [
-        "Exceptional food is the key when it comes to hosting memorable events. Tabla offers <strong>full catering services to Gainesville,</strong> FL, and offers a true flavor of Indian food, professional service, and menus that can be tailored to any occasion. Whether it be weddings, corporate events, private parties, or brunch meetings, we make the planning process simple and tastier.",
+        "Exceptional food is the key when it comes to hosting memorable events. Tabla offers <strong>full indian catering services to Gainesville,</strong> FL, and offers a true flavor of Indian food, professional service, and menus that can be tailored to any occasion. Whether it be weddings, corporate events, private parties, or brunch meetings, we make the planning process simple and tastier.",
         "Our catering service is an extension of Tabla Indian Restaurant and a combination of cooking skills and perfect performance, so you can savor the experience, and we handle all the details. "
       ],
       "image": "/shared/locations/winterpark/1-Top-Catering-Services-in-Winter-Park-for-Every-Occasion.webp",
@@ -226,9 +226,9 @@ export default async function CateringServicesGainesville() {
 }
 
 export const metadata: Metadata = {
-  title: "Catering Gainesville FL for Events & Parties | Tabla Indian Catering",
+  title: "Indian Food Catering in Gainesville, FL for Weddings, Breakfast & Events",
   description:
-    "Discover catering in Gainesville, FL for events and parties with Tabla Indian Catering. Flavorful menus, reliable service—reserve your catering today.",
+    "Delight your guests with authentic Indian food! Tabla Catering in Gainesville, FL serves weddings, breakfast & events. Book your custom catering menu today!",
   keywords: [
     "Gainesville catering", 
     "catering gainesville fl", 
@@ -247,9 +247,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-gainesville",
   },
   openGraph: {
-    title: "Catering Gainesville FL for Events & Parties | Tabla Indian Catering",
+    title: "Indian Food Catering in Gainesville, FL for Weddings, Breakfast & Events",
     description:
-      "Discover catering in Gainesville, FL for events and parties with Tabla Indian Catering. Flavorful menus, reliable service—reserve your catering today.",
+      "Delight your guests with authentic Indian food! Tabla Catering in Gainesville, FL serves weddings, breakfast & events. Book your custom catering menu today!",
     url: "https://www.tablacatering.com/locations/catering-gainesville",
     siteName: "Tabla Indian Catering",
     images: [

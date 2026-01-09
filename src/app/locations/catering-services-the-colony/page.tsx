@@ -15,10 +15,10 @@ export default async function CateringServicesColony() {
   const sections = [
     {
        "sectionId": "",
-      "title": "Top Catering Services in The Colony, TX for Every Occasion ",
+      "title": "Top Indian Catering Services in The Colony, TX for Every Occasion",
       "text": [
-        "In search of quality, tasty <strong>catering services in The Colony</strong> that will make every occasion a notch higher? Tabla Catering offers true Indian tastes, contemporary display, and professional service to any-sized celebration. Our food catering in The Colony specializes in small and large gatherings to satisfy your guests and make things easier in your planning. ",
-        "We rank among the <a href='https://colony.tablacuisine.com/' target='_blank'  class='text-red-800 hover:underline'>top-rated catering services in The Colony,</a> focusing on North Indian, yet also offering South Indian dishes. Our specialty includes Indo-Chinese cuisine - alongside grilled options - all freshly made per request, customized to suit your occasion. Whether it’s a wedding or a corporate gathering - or simply a family get-together - we ensure everything runs seamlessly. Each event becomes flavorful, enjoyable without unnecessary fuss. "
+        "In search of quality, tasty <strong>indian catering services in The Colony</strong> that will make every occasion a notch higher? Tabla Catering offers true Indian tastes, contemporary display, and professional service to any-sized celebration. Our food catering in The Colony specializes in small and large gatherings to satisfy your guests and make things easier in your planning. ",
+        "We rank among the <a href='https://colony.tablacuisine.com/' target='_blank'  class='text-red-800 hover:underline'>top-rated indian catering services in The Colony,</a> focusing on North Indian, yet also offering South Indian dishes. Our specialty includes Indo-Chinese cuisine - alongside grilled options - all freshly made per request, customized to suit your occasion. Whether it’s a wedding or a corporate gathering - or simply a family get-together - we ensure everything runs seamlessly. Each event becomes flavorful, enjoyable without unnecessary fuss. "
       ],
       "image": "/shared/locations/colony/1-Top-Catering-Services-in-The-Colony-for-Every-Occasion.webp",
       "reverse": false,
@@ -217,9 +217,9 @@ export default async function CateringServicesColony() {
 }
 
 export const metadata: Metadata = {
-  title: "Premium Catering Services in The Colony, TX | Tabla Indian Catering ",
+  title: "Indian Food Catering in The Colony, TX for Weddings, Breakfast & Events",
   description:
-    " Enjoy premium catering services in The Colony, TX with Tabla Catering. From weddings to corporate events and private parties, we deliver fresh flavors and seamless service. ",
+    "Make your event unforgettable with authentic Indian cuisine! Tabla Catering in The Colony, TX serves weddings, breakfast & events. Book your menu today!",
   keywords: [
     "catering The Colony", 
     "catering The Colony", 
@@ -239,9 +239,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-the-colony",
   },
   openGraph: {
-    title: "Premium Catering Services in The Colony, TX | Tabla Indian Catering ",
+    title: "Indian Food Catering in The Colony, TX for Weddings, Breakfast & Events",
     description:
-      " Enjoy premium catering services in The Colony, TX with Tabla Catering. From weddings to corporate events and private parties, we deliver fresh flavors and seamless service. ",
+      "Make your event unforgettable with authentic Indian cuisine! Tabla Catering in The Colony, TX serves weddings, breakfast & events. Book your menu today!",
     url: "https://www.tablacatering.com/locations/catering-services-the-colony",
     siteName: "Tabla Indian Catering",
     images: [
