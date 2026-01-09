@@ -6,7 +6,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 //   }
 
   try {
-    await res.revalidate("/"); // Refreshes the homepage
+    await res.revalidate("/");
     return res.json({ revalidated: true });
   } catch (error) {
     return res.status(500).json({ message: "Error revalidating" + error });

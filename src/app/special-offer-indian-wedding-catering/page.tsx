@@ -134,7 +134,7 @@ const menuData = {
         alt: "indian food caterers",
       },
       rightImage: {
-        src: "/shared/NORTH INDIAN.png",
+        src: "/shared/updates/1.png",
         alt: "NORTH INDIAN",
       },
     },
@@ -155,7 +155,7 @@ const menuData = {
         alt: "lunch catering",
       },
       rightImage: {
-        src: "/shared/SOUTH INDIAN.png",
+        src: "/shared/updates/2-1.png",
         alt: "SOUTH INDIAN",
       },
     },
@@ -177,7 +177,7 @@ const menuData = {
         alt: "corporate lunch catering",
       },
       rightImage: {
-        src: "/shared/GUJARATI.png",
+        src: "/shared/updates/3-1.png",
         alt: "GUJARATI",
       },
     },
@@ -199,7 +199,7 @@ const menuData = {
         alt: "party catering",
       },
       rightImage: {
-        src: "/shared/INDO CHINESE.png",
+        src: "/shared/updates/4-1.png",
         alt: "INDO CHINESE",
       },
     },
@@ -220,7 +220,7 @@ const menuData = {
         alt: "chinese food catering",
       },
       rightImage: {
-        src: "/shared/INTERNATIONAL FUSION.png",
+        src: "/shared/updates/5-1.png",
         alt: "INTERNATIONAL FUSION",
       },
     },

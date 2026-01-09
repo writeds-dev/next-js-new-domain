@@ -75,7 +75,7 @@ export default function NationwideCateringAlt() {
             <div className="absolute -top-6 sm:-top-8 md:-top-10 -right-6 sm:-right-8 md:-right-10 w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 bg-red-100 rounded-full blur-3xl opacity-50 -z-10" />
             <div className="relative rounded-3xl sm:rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.01]">
               <img
-                src="/shared/jacksonville/lets-make-large2.webp"
+                src="/shared/locations/jacksonville/lets-make-large2.webp"
                 alt="Indian catering spread"
                 className="object-cover w-full h-[350px] sm:h-[400px] md:h-[500px] lg:h-[600px]"
               />
