@@ -15,9 +15,9 @@ export default async function CateringServicesRichmond() {
   const sections = [
     {
        "sectionId": "",
-      "title": "Top Catering Services in Richmond, KY for Every Occasion",
+      "title": "Top Indian Catering Services in Richmond, KY for Every Occasion",
       "text": [
-        "When you are in need of exceptional <strong>catering in Richmond, KY,</strong> one that will bring flavor, freshness, and memorable moments to any event, you have Tabla Catering. Our menu includes traditional Indian food, innovative fusion meals, and wedding, corporate, family, and small-gathering menus. ",
+        "When you are in need of exceptional <strong>indian catering in Richmond, KY,</strong> one that will bring flavor, freshness, and memorable moments to any event, you have Tabla Catering. Our menu includes traditional Indian food, innovative fusion meals, and wedding, corporate, family, and small-gathering menus. ",
         "Feast on our wide range of worldly-spiced curries, grill specials, and sophisticated buffets; present a solid, dependable professional service to your party of all sizes. Our chefs make meals; you will remember whether you are entertaining 20 or 200 or more guests.  "
       ],
       "image": "/shared/locations/miami/Breakfast-&-Lunch-Catering-Packages-in-Miami.webp",
@@ -211,9 +211,9 @@ export default async function CateringServicesRichmond() {
 }
 
 export const metadata: Metadata = {
-  title: "Best Catering Services in Richmond, KY | Tabla Indian Catering",
+  title: "Indian Food Catering in Richmond, KY for Weddings, Breakfast & Events",
   description:
-    "Enjoy premium catering services in Richmond, KY with Tabla Catering. Perfect for weddings, corporate events, breakfast, lunch, and private gatherings.",
+    "Make your Richmond, KY event unforgettable with authentic Indian cuisine! Tabla Catering serves weddings, breakfast & events. Book your custom menu today!",
   keywords: [
   "catering Richmond, Ky ", 
   "caterers in Richmond", 
@@ -232,9 +232,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-richmond",
   },
   openGraph: {
-    title: "Best Catering Services in Richmond, KY | Tabla Indian Catering",
+    title: "Indian Food Catering in Richmond, KY for Weddings, Breakfast & Events",
     description:
-      "Enjoy premium catering services in Richmond, KY with Tabla Catering. Perfect for weddings, corporate events, breakfast, lunch, and private gatherings.",
+      "Make your Richmond, KY event unforgettable with authentic Indian cuisine! Tabla Catering serves weddings, breakfast & events. Book your custom menu today!",
     url: "https://www.tablacatering.com/locations/catering-services-richmond",
     siteName: "Tabla Indian Catering",
     images: [

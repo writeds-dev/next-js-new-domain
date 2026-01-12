@@ -15,9 +15,9 @@ export default async function CateringServicesTampa() {
     const sections = [
         {
             "sectionId": "",
-            "title": "Catering Services in Tampa for Every Occasion",
+            "title": "Indian Catering Services in Tampa for Every Occasion",
             "text": [
-                "Searching for top <strong>catering services in Tampa, FL,</strong> for your upcoming event? <a href='https://www.tablacatering.com/' target='_blank'  class='text-red-800 hover:underline'>Tabla Indian Catering</a> offers tasty dishes alongside expert staff and adaptable menus tailored to weddings or business meetings. Whether it's a morning brunch, a birthday get-together, or a small private affair, they handle each detail with care - delivering quality without fuss.",
+                "Searching for top <strong>indian catering services in Tampa, FL,</strong> for your upcoming event? <a href='https://www.tablacatering.com/' target='_blank'  class='text-red-800 hover:underline'>Tabla Indian Catering</a> offers tasty dishes alongside expert staff and adaptable menus tailored to weddings or business meetings. Whether it's a morning brunch, a birthday get-together, or a small private affair, they handle each detail with care - delivering quality without fuss.",
                 "With authentic Indian dishes to Indo-Chinese, Thai, and fusion dishes, and full Tampa catering menus, we guarantee memorable dining experiences, both large and small. Our chefs provide tasty, fresh, and catering services that transform any occasion, whether it is a business luncheon or a family gathering."
             ],
             "image": "/shared/locations/jacksonville/Full-Catering-Services-in-Jacksonville-for-Every-Occasion.webp",
@@ -204,9 +204,9 @@ export default async function CateringServicesTampa() {
 }
 
 export const metadata: Metadata = {
-    title: "Premium Catering Services in Tampa, FL | Tabla Indian Catering",
+    title: "Indian Food Catering in Tampa, FL for Weddings, Breakfast & Events",
     description:
-        "Enjoy premium Indian catering services in Tampa, FL with Tabla Indian Catering. Perfect for weddings, corporate events, and celebrations. Fresh flavors, seamless service.",
+        "Looking for Indian food catering in Tampa, FL? Tabla Catering offers authentic Indian cuisine for weddings, breakfast, and events with custom menus.",
     keywords: [
         "catering tampa",
         "catering tampa fl",
@@ -233,9 +233,9 @@ export const metadata: Metadata = {
         canonical: "https://www.tablacatering.com/locations/catering-services-tampa",
     },
     openGraph: {
-        title: "Premium Catering Services in Tampa, FL | Tabla Indian Catering",
+        title: "Indian Food Catering in Tampa, FL for Weddings, Breakfast & Events",
         description:
-            "Enjoy premium Indian catering services in Tampa, FL with Tabla Indian Catering. Perfect for weddings, corporate events, and celebrations. Fresh flavors, seamless service.",
+            "Looking for Indian food catering in Tampa, FL? Tabla Catering offers authentic Indian cuisine for weddings, breakfast, and events with custom menus.",
         url: "https://www.tablacatering.com/locations/catering-services-tampa",
         siteName: "Tabla Indian Catering",
         images: [

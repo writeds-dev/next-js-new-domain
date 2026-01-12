@@ -14,9 +14,9 @@ export default async function CateringServicesMiami() {
   const sections = [
     {
       "sectionId": "",
-      "title": "Catering Services for Every Occasion in Miami",
+      "title": "Indian Catering Services for Every Occasion in Miami",
       "text": [
-        "In search of the <strong>best catering services for events in Miami?</strong> Tabla Miami offers high-quality food and hospitality services at every event. It can be a wedding, a business party, or any other small event; our food catering around Miami, FL, is set to make your event stress-free and memorable. ",
+        "In search of the <strong>best indian catering services for events in Miami?</strong> Tabla Miami offers high-quality food and hospitality services at every event. It can be a wedding, a business party, or any other small event; our food catering around Miami, FL, is set to make your event stress-free and memorable. ",
         "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>What We Offer: </h3> ",
         "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Catering services (Wedding Buffet) and plating.  </li><li>Miami corporate meeting and event catering.  </li><li>Breakfast catering, lunch catering, and brunch catering.  </li> <li>Birthday and anniversary <a href='https://tablacatering.com/services/private-event-catering' target='_blank' class='text-red-800 hover:underline'>private catering services. </a>  </li></ul> ",
         "We do the work, menu planning, configuration, staffing, and cleaning up: this way, you have time to enjoy your visitors, rather than worry.  ",
@@ -266,9 +266,9 @@ export default async function CateringServicesMiami() {
 
 
 export const metadata: Metadata = {
-  title: "Miami, FL Catering Services | Authentic Indian Catering for Weddings & Events",
+  title: "Indian Food Catering in Miami, FL for Weddings, Breakfast & Events",
   description:
-    "Looking for Miami catering services? Tabla Catering offers authentic Indian catering for weddings, corporate events, and parties. Fresh flavors, reliable service, and custom menus. Book your Miami event catering today!",
+    "Looking for Indian food catering in Miami? Tabla offers authentic Indian catering for weddings, breakfast & events with fresh flavors and custom menus.",
   keywords: [
     "Indian catering Miami",
     "Wedding catering Miami",
@@ -285,9 +285,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/full-service-catering-miami",
   },
   openGraph: {
-    title: "Miami, FL Catering Services | Authentic Indian Catering for Weddings & Events",
+    title: "Indian Food Catering in Miami, FL for Weddings, Breakfast & Events",
     description:
-      "Looking for Miami catering services? Tabla Catering offers authentic Indian catering for weddings, corporate events, and parties. Fresh flavors, reliable service, and custom menus. Book your Miami event catering today!",
+      "Looking for Indian food catering in Miami? Tabla offers authentic Indian catering for weddings, breakfast & events with fresh flavors and custom menus.",
     url: "https://www.tablacatering.com/locations/full-service-catering-miami",
     siteName: "Tabla Indian Catering",
     images: [

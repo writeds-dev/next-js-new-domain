@@ -15,9 +15,9 @@ export default async function CateringServicesSchaumburg() {
   const sections = [
     {
         "sectionId": "",
-      "title": "Top Catering Services in Schaumburg, IL for Every Occasion ",
+      "title": "Top Indian Catering Services in Schaumburg, IL for Every Occasion",
       "text": [
-        "Delicious, stable catering in Schaumburg should be an easy task; when Tabla Catering is your perfect event partner. Your wedding, a corporate luncheon, family gathering, or you have a small group, well, our <strong>full catering services in Schaumburg, IL</strong> are the place to have everything; great flavors, easy service, and professional event management. ",
+        "Delicious, stable indian catering in Schaumburg should be an easy task; when Tabla Catering is your perfect event partner. Your wedding, a corporate luncheon, family gathering, or you have a small group, well, our <strong>full indian catering services in Schaumburg, IL</strong> are the place to have everything; great flavors, easy service, and professional event management. ",
         "We have a reputation for chef-made Indian food, Indo-Chinese, fusion menus, and customizable packages. We assist you in organising memorable events without any hassle, whether it is a big party or a small group. Tabla provides a catering service that goes into taste, presentation, and smooth execution. "
       ],
       "image": "/shared/locations/schaumburg/1-Top-Catering-Services-in-Schaumburg-for-Every-Occasion.webp",
@@ -210,9 +210,9 @@ export default async function CateringServicesSchaumburg() {
 
 
 export const metadata: Metadata = {
-  title: "Top Catering Services in Schaumburg, IL for All Occasions | Tabla Indian Catering",
+  title: "Indian Food Catering in Schaumburg, IL for Weddings, Breakfast & Events",
   description:
-    "Tabla Catering offers top catering services in Schaumburg, IL for weddings, corporate events, and parties. Enjoy customizable menus, fresh flavors, and expert service. ",
+    "Delight your guests with authentic Indian cuisine! Tabla Catering in Schaumburg, IL serves weddings, breakfast & events. Reserve your custom menu today!",
   keywords: [
   "catering Schaumburg", 
   "catering Schaumburg Il", 
@@ -232,9 +232,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-schaumburg",
   },
   openGraph: {
-    title: "Top Catering Services in Schaumburg, IL for All Occasions | Tabla Indian Catering",
+    title: "Indian Food Catering in Schaumburg, IL for Weddings, Breakfast & Events",
     description:
-      "Tabla Catering offers top catering services in Schaumburg, IL for weddings, corporate events, and parties. Enjoy customizable menus, fresh flavors, and expert service. ",
+      "Delight your guests with authentic Indian cuisine! Tabla Catering in Schaumburg, IL serves weddings, breakfast & events. Reserve your custom menu today!",
     url: "https://www.tablacatering.com/locations/catering-services-schaumburg",
     siteName: "Tabla Indian Catering",
     images: [

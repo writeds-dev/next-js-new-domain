@@ -15,10 +15,10 @@ export default async function CateringServicesWinterpark() {
   const sections = [
     {
        "sectionId": "",
-      "title": "Top Catering Services in Winter Park for Every Occasion ",
+      "title": "Top Indian Catering Services in Winter Park for Every Occasion",
       "text": [
-        "Searching for top offers of <strong>catering in Winter Park,</strong> FL? Try <a href='https://www.tablacatering.com/' target='_blank'  class='text-red-800 hover:underline'>Tabla Catering</a> - they serve warm, homemade Indian food at weddings, office parties, birthdays, or pretty much any gathering. Craving rich curries, fragrant rice meals, Indo-Chinese treats, maybe even trendy mixed-cuisine plates? They build unique menus tailored just for your occasion. Every dish adds a special touch to your big moments.",
-        "Besides ranking among the top <strong>caterers in Winter Park,</strong> we focus on fresh ingredients, sharp looks, plus how every moment flows from start to finish. Our cooks prepare everything with close attention, while helpers keep things smooth, thoughtful, and hassle-free. ",
+        "Searching for top offers of <strong>indian catering in Winter Park,</strong> FL? Try <a href='https://www.tablacatering.com/' target='_blank'  class='text-red-800 hover:underline'>Tabla Catering</a> - they serve warm, homemade Indian food at weddings, office parties, birthdays, or pretty much any gathering. Craving rich curries, fragrant rice meals, Indo-Chinese treats, maybe even trendy mixed-cuisine plates? They build unique menus tailored just for your occasion. Every dish adds a special touch to your big moments.",
+        "Besides ranking among the top <strong>indian caterers in Winter Park,</strong> we focus on fresh ingredients, sharp looks, plus how every moment flows from start to finish. Our cooks prepare everything with close attention, while helpers keep things smooth, thoughtful, and hassle-free. ",
         "From tiny gatherings to huge events, Tabla serves top-notch meals every time - count on them when you're in Winter Park, Florida. No matter the size, deliver solid flavor without hassle - just good food that hits right. "
       ],
       "image": "/shared/locations/winterpark/1-Top-Catering-Services-in-Winter-Park-for-Every-Occasion.webp",
@@ -196,9 +196,9 @@ export default async function CateringServicesWinterpark() {
 }
 
 export const metadata: Metadata = {
-  title: "Premium Catering Services in Winter Park, FL | Tabla Indian Catering",
+  title: "Indian Food Catering in Winter Park, FL for Weddings, Breakfast & Events",
   description:
-    "Tabla Catering offers top catering services in Winter Park, FL for weddings, corporate events, and parties. Enjoy customizable menus, fresh flavors, and expert service. ",
+    "Looking for Indian food catering in Winter Park, FL? Tabla Catering offers authentic Indian cuisine for weddings, breakfast, and events with custom menus. ",
   keywords: [
   "catering Winter Park", 
   "catering Winter Park", 
@@ -218,9 +218,9 @@ export const metadata: Metadata = {
     canonical: "https://www.tablacatering.com/locations/catering-services-winter-park",
   },
   openGraph: {
-    title: "Premium Catering Services in Winter Park, FL | Tabla Indian Catering",
+    title: "Indian Food Catering in Winter Park, FL for Weddings, Breakfast & Events",
     description:
-      "Tabla Catering offers top catering services in Winter Park, FL for weddings, corporate events, and parties. Enjoy customizable menus, fresh flavors, and expert service. ",
+      "Looking for Indian food catering in Winter Park, FL? Tabla Catering offers authentic Indian cuisine for weddings, breakfast, and events with custom menus. ",
     url: "https://www.tablacatering.com/locations/catering-services-winter-park",
     siteName: "Tabla Indian Catering",
     images: [
