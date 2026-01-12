@@ -177,7 +177,7 @@ export default function Menu({ sections, subHeading, conventionPlan }: MenuProps
       });
       console.log("Forms API response:", resp.data);
       setDownloadMenuModalOpen(false);
-      router.push("/thankyou");
+      router.push(`/thankyoupdf`);
 
     } catch (error:any) {
       console.error("Error sending form:", error);

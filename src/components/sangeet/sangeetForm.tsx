@@ -106,7 +106,7 @@ const SangeetForm = () => {
 
       console.log(response.data);
       setFormModalOpen(false);
-      window.location.href = "/thankyou";
+      window.location.href = "/thankyoupdf";
     } catch (error) {
       console.error("Error sending email:", error);
     } finally {

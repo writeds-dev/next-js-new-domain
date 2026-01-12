@@ -20,6 +20,7 @@ import * as Yup from "yup";
 import axios from "axios";
 import { downloadTrayMenu } from "@/shared/emailTemplate/trayMenu";
 import { PhoneNumberUtil } from "google-libphonenumber";
+import { useRouter } from "next/navigation"; 
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 
@@ -54,6 +55,7 @@ const validationSchema = Yup.object({
 
 const TrayMenuForm = () => {
   const [formModalOpen, setFormModalOpen] = useState(false);
+  const router = useRouter(); // 2. Initialize router
 
   const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -100,7 +102,7 @@ const TrayMenuForm = () => {
         type: "catering_tray_menu",
       };
 
-      const response = await axios.post(
+      await axios.post(
         "https://api.gourmetchefsglobal.com/api/forms",
         formData,
         {
@@ -108,16 +110,15 @@ const TrayMenuForm = () => {
         }
       );
 
-      console.log(response.data);
       setFormModalOpen(false);
-
-      if (isBrowser) window.location.href = "/thankyou";
+      router.push(`/thankyoupdf`);
     } catch (error) {
-      console.error("Error sending email:", error);
+      console.error("Submission error:", error);
     } finally {
       setSubmitting(false);
     }
   };
+
   return (
     <>
       <button
@@ -236,6 +237,10 @@ const TrayMenuForm = () => {
                       !values.email ||
                       !values.phone
                     }
+                    sx={{
+                        bgcolor: "#1b5e20",
+                        "&:hover": { bgcolor: "#144718" },
+                    }}
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>

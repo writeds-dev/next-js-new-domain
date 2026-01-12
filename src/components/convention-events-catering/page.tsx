@@ -112,7 +112,7 @@ const ConventionEventForm = () => {
       console.log(response.data);
       setFormModalOpen(false);
       if (isBrowser) {
-        window.location.href = "/thankyou";
+        window.location.href = `/thankyoupdf`;
       }
     } catch (error) {
       console.error("Error sending email:", error);
