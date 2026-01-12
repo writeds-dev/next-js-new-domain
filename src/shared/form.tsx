@@ -157,7 +157,6 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                     axios.post("https://api.tablacuisine.com/api/website/query", { ...apiData, type: 'CATERING_CONTACT_US' }),
                     sendEmail("events@tablacuisine.com"),
                     sendEmail("info@tablacuisine.com"),
-                    sendEmail("okaysendme01@gmail.com")
                 ]);
 
                 form.resetForm();
