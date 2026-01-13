@@ -2192,6 +2192,316 @@ const schemas = [
       "logo": "https://www.tablacuisine.com/logo.webp"
 
     }
+  },
+
+  {
+    url: "/locations/indian-catering-services-clermont",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [{
+
+        "@type": "Question",
+
+        "name": "What catering services do you offer in Clermont, FL?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We provide full catering services, including weddings, corporate events, private gatherings, brunch, breakfast, and grill catering across Clermont."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can I customize my catering menu?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Tabla Indian Catering offers fully customizable catering packages tailored to your event size, preferences, and dietary requirements."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer breakfast and lunch catering in Clermont?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Absolutely. We offer breakfast, brunch catering, and lunch catering options ideal for offices, meetings, and social events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you have grill catering services in Clermont?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our grill catering menu features tandoor-style and grilled Indian dishes perfect for outdoor and festive events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer corporate catering for Clermont businesses?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We specialize in corporate catering services, including meetings, conferences, training, and office celebrations."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "How early should I book catering in Clermont?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We recommend booking as early as possible, especially for weddings and peak dates, to ensure availability."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer private catering for small parties?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We provide private catering services for small gatherings, home events, and intimate celebrations."
+
+        }
+
+      }]
+
+    },
+    website_schema: {
+
+      "@context": "https://schema.org/",
+
+      "@type": "WebSite",
+
+      "name": "Clermont Tabla Indian Catering",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-clermont",
+
+      "potentialAction": {
+
+        "@type": "SearchAction",
+
+        "target": "https://www.tablacatering.com/locations/catering-services-clermont{search_term_string}https://www.tablacatering.com/locations/catering-services-clermont",
+
+        "query-input": "required name=search_term_string"
+
+      }
+
+    },
+    organization_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "Organization",
+
+      "name": "Premium Catering in Clermont, FL",
+
+      "alternateName": "Tabla Indian Catering",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-clermont",
+
+      "logo": "https://www.tablacatering.com/shared/logo.webp",
+
+      "sameAs": [
+
+        "https://www.facebook.com/tablaindiancatering?_rdr",
+
+        "https://www.instagram.com/tablaindiancatering/#"
+
+      ]
+
+    }
+  },
+
+  {
+    url: "/locations/indian-food-catering-eden-prairie",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [{
+
+        "@type": "Question",
+
+        "name": "What catering services do you offer in Eden Prairie?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We provide full catering services including weddings, corporate events, private parties, brunch, breakfast catering, and grill catering throughout Eden Prairie."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can I customize my catering menu?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We offer fully customizable catering packages based on your event size, menu preferences, and dietary needs."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer breakfast and lunch catering in Eden Prairie?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Absolutely. Tabla provides breakfast catering, brunch catering, and lunch packages for offices, meetings, and social gatherings."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you have grill catering services in Eden Prairie?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our grill catering menu features tandoor-style and grilled Indian dishes, perfect for outdoor and festive events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer corporate catering for Eden Prairie businesses?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We specialize in corporate catering services for meetings, trainings, conferences, and office celebrations."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "How early should I book catering in Eden Prairie?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We recommend booking as early as possible, especially for weddings and peak dates, to ensure availability."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer private catering for small parties?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We provide private catering services for small gatherings, home events, and intimate celebrations."
+
+        }
+
+      }]
+
+    },
+    website_schema: {
+
+      "@context": "https://schema.org/",
+
+      "@type": "WebSite",
+
+      "name": "Indian Food Catering for Events & Offices in Eden Prairie",
+
+      "url": "https://www.tablacatering.com/locations/indian-food-catering-eden-prairie",
+
+      "potentialAction": {
+
+        "@type": "SearchAction",
+
+        "target": "https://www.tablacatering.com/locations/indian-food-catering-eden-prairie{search_term_string}https://www.tablacatering.com/locations/indian-food-catering-eden-prairie",
+
+        "query-input": "required name=search_term_string"
+
+      }
+
+    },
+    organization_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "Organization",
+
+      "name": "Indian Food Catering for Events & Offices in Eden Prairie",
+
+      "alternateName": "Tabla Indian Catering",
+
+      "url": "https://www.tablacatering.com/locations/indian-food-catering-eden-prairie",
+
+      "logo": "https://www.tablacatering.com/shared/logo.webp",
+
+      "sameAs": [
+
+        "https://www.facebook.com/tablaindiancatering",
+
+        "https://www.instagram.com/tablaindiancatering"
+
+      ]
+
+    }
   }
 
 
@@ -2237,7 +2547,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         {/* Schema JSON-LD is fine here as it doesn't block rendering */}
-        <SchemaScript schemas={schemas} /> 
+        <SchemaScript schemas={schemas} />
       </head>
 
       <body>
