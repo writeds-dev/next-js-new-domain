@@ -106,7 +106,7 @@ const RestaurantBuyoutForm = () => {
       console.log(response.data);
       setFormModalOpen(false);
 
-      if (isBrowser) window.location.href = "/thankyou";
+      if (isBrowser) window.location.href =`/thankyoupdf`;
     } catch (error) {
       console.error("Error sending email:", error);
     } finally {

@@ -63,7 +63,6 @@ export default function Locations() {
                                                       <li className="relative ps-7"><Link href="/locations/catering-services-tampa" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Tampa</Link></li>
                                                       <li className="relative ps-7"><Link href="/locations/catering-gainesville" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Gainesville </Link></li>
                                                       <li className="relative ps-7"><Link href="/locations/full-service-catering-west-palm-beach" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />West Palm Beach</Link></li>
-                                                      {/* <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Oviedo</Link></li>*/}
                                                       {/* <li className="relative ps-7"><Link href="/locations/indian-catering-services-clermont" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Clermont</Link></li>  */}
                                                 </ul>
                                           </div>
@@ -72,27 +71,12 @@ export default function Locations() {
                                                 <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Texas</h3>
                                                 <ul>
                                                       <li className="relative ps-7"><Link href="/locations/catering-services-the-colony" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />The Colony</Link></li>
-                                                      {/* <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Houston</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Dallas</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Austin</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Fort Worth</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Denton</Link></li> */}
                                                 </ul>
                                           </div>
-
-                                          {/* <div className="break-inside-avoid mb-6">
-                                                <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Ohio</h3>
-                                                <ul className="space-y-1">
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Cleveland</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Columbus</Link></li>
-                                                </ul>
-                                          </div> */}
 
                                           <div className="break-inside-avoid mb-6">
                                                 <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Illinois</h3>
                                                 <ul className="space-y-1">
-                                                      {/* <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Chicago</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Rockford</Link></li> */}
                                                       <li className="relative ps-7"><Link href="/locations/catering-services-schaumburg" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Schaumburg</Link></li>
                                                 </ul>
                                           </div>
@@ -104,54 +88,12 @@ export default function Locations() {
                                                 </ul>
                                           </div>
 
-                                          {/*   <div className="break-inside-avoid mb-6">
-                                                <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Virginia</h3>
-                                                <ul className="space-y-1">
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Northern</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Richmond</Link></li>
-                                                </ul>
-                                          </div>
-
-                                          <div className="break-inside-avoid mb-6">
-                                                <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />California</h3>
-                                                <ul>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />	Los Angeles</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Oakland</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />San Diego</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Fresno</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Berkeley</Link></li>
-                                                </ul>
-                                          </div>
-
-                                          <div className="break-inside-avoid mb-6">
-                                                <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Georgia</h3>
-                                                <ul>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Atlanta</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Alpharetta</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Gainesville</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Albany</Link></li>
-                                                </ul>
-                                          </div>
-
-                                          <div className="break-inside-avoid mb-6">
-                                                <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Washington</h3>
-                                                <ul>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Seattle</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Shelton</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Tacoma</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Kent</Link></li>
-                                                </ul>
-                                          </div>*/}
-
-                                          <div className="break-inside-avoid mb-6">
+                                          {/* <div className="break-inside-avoid mb-6">
                                                 <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Minnesota</h3>
                                                 <ul className="space-y-1">
-                                                      {/* <li className="relative ps-7"><Link href="/locations/indian-food-catering-eden-prairie" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Eden Prairies</Link></li> */}
-                                                      {/* <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Saint paul</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Richfield</Link></li>
-                                                      <li className="relative ps-7"><Link href="/locations/inner-location-details" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Roseville</Link></li> */}
+                                                      <li className="relative ps-7"><Link href="/locations/indian-food-catering-eden-prairie" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Eden Prairies</Link></li>
                                                 </ul>
-                                          </div> 
+                                          </div>  */}
 
                                     </div>
                               </div>

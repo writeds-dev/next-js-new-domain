@@ -141,7 +141,66 @@ export const StructuredData = () => {
         "@type": "Answer",
         "text": "We recommend booking at least 4–6 weeks in advance for weddings and large events, while small gatherings can be arranged with 1–2 weeks’ notice."
       }
-    }]
+    },
+  
+  {
+      "@type": "Question",
+      "name": "What is the minimum number of guests required for Tabla catering? ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our catering service typically requires a minimum of 30 guests. This helps us maintain food quality and service standards for every event. "
+      }
+    },{
+      "@type": "Question",
+      "name": "Do you offer North Indian catering? ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we specialize in North Indian catering, including popular dishes like butter chicken, paneer curries, dal makhani, naan, and biryani. "
+      }
+    },{
+      "@type": "Question",
+      "name": "Do you provide South Indian catering services? ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Tabla offers South Indian catering with items such as dosa, idli, vada, sambhar, chutneys, and traditional South Indian meals."
+      }
+    },{
+      "@type": "Question",
+      "name": "Do you offer kebab catering? ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we provide a dedicated kebab catering menu featuring veg and non-veg kebabs, tikkas, and grilled appetizers, perfect for receptions and cocktail events. "
+      }
+    },{
+      "@type": "Question",
+      "name": "What is Indian fusion catering? ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Indian fusion catering combines traditional Indian flavors with modern or international styles, such as fusion appetizers, innovative presentations, and contemporary dishes. "
+      }
+    },{
+      "@type": "Question",
+      "name": "Do you offer Gujarati catering services? ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we provide Gujarati catering with authentic flavors, including traditional vegetarian dishes and sweets, ideal for weddings and cultural events. "
+      }
+    },{
+      "@type": "Question",
+      "name": "Do you offer live food stations for Sangeet or wedding events?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer live food stations, including Sangeet stations with chaat, kebabs, dosa, and fusion counters to enhance the wedding experience. "
+      }
+    },{
+      "@type": "Question",
+      "name": "Can you cater for Indian regional wedding lunches? ",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we specialize in Indian regional wedding lunches, customized to regional tastes such as North Indian, South Indian, Gujarati, and fusion menus. "
+      }
+    },
+  ]
   };
 
   return (

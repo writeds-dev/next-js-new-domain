@@ -336,4 +336,37 @@ const faqData = [
     question: "How early should I book catering for my event?",
     answer: "We recommend booking at least 4–6 weeks in advance for weddings and large events, while small gatherings can be arranged with 1–2 weeks’ notice.",
   },
+
+    {
+    question: "What is the minimum number of guests required for Tabla catering?",
+    answer: "Our catering service typically requires a minimum of 30 guests. This helps us maintain food quality and service standards for every event. ",
+  },
+    {
+    question: "Do you offer North Indian catering?",
+    answer: "Yes, we specialize in North Indian catering, including popular dishes like butter chicken, paneer curries, dal makhani, naan, and biryani. ",
+  },
+    {
+    question: "Do you provide South Indian catering services? ",
+    answer: "Yes, Tabla offers South Indian catering with items such as dosa, idli, vada, sambhar, chutneys, and traditional South Indian meals. ",
+  },
+    {
+    question: "Do you offer kebab catering? ",
+    answer: "Yes, we provide a dedicated kebab catering menu featuring veg and non-veg kebabs, tikkas, and grilled appetizers, perfect for receptions and cocktail events. ",
+  },
+    {
+    question: "What is Indian fusion catering?",
+    answer: "Indian fusion catering combines traditional Indian flavors with modern or international styles, such as fusion appetizers, innovative presentations, and contemporary dishes. ",
+  },
+    {
+    question: "Do you offer Gujarati catering services? ",
+    answer: "Yes, we provide Gujarati catering with authentic flavors, including traditional vegetarian dishes and sweets, ideal for weddings and cultural events. ",
+  },
+    {
+    question: "Do you offer live food stations for Sangeet or wedding events? ",
+    answer: "Yes, we offer live food stations, including Sangeet stations with chaat, kebabs, dosa, and fusion counters to enhance the wedding experience. ",
+  },
+    {
+    question: "Can you cater for Indian regional wedding lunches? ",
+    answer: "Yes, we specialize in Indian regional wedding lunches, customized to regional tastes such as North Indian, South Indian, Gujarati, and fusion menus. ",
+  },
 ];

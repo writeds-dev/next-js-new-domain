@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, MapPin, Users, X } from 'lucide-react';
 import Form from '@/shared/appForm';
 const WhyChooseTabla = () => {
-  const [showForm, setShowForm] = useState(false); 
+  const [showForm, setShowForm] = useState(false);
 
   const highlights = [
     "USA-wide Indian catering services",
@@ -25,7 +25,7 @@ const WhyChooseTabla = () => {
           </h2>
           <p className="text-gray-700 text-base sm:text-lg lg:text-xl leading-relaxed px-2 sm:px-4">
             Trusted nationwide by families, wedding planners, and corporate teams,{' '}
-            <span className="font-bold text-gray-900">Tabla</span> is known for delivering authentic Indian catering services at scale — from intimate dinners to 1,000+ guest events. Whether you&apos;re hosting in Orlando, Tampa, Miami, Dallas, Chicago, or anywhere in the USA, our catering team brings restaurant-quality Indian cuisine directly to your venue.
+            <span className="font-bold text-gray-900">Tabla</span> is known for delivering authentic Indian catering services at scale — from intimate dinners to 1,000+ guest events. Whether you&apos;re hosting in Orlando, Miami, Tampa, Gainesville, Jacksonville, Daytona Beach, Fort Lauderdale, Oviedo, Winter Park, Lake Nona, Clermont, Kissimmee, or anywhere in the USA, our catering team brings restaurant-quality Indian cuisine directly to your venue.
           </p>
         </div>
 
@@ -38,12 +38,12 @@ const WhyChooseTabla = () => {
             {/* open */}
             {/* Main Image Container */}
             <div className="relative z-10 w-full">
-              <img 
+              <img
                 src="/shared/ADpage/2.webp"
-                alt="Indian Wedding Catering" 
+                alt="Indian Wedding Catering"
                 className="rounded-2xl sm:rounded-3xl shadow-2xl w-full h-64 sm:h-96 lg:h-[500px] xl:h-[600px] object-cover"
               />
-              
+
               {/* Stats Badge - Repositioned for mobile */}
               <div className="absolute bottom-4 left-4 sm:bottom-6 sm:-left-4 lg:bottom-10 lg:-left-6 bg-white p-3 sm:p-4 lg:p-5 rounded-xl sm:rounded-2xl shadow-2xl flex items-center gap-3 sm:gap-4 border border-gray-100 z-30 max-w-[calc(100%-2rem)] sm:max-w-none">
                 <div className="bg-orange-100 p-2 sm:p-3 rounded-lg sm:rounded-xl flex-shrink-0">
@@ -62,8 +62,8 @@ const WhyChooseTabla = () => {
             {/* Location Banner */}
             <div className="mb-6 sm:mb-8 lg:mb-10 p-4 sm:p-5 bg-white rounded-xl sm:rounded-2xl border-l-4 border-blue-600 flex gap-3 sm:gap-4 items-start sm:items-center shadow-md">
               <MapPin className="text-blue-600 flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 mt-0.5 sm:mt-0" />
-              <p className="text-gray-800 font-medium text-sm sm:text-base lg:text-lg leading-snug">
-                Serving <span className="text-red-800 font-bold">Orlando, Tampa, Miami, Dallas, Chicago,</span> or anywhere in the USA.Our catering team brings restaurant-quality Indian cuisine directly to your venue. 
+              <p className="text-gray-800 font-medium text-sm sm:text-base lg:text-md leading-snug">
+                Serving <span className="text-red-800 font-bold">Orlando, Miami, Tampa, Gainesville, Jacksonville, Daytona Beach, Fort Lauderdale, Oviedo, Winter Park, Lake Nona, Clermont, Kissimmee</span> or anywhere in the USA. Our catering team brings restaurant-quality Indian cuisine directly to your venue.
               </p>
             </div>
 
@@ -81,7 +81,7 @@ const WhyChooseTabla = () => {
 
             {/* CTA Button */}
             <div className="pt-6 sm:pt-8 border-t border-gray-200">
-              <button 
+              <button
                 onClick={() => setShowForm(true)}
                 className="w-full sm:w-auto bg-red-800 hover:bg-red-900 text-white px-6 sm:px-8 lg:px-12 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg lg:text-xl flex items-center justify-center gap-3 sm:gap-4 transition-all duration-300 cursor-pointer shadow-xl hover:shadow-2xl hover:-translate-y-1 group mx-auto"
               >
@@ -98,26 +98,26 @@ const WhyChooseTabla = () => {
         {showForm && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             {/* Backdrop */}
-            <div 
+            <div
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setShowForm(false)}
             ></div>
-            
+
             {/* Modal Content */}
             <div className="relative bg-white rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto z-10">
               {/* Close Button */}
-              <button 
+              <button
                 onClick={() => setShowForm(false)}
                 className="absolute top-1 right-2 sm:top-6 sm:right-6 p-2 hover:bg-gray-100 rounded-full transition-colors z-20 bg-white shadow-md"
                 aria-label="Close form"
               >
                 <X className="w-6 h-6 sm:w-8 sm:h-8 text-red-800" />
               </button>
-            <div className='p-5'>
-            <Form/>
+              <div className='p-5'>
+                <Form />
+              </div>
             </div>
-            </div>
-         
+
           </div>
         )}
       </div>

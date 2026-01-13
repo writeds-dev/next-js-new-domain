@@ -2502,8 +2502,348 @@ const schemas = [
       ]
 
     }
-  }
+  },
 
+  {
+    url: "/locations/indian-food-catering-fort-worth",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [{
+
+        "@type": "Question",
+
+        "name": "What Indian catering services do you offer in Fort Worth?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We provide full catering services, including weddings, corporate events, private gatherings, brunches, and breakfast catering. Our menus are flexible and designed to scale for events of all sizes."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can I customize my catering menu?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. All Tabla catering menus are customizable. Our team works with you to tailor dishes, portions, and selections based on your event type and guest preferences."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer breakfast and lunch catering in Fort Worth?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Absolutely. We offer breakfast catering, brunch catering, and lunch packages ideal for corporate meetings, daytime events, and celebrations."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you have grill catering services in Fort Worth?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our grill catering menu features tandoor-style grilled dishes that add bold flavor and variety to events, especially outdoor or celebratory gatherings."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer corporate catering for Fort Worth businesses?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Tabla provides professional corporate catering services in Fort Worth for offices, meetings, conferences, and company events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "How early should I book catering in Fort Worth?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We recommend booking as early as possible, especially for weddings and large events. Peak dates fill quickly to maintain quality and service standards."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer private catering for small parties?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our private catering services are perfect for intimate gatherings, family celebrations, and home events, with menus scaled to your guest count."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "What is the minimum number of guests required for Tabla catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Our catering service typically requires a minimum of 30 guests. This helps us maintain food quality and service standards for every event."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer North Indian catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, we specialize in North Indian catering, including popular dishes like butter chicken, paneer curries, dal makhani, naan, and biryani."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you provide South Indian catering services?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, Tabla offers South Indian catering with items such as dosa, idli, vada, sambhar, chutneys, and traditional South Indian meals."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer kebab catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, we provide a dedicated kebab catering menu featuring veg and non-veg kebabs, tikkas, and grilled appetizers, perfect for receptions and cocktail events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer Gujarati catering services?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, we provide Gujarati catering with authentic flavors, including traditional vegetarian dishes and sweets, ideal for weddings and cultural events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can you cater for Indian regional wedding lunches?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, we specialize in Indian regional wedding lunches, customized to regional tastes such as North Indian, South Indian, Gujarati, and fusion menus."
+
+        }
+
+      }]
+
+    },
+    website_schema: {
+
+      "@context": "https://schema.org/",
+
+      "@type": "WebSite",
+
+      "name": "Tabla Indian Catering in Fort Worth",
+
+      "url": "https://www.tablacatering.com/locations/indian-food-catering-fort-worth",
+
+      "potentialAction": {
+
+        "@type": "SearchAction",
+
+        "target": "https://www.tablacatering.com/locations/indian-food-catering-fort-worth{search_term_string}https://www.tablacatering.com/locations/indian-food-catering-fort-worth",
+
+        "query-input": "required name=search_term_string"
+
+      }
+
+    },
+    local_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "Restaurant",
+
+      "@id": "https://www.tablacatering.com/locations/indian-food-catering-fort-worth/#restaurant",
+
+      "name": "Tabla Indian Catering – Fort Worth",
+
+      "url": "https://www.tablacatering.com/locations/indian-food-catering-fort-worth",
+
+      "image": "https://www.tablacatering.com/shared/logo.webp",
+
+      "telephone": "+1 407-726-4020",
+
+      "servesCuisine": [
+
+        "Indian",
+
+        "North Indian",
+
+        "South Indian",
+
+        "Gujarati",
+
+        "Indian Fusion"
+
+      ],
+
+      "acceptsReservations": false,
+
+      "priceRange": "$$",
+
+      "address": {
+
+        "@type": "PostalAddress",
+
+        "addressLocality": "Fort Worth",
+
+        "addressRegion": "TX",
+
+        "addressCountry": "US"
+
+      },
+
+      "areaServed": {
+
+        "@type": "AdministrativeArea",
+
+        "name": "Fort Worth, TX",
+
+        "addressCountry": "US"
+
+      },
+
+      "hasOfferCatalog": {
+
+        "@type": "OfferCatalog",
+
+        "name": "Tabla Indian Catering Services",
+
+        "itemListElement": [
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Indian Wedding Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Indian Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Private Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Breakfast Catering Services"
+
+            }
+
+          }
+
+        ]
+
+      }
+
+    }
+  }
 
 ];
 

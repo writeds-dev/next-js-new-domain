@@ -55,13 +55,16 @@ const validationSchema = Yup.object({
 const WeddingEventForm = () => {
   const [formModalOpen, setFormModalOpen] = useState(false);
   const router = useRouter();
+  
   const handleOpenForm = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setFormModalOpen(true);
   };
+  
   const handleCloseForm = () => {
     setFormModalOpen(false);
   };
+
   const handleSubmit = async (
     values: FormValues,
     { setSubmitting }: FormikHelpers<FormValues>
@@ -105,7 +108,8 @@ const WeddingEventForm = () => {
       );
 
       setFormModalOpen(false);
-      router.push("/thankyou");
+      router.push(`/thankyoupdf`);
+      
     } catch (error) {
       console.error("Error sending email:", error);
     } finally {

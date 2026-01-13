@@ -7,7 +7,7 @@ export default async function NotFound() {
   return (
     <>
       <Header/>
-      <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-16">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center px-4 py-16 mt-20">
         <div className="text-center max-w-2xl mx-auto">
           <h1 className="text-6xl md:text-8xl font-bold text-red-800 mb-4">
             404

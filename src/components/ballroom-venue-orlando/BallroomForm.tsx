@@ -103,7 +103,7 @@ const BallroomForm = () => {
       );
 
       setFormModalOpen(false);
-      if (isBrowser) window.location.href = "/thankyou";
+      if (isBrowser) window.location.href =`/thankyoupdf?type=pdf&email=${encodeURIComponent(email)}`;
     } catch (err) {
       console.error(err);
     } finally {

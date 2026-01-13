@@ -95,7 +95,7 @@ export default function HeroBanner({ data }: HeroBannerProps) {
         </div>
 
         {/* The form area is on the right/bottom */}
-        <div className="lg:max-h-[720px] form-area min text-white py-10 text-center text-5xl lg:mt-35 mb-15 px-5">
+        <div className="lg:max-h-[720px] form-area min text-white text-center text-5xl lg:mt-35 mb-15">
           <Form />
         </div>
       </div>
