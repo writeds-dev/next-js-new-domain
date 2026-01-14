@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, MapPin, Users, X } from 'lucide-react';
-import Form from '@/shared/appForm';
+import Form from '@/shared/adForm';
 const WhyChooseTabla = () => {
   const [showForm, setShowForm] = useState(false);
 
@@ -19,7 +19,7 @@ const WhyChooseTabla = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Header Section */}
         <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-12 lg:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black text-gray-800 leading-tight mb-4 sm:mb-6 px-2">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-4xl font-black text-gray-800 leading-tight mb-4 sm:mb-6 px-2">
             Why Choose Tabla&apos;s{' '}
             <span className="text-red-800 block sm:inline mt-1 sm:mt-0">Indian Catering?</span>
           </h2>

@@ -8,7 +8,7 @@ import {
   Sparkles, 
   X 
 } from "lucide-react";
-import Form from "@/shared/appForm";
+import Form from "@/shared/adForm";
 
 export default function CustomizableCatering() {
   const [isFormOpen, setIsFormOpen] = useState(false);

@@ -1,9 +1,8 @@
 "use client";
 
-import Form from "@/shared/form";
+import Form from "@/shared/adForm";
 import "./index.scss";
 import Image from "next/image";
-import React from "react";
 import Link from "next/link";
 
 interface HeroBannerData {

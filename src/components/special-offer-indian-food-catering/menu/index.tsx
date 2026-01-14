@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { ArrowForward } from "@mui/icons-material";
-import MainForm from "@/shared/appForm";
+import Form from "@/shared/adForm";
 
 export default function Menu({ sections, subHeading }: any) {
   const [mainFormModalOpen, setMainFormModalOpen] = useState(false);
@@ -27,7 +27,7 @@ export default function Menu({ sections, subHeading }: any) {
       {/* Header Section - Centered Headline */}
       <div className="max-w-7xl mx-auto px-6 mb-16 text-center">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-gray-900 leading-tight">
+          <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-gray-900 leading-tight">
             A World of Flavors, <span className="text-red-800">Crafted</span> for Every Event
           </h2>
           <p className="text-gray-500 mt-4 text-lg md:text-xl font-medium">
@@ -69,7 +69,7 @@ export default function Menu({ sections, subHeading }: any) {
                     {section.title}
                   </h3>
                   
-                  <p className="text-gray-200 text-sm line-clamp-4 mb-4">
+                  <p className="text-gray-200 text-sm line-clamp-6 mb-4">
                      {section.description}
                   </p>
                 </div>
@@ -114,7 +114,7 @@ const MainFormModal = ({ open, handleClose }: any) => (
         <IconButton onClick={handleClose} size="small"><CloseIcon className="text-white" /></IconButton>
      </Box>
      <DialogContent sx={{ py: 4, backgroundColor: '#fff' }}>
-        <MainForm />
+        <Form />
      </DialogContent>
   </Dialog>
 );

@@ -1,7 +1,7 @@
 "use client"
-import React, { useState } from "react";
+import  { useState } from "react";
 import { X, Menu, ArrowUpRight } from "lucide-react";
-import Form from "@/shared/appForm";
+import Form from "@/shared/adForm";
 
 export interface ServiceData {
   title?: string;
