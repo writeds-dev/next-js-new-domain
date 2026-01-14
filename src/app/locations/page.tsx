@@ -92,6 +92,10 @@ export default function Locations() {
                                                 <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2 flex gap-2 items-center"><IoLocationOutline className="text-red-800 min-w-5" />Minnesota</h3>
                                                 <ul className="space-y-1">
                                                       <li className="relative ps-7"><Link href="/locations/indian-food-catering-eden-prairie" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Eden Prairies</Link></li>
+                                                      <li className="relative ps-7"><Link href="/locations/indian-catering-fort-lauderdale" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Fort Lauderdale</Link></li>
+                                                      <li className="relative ps-7"><Link href="/locations/indian-food-catering-fort-worth" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Fort Worth</Link></li>
+                                                        <li className="relative ps-7"><Link href="/locations/indian-catering-petersburg" className="text-gray-800 dark:text-gray-300 hover:underline hover:text-red-800 transition"><HiArrowLongRight className="absolute left-0 top-1" />Petersburg</Link></li>
+                                             
                                                 </ul>
                                           </div>  */}
 
