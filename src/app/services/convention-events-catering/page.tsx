@@ -10,6 +10,10 @@ import ConventionEventForm from "@/components/convention-events-catering/page";
 export const metadata: Metadata = {
   title: "Professional Convention & Event Catering in Orlando, Miami, Tampa & Atlanta",
   description: `Professional convention and event catering in Orlando, Miami, Tampa & Atlanta by Tabla. Customized menus and seamless service for conferences & corporate events.`,
+    alternates: {
+    canonical:
+      "https://www.tablacatering.com/services/convention-events-catering",
+  },
   keywords: [
     "Convention catering services",
     "Corporate event catering",

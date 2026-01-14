@@ -93,6 +93,10 @@ export default function Contactus() {
 export const metadata: Metadata = {
   title: "Contact Tabla Catering Experts",
   description: `Have questions or want to book catering? Contact Tabla Catering today! Our team is ready to help plan your next event with delicious Indian cuisine.`,
+    alternates: {
+    canonical:
+      "https://www.tablacatering.com/contactus",
+  },
   keywords: [
     "catering service address",
     "Get in touch with Tabla Catering",

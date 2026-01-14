@@ -372,6 +372,10 @@ export default function PricingPage() {
 export const metadata: Metadata = {
   title: "Catering Packages & Pricing | Tabla Catering",
   description: `Explore affordable catering packages at Tabla Catering. Get transparent pricing for weddings, corporate events, and private functions tailored to your needs.`,
+     alternates: {
+    canonical:
+      "https://www.tablacatering.com/catering-packages",
+  },
   keywords: [
     "catering packages",
     "catering services prices",

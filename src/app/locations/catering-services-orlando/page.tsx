@@ -213,7 +213,7 @@ export const metadata: Metadata = {
   title: "Full-Service Catering in Orlando | Tabla Indian Catering",
   description:
     "Experience premium full-service catering in Orlando with Tabla Indian Catering. From weddings to parties and corporate events, enjoy authentic flavors and excellent service.",
-  keywords: [
+    keywords: [
     "Indian catering Orlando",
     "Wedding catering Orlando",
     "Breakfast catering Orlando",
@@ -226,13 +226,13 @@ export const metadata: Metadata = {
     "Event catering services Orlando",
   ],
   alternates: {
-    canonical: "https://www.tablacatering.com/locations/full-service-catering-orlando",
+    canonical: "https://www.tablacatering.com/locations/catering-services-orlando",
   },
   openGraph: {
     title: "Full-Service Catering in Orlando | Tabla Indian Catering",
     description:
       "Experience premium full-service catering in Orlando with Tabla Indian Catering. From weddings to parties and corporate events, enjoy authentic flavors and excellent service.",
-    url: "https://www.tablacatering.com/locations/full-service-catering-orlando",
+    url: "https://www.tablacatering.com/locations/catering-services-orlando",
     siteName: "Tabla Indian Catering",
     images: [
       {

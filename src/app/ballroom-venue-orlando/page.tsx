@@ -11,6 +11,10 @@ import AboutReadMore from "@/components/ballroom-venue-orlando/AboutReadMore";
 export const metadata: Metadata = {
   title: 'Ballroom in Orlando | Wedding Reception Venue - Tabla Catering',
   description: `Host your dream event at Tabla Catering’s Orlando ballroom. Perfect for wedding receptions, parties, and private events. Elegant space, delicious cuisine, and more!`,
+    alternates: {
+    canonical:
+      "https://www.tablacatering.com/ballroom-venue-orlando",
+  },
   keywords: ["ballroom in Orlando", "wedding reception venue", "Orlando event venue", "banquet hall Orlando", "ballroom rental Orlando", "wedding venues Orlando", "Tabla Catering", "Indian catering Orlando", "private event space Orlando", "party venue Orlando", "event catering Orlando"],
   authors: [{ name: 'Tabla', url: 'https://www.tablafranchise.com' }],
 };
