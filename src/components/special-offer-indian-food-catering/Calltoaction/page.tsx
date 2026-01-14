@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ArrowRight, X } from "lucide-react";
-import Form from "@/shared/appForm";
+import Form from "@/shared/adForm";
 export default function EventCTA() {
     const [isFormOpen, setIsFormOpen] = useState(false);
 
@@ -20,7 +20,7 @@ export default function EventCTA() {
                 <span className="inline-block mb-4 sm:mb-5 md:mb-6 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/10 text-black dark:text-white text-xs sm:text-sm font-semibold border border-yellow-300/50 uppercase tracking-wider">
                     Exclusive Service
                 </span>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-gray dark:text-white mb-3 sm:mb-4 leading-tight px-2 sm:px-0">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-4xl font-extrabold text-gray dark:text-white mb-3 sm:mb-4 leading-tight px-2 sm:px-0">
                     Make Your Event <span className="text-red-800 drop-shadow-lg">Effortless</span>
                     <br className="hidden sm:block" /> and Truly Exceptional
                 </h2>
@@ -29,7 +29,7 @@ export default function EventCTA() {
                     onClick={handleOpenForm}
                     className="inline-flex items-center justify-center gap-2 sm:gap-3 
                                 bg-red-800 text-white mb-8 sm:mb-10 
-                                px-8 sm:px-12 md:px-16 lg:px-20 py-3.5 sm:py-4 md:py-5 text-sm sm:text-base md:text-lg lg:text-xl font-bold
+                                px-8 sm:px-12 md:px-16 lg:px-20 py-3.5 sm:py-4 md:py-5 text-sm sm:text-base md:text-lg lg:text-md font-bold
                                 rounded-full cursor-pointer
                                 transition-all duration-300 
                                 hover:bg-red-700 hover:shadow-yellow-500/60 hover:scale-[1.05]

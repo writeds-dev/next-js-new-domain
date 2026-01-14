@@ -1,7 +1,7 @@
 "use client";
 import React, {useState, TouchEvent } from 'react'; 
 import { ChevronLeft, ChevronRight, X, Menu } from 'lucide-react';
-import Form from '@/shared/appForm';
+import Form from '@/shared/adForm';
 
 interface Testimonial {
   quote: string;

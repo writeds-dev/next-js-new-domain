@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MapPin, Globe, X } from "lucide-react";
-import Form from "@/shared/appForm";
+import Form from "@/shared/adForm";
 
 export default function NationwideCateringAlt() {
   const [openForm, setOpenForm] = useState(false);
@@ -13,9 +13,9 @@ export default function NationwideCateringAlt() {
         
         {/* Header Section */}
         <div className="max-w-3xl mb-10 sm:mb-12 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-tight sm:leading-[1.1]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl font-black text-gray-900 tracking-tight leading-tight sm:leading-[1.1]">
             Nationwide <span className="text-red-700">Indian Restaurant</span> <br />
-            Catering <span className="text-gray-900 text-2xl sm:text-3xl md:text-5xl lg:text-6xl">USA-Wide</span>
+            Catering <span className="text-gray-900 text-2xl sm:text-3xl md:text-5xl lg:text-4xl">USA-Wide</span>
           </h2>
           <p className="mt-4 sm:mt-5 md:mt-6 text-base sm:text-lg md:text-xl text-gray-600 font-medium leading-relaxed">
             From Florida to major U.S. cities, Tabla Catering delivers authentic 
@@ -36,7 +36,7 @@ export default function NationwideCateringAlt() {
               {
                 icon: <Globe className="text-red-700 w-5 h-5 sm:w-6 sm:h-6" />,
                 title: "Major Cities",
-                desc: "Dallas, Chicago, and other major metropolitan areas across the U.S."
+                desc: "Fort Worth, Schaumburg, Richmond, Eden Prairie ,The Colony and other major metropolitan areas across the U.S."
               },
             ].map((item, i) => (
               <div 

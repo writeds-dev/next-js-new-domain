@@ -129,11 +129,11 @@ const menuData = {
       title: "North Indian Classics",
       buttonLabel: "View North Indian Catering Options ",
       description: [
-  "Rich, indulgent flavors crafted for true celebration dining",
-"Signature classics like Butter Chicken and Dal Makhani",
-"Freshly baked naan served hot from the tandoor",
-"A selection of authentic tandoori specialties",
-"A preferred menu choice for weddings and corporate galas"
+  "Rich, indulgent flavors crafted for true celebration dining. ",
+"Signature classics like Butter Chicken and Dal Makhani. ",
+"Freshly baked naan served hot from the tandoor. ",
+"A selection of authentic tandoori specialties. ",
+"A preferred menu choice for weddings and corporate galas. "
       ],
       bgClass: "pink-area",
       bgBoxClass: "cat-left-img",
@@ -153,11 +153,11 @@ const menuData = {
       title: "South Indian Specialties",
       buttonLabel: "Explore South Indian Catering ",
       description: [
-"Light, flavorful, and comforting",
-"Featuring dosas, idlis, and vadas",
-"Served with traditional sambars and fresh chutneys",
-"Perfect for brunch catering and corporate lunches",
-"An ideal choice for health-conscious events"
+"Light, flavorful, and comforting. ",
+"Featuring dosas, idlis, and vadas. ",
+"Served with traditional sambars and fresh chutneys. ",
+"Perfect for brunch catering and corporate lunches. ",
+"An ideal choice for health-conscious events. "
       ],
       bgClass: "green-area",
       bgBoxClass: "cat-right-img",
@@ -176,9 +176,9 @@ const menuData = {
       title: "Indo-Chinese Favorites ",
       buttonLabel: "See Indo-Chinese Menu ",
       description: [
- "Bold, crowd-pleasing dishes like Chili Paneer, Manchurian, and Hakka Noodles",
-"Ideal for cocktail receptions and conventions",
-"Perfect for events that call for high-energy flavors"
+ "Bold, crowd-pleasing dishes like Chili Paneer, Manchurian, and Hakka Noodles. ",
+"Ideal for cocktail receptions and conventions. ",
+"Perfect for events that call for high-energy flavors. "
       ],
       bgClass: "green-area",
       bgBoxClass: "cat-right-img",
@@ -197,10 +197,10 @@ const menuData = {
       title: "Fusion & Contemporary Creations",
       buttonLabel: "Request the Fusion Catering Menu",
       description: [
-"Modern Indian cuisine with a global twist",
-"Thoughtfully designed for upscale corporate events",
-"Perfect for destination weddings and premium celebrations",
-"An unforgettable experience for hosts who want something truly distinctive"
+"Modern Indian cuisine with a global twist. ",
+"Thoughtfully designed for upscale corporate events. ",
+"Perfect for destination weddings and premium celebrations. ",
+"An unforgettable experience for hosts who want something truly distinctive. "
       ],
       bgClass: "pink-area",
       bgBoxClass: "cat-left-img",
