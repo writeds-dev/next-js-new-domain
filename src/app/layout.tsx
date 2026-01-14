@@ -2843,7 +2843,539 @@ const schemas = [
       }
 
     }
-  }
+  },
+
+   {
+    url: "/locations/indian-catering-fort-lauderdale",
+    faq_schema: { 
+
+  "@context": "https://schema.org", 
+
+  "@type": "FAQPage", 
+
+  "mainEntity": [{ 
+
+    "@type": "Question", 
+
+    "name": "What catering services do you offer in Fort Lauderdale?", 
+
+    "acceptedAnswer": { 
+
+      "@type": "Answer", 
+
+      "text": "We offer full catering services in Fort Lauderdale, including wedding catering, corporate catering, private events, breakfast and lunch catering, and grill-based menus for a wide range of occasions." 
+
+    } 
+
+  },{ 
+
+    "@type": "Question", 
+
+    "name": "Can I customize my catering menu?", 
+
+    "acceptedAnswer": { 
+
+      "@type": "Answer", 
+
+      "text": "Yes. Tabla provides fully customizable catering packages, allowing you to tailor dishes, portion sizes, and menu styles to suit your event and guest preferences" 
+
+    } 
+
+  },{ 
+
+    "@type": "Question", 
+
+    "name": "Do you offer breakfast and lunch catering in Fort Lauderdale?", 
+
+    "acceptedAnswer": { 
+
+      "@type": "Answer", 
+
+      "text": "Absolutely. Our breakfast and lunch catering packages are ideal for offices, meetings, and daytime events, offering flavorful options that are convenient and satisfying." 
+
+    } 
+
+  },{ 
+
+    "@type": "Question", 
+
+    "name": "Do you have grill catering services in Fort Lauderdale?", 
+
+    "acceptedAnswer": { 
+
+      "@type": "Answer", 
+
+      "text": "Yes. We offer grill catering menus featuring tandoor-inspired dishes that are perfect for weddings, outdoor events, and celebrations that call for bold flavors." 
+
+    } 
+
+  },{ 
+
+    "@type": "Question", 
+
+    "name": "Do you offer corporate catering for Fort Lauderdale businesses?", 
+
+    "acceptedAnswer": { 
+
+      "@type": "Answer", 
+
+      "text": "Yes. Tabla is a trusted choice for corporate caterers in Fort Lauderdale, providing professional service, timely delivery, and menus suitable for diverse teams." 
+
+    } 
+
+  },{ 
+
+    "@type": "Question", 
+
+    "name": "How early should I book catering in Fort Lauderdale?", 
+
+    "acceptedAnswer": { 
+
+      "@type": "Answer", 
+
+      "text": "We recommend booking as early as possible, especially for weddings and peak dates, to ensure availability and allow time for menu planning." 
+
+    } 
+
+  },{ 
+
+    "@type": "Question", 
+
+    "name": "Do you offer private catering for small parties?", 
+
+    "acceptedAnswer": { 
+
+      "@type": "Answer", 
+
+      "text": "Yes. Our private catering services are ideal for small gatherings, family celebrations, and intimate events where quality and presentation matter." 
+
+    } 
+
+  }] 
+
+} ,
+    website_schema: { 
+
+  "@context": "https://schema.org/", 
+
+  "@type": "WebSite", 
+
+  "name": "Tabla Indian Catering in Fort Lauderdale", 
+
+  "url": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale", 
+
+  "potentialAction": { 
+
+    "@type": "SearchAction", 
+
+    "target": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale{search_term_string}https://www.tablacatering.com/locations/indian-catering-fort-lauderdale", 
+
+    "query-input": "required name=search_term_string" 
+
+  } 
+
+} ,
+    local_schema: { 
+
+  "@context": "https://schema.org", 
+
+  "@type": "Restaurant", 
+
+  "@id": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale/#restaurant", 
+
+  "name": "Tabla Indian Catering in Fort Lauderdale", 
+
+  "url": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale", 
+
+  "image": "https://www.tablacatering.com/shared/logo.webp", 
+
+  "telephone": "+1 407-726-4020", 
+
+  "servesCuisine": [ 
+
+    "Indian", 
+
+    "North Indian", 
+
+    "South Indian", 
+
+    "Gujarati", 
+
+    "Indian Fusion" 
+
+  ], 
+
+  "acceptsReservations": false, 
+
+  "priceRange": "$$", 
+
+  "address": { 
+
+    "@type": "PostalAddress", 
+
+    "addressLocality": "Fort Lauderdale", 
+
+    "addressRegion": "FL", 
+
+    "addressCountry": "US" 
+
+  }, 
+
+  "areaServed": { 
+
+    "@type": "AdministrativeArea", 
+
+    "name": "Fort Lauderdale, FL", 
+
+    "addressCountry": "US" 
+
+  }, 
+
+  "hasOfferCatalog": { 
+
+    "@type": "OfferCatalog", 
+
+    "name": "Tabla Indian Catering Services", 
+
+    "itemListElement": [ 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Indian Wedding Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Indian Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Private Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Breakfast Catering Services" 
+
+        } 
+
+      } 
+
+    ] 
+
+  } 
+
+} 
+  },
+
+    {
+    url: "/locations/indian-catering-petersburg",
+    faq_schema: { 
+
+  "@context": "https://schema.org", 
+
+  "@type": "Restaurant", 
+
+  "@id": "https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+
+  "name": " Indian Catering in Petersburg", 
+
+  "url": " https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+
+  "image": "https://www.tablacatering.com/shared/logo.webp", 
+
+  "telephone": "+1 407-726-4020", 
+
+  "servesCuisine": [ 
+
+    "Indian", 
+
+    "North Indian", 
+
+    "South Indian", 
+
+    "Gujarati", 
+
+    "Indian Fusion" 
+
+  ], 
+
+  "acceptsReservations": false, 
+
+  "priceRange": "$$", 
+
+  "address": { 
+
+    "@type": "PostalAddress", 
+
+    "addressLocality": "Petersburg", 
+
+    "addressRegion": "FL", 
+
+    "addressCountry": "US" 
+
+  }, 
+
+  "areaServed": { 
+
+    "@type": "AdministrativeArea", 
+
+    "name": " Petersburg, FL", 
+
+    "addressCountry": "US" 
+
+  }, 
+
+  "hasOfferCatalog": { 
+
+    "@type": "OfferCatalog", 
+
+    "name": "Tabla Indian Catering Services", 
+
+    "itemListElement": [ 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Indian Wedding Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Indian Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Private Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Breakfast Catering Services" 
+
+        } 
+
+      } 
+
+    ] 
+
+  } 
+
+},
+    website_schema: { 
+
+  "@context": "https://schema.org/", 
+
+  "@type": "WebSite", 
+
+  "name": "Indian Food Catering in Petersburg, FL", 
+
+  "url": "https://www.tablacatering.com/locations/indian-catering-petersburg", 
+
+  "potentialAction": { 
+
+    "@type": "SearchAction", 
+
+    "target": "https://www.tablacatering.com/locations/indian-catering-petersburg{search_term_string}https://www.tablacatering.com/locations/indian-catering-petersburg", 
+
+    "query-input": "required name=search_term_string" 
+
+  } 
+
+},
+    local_schema: { 
+
+  "@context": "https://schema.org", 
+
+  "@type": "Restaurant", 
+
+  "@id": "https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+
+  "name": " Indian Catering in Petersburg", 
+
+  "url": " https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+
+  "image": "https://www.tablacatering.com/shared/logo.webp", 
+
+  "telephone": "+1 407-726-4020", 
+
+  "servesCuisine": [ 
+
+    "Indian", 
+
+    "North Indian", 
+
+    "South Indian", 
+
+    "Gujarati", 
+
+    "Indian Fusion" 
+
+  ], 
+
+  "acceptsReservations": false, 
+
+  "priceRange": "$$", 
+
+  "address": { 
+
+    "@type": "PostalAddress", 
+
+    "addressLocality": "Petersburg", 
+
+    "addressRegion": "FL", 
+
+    "addressCountry": "US" 
+
+  }, 
+
+  "areaServed": { 
+
+    "@type": "AdministrativeArea", 
+
+    "name": " Petersburg, FL", 
+
+    "addressCountry": "US" 
+
+  }, 
+
+  "hasOfferCatalog": { 
+
+    "@type": "OfferCatalog", 
+
+    "name": "Tabla Indian Catering Services", 
+
+    "itemListElement": [ 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Indian Wedding Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Indian Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Private Catering Services" 
+
+        } 
+
+      }, 
+
+      { 
+
+        "@type": "Offer", 
+
+        "itemOffered": { 
+
+          "@type": "Service", 
+
+          "name": "Breakfast Catering Services" 
+
+        } 
+
+      } 
+
+    ] 
+
+  } 
+
+}  
+  },
 
 ];
 

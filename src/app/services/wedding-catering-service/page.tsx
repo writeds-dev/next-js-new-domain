@@ -11,20 +11,20 @@ import Sangeet from "@/components/sangeet";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Wedding Catering Service | Premium Indian Wedding Caterers USA",
+  title: "Top Indian Wedding Catering in Orlando, FL | Tabla Catering",
   description:
-    "Explore premium Indian wedding catering across the USA. Tabla Catering offers elegant menus, professional service, and unforgettable flavors for weddings nationwide.",
+    "Experience top Indian wedding catering in Orlando, FL with Tabla Catering. Delicious, authentic Indian cuisine, perfect for weddings, events, and special occasions.",
 
   alternates: {
     canonical:
       "https://www.tablacatering.com/services/wedding-catering-service",
   },
   keywords: [
-    "Indian wedding catering",
-    "wedding caterers",
-    "indian wedding services",
-    "best wedding catering in usa",
-    "Indian wedding vendors",
+    "Indian wedding catering", 
+    "Indian wedding caterers", 
+    "Indian wedding catering services", 
+    "best Indian wedding catering in usa", 
+    "Indian wedding vendors"
   ],
   authors: [{ name: "Tabla", url: "https://www.tablacatering.com" }],
 
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     siteName: "Tabla Catering",
     locale: "en_US",
     title:
-      "Wedding Catering Service | Premium Indian Wedding Caterers USA",
+      "Top Indian Wedding Catering in Orlando, FL | Tabla Catering",
     description:
-      "Explore premium Indian wedding catering across the USA. Tabla Catering offers elegant menus, professional service, and unforgettable flavors for weddings nationwide.",
+      "Experience top Indian wedding catering in Orlando, FL with Tabla Catering. Delicious, authentic Indian cuisine, perfect for weddings, events, and special occasions.",
     url: "https://www.tablacatering.com/services/wedding-catering-service",
     images: [
       {
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Wedding Catering Service | Premium Indian Wedding Caterers USA",
+      "Top Indian Wedding Catering in Orlando, FL | Tabla Catering",
     description:
-      "Explore premium Indian wedding catering across the USA. Tabla Catering offers elegant menus, professional service, and unforgettable flavors for weddings nationwide.",
+      "Experience top Indian wedding catering in Orlando, FL with Tabla Catering. Delicious, authentic Indian cuisine, perfect for weddings, events, and special occasions.",
     images: [
       "https://www.tablacatering.com/assets/images/wedding-catering-hero.jpg",
     ],
@@ -169,10 +169,10 @@ const ServicesPage = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent flex items-end lg:pb-20 pb-10 px-4 md:px-20">
           <div className="max-w-6xl mx-auto text-white text-center">
             <h1 className="text-2xl md:text-4xl font-bold mb-2">
-              Wedding Catering
+               Indian Wedding Catering
             </h1>
             <p className="text-gray-300 text-sm md:text-base">
-              <span className="text-white">Home</span> / Wedding Catering
+              <span className="text-white">Home</span> /  Wedding Catering
               Service
             </p>
           </div>
