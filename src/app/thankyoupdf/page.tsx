@@ -150,7 +150,7 @@ export default function ThankYou() {
         {/* =========================================================
             RIGHT SIDE – Clean, White, Textured Content
            ========================================================= */}
-        <div className="relative flex items-center justify-center p-6 lg:p-16 bg-white overflow-hidden">
+        <div className="relative flex items-center justify-center p-10 lg:p-16 bg-white overflow-hidden">
           
           {/* Subtle Paper Texture Background */}
           <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:16px_16px]" />
@@ -165,7 +165,7 @@ export default function ThankYou() {
             className="w-full max-w-lg text-center z-10 relative"
           >
             {/* 1. Refined Success Icon */}
-            <div className="flex justify-center mb-10">
+            <div className="flex justify-center py-5 mb-10">
               <motion.div 
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
