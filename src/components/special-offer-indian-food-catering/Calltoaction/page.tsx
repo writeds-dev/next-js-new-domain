@@ -51,7 +51,7 @@ export default function EventCTA() {
                 </div>
 
                 {/* Headline */}
-                <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-stone-900 mb-6 leading-[1.1] tracking-tight">
+                <h2 className="text-2xl sm:text-xl md:text-4xl font-extrabold text-stone-900 mb-6 leading-[1.1] tracking-tight">
                     Make Your Event <br className="hidden sm:block" />
                     <span className="font-serif  font-light text-red-800">Effortless</span> & Exceptional
                 </h2>
@@ -65,7 +65,7 @@ export default function EventCTA() {
                     onClick={handleOpenForm}
                     className="group relative inline-flex items-center justify-center gap-3 
                                bg-red-900 text-white 
-                               px-10 py-5 text-lg font-semibold tracking-wide
+                               px-10 py-5 text-md font-semibold tracking-wide
                                rounded-full cursor-pointer
                                transition-all duration-300 
                                hover:bg-red-800 hover:shadow-xl hover:shadow-red-900/20 hover:-translate-y-1"

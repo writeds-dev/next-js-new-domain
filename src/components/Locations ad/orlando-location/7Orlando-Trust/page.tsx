@@ -47,7 +47,7 @@ const Trust = () => {
             <span className="text-red-800 text-sm font-bold tracking-[0.2em] uppercase">The Tabla Difference</span>
           </div>
           
-          <h2 className="text-2xl lg:text-7xl text-zinc-900 font-serif leading-[1.1] mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-5xl text-zinc-900 font-serif leading-[1.1] mb-12">
             Why Clients Trust  
             <span className=" text-zinc-500"> Tabla Orlando</span>
           </h2>
@@ -76,7 +76,7 @@ const Trust = () => {
               onClick={() => setIsModalOpen(true)}
               className="group flex items-center gap-4 bg-zinc-900 text-white px-10 py-5 rounded-full hover:bg-red-800 transition-all duration-300 shadow-xl hover:-translate-y-1"
             >
-              <span className="font-bold  tracking-wide text-xs sm:text-sm md:text-2xl lg:text-lg">Speak With a Catering Specialist </span>
+              <span className="font-bold  tracking-wide text-xs sm:text-sm md:text-md lg:text-lg">Speak With a Catering Specialist </span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
             </button>
             <p className="text-zinc-500 text-sm max-w-[200px] leading-relaxed">

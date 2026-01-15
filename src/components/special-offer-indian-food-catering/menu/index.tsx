@@ -121,12 +121,8 @@ export default function MenuModern({ sections, subHeading }: any) {
         }}
       >
         <div className="flex flex-col md:flex-row bg-white">
-            {/* Left side styling for modal (Optional visual appeal) */}
             <div className="hidden md:flex md:w-1/3 bg-gray-900 p-8 flex-col justify-between text-white relative overflow-hidden">
-                <div className="relative z-10">
-                    <h3 className="text-2xl font-bold mb-2">Let's Talk Food</h3>
-                    <p className="text-gray-400 text-sm">Fill out the details and our catering experts will get back to you shortly.</p>
-                </div>
+              
                 {/* Abstract decorative circle */}
                 <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-red-800 rounded-full opacity-20 blur-3xl"></div>
             </div>

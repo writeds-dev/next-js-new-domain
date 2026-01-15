@@ -7,7 +7,7 @@ const RoyalOfferPageWithImage = () => {
   const cateringImageUrl = "/shared/ballroom/perfects-ocassions.webp";
 
   return (
-    <section className="w-full min-h-screen bg-black flex items-center justify-center p-6 md:p-12 font-sans relative">
+    <section className="w-full min-h-screen bg-white flex items-center justify-center p-6 md:p-12 font-sans relative">
       <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         
         {/* Left Image Section */}
@@ -37,7 +37,7 @@ const RoyalOfferPageWithImage = () => {
 
           {/* Heading with Doodle */}
           <div className="relative">
-            <h2 className="text-2xl md:text-4xl font-black text-white leading-tight z-10 relative">
+            <h2 className="text-2xl md:text-4xl font-black text-black leading-tight z-10 relative">
               "The Royal Jashan" Offer.
             </h2>
             <svg 
@@ -53,10 +53,10 @@ const RoyalOfferPageWithImage = () => {
 
           {/* Main Paragraphs */}
           <div>
-            <p className="text-white text-xl font-bold leading-relaxed max-w-lg">
+            <p className="text-black text-xl font-bold leading-relaxed max-w-lg">
                 Bring our signature flavors to your event and save big.
             </p>
-            <p className="text-white text-lg font-medium leading-relaxed max-w-lg mt-2">
+            <p className="text-black text-lg font-medium leading-relaxed max-w-lg mt-2">
                 To redeem, mention <span className="font-bold">"Royal Jashan"</span> to our Catering Manager.
             </p>
           </div>

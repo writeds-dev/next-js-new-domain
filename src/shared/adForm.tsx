@@ -177,15 +177,15 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
             >
                 {!hideTitle && (
                     <Box sx={{ textAlign: 'center', mb: 2 }}>
-                        <Typography variant="h5" sx={{ fontWeight: 800, color: '#7f1d1d', textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>
-                            Request A Quote
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#7f1d1d', textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>
+                        Connect with your Catering Manager
                         </Typography>
-                        <Box sx={{ width: 60, height: 4, bgcolor: '#7f1d1d', mx: 'auto', borderRadius: 2 }} />
+                        <Box sx={{ width: 80, height: 4, bgcolor: '#7f1d1d', mx: 'auto', borderRadius: 2 }} />
                     </Box>
                 )}
 
                 {/* 3 Columns Grid */}
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1f' }, gap: 2 }}>
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr ' }, gap: 2 }}>
 
                     {/* Row 1 */}
                     <TextField sx={textFieldStyle} label="Name" fullWidth {...formik.getFieldProps("name")} error={formik.touched.name && !!formik.errors.name} helperText={formik.touched.name && formik.errors.name} />
@@ -238,28 +238,28 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                 </Box>
 
                 <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
-                    <Button
-                        disabled={isSubmitForm}
-                        type="submit"
-                        variant="contained"
-                        size="large"
-                        sx={{
-                            px: 6,
-                            py: 1.5,
-                            minWidth: '150px',
-                            fontSize: '1rem',
-                            fontWeight: '600',
-                            borderRadius: '30px',
-                            textTransform: 'uppercase',
-                            letterSpacing: '1px',
-                            backgroundColor: '#4d5c0a',
-                            '&:hover': { backgroundColor: '#3f4d08' },
-                            boxShadow: '0 10px 20px rgba(77, 92, 10, 0.2)'
-                        }}
-                    >
-                        {isSubmitForm ? 'Sending...' : 'Submit'}
-                    </Button>
-                </Box>
+    <Button
+        disabled={isSubmitForm}
+        type="submit"
+        variant="contained"
+        size="large"
+        sx={{
+            px: 6,
+            py: 1.5,
+            minWidth: '150px',
+            fontSize: '1rem',
+            fontWeight: '500',
+            borderRadius: '30px',
+            textTransform: 'none',
+            letterSpacing: '1px',
+            backgroundColor: '#4d5c0a',
+            '&:hover': { backgroundColor: '#3f4d08' },
+            boxShadow: '0 10px 20px rgba(77, 92, 10, 0.2)'
+        }}
+    >
+        {isSubmitForm ? 'Sending...' : 'Submit'}
+    </Button>
+</Box>
             </Box>
             {showSnackbar && <SnackbarAlert message="Submission Failed. Please try again." />}
         </LocalizationProvider>
