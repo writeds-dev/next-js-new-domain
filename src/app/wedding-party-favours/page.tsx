@@ -551,6 +551,10 @@ export default function PartyFavours() {
 export const metadata: Metadata = {
   title: "Wedding Party Favors & Gift Box Services | Tabla Catering",
   description: `Best, beautiful & personal wedding party favors and customizable gift boxes for brides, grooms, and guests by Tabla Catering - elegant & unforgettable.`,
+    alternates: {
+    canonical:
+      "https://www.tablacatering.com/wedding-party-favours",
+  },
   keywords: [],
   authors: [{ name: "Tabla", url: "https://www.tablafranchise.com" }],
 };

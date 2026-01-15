@@ -12,6 +12,10 @@ import RestaurantBuyoutForm from "@/components/restaurant-buyout/page";
 export const metadata: Metadata = {
   title: "Full Restaurant Buyout in Florida, USA | Tabla Catering",
   description: `Host your private event with a full restaurant buyout at Tabla Catering. Perfect for weddings, parties, or corporate events in Florida, USA. Reserve your space today!`,
+    alternates: {
+    canonical:
+      "https://www.tablacatering.com/services/restaurant-buyout",
+  },
   keywords: [
     "full restaurant buyout",
     "restaurant event space",

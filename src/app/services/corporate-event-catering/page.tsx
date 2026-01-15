@@ -12,6 +12,10 @@ import CorporateEventForm from "@/components/corporate-event-catering/page";
 export const metadata: Metadata = {
   title: "Professional Corporate Event Catering in Orlando, Miami, Tampa & Atlanta",
   description: `Tabla Catering provides professional corporate catering in Orlando, Miami, Tampa, Jacksonville & Atlanta for office lunches, meetings, conferences & events.`,
+  alternates: {
+    canonical:
+      "https://www.tablacatering.com/services/corporate-event-catering",
+  },
   keywords: [
     "catering for corporate events",
     "corporate lunch catering",
