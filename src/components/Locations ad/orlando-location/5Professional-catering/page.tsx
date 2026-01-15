@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react';
 import { Send, Utensils, Sparkles, CheckCircle2, Calendar, X } from 'lucide-react';
-import Form from '@/shared/appForm';
+import Form from '@/shared/adForm';
 
 const Professionalcatering = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,7 +35,7 @@ const Professionalcatering = () => {
         
         {/* Header Section */}
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+          <h2 className="text-xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
             Professional Indian Catering Near You <br className="hidden md:block" /> 
             <span className="text-red-800">Without the Hassle.</span>
           </h2>
@@ -51,7 +51,7 @@ const Professionalcatering = () => {
               <div className="bg-red-50 w-12 h-12 rounded-2xl flex items-center justify-center mb-6">
                 {step.icon}
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">{step.title}</h3>
+              <h3 className="text-md font-bold text-slate-900 mb-2">{step.title}</h3>
               <p className="text-slate-500 text-sm leading-relaxed">{step.desc}</p>
               
               {/* Connector for desktop */}
@@ -76,7 +76,7 @@ const Professionalcatering = () => {
           
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="w-full md:w-auto bg-red-800 text-white font-bold px-10 py-5 rounded-2xl hover:bg-red-900 transition-all transform hover:-translate-y-1 active:scale-95 shadow-lg shadow-red-900/20"
+            className="w-full md:w-auto bg-red-800 text-sm sm:text-xl md:text-xl lg:text-sm text-white font-bold px-10 py-5 rounded-2xl hover:bg-red-900 transition-all transform hover:-translate-y-1 active:scale-95 shadow-lg shadow-red-900/20"
           >
          Check Date Availability Now 
           </button>

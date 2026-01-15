@@ -1,64 +1,124 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowRight, X } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { ArrowRight, X, Star } from "lucide-react";
 import Form from "@/shared/adForm";
+
 export default function EventCTA() {
     const [isFormOpen, setIsFormOpen] = useState(false);
+    const [isVisible, setIsVisible] = useState(false);
 
-    const handleOpenForm = () => setIsFormOpen(true);
-    const handleCloseForm = () => setIsFormOpen(false);
+    // Simple fade-in effect on mount
+    useEffect(() => {
+        setIsVisible(true);
+    }, []);
+
+    const handleOpenForm = () => {
+        setIsFormOpen(true);
+        // Prevent background scrolling when modal is open
+        document.body.style.overflow = 'hidden';
+    };
+
+    const handleCloseForm = () => {
+        setIsFormOpen(false);
+        document.body.style.overflow = 'unset';
+    };
 
     return (
-        <section className="relative overflow-hidden py-8 sm:py-10 md:py-12 px-4 sm:px-6">
-            <div 
-                className="absolute inset-0 opacity-10" 
-            />
-            <div className="absolute" />
+        <section className="relative overflow-hidden py-20 px-4 sm:px-6 bg-stone-50">
+            {/* --- Background Decorative Elements --- */}
+            <div className="absolute inset-0 z-0">
+                {/* Subtle Radial Gradient */}
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-50/50 via-stone-50 to-stone-50" />
 
-            <div className="relative max-w-5xl mx-auto text-center">
-                <span className="inline-block mb-4 sm:mb-5 md:mb-6 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/10 text-black dark:text-white text-xs sm:text-sm font-semibold border border-yellow-300/50 uppercase tracking-wider">
-                    Exclusive Service
-                </span>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-4xl font-extrabold text-gray dark:text-white mb-3 sm:mb-4 leading-tight px-2 sm:px-0">
-                    Make Your Event <span className="text-red-800 drop-shadow-lg">Effortless</span>
-                    <br className="hidden sm:block" /> and Truly Exceptional
+                {/* Dot Pattern Overlay */}
+                <div className="absolute inset-0 opacity-[0.03]"
+                    style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }}
+                />
+            </div>
+
+            {/* decorative floating blur blobs */}
+            <div className="absolute top-10 left-10 w-64 h-64 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" />
+            <div className="absolute bottom-10 right-10 w-72 h-72 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-1000" />
+
+            {/* --- Main Content --- */}
+            <div className={`relative z-10 max-w-4xl mx-auto text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+
+                {/* Badge */}
+                <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white border border-stone-200 shadow-sm text-stone-600 text-xs sm:text-sm font-medium uppercase tracking-widest">
+                    <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                    <span>Premium Catering Service</span>
+                </div>
+
+                {/* Headline */}
+                <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-stone-900 mb-6 leading-[1.1] tracking-tight">
+                    Make Your Event <br className="hidden sm:block" />
+                    <span className="font-serif  font-light text-red-800">Effortless</span> & Exceptional
                 </h2>
-                
+
+                <p className="max-w-2xl mx-auto text-stone-500 text-lg mb-10 leading-relaxed">
+                    Experience culinary excellence tailored to your unique taste. From intimate gatherings to grand celebrations, we handle the details so you can enjoy the moment.
+                </p>
+
+                {/* CTA Button */}
                 <button
                     onClick={handleOpenForm}
-                    className="inline-flex items-center justify-center gap-2 sm:gap-3 
-                                bg-red-800 text-white mb-8 sm:mb-10 
-                                px-8 sm:px-12 md:px-16 lg:px-20 py-3.5 sm:py-4 md:py-5 text-sm sm:text-base md:text-lg lg:text-md font-bold
-                                rounded-full cursor-pointer
-                                transition-all duration-300 
-                                hover:bg-red-700 hover:shadow-yellow-500/60 hover:scale-[1.05]
-                                w-full sm:w-auto max-w-md sm:max-w-none mx-auto"
+                    className="group relative inline-flex items-center justify-center gap-3 
+                               bg-red-900 text-white 
+                               px-10 py-5 text-lg font-semibold tracking-wide
+                               rounded-full cursor-pointer
+                               transition-all duration-300 
+                               hover:bg-red-800 hover:shadow-xl hover:shadow-red-900/20 hover:-translate-y-1"
                 >
-                    <span className="text-center">Request Your Catering Quote</span>
-                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+                    <span>Request Your Quote</span>
+                    <span className="bg-white/20 rounded-full p-1 transition-transform duration-300 group-hover:translate-x-1">
+                        <ArrowRight className="w-4 h-4" />
+                    </span>
                 </button>
+
+                {/* Trust Text */}
+                <p className="mt-6 text-sm text-stone-400 font-medium">
+                    No obligation • Custom Menus • 24hr Response
+                </p>
             </div>
+
+            {/* --- Modal Form --- */}
             {isFormOpen && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm transition-opacity duration-300 p-3 sm:p-4"
-                    onClick={handleCloseForm}
+                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
                 >
+                    {/* Backdrop with Blur */}
                     <div
-                        className="relative bg-white rounded-xl sm:rounded-2xl shadow-2xl shadow-red-900/50 w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 md:p-10 transition-transform duration-300 transform scale-100"
+                        className="absolute inset-0 bg-stone-900/60 backdrop-blur-sm transition-opacity"
+                        onClick={handleCloseForm}
+                    />
+
+                    {/* Modal Card */}
+                    <div
+                        className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-300 flex flex-col max-h-[90vh]"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <button
-                            onClick={handleCloseForm}
-                            className="absolute top-3 right-3 sm:top-4 sm:right-4 text-white hover:text-white cursor-pointer bg-red-800 hover:bg-red-700 transition-colors rounded-full p-1.5 sm:p-2"
-                            aria-label="Close form"
-                        >
-                            <X className="w-6 h-6 sm:w-7 sm:h-7" />
-                        </button>
-
-                        <div className="text-center text-gray-500 py-4">
-                            <Form/>
+                        {/* Modal Header */}
+                        <div className="flex items-center justify-between px-6 py-4 border-b border-stone-100 bg-stone-50/50">
+                            <h3 className="text-lg font-bold text-stone-800">
+                                Get Your Custom Quote
+                            </h3>
+                            <button
+                                onClick={handleCloseForm}
+                                className="p-2 text-stone-400 hover:text-red-700 hover:bg-red-50 rounded-full transition-all duration-200"
+                                aria-label="Close form"
+                            >
+                                <X className="w-5 h-5" />
+                            </button>
                         </div>
+
+                        {/* Form Container (Scrollable) */}
+                        <div className="p-6 sm:p-8 overflow-y-auto">
+                            <Form />
+                        </div>
+
+                        {/* Modal Footer (Optional decoration) */}
+                        <div className="h-1.5 w-full bg-gradient-to-r from-red-800 via-red-600 to-red-800" />
                     </div>
                 </div>
             )}

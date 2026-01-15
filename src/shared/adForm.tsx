@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Button, TextField, Typography } from '@mui/material';
+import { Box, Button, TextField, Typography, Select, MenuItem, InputLabel, FormControl, FormHelperText } from '@mui/material';
 import dayjs, { Dayjs } from "dayjs";
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -14,6 +14,19 @@ import SnackbarAlert from "../shared/alert";
 
 const phoneUtil = PhoneNumberUtil.getInstance();
 const DEFAULT_REGION = "US";
+
+const eventOptions = [
+    "Wedding / Pre-wedding / Reception / Engagement",
+    "Office Party / Corporate Event",
+    "Convention / Conference",
+    "Private Event / House Party",
+    "Birthday Celebration",
+    "Anniversary",
+    "Bridal / Baby Shower",
+    "Get-together / Reunion",
+    "Tray Order",
+    "Other"
+];
 
 export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
     const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
@@ -31,11 +44,11 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
         setCurrentUrl(sessionStorage.getItem("initial_url") || "https://www.tablacuisine.com");
     }, []);
 
+    // Clean, consistent styling for inputs
     const textFieldStyle = {
         '& .MuiInputBase-root': {
             backgroundColor: '#fff',
-            fontSize: '0.85rem',
-            height: '48px',
+            fontSize: '0.9rem',
             borderRadius: '8px',
         },
         '& .MuiOutlinedInput-notchedOutline': {
@@ -44,37 +57,30 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
         '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': {
             borderColor: '#7f1d1d',
         },
-        '& .MuiFormHelperText-root': {
-            margin: '0',
-            padding: '2px 0 0 4px',
-            fontSize: '0.7rem',
-            lineHeight: '1',
-            minHeight: '14px',
-        },
         '& .MuiInputBase-input': {
             padding: '12px 14px',
+            height: 'auto',
         },
         '& .MuiInputLabel-root': {
-            fontSize: '0.85rem',
-            transform: 'translate(14px, 13px) scale(1)',
+            fontSize: '0.9rem',
+            transform: 'translate(14px, 12px) scale(1)',
         },
         '& .MuiInputLabel-shrink': {
             transform: 'translate(14px, -9px) scale(0.75)',
             backgroundColor: '#fff',
             padding: '0 4px',
+            color: '#7f1d1d'
         }
     };
 
     const formik = useFormik({
         initialValues: {
-            name: "", location: "", email: "", phone: "",
-            eventType: "", guests: "", eventDate: "",
-            message: "",
+            name: "", email: "", phone: "",
+            eventType: "", eventDate: "", location: ""
         },
         validationSchema: Yup.object({
             name: Yup.string().required("Required"),
-            location: Yup.string().required("Required"),
-            email: Yup.string().email("Invalid").required("Required"),
+            email: Yup.string().email("Invalid email").required("Required"),
             phone: Yup.string().required("Required").test("is-valid-phone", "Invalid", (val) => {
                 try {
                     const parsed = phoneUtil.parseAndKeepRawInput(val || "", "US");
@@ -82,9 +88,8 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                 } catch { return false; }
             }),
             eventType: Yup.string().required("Required"),
-            guests: Yup.number().positive().integer().required("Required"),
             eventDate: Yup.date().required("Required"),
-            message: Yup.string().required("Required"),
+            location: Yup.string().required("Required"),
         }),
         onSubmit: async (values, form) => {
             setSubmitForm(true);
@@ -108,12 +113,10 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                         email: values.email,
                         phone: { ...parsedNumberDetails, number: values.phone },
                     },
-                    message: values.message,
                     subFields: {
-                        address: values.location,
-                        eventDate: values.eventDate,
                         eventType: values.eventType,
-                        guests: values.guests,
+                        eventDate: values.eventDate,
+                        address: values.location,
                         url: currentUrl
                     }
                 };
@@ -123,11 +126,10 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                     <p><b>Name:</b> ${values.name}</p>
                     <p><b>Email:</b> ${values.email}</p>
                     <p><b>Phone:</b> ${values.phone}</p>
-                    <p><b>Event:</b> ${values.eventType} on ${values.eventDate}</p>
+                    <p><b>Event Type:</b> ${values.eventType}</p>
+                    <p><b>Event Date:</b> ${values.eventDate}</p>
                     <p><b>Location:</b> ${values.location}</p>
-                    <p><b>Guests:</b> ${values.guests}</p>
-                    <hr/>
-                    <p><b>Message:</b> ${values.message}</p>
+                    <p><b>LandingPageUrl:</b> ${currentUrl}</p>
                 `;
 
                 const sendEmail = (emailTo: string) => {
@@ -163,12 +165,13 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                 sx={{
                     display: "flex",
                     flexDirection: "column",
-                    gap: 1.5,
+                    gap: 2,
                     width: '100%',
-                    maxWidth: 550,
+                    maxWidth: '100%',
                     mx: "auto",
-                    p: { xs: 2, md: 4 },
-                    boxSizing: 'border-box',
+                    p: { xs: 3, md: 5 },
+                    borderRadius: 2,
+                    boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
                     backgroundColor: '#fff',
                 }}
             >
@@ -181,84 +184,84 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                     </Box>
                 )}
 
-                {/* Grid Container */}
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: { xs: 1.5, sm: 2 } }}>
+                {/* 3 Columns Grid */}
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 2 }}>
 
                     {/* Row 1 */}
-                    <TextField sx={textFieldStyle} label="Name" fullWidth {...formik.getFieldProps("name")} error={formik.touched.name && !!formik.errors.name} helperText={(formik.touched.name && formik.errors.name) || " "} />
-                    <TextField sx={textFieldStyle} label="Event Location" fullWidth {...formik.getFieldProps("location")} error={formik.touched.location && !!formik.errors.location} helperText={(formik.touched.location && formik.errors.location) || " "} />
+                    <TextField sx={textFieldStyle} label="Name" fullWidth {...formik.getFieldProps("name")} error={formik.touched.name && !!formik.errors.name} helperText={formik.touched.name && formik.errors.name} />
+                    <TextField sx={textFieldStyle} label="Email" fullWidth {...formik.getFieldProps("email")} error={formik.touched.email && !!formik.errors.email} helperText={formik.touched.email && formik.errors.email} />
+                    <TextField sx={textFieldStyle} label="Phone Number" fullWidth {...formik.getFieldProps("phone")} error={formik.touched.phone && !!formik.errors.phone} helperText={formik.touched.phone && formik.errors.phone} />
 
                     {/* Row 2 */}
-                    <TextField sx={textFieldStyle} label="Email" fullWidth {...formik.getFieldProps("email")} error={formik.touched.email && !!formik.errors.email} helperText={(formik.touched.email && formik.errors.email) || " "} />
-                    <TextField sx={textFieldStyle} label="Phone Number" fullWidth {...formik.getFieldProps("phone")} error={formik.touched.phone && !!formik.errors.phone} helperText={(formik.touched.phone && formik.errors.phone) || " "} />
+                    <FormControl fullWidth error={formik.touched.eventType && !!formik.errors.eventType} sx={textFieldStyle}>
+                        <InputLabel id="event-type-label">Event Type</InputLabel>
+                        <Select
+                            labelId="event-type-label"
+                            label="Event Type"
+                            {...formik.getFieldProps("eventType")}
+                            sx={{ '& .MuiSelect-select': { textAlign: 'center' } }}
+                        >
+                            {eventOptions.map((option) => (
+                                <MenuItem key={option} value={option} sx={{ justifyContent: 'center' }}>
+                                    {option}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                        {formik.touched.eventType && formik.errors.eventType && (
+                            <FormHelperText>{formik.errors.eventType}</FormHelperText>
+                        )}
+                    </FormControl>
 
-                    {/* Row 3 */}
-                    <TextField sx={textFieldStyle} label="Event Type" fullWidth {...formik.getFieldProps("eventType")} error={formik.touched.eventType && !!formik.errors.eventType} helperText={(formik.touched.eventType && formik.errors.eventType) || " "} />
-                    <TextField sx={textFieldStyle} label="No. of Guests" type="number" fullWidth {...formik.getFieldProps("guests")} error={formik.touched.guests && !!formik.errors.guests} helperText={(formik.touched.guests && formik.errors.guests) || " "} />
-
-                    {/* Row 4 - Date (FULL WIDTH FIXED) */}
-                    <Box sx={{ gridColumn: { xs: 'span 1', sm: 'span 2' } }}>
-                        <DatePicker
-                            label="Event Date"
-                            open={openEventDate}
-                            onOpen={() => setOpenEventDate(true)}
-                            onClose={() => setOpenEventDate(false)}
-                            value={selectedDate}
-                            onChange={(val) => {
-                                setSelectedDate(val);
-                                formik.setFieldValue("eventDate", val ? dayjs(val).format("YYYY-MM-DD") : "");
-                            }}
-                            slotProps={{
-                                textField: {
-                                    fullWidth: true,
-                                    sx: textFieldStyle,
-                                    onClick: () => setOpenEventDate(true),
-                                    error: formik.touched.eventDate && !!formik.errors.eventDate,
-                                    helperText: (formik.touched.eventDate && (formik.errors.eventDate as string)) || " "
-                                },
-                            }}
-                        />
-                    </Box>
-
-                    {/* Row 5 - Message (FULL WIDTH) */}
-                    <TextField
-                        label="Additional Message"
-                        fullWidth
-                        multiline
-                        rows={3}
-                        sx={{
-                            ...textFieldStyle,
-                            gridColumn: { xs: 'span 1', sm: 'span 2' },
-                            '& .MuiInputBase-root': { height: 'auto', minHeight: '100px', fontSize: '0.85rem', alignItems: 'flex-start' }
+                    <DatePicker
+                        label="Event Date"
+                        open={openEventDate}
+                        onOpen={() => setOpenEventDate(true)}
+                        onClose={() => setOpenEventDate(false)}
+                        value={selectedDate}
+                        onChange={(val) => {
+                            setSelectedDate(val);
+                            formik.setFieldValue("eventDate", val ? dayjs(val).format("YYYY-MM-DD") : "");
                         }}
-                        {...formik.getFieldProps("message")}
-                        error={formik.touched.message && !!formik.errors.message}
-                        helperText={(formik.touched.message && formik.errors.message) || " "}
+                        slotProps={{
+                            textField: {
+                                fullWidth: true,
+                                sx: textFieldStyle,
+                                onClick: () => setOpenEventDate(true),
+                                error: formik.touched.eventDate && !!formik.errors.eventDate,
+                                helperText: formik.touched.eventDate && formik.errors.eventDate
+                            },
+                        }}
                     />
+
+                    <TextField sx={textFieldStyle} label="Event Location" fullWidth {...formik.getFieldProps("location")} error={formik.touched.location && !!formik.errors.location} helperText={formik.touched.location && formik.errors.location} />
+
                 </Box>
 
-                <Button
-                    disabled={isSubmitForm}
-                    type="submit"
-                    variant="contained"
-                    fullWidth
-                    sx={{
-                        mt: 1,
-                        py: 1.8,
-                        fontSize: '1rem',
-                        fontWeight: '100',
-                        borderRadius: '30px',
-                        textTransform: 'uppercase',
-                        letterSpacing: '1px',
-                        backgroundColor: '#4d5c0a',
-                        '&:hover': { backgroundColor: '#991b1b' },
-                        boxShadow: '0 10px 20px rgba(127, 29, 29, 0.2)'
-                    }}
-                >
-                    {isSubmitForm ? 'Submitting...' : 'Submit Request'}
-                </Button>
+                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
+                    <Button
+                        disabled={isSubmitForm}
+                        type="submit"
+                        variant="contained"
+                        size="large"
+                        sx={{
+                            px: 6,
+                            py: 1.5,
+                            minWidth: '150px',
+                            fontSize: '1rem',
+                            fontWeight: '600',
+                            borderRadius: '30px',
+                            textTransform: 'uppercase',
+                            letterSpacing: '1px',
+                            backgroundColor: '#4d5c0a',
+                            '&:hover': { backgroundColor: '#3f4d08' },
+                            boxShadow: '0 10px 20px rgba(77, 92, 10, 0.2)'
+                        }}
+                    >
+                        {isSubmitForm ? 'Sending...' : 'Submit'}
+                    </Button>
+                </Box>
             </Box>
-            {showSnackbar && <SnackbarAlert message="Submission Failed." />}
+            {showSnackbar && <SnackbarAlert message="Submission Failed. Please try again." />}
         </LocalizationProvider>
     );
 }

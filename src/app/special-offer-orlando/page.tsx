@@ -1,5 +1,5 @@
 
-import HeroBanner from "@/components/home-banner";
+import HeroBanner from "@/components/Locations ad/orlando-location/home-banner";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import "@/app/globals.scss"; 
 import Layout from "@/components/shared/layout";
@@ -12,7 +12,8 @@ import Orlandoservice from "@/components/Locations ad/orlando-location/4Orlando-
 import Professionalcatering from "@/components/Locations ad/orlando-location/5Professional-catering/page";
 import Servingarea from "@/components/Locations ad/orlando-location/6Serving-Area/page";
 import Trust from "@/components/Locations ad/orlando-location/7Orlando-Trust/page";
-import { BookingCta } from "@/components/Locations ad/orlando-location/8Booking-Cta/page";
+import  BookingCta  from "@/components/Locations ad/orlando-location/8Booking-Cta/page";
+import OfferPage from "@/components/special-offer-indian-food-catering/offerpage/page";
 export default function Home() {
   return (
     <>
@@ -30,6 +31,7 @@ export default function Home() {
         <Professionalcatering/>
         <Orlandoservice/>
         <Servingarea/>
+        <OfferPage/>
         <BookingCta/>
 
 

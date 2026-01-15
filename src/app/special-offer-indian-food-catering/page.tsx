@@ -15,6 +15,7 @@ import EventCTA from "@/components/special-offer-indian-food-catering/Calltoacti
 import ContactUs from "@/components/special-offer-indian-food-catering/ContactUs/page";
 import CustomizableCatering from "@/components/special-offer-indian-food-catering/Customizable Catering/page";
 import WhyChooseTabla from "@/components/special-offer-indian-food-catering/whychoose/page";
+import RoyalOfferPageWithImage from "@/components/special-offer-indian-food-catering/offerpage/page";
 
 export default function Home() {
   return (
@@ -39,6 +40,7 @@ export default function Home() {
    
        
         <Faq items={faqData} ></Faq>
+        <RoyalOfferPageWithImage/>
         <EventCTA/>
 
         <div className="back-button">
@@ -77,7 +79,7 @@ const heroData = {
     "Tabla Catering brings premium Indian cuisine catering to weddings, corporate events, private celebrations, conventions, and family gatherings — with fresh, made-from-scratch gourmet dishes crafted by expert chefs. As one of the best Indian food caterers in the USA, we make planning effortless with customizable menus, professional staff, flexible service styles, and a smooth, stress-free experience from start to finish. ",
   subheading: "Authentic flavors. Seamless service. Unforgettable events. ",
   bulletPoints: [
-" Our calendar fills up quickly — especially during peak event seasons.If you want guaranteed availability, lock in your date now before slots run out. "
+" Our calendar fills up quickly — especially during peak event seasons. If you want guaranteed availability, lock in your date now before slots run out. "
   ],
   imageAlt: "catering services",
   logoAlt: "logo icons",

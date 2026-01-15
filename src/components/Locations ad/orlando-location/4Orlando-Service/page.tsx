@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Award, ArrowRight, X, UtensilsCrossed } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Form from '@/shared/appForm';
+import Form from '@/shared/adForm';
 
 const AboutSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -83,7 +83,7 @@ const AboutSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-white text-5xl lg:text-7xl font-serif font-medium leading-[1.1]"
+                className="text-white text-xl lg:text-5xl font-serif font-medium leading-[1.1]"
               >
              A Catering Menu Guests Remember  <br />
 

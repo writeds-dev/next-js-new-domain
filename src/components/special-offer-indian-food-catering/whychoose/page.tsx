@@ -19,9 +19,9 @@ const WhyChooseTabla = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Header Section */}
         <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-12 lg:mb-16">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-4xl font-black text-gray-800 leading-tight mb-4 sm:mb-6 px-2">
-            Why Choose Tabla&apos;s{' '}
-            <span className="text-red-800 block sm:inline mt-1 sm:mt-0">Indian Catering?</span>
+          <h2 className="text-md sm:text-3xl lg:text-4xl xl:text-4xl font-black text-gray-800 leading-tight mb-4 sm:mb-6 px-2">
+            Why Choose Tabla&apos;s{' '} <span className='text-red-800'>Indian Catering?</span>
+           
           </h2>
           <p className="text-gray-700 text-base sm:text-lg lg:text-xl leading-relaxed px-2 sm:px-4">
             Trusted nationwide by families, wedding planners, and corporate teams,{' '}

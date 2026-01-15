@@ -43,14 +43,14 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
         '& .MuiInputBase-root': {
             backgroundColor: '#fff',
             fontSize: '0.85rem',
-            height: '48px', // Slightly increased for better touch target
-            borderRadius: '8px', // Soft rounded corners
+            height: '48px',
+            borderRadius: '8px',
         },
         '& .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#e5e7eb', // Subtle border
+            borderColor: '#e5e7eb',
         },
         '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#7f1d1d', // Hover color
+            borderColor: '#7f1d1d',
         },
         '& .MuiSelect-select': {
             padding: '12px 14px !important',
@@ -181,12 +181,12 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                     flexDirection: "column",
                     gap: 1.5,
                     width: '100%',
-                    maxWidth: 550, 
+                    maxWidth: 550,
                     mx: "auto",
                     p: { xs: 2, md: 4 },
                     boxSizing: 'border-box',
                     backgroundColor: '#fff',
-                 
+
                 }}
             >
                 {!hideTitle && (
