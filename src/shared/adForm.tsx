@@ -185,7 +185,7 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
                 )}
 
                 {/* 3 Columns Grid */}
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 2 }}>
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1f' }, gap: 2 }}>
 
                     {/* Row 1 */}
                     <TextField sx={textFieldStyle} label="Name" fullWidth {...formik.getFieldProps("name")} error={formik.touched.name && !!formik.errors.name} helperText={formik.touched.name && formik.errors.name} />
