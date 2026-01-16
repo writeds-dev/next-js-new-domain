@@ -1,6 +1,6 @@
 "use client";
-import React, { useState } from 'react';
-import Form from '@/shared/appForm';
+import  { useState } from 'react';
+import Form from '@/shared/adForm';
 
 const TablaCatering = () => {
     const [isFormOpen, setIsFormOpen] = useState(false);
@@ -28,7 +28,7 @@ const TablaCatering = () => {
                         </p>
                         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-black leading-tight">
                         Why Orlando Chooses  <br className="hidden sm:block" />
-                        Tabla for Indian Catering <span className="text-red-800">.</span>
+                        Tabla for Indian Catering <span className="text-red-800"></span>
                         </h1>
                     </div>
                     <div className="w-full lg:w-[45%]">

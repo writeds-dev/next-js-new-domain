@@ -1,130 +1,108 @@
 "use client"
 import { useState } from "react"
-import { ArrowRight, X } from "lucide-react"
+import { ArrowRight, X, Calendar, CheckCircle2 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import Form from "@/shared/appForm";
+import Form from "@/shared/adForm"
 
-// --- Sub-component: Animated Clock ---
-const AnimatedClock = () => {
+// --- Component: Modern Clock Status ---
+const StatusCard = () => {
   return (
-    <div className="relative w-20 h-20 md:w-24 md:h-24 flex items-center justify-center">
-      {/* Outer Pulse Rings */}
-      <div className="absolute inset-0 bg-red-800 rounded-full animate-ping opacity-20" />
-      <div className="absolute inset-0 bg-red-800 rounded-full animate-pulse opacity-10" />
-
-      {/* Clock Face */}
-      <div className="relative w-16 h-16 md:w-20 md:h-20 bg-white rounded-full border-4 border-red-800 shadow-xl flex items-center justify-center">
-        {/* Clock Hands */}
-        <div className="absolute w-[2px] h-7 bg-red-800 origin-bottom bottom-1/2 rounded-full animate-[spin_3s_linear_infinite]" />
-        <div className="absolute w-[2px] h-5 bg-zinc-400 origin-bottom bottom-1/2 rounded-full animate-[spin_12s_linear_infinite]" />
-        {/* Center Point */}
-        <div className="w-2 h-2 bg-red-900 rounded-full z-10" />
-        {[...Array(4)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-[2px] bg-zinc-200"
-            style={{ transform: `rotate(${i * 90}deg) translateX(30px)` }}
-          />
-        ))}
-      </div>
+    <div className="relative bg-white p-6 rounded-3xl shadow-xl border border-red-100 flex items-center gap-6 max-w-sm">
+       {/* Animated Clock Icon */}
+       <div className="relative w-16 h-16 flex-shrink-0">
+          <div className="absolute inset-0 bg-red-100 rounded-full animate-ping opacity-75"></div>
+          <div className="relative w-full h-full bg-white border-2 border-red-600 rounded-full flex items-center justify-center shadow-sm">
+             <div className="w-[2px] h-6 bg-zinc-800 origin-bottom bottom-1/2 absolute rounded-full animate-[spin_4s_linear_infinite]"></div>
+             <div className="w-[2px] h-4 bg-red-500 origin-bottom bottom-1/2 absolute rounded-full animate-[spin_12s_linear_infinite]"></div>
+             <div className="w-2 h-2 bg-red-700 rounded-full z-10"></div>
+          </div>
+       </div>
+       
+       {/* Text Info */}
+       <div>
+          <p className="text-xs font-bold text-red-600 uppercase tracking-wider mb-1">Live Status</p>
+          <p className="text-zinc-900 font-bold leading-tight">Dates filling up fast for this season.</p>
+       </div>
     </div>
   )
 }
 
-export function BookingCta() {
+export default function BookingCtaModern() {
   const [isOpen, setIsOpen] = useState(false);
-  const toggleModal = () => setIsOpen(!isOpen);
 
   return (
-    <section className="bg-white py-20 px-4 overflow-hidden relative">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <div className="absolute top-1/4 -left-20 w-80 h-80 bg-red-100 rounded-full blur-[100px] opacity-60" />
-        <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-orange-50 rounded-full blur-[100px] opacity-60" />
-      </div>
+    <section className="bg-zinc-50 py-24 px-4 relative overflow-hidden">
+      
+      {/* Background Blobs */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-100/50 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+      
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            
+            {/* Left Content */}
+            <div className="space-y-8 relative z-10">
+              
 
-      <div className="max-w-7xl mx-auto relative">
-        <div className="bg-white rounded-[2.5rem] p-8 md:p-16 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] border border-zinc-100 relative overflow-hidden">
+                <h2 className="text-2xl md:text-4xl font-serif text-zinc-900 leading-[1.1]">
+                    Secure Your 
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-700 to-red-500">Event Date.</span>
+                </h2>
 
-          <div className="flex flex-col items-center text-center space-y-8">
-            <div className="mb-2">
-              <AnimatedClock />
+                <p className="text-lg text-zinc-600 leading-relaxed max-w-lg">
+                    To maintain our signature quality, we strictly limit catering to <strong>2 premium events per day</strong>. Don't let your preferred date slip away.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-4">
+                    <button 
+                        onClick={() => setIsOpen(true)}
+                        className="bg-zinc-900 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-red-800 transition-all shadow-lg hover:shadow-red-900/20 flex items-center justify-center gap-2 group"
+                    >
+                        Check Availability <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform"/>
+                    </button>
+                </div>
+                
+                {/* Micro Social Proof */}
+                <div className="flex gap-6 text-sm text-zinc-500 font-medium">
+                    <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-red-600"/> No Hidden Fees</span>
+                    <span className="flex items-center gap-2"><CheckCircle2 size={16} className="text-red-600"/> 48hr Response</span>
+                </div>
             </div>
 
-            <div className="space-y-4">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-800 text-sm font-bold tracking-wide uppercase">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
-                </span>
-                High Demand Period
-              </span>
-
-              <h2 className="text-4xl md:text-4xl lg:text-5xl font-serif text-zinc-900 tracking-tight leading-[1.1]">
-                Limited Availability <br />
-                <span className="text-red-800 font-light">Book Your Date Early</span>
-              </h2>
+            {/* Right Visuals */}
+            <div className="relative lg:h-[500px] flex items-center justify-center">
+                <div className="relative z-10 transform lg:rotate-[-5deg] hover:rotate-0 transition-transform duration-500">
+                    <StatusCard />
+                    {/* Decorative Image Card behind status */}
+                    <div className="absolute top-12 left-8 -z-10 w-full h-full bg-zinc-200 rounded-3xl border border-zinc-300"></div>
+                </div>
+                
+                {/* Floating Elements */}
+                <div className="absolute top-1/4 right-0 md:right-10 bg-white p-4 rounded-2xl shadow-lg border border-zinc-100 animate-bounce duration-[3000ms]">
+                    <Calendar className="w-8 h-8 text-red-600" />
+                </div>
             </div>
 
-            <div className="max-w-xl">
-              <p className="text-lg md:text-xl text-zinc-500 leading-relaxed font-sans">
-                To maintain our signature quality, we limit catering to a select number of events daily. <span className="text-zinc-900 font-medium">Secure your spot today.</span>
-              </p>
-            </div>
-
-            {/* Premium CTA Button */}
-            <button
-              onClick={toggleModal}
-              className="group relative flex items-center gap-3 bg-zinc-900 text-white px-12 py-5 rounded-full text-lg font-bold overflow-hidden transition-all hover:bg-red-800 active:scale-95 shadow-2xl"
-            >
-              <span className="relative z-10">Check Availability</span>
-              <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-2 transition-transform" />
-            </button>
-
-            {/* Trust Badges */}
-            <div className="pt-4 flex flex-wrap justify-center gap-6 text-zinc-400 text-sm font-medium uppercase tracking-widest">
-              <span className="flex items-center gap-2">● Fast Response</span>
-              <span className="flex items-center gap-2">● Flexible Menu</span>
-              <span className="flex items-center gap-2">● Expert Setup</span>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* --- MODAL POPUP WITH FRAMER MOTION --- */}
+      {/* --- MODAL --- */}
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-zinc-900/80 backdrop-blur-md"
-              onClick={toggleModal}
+            <motion.div 
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-zinc-900/60 backdrop-blur-sm"
+                onClick={() => setIsOpen(false)}
             />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative bg-white w-full max-w-2xl rounded-[2rem] shadow-2xl overflow-hidden z-10"
+            <motion.div 
+                initial={{ opacity: 0, scale: 0.95, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 30 }}
+                className="relative bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden z-10"
             >
-              <div className="flex items-center justify-between p-8 border-b border-zinc-100">
-                <div>
-                  <h3 className="text-2xl font-serif text-zinc-900">Reserve Your Spot</h3>
-                  <p className="text-sm text-zinc-500">Quick response guaranteed within 24 hours.</p>
-                </div>
-                <button
-                  onClick={toggleModal}
-                  className="p-3 bg-zinc-50 hover:bg-red-50 text-zinc-400 hover:text-red-800 rounded-full transition-all"
-                >
-                  <X className="w-6 h-6" />
-                </button>
+              <div className="flex items-center justify-between p-6 border-b border-zinc-100 bg-zinc-50">
+                <h3 className="font-bold text-xl text-zinc-800">Check Availability</h3>
+                <button onClick={() => setIsOpen(false)} className="p-2 bg-white text-zinc-400 hover:text-red-600 rounded-full shadow-sm transition-all"><X size={20}/></button>
               </div>
-
-              <div className="p-8 max-h-[75vh] overflow-y-auto">
-                <Form />
-              </div>
+              <div className="p-6 max-h-[80vh] overflow-y-auto"><Form /></div>
             </motion.div>
           </div>
         )}

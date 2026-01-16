@@ -196,12 +196,14 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
   const { blog } = await getBlogData(slug);
 
   if (!blog) return {};
+  const baseUrl ="https://www.tablacatering.com";
 
   const title = blog.metaData.title || blog.title;
   const description = blog.metaData.description || blog.shortDescription;
   const imageUrl = blog.images.imageUrl.original;
   const keywords = blog.metaData.keyword.split(",").map((k) => k.trim());
-  const url = `/blogs/${slug}`;
+  const url = `${baseUrl}/blogs/${slug}`;
+  
   const activityDate = new Date(blog.activityDate).toISOString();
 
   return {
@@ -209,7 +211,9 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
     description,
     keywords,
     authors: [{ name: blog.writer.name, url: "#" }],
-    alternates: { canonical: url },
+    alternates: { 
+      canonical: url, 
+    },
     openGraph: {
       title,
       description,

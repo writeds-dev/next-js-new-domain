@@ -46,9 +46,9 @@ export function CateringMenu() {
           {/* Left Side: Modern Typography List */}
           <div className="order-2 lg:order-1">
             <div className="mb-12">
-              <h2 className="text-5xl md:text-4xl lg:text-4xl font-light text-stone-900 mb-6 tracking-tight">
-                Indian Catering Services in Orlando   <br />
-                <span className="font-serif  text-red-900">For Every Occasion</span>
+              <h2 className="text-2xl md:text-4xl lg:text-4xl font-light text-stone-900 mb-6 tracking-tight">
+                Indian Catering Services in Orlando   
+                <span className="font-serif  text-red-900"> For Every Occasion</span>
               </h2>
               <div className="w-20 h-1 bg-red-800 mb-8" />
             </div>
