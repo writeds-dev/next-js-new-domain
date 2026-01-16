@@ -12,9 +12,6 @@ import { PhoneNumberUtil } from "google-libphonenumber";
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import SnackbarAlert from "../alert";
 
-// Material UI Icons (Optional styling add-on, standard text bhi chalega)
-// Agar icons nahi hain toh code bina error ke chalega kyunki maine text-based emoji use kiya hai.
-
 const phoneUtil = PhoneNumberUtil.getInstance();
 const DEFAULT_REGION = "US";
 
@@ -47,7 +44,6 @@ export default function PopupForm({ hideTitle = false }: { hideTitle?: boolean }
             setCurrentUrl(window.location.href);
         }
     }, [pathname, searchParams]);
-
     const textFieldStyle = {
         '& .MuiInputBase-root': {
             backgroundColor: '#fff',
@@ -183,36 +179,47 @@ export default function PopupForm({ hideTitle = false }: { hideTitle?: boolean }
                 sx={{
                     display: "flex",
                     flexDirection: "column",
-                    gap: 2,
+                    gap: { xs: 1.5, md: 2 },
                     width: '100%',
                     maxWidth: 600,
                     mx: "auto",
-                    p: { xs: 3, md: 4 },
+                    p: { xs: 2, md: 4 }, 
+                    maxHeight: { xs: '75vh', md: 'auto' }, 
+                    overflowY: 'auto',
                     boxSizing: 'border-box',
                     backgroundColor: '#fff',
+                    '&::-webkit-scrollbar': { width: '4px' },
+                    '&::-webkit-scrollbar-thumb': { backgroundColor: '#ccc', borderRadius: '4px' }
                 }}
             >
                 {!hideTitle && (
-                    <Box sx={{ textAlign: 'center', mb: 2 }}>
-                        <Typography variant="h6" sx={{ fontWeight: 800, color: '#7f1d1d', textTransform: 'uppercase', letterSpacing: '1px', mb: 0.5 }}>
+                    <Box sx={{ textAlign: 'center', mb: { xs: 1, md: 2 } }}>
+                        <Typography variant="h6" sx={{ 
+                            fontWeight: 800, 
+                            color: '#7f1d1d', 
+                            textTransform: 'uppercase', 
+                            letterSpacing: '1px', 
+                            mb: 0.5,
+                            fontSize: { xs: '1rem', md: '1.25rem' } 
+                        }}>
                             Connect with your Royal Jashan Planner
                         </Typography>
                         <Box sx={{ width: 60, height: 4, bgcolor: '#7f1d1d', mx: 'auto', borderRadius: 2 }} />
 
-                        {/* --- NEW DESIGN: Offer Badge --- */}
+                        {/* --- Offer Badge Compact --- */}
                         <Box sx={{
-                            mt: 3,
+                            mt: { xs: 2, md: 3 },
                             display: 'inline-block',
-                            backgroundColor: '#fff1f2', // Light Red Background
-                            border: '1px dashed #be123c', // Dashed Border
+                            backgroundColor: '#fff1f2',
+                            border: '1px dashed #be123c',
                             borderRadius: '8px',
-                            px: 3,
-                            py: 1,
+                            px: { xs: 2, md: 3 },
+                            py: { xs: 0.5, md: 1 }, 
                         }}>
                             <Typography sx={{ 
                                 fontWeight: 700, 
                                 color: '#be123c', 
-                                fontSize: '0.95rem',
+                                fontSize: { xs: '0.85rem', md: '0.95rem' },
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -225,7 +232,11 @@ export default function PopupForm({ hideTitle = false }: { hideTitle?: boolean }
                 )}
 
                 {/* Grid Container */}
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: { xs: 2, sm: 2 } }}>
+                <Box sx={{ 
+                    display: 'grid', 
+                    gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, 
+                    gap: { xs: 0.5, sm: 1 } 
+                }}>
                     <TextField
                         sx={textFieldStyle}
                         label="Name"
@@ -304,8 +315,8 @@ export default function PopupForm({ hideTitle = false }: { hideTitle?: boolean }
                     variant="contained"
                     fullWidth
                     sx={{
-                        py: 1.8,
-                        fontSize: '1rem',
+                        py: { xs: 0.5, md: 1.8 },
+                        fontSize: { xs: '0.95rem', md: '1rem' },
                         fontWeight: '600',
                         borderRadius: '30px',
                         textTransform: 'none',
@@ -317,8 +328,8 @@ export default function PopupForm({ hideTitle = false }: { hideTitle?: boolean }
                 >
                     {isSubmitForm ? 'Sending...' : 'Get Offer Now'}
                 </Button>
-                <Box sx={{ textAlign: 'center', mt: 1, mb: 1 }}>
-                    <Typography variant="body2" sx={{ color: '#4b5563', fontWeight: 500 }}>
+                <Box sx={{ textAlign: 'center', mt: 0.5, mb: 1 }}>
+                    <Typography variant="body2" sx={{ color: '#4b5563', fontWeight: 500, fontSize: { xs: '0.8rem', md: '0.875rem' } }}>
                         Our Royal Jashan Planner will call you shortly.
                     </Typography>
                     <Typography variant="caption" sx={{ color: '#6b7280', fontStyle: 'italic', display: 'block', mt: 0.5 }}>
