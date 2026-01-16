@@ -53,10 +53,12 @@ export default async function CateringServicesTampa() {
             ],
             "image": "/shared/locations/jacksonville/Brunch-&-Corporate-Catering-Made-Easy-in-Jacksonville.webp",
             "reverse": false,
-            cta: {
-                text: "",
-                url: "",
-            },
+           cta: {
+        text: "Explore packages",
+        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf",
+          templateType: "wedding",
+        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
+      },
         },
         {
             "sectionId": "",
@@ -69,11 +71,9 @@ export default async function CateringServicesTampa() {
             ],
             "image": "/shared/locations/jacksonville/Jacksonville-Wedding-Catering-That-Creates-Memories.webp",
             "reverse": true,
-            cta: {
-                text: "Explore Packages",
-                downloadMenu: "https://www.tablacatering.com/shared/Tabla-Convention-Corporate.pdf",
-                templateType: "wedding",
-                subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
+           cta: {
+                text: "",
+                url: "",
             },
         },
         {

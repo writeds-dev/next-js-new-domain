@@ -48,7 +48,7 @@ export default function FormModal({
             </IconButton>
           </Box>
 
-          <div className="p-4">
+          <div className="">
            <Form hideTitle={hideTitle} />
           </div>
         </Box>

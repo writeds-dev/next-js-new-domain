@@ -54,9 +54,11 @@ export default async function CateringServicesColony() {
       ],
       "image": "/shared/locations/colony/3-Wedding-Catering-in-The-Colony.webp",
       "reverse": false,
-      cta: {
-        text: "",
-         url: "",
+     cta: {
+        text: "Explore Packages",
+        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf",
+          templateType: "wedding",
+        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
       },
     },
     {
@@ -70,11 +72,9 @@ export default async function CateringServicesColony() {
       ],
       "image": "/shared/locations/colony/4-Corporate-Catering-Services-in-The-Colony.webp",
       "reverse": true,
-      cta: {
-        text: "Explore Packages",
-        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Convention-Corporate.pdf",
-          templateType: "wedding",
-        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
+     cta: {
+        text: "",
+         url: "",
       },
     },
     {

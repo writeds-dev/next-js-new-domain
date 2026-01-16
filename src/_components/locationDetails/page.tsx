@@ -120,7 +120,7 @@ export default async function InnerLocationDetails({
                   <p key={idx} className="text-gray-700 mt-4 dark:text-gray-200" dangerouslySetInnerHTML={{ __html: p }}></p>
                 ))}
 {sec.cta && sec.cta.text && (
-  <div className="mt-6">
+  <div className="mt-4">
     {/* --- Case 1: Normal Link CTA --- */}
     {sec.cta.url && !sec.cta.showFormModal && !sec.cta.downloadMenu && (
       

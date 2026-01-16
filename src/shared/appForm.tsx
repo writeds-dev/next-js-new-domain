@@ -200,7 +200,6 @@ export default function Form({ hideTitle = false }: { hideTitle?: boolean }) {
 
                 {/* Grid Container */}
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: { xs: 1.5, sm: 2 } }}>
-
                     {/* Row 1 */}
                     <TextField sx={textFieldStyle} label="Name" fullWidth {...formik.getFieldProps("name")} error={formik.touched.name && !!formik.errors.name} helperText={(formik.touched.name && formik.errors.name) || " "} />
                     <TextField sx={textFieldStyle} label="Event Location" fullWidth {...formik.getFieldProps("location")} error={formik.touched.location && !!formik.errors.location} helperText={(formik.touched.location && formik.errors.location) || " "} />
