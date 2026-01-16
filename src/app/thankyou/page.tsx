@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 export default function ThankYou() {
     return (
         <Layout>
-            <div className="flex items-center justify-center min-h-screen bg-slate-50 p-4">
+            <div className="flex items-center justify-center min-h-screen bg-slate-50 p-4 pt-10 lg:pt-30 pb-10">
                 <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}

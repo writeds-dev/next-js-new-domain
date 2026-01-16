@@ -14,7 +14,7 @@ export default async function CateringServicesWinterpark() {
   };
   const sections = [
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Top Indian Catering Services in Winter Park for Every Occasion",
       "text": [
         "Searching for top offers of <strong>indian catering in Winter Park,</strong> FL? Try <a href='https://www.tablacatering.com/' target='_blank'  class='text-red-800 hover:underline'>Tabla Catering</a> - they serve warm, homemade Indian food at weddings, office parties, birthdays, or pretty much any gathering. Craving rich curries, fragrant rice meals, Indo-Chinese treats, maybe even trendy mixed-cuisine plates? They build unique menus tailored just for your occasion. Every dish adds a special touch to your big moments.",
@@ -25,12 +25,12 @@ export default async function CateringServicesWinterpark() {
       "reverse": false,
       cta: {
         text: "Book Now",
-         url: "",
-           showFormModal: true
+        url: "",
+        showFormModal: true
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Why Choose Tabla for the Best Catering in Winter Park? ",
       "text": [
         "All our dishes are made with high-quality ingredients, strong flavors, and a commitment to quality. Our catering group has customized menus depending on your event theme, eating habits, and number of guests. ",
@@ -41,30 +41,31 @@ export default async function CateringServicesWinterpark() {
       "image": "/shared/locations/winterpark/2-Why-Choose-Tabla-for-the-Best-Catering-in-Winter-Park.webp",
       "reverse": true,
       cta: {
-       text: "",
+        text: "",
         url: "",
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Wedding Catering in Winter Park: Make Your Big Day Unforgettable ",
       "text": [
         "The menu at your wedding should stand out just as much as the celebration itself. Since we’re professional <strong>wedding caterers in Winter Park,</strong> we work alongside you - matching flavors to your ideas, heritage, and personal preference. ",
         "From a stylish seated meal to a refined spread, even a lengthy event or prep-night gathering - Tabla delivers bold tastes people won’t stop talking about. ",
-        "Wondering about an elegant, seated meal, perhaps a stylish buffet, a festive event lasting day, or just the evening before? Tabla serves polished tastes that people truly enjoy. ",
-        "<h3 class='text-[22px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>We also accommodate:  </h3>",
+        "Wondering about an elegant, seated meal, perhaps a stylish buffet, a festive event lasting day, or just the evening before? Tabla serves polished tastes that people truly enjoy. We also accommodate: ",
         "<ul class='list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200'><li>Cocktail receptions</li><li>Halal, vegan, and fusion wedding menus</li><li>Live stations</li><li>Multi-course plated meals</li><li>Themed wedding food experiences </li></ul> ",
         "We will take care of all the details so you can have a good time. "
       ],
       "image": "/shared/locations/winterpark/3-Wedding-Catering-in-Winter-Park-Make-Your-Big-Day-Unforgettable.webp",
       "reverse": false,
       cta: {
-        text: "",
-         url: "",
+        text: "Explore Packages",
+        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf",
+        templateType: "wedding",
+        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Corporate Catering Services in Winter Park for Meetings & Events ",
       "text": [
         "Make each get-together even better with carefully planned dishes. Our <strong>corporate catering in Winter Park</strong> is ideal for offices or conferences, business training sessions, team meetings, and corporate celebrations.  ",
@@ -75,14 +76,12 @@ export default async function CateringServicesWinterpark() {
       "image": "/shared/locations/winterpark/4-Corporate-Catering-Services-in-Winter-Park-for-Meetings-&-Events.webp",
       "reverse": true,
       cta: {
-        text: "Explore Packages",
-        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Convention-Corporate.pdf",
-          templateType: "wedding",
-        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
+        text: "",
+        url: "",
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Private Catering & Small Party Catering in Winter Park ",
       "text": [
         "Enjoying a meal together, celebrating a birthday, or hosting close friends? Our <a href='https://www.tablacatering.com/services/private-event-catering' target='_blank'  class='text-red-800 hover:underline'>private catering services</a> make events smooth - no hassle included. Whether it's quiet dining or lively outdoor fun, flexible menus and ready-to-serve trays support any group size.  ",
@@ -92,19 +91,19 @@ export default async function CateringServicesWinterpark() {
       "reverse": false,
       cta: {
         text: "",
-         url: "",
+        url: "",
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Breakfast & Lunch Catering Packages in Winter Park ",
       "text": [
         "No matter when it is, we’ve got your back - our menus are made with care.  ",
         "<h4 class='text-[18px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Breakfast Catering  </h4> ",
         "Fine choice for workdays, team sessions, or getaway trips. Comes with treats, warm morning dishes, spiced tea, coffee- alongside extras. ",
-          "<h4 class='text-[18px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Lunch Catering in Winter Park  </h4> ",
+        "<h4 class='text-[18px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Lunch Catering in Winter Park  </h4> ",
         "Pick lunch boxes or go for a hot buffet - try biryani with curry, maybe some Indo-Chinese dishes, or stick to veggie meals. ",
-       "<h4 class='text-[18px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Winter Park Grill Catering Menu  </h4> ",
+        "<h4 class='text-[18px] font-semibold mb-0 text-gray-800 dark:text-gray-200'>Winter Park Grill Catering Menu  </h4> ",
         "Select tandoori grill dishes, kebabs - also try our unique Indian BBQ picks; great choice when hosting backyard hangouts or casual dinners. ",
         "Each menu can change to fit how you want your event to look. "
       ],
@@ -112,11 +111,11 @@ export default async function CateringServicesWinterpark() {
       "reverse": true,
       cta: {
         text: "",
-         url: "",
+        url: "",
       },
     },
     {
-       "sectionId": "",
+      "sectionId": "",
       "title": "Fully Customizable Catering Packages for Any Event ",
       "text": [
         "No two gatherings are alike - so we give full freedom to pick out how food is served, what it looks like, also how things are set up. If you’re into laid-back spreads, fancy sit-down meals, or just quick handhelds for a small meet-up, Tabla makes sure your spread feels smooth, sharp, yet tasty. ",
@@ -126,7 +125,7 @@ export default async function CateringServicesWinterpark() {
       "reverse": false,
       cta: {
         text: "",
-         url: "",
+        url: "",
       },
     },
   ];
@@ -200,19 +199,19 @@ export const metadata: Metadata = {
   description:
     "Looking for Indian food catering in Winter Park, FL? Tabla Catering offers authentic Indian cuisine for weddings, breakfast, and events with custom menus. ",
   keywords: [
-  "catering Winter Park", 
-  "catering Winter Park", 
-  "caterers in Winter Park", 
-  "catering companies in Winter Park", 
-  "food catering Winter Park", 
-  "catering service Winter Park", 
-  "Winter Park corporate catering", 
-  "small party catering Winter Park", 
-  "Winter Park grill catering menu", 
-  "private catering services", 
-  "lunch catering Winter Park", 
-  "breakfast catering", 
-  "wedding caterers in Winter Park" 
+    "catering Winter Park",
+    "catering Winter Park",
+    "caterers in Winter Park",
+    "catering companies in Winter Park",
+    "food catering Winter Park",
+    "catering service Winter Park",
+    "Winter Park corporate catering",
+    "small party catering Winter Park",
+    "Winter Park grill catering menu",
+    "private catering services",
+    "lunch catering Winter Park",
+    "breakfast catering",
+    "wedding caterers in Winter Park"
   ],
   alternates: {
     canonical: "https://www.tablacatering.com/locations/catering-services-winter-park",

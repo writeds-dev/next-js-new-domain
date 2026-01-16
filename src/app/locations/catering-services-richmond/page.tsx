@@ -56,8 +56,10 @@ export default async function CateringServicesRichmond() {
       "image": "/shared/locations/miami/Customised-catering-Menu.webp",
       "reverse": false,
       cta: {
-        text: "",
-         url: "",
+        text: "Explore Packages",
+        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf",
+          templateType: "wedding",
+        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
       },
     },
     {
@@ -71,11 +73,9 @@ export default async function CateringServicesRichmond() {
       ],
       "image": "/shared/locations/miami/Full-Catering-Services-for-Every-Occasion-in-Miami.webp",
       "reverse": true,
-      cta: {
-        text: "Explore Packages",
-        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Convention-Corporate.pdf",
-          templateType: "wedding",
-        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
+        cta: {
+        text: "",
+         url: "",
       },
     },
     {

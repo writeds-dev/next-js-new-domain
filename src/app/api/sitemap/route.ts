@@ -23,10 +23,12 @@ function pickSlug(item: any): string | null {
     item?.activity?.slug,
     item?.data?.slug,
     item?.meta?.slug,
-    item?.slug?.current, 
+    item?.slug?.current,
   ];
 
-  const first = candidates.find((v) => typeof v === "string" && v.trim().length > 0);
+  const first = candidates.find(
+    (v) => typeof v === "string" && v.trim().length > 0
+  );
   return first ? first.trim() : null;
 }
 
@@ -65,9 +67,16 @@ export async function GET(request: NextRequest) {
     { path: "/blogs" },
     { path: "/contactus" },
     { path: "/locations" },
-    { path: "/locations/full-service-catering-miami" },
-    { path: "/locations/full-service-catering-orlando" },
-    { path: "/locations/full-service-catering-jacksonville" },
+    { path: "/locations/catering-services-miami" },
+    { path: "/locations/catering-services-orlando" },
+    { path: "/locations/catering-services-jacksonville" },
+    { path: "/locations/catering-services-winter-park" },
+    { path: "/locations/catering-services-tampa" },
+    { path: "/locations/catering-gainesville" },
+    { path: "/locations/full-service-catering-west-palm-beach" },
+    { path: "/locations/catering-services-the-colony" },
+    { path: "/locations/catering-services-schaumburg" },
+    { path: "/locations/catering-services-richmond" },
     { path: "/special-offer-indian-food-catering" },
     { path: "/special-offer-orlando" },
     { path: "/special-offer-tray-order-catering-eden-prairie" },
@@ -84,11 +93,11 @@ export async function GET(request: NextRequest) {
   } catch (err) {
     console.error("Error fetching blogs for sitemap:", err);
   }
- 
+
   const blogEntries: { path: string; lastmod?: string }[] = [];
   for (const item of blogItems) {
     const slug = pickSlug(item);
-    if (!slug) continue; 
+    if (!slug) continue;
 
     const safeSlug = encodeURIComponent(slug);
     const path = `/blogs/${safeSlug}`;
@@ -103,7 +112,6 @@ export async function GET(request: NextRequest) {
 
   const nowIso = new Date().toISOString();
   const allPaths = Array.from(map.entries());
-
 
   const xmlBody = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

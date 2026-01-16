@@ -46,7 +46,7 @@ export default async function CateringServicesSchaumburg() {
     },
     {
         "sectionId": "",
-      "title": "Wedding Catering in Schaumburg  ",
+      "title": "Wedding Catering in Schaumburg",
       "text": [
         "Your wedding day should have something extraordinary to eat- beautifully displayed, carefully curated and stacked with the flavours. As the leading <a href='https://www.tablacatering.com/services/wedding-catering-service' target='_blank'  class='text-red-800 hover:underline'>wedding caterers,</a> our team collaborates with couples to create a unique wedding menu that renders your vision.  ",
         "We cover all the details, starting with generous plated dinners, buffet type receptions, cocktail menus, dessert stations, and even multi-day events. ",
@@ -56,8 +56,10 @@ export default async function CateringServicesSchaumburg() {
       "image": "/shared/locations/schaumburg/3-Wedding-Catering-in-Schaumburg.webp",
       "reverse": false,
       cta: {
-        text: "",
-         url: "",
+        text: "Explore Packages",
+        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Wedding-and-Private-Events-Packages.pdf",
+          templateType: "wedding",
+        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
       },
     },
     {
@@ -72,10 +74,8 @@ export default async function CateringServicesSchaumburg() {
       "image": "/shared/locations/schaumburg/4-Corporate-Catering-Services-in-Schaumburg.webp",
       "reverse": true,
       cta: {
-        text: "Explore packages",
-        downloadMenu: "https://www.tablacatering.com/shared/Tabla-Convention-Corporate.pdf",
-          templateType: "wedding",
-        subject: "Your Tabla Wedding & Event Venues in Orlando, FL"
+        text: "",
+         url: "",
       },
     },
     {

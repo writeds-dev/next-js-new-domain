@@ -2845,536 +2845,1274 @@ const schemas = [
     }
   },
 
-   {
+  {
     url: "/locations/indian-catering-fort-lauderdale",
-    faq_schema: { 
+    faq_schema: {
 
-  "@context": "https://schema.org", 
+      "@context": "https://schema.org",
 
-  "@type": "FAQPage", 
+      "@type": "FAQPage",
 
-  "mainEntity": [{ 
+      "mainEntity": [{
 
-    "@type": "Question", 
+        "@type": "Question",
 
-    "name": "What catering services do you offer in Fort Lauderdale?", 
+        "name": "What catering services do you offer in Fort Lauderdale?",
 
-    "acceptedAnswer": { 
+        "acceptedAnswer": {
 
-      "@type": "Answer", 
+          "@type": "Answer",
 
-      "text": "We offer full catering services in Fort Lauderdale, including wedding catering, corporate catering, private events, breakfast and lunch catering, and grill-based menus for a wide range of occasions." 
+          "text": "We offer full catering services in Fort Lauderdale, including wedding catering, corporate catering, private events, breakfast and lunch catering, and grill-based menus for a wide range of occasions."
 
-    } 
+        }
 
-  },{ 
+      }, {
 
-    "@type": "Question", 
+        "@type": "Question",
 
-    "name": "Can I customize my catering menu?", 
+        "name": "Can I customize my catering menu?",
 
-    "acceptedAnswer": { 
+        "acceptedAnswer": {
 
-      "@type": "Answer", 
+          "@type": "Answer",
 
-      "text": "Yes. Tabla provides fully customizable catering packages, allowing you to tailor dishes, portion sizes, and menu styles to suit your event and guest preferences" 
+          "text": "Yes. Tabla provides fully customizable catering packages, allowing you to tailor dishes, portion sizes, and menu styles to suit your event and guest preferences"
 
-    } 
+        }
 
-  },{ 
+      }, {
 
-    "@type": "Question", 
+        "@type": "Question",
 
-    "name": "Do you offer breakfast and lunch catering in Fort Lauderdale?", 
+        "name": "Do you offer breakfast and lunch catering in Fort Lauderdale?",
 
-    "acceptedAnswer": { 
+        "acceptedAnswer": {
 
-      "@type": "Answer", 
+          "@type": "Answer",
 
-      "text": "Absolutely. Our breakfast and lunch catering packages are ideal for offices, meetings, and daytime events, offering flavorful options that are convenient and satisfying." 
+          "text": "Absolutely. Our breakfast and lunch catering packages are ideal for offices, meetings, and daytime events, offering flavorful options that are convenient and satisfying."
 
-    } 
+        }
 
-  },{ 
+      }, {
 
-    "@type": "Question", 
+        "@type": "Question",
 
-    "name": "Do you have grill catering services in Fort Lauderdale?", 
+        "name": "Do you have grill catering services in Fort Lauderdale?",
 
-    "acceptedAnswer": { 
+        "acceptedAnswer": {
 
-      "@type": "Answer", 
+          "@type": "Answer",
 
-      "text": "Yes. We offer grill catering menus featuring tandoor-inspired dishes that are perfect for weddings, outdoor events, and celebrations that call for bold flavors." 
+          "text": "Yes. We offer grill catering menus featuring tandoor-inspired dishes that are perfect for weddings, outdoor events, and celebrations that call for bold flavors."
 
-    } 
+        }
 
-  },{ 
+      }, {
 
-    "@type": "Question", 
+        "@type": "Question",
 
-    "name": "Do you offer corporate catering for Fort Lauderdale businesses?", 
+        "name": "Do you offer corporate catering for Fort Lauderdale businesses?",
 
-    "acceptedAnswer": { 
+        "acceptedAnswer": {
 
-      "@type": "Answer", 
+          "@type": "Answer",
 
-      "text": "Yes. Tabla is a trusted choice for corporate caterers in Fort Lauderdale, providing professional service, timely delivery, and menus suitable for diverse teams." 
+          "text": "Yes. Tabla is a trusted choice for corporate caterers in Fort Lauderdale, providing professional service, timely delivery, and menus suitable for diverse teams."
 
-    } 
+        }
 
-  },{ 
+      }, {
 
-    "@type": "Question", 
+        "@type": "Question",
 
-    "name": "How early should I book catering in Fort Lauderdale?", 
+        "name": "How early should I book catering in Fort Lauderdale?",
 
-    "acceptedAnswer": { 
+        "acceptedAnswer": {
 
-      "@type": "Answer", 
+          "@type": "Answer",
 
-      "text": "We recommend booking as early as possible, especially for weddings and peak dates, to ensure availability and allow time for menu planning." 
+          "text": "We recommend booking as early as possible, especially for weddings and peak dates, to ensure availability and allow time for menu planning."
 
-    } 
+        }
 
-  },{ 
+      }, {
 
-    "@type": "Question", 
+        "@type": "Question",
 
-    "name": "Do you offer private catering for small parties?", 
+        "name": "Do you offer private catering for small parties?",
 
-    "acceptedAnswer": { 
+        "acceptedAnswer": {
 
-      "@type": "Answer", 
+          "@type": "Answer",
 
-      "text": "Yes. Our private catering services are ideal for small gatherings, family celebrations, and intimate events where quality and presentation matter." 
+          "text": "Yes. Our private catering services are ideal for small gatherings, family celebrations, and intimate events where quality and presentation matter."
 
-    } 
+        }
 
-  }] 
+      }]
 
-} ,
-    website_schema: { 
+    },
+    website_schema: {
 
-  "@context": "https://schema.org/", 
+      "@context": "https://schema.org/",
 
-  "@type": "WebSite", 
+      "@type": "WebSite",
 
-  "name": "Tabla Indian Catering in Fort Lauderdale", 
+      "name": "Tabla Indian Catering in Fort Lauderdale",
 
-  "url": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale", 
+      "url": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale",
 
-  "potentialAction": { 
+      "potentialAction": {
 
-    "@type": "SearchAction", 
+        "@type": "SearchAction",
 
-    "target": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale{search_term_string}https://www.tablacatering.com/locations/indian-catering-fort-lauderdale", 
+        "target": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale{search_term_string}https://www.tablacatering.com/locations/indian-catering-fort-lauderdale",
 
-    "query-input": "required name=search_term_string" 
+        "query-input": "required name=search_term_string"
 
-  } 
+      }
 
-} ,
-    local_schema: { 
+    },
+    local_schema: {
 
-  "@context": "https://schema.org", 
+      "@context": "https://schema.org",
 
-  "@type": "Restaurant", 
+      "@type": "Restaurant",
 
-  "@id": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale/#restaurant", 
+      "@id": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale/#restaurant",
 
-  "name": "Tabla Indian Catering in Fort Lauderdale", 
+      "name": "Tabla Indian Catering in Fort Lauderdale",
 
-  "url": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale", 
+      "url": "https://www.tablacatering.com/locations/indian-catering-fort-lauderdale",
 
-  "image": "https://www.tablacatering.com/shared/logo.webp", 
+      "image": "https://www.tablacatering.com/shared/logo.webp",
 
-  "telephone": "+1 407-726-4020", 
+      "telephone": "+1 407-726-4020",
 
-  "servesCuisine": [ 
+      "servesCuisine": [
 
-    "Indian", 
+        "Indian",
 
-    "North Indian", 
+        "North Indian",
 
-    "South Indian", 
+        "South Indian",
 
-    "Gujarati", 
+        "Gujarati",
 
-    "Indian Fusion" 
+        "Indian Fusion"
 
-  ], 
+      ],
 
-  "acceptsReservations": false, 
+      "acceptsReservations": false,
 
-  "priceRange": "$$", 
+      "priceRange": "$$",
 
-  "address": { 
+      "address": {
 
-    "@type": "PostalAddress", 
+        "@type": "PostalAddress",
 
-    "addressLocality": "Fort Lauderdale", 
+        "addressLocality": "Fort Lauderdale",
 
-    "addressRegion": "FL", 
+        "addressRegion": "FL",
 
-    "addressCountry": "US" 
+        "addressCountry": "US"
 
-  }, 
+      },
 
-  "areaServed": { 
+      "areaServed": {
 
-    "@type": "AdministrativeArea", 
+        "@type": "AdministrativeArea",
 
-    "name": "Fort Lauderdale, FL", 
+        "name": "Fort Lauderdale, FL",
 
-    "addressCountry": "US" 
+        "addressCountry": "US"
 
-  }, 
+      },
 
-  "hasOfferCatalog": { 
+      "hasOfferCatalog": {
 
-    "@type": "OfferCatalog", 
+        "@type": "OfferCatalog",
 
-    "name": "Tabla Indian Catering Services", 
+        "name": "Tabla Indian Catering Services",
 
-    "itemListElement": [ 
+        "itemListElement": [
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Indian Wedding Catering Services" 
+              "name": "Indian Wedding Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Indian Catering Services" 
+              "name": "Indian Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Private Catering Services" 
+              "name": "Private Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Breakfast Catering Services" 
+              "name": "Breakfast Catering Services"
 
-        } 
+            }
 
-      } 
+          }
 
-    ] 
+        ]
 
-  } 
+      }
 
-} 
+    }
   },
 
-    {
+  {
     url: "/locations/indian-catering-petersburg",
-    faq_schema: { 
+    faq_schema: {
 
-  "@context": "https://schema.org", 
+      "@context": "https://schema.org",
 
-  "@type": "Restaurant", 
+      "@type": "Restaurant",
 
-  "@id": "https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+      "@id": "https://www.tablacatering.com/locations/indian-catering-petersburg ",
 
-  "name": " Indian Catering in Petersburg", 
+      "name": " Indian Catering in Petersburg",
 
-  "url": " https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+      "url": " https://www.tablacatering.com/locations/indian-catering-petersburg ",
 
-  "image": "https://www.tablacatering.com/shared/logo.webp", 
+      "image": "https://www.tablacatering.com/shared/logo.webp",
 
-  "telephone": "+1 407-726-4020", 
+      "telephone": "+1 407-726-4020",
 
-  "servesCuisine": [ 
+      "servesCuisine": [
 
-    "Indian", 
+        "Indian",
 
-    "North Indian", 
+        "North Indian",
 
-    "South Indian", 
+        "South Indian",
 
-    "Gujarati", 
+        "Gujarati",
 
-    "Indian Fusion" 
+        "Indian Fusion"
 
-  ], 
+      ],
 
-  "acceptsReservations": false, 
+      "acceptsReservations": false,
 
-  "priceRange": "$$", 
+      "priceRange": "$$",
 
-  "address": { 
+      "address": {
 
-    "@type": "PostalAddress", 
+        "@type": "PostalAddress",
 
-    "addressLocality": "Petersburg", 
+        "addressLocality": "Petersburg",
 
-    "addressRegion": "FL", 
+        "addressRegion": "FL",
 
-    "addressCountry": "US" 
+        "addressCountry": "US"
 
-  }, 
+      },
 
-  "areaServed": { 
+      "areaServed": {
 
-    "@type": "AdministrativeArea", 
+        "@type": "AdministrativeArea",
 
-    "name": " Petersburg, FL", 
+        "name": " Petersburg, FL",
 
-    "addressCountry": "US" 
+        "addressCountry": "US"
 
-  }, 
+      },
 
-  "hasOfferCatalog": { 
+      "hasOfferCatalog": {
 
-    "@type": "OfferCatalog", 
+        "@type": "OfferCatalog",
 
-    "name": "Tabla Indian Catering Services", 
+        "name": "Tabla Indian Catering Services",
 
-    "itemListElement": [ 
+        "itemListElement": [
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Indian Wedding Catering Services" 
+              "name": "Indian Wedding Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Indian Catering Services" 
+              "name": "Indian Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Private Catering Services" 
+              "name": "Private Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Breakfast Catering Services" 
+              "name": "Breakfast Catering Services"
 
-        } 
+            }
 
-      } 
+          }
 
-    ] 
+        ]
 
-  } 
+      }
 
-},
-    website_schema: { 
+    },
+    website_schema: {
 
-  "@context": "https://schema.org/", 
+      "@context": "https://schema.org/",
 
-  "@type": "WebSite", 
+      "@type": "WebSite",
 
-  "name": "Indian Food Catering in Petersburg, FL", 
+      "name": "Indian Food Catering in Petersburg, FL",
 
-  "url": "https://www.tablacatering.com/locations/indian-catering-petersburg", 
+      "url": "https://www.tablacatering.com/locations/indian-catering-petersburg",
 
-  "potentialAction": { 
+      "potentialAction": {
 
-    "@type": "SearchAction", 
+        "@type": "SearchAction",
 
-    "target": "https://www.tablacatering.com/locations/indian-catering-petersburg{search_term_string}https://www.tablacatering.com/locations/indian-catering-petersburg", 
+        "target": "https://www.tablacatering.com/locations/indian-catering-petersburg{search_term_string}https://www.tablacatering.com/locations/indian-catering-petersburg",
 
-    "query-input": "required name=search_term_string" 
+        "query-input": "required name=search_term_string"
 
-  } 
+      }
 
-},
-    local_schema: { 
+    },
+    local_schema: {
 
-  "@context": "https://schema.org", 
+      "@context": "https://schema.org",
 
-  "@type": "Restaurant", 
+      "@type": "Restaurant",
 
-  "@id": "https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+      "@id": "https://www.tablacatering.com/locations/indian-catering-petersburg ",
 
-  "name": " Indian Catering in Petersburg", 
+      "name": " Indian Catering in Petersburg",
 
-  "url": " https://www.tablacatering.com/locations/indian-catering-petersburg ", 
+      "url": " https://www.tablacatering.com/locations/indian-catering-petersburg ",
 
-  "image": "https://www.tablacatering.com/shared/logo.webp", 
+      "image": "https://www.tablacatering.com/shared/logo.webp",
 
-  "telephone": "+1 407-726-4020", 
+      "telephone": "+1 407-726-4020",
 
-  "servesCuisine": [ 
+      "servesCuisine": [
 
-    "Indian", 
+        "Indian",
 
-    "North Indian", 
+        "North Indian",
 
-    "South Indian", 
+        "South Indian",
 
-    "Gujarati", 
+        "Gujarati",
 
-    "Indian Fusion" 
+        "Indian Fusion"
 
-  ], 
+      ],
 
-  "acceptsReservations": false, 
+      "acceptsReservations": false,
 
-  "priceRange": "$$", 
+      "priceRange": "$$",
 
-  "address": { 
+      "address": {
 
-    "@type": "PostalAddress", 
+        "@type": "PostalAddress",
 
-    "addressLocality": "Petersburg", 
+        "addressLocality": "Petersburg",
 
-    "addressRegion": "FL", 
+        "addressRegion": "FL",
 
-    "addressCountry": "US" 
+        "addressCountry": "US"
 
-  }, 
+      },
 
-  "areaServed": { 
+      "areaServed": {
 
-    "@type": "AdministrativeArea", 
+        "@type": "AdministrativeArea",
 
-    "name": " Petersburg, FL", 
+        "name": " Petersburg, FL",
 
-    "addressCountry": "US" 
+        "addressCountry": "US"
 
-  }, 
+      },
 
-  "hasOfferCatalog": { 
+      "hasOfferCatalog": {
 
-    "@type": "OfferCatalog", 
+        "@type": "OfferCatalog",
 
-    "name": "Tabla Indian Catering Services", 
+        "name": "Tabla Indian Catering Services",
 
-    "itemListElement": [ 
+        "itemListElement": [
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Indian Wedding Catering Services" 
+              "name": "Indian Wedding Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Indian Catering Services" 
+              "name": "Indian Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Private Catering Services" 
+              "name": "Private Catering Services"
 
-        } 
+            }
 
-      }, 
+          },
 
-      { 
+          {
 
-        "@type": "Offer", 
+            "@type": "Offer",
 
-        "itemOffered": { 
+            "itemOffered": {
 
-          "@type": "Service", 
+              "@type": "Service",
 
-          "name": "Breakfast Catering Services" 
+              "name": "Breakfast Catering Services"
 
-        } 
+            }
 
-      } 
+          }
 
-    ] 
+        ]
 
-  } 
+      }
 
-}  
+    }
+  },
+
+  {
+    url: "/locations/indian-catering-boston",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [{
+
+        "@type": "Question",
+
+        "name": "What catering services do you offer in Boston, MA?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We provide full Indian catering for weddings, corporate events, private parties, cultural gatherings, breakfast meetings, and lunch events, including buffet service, packaged meals, and grill menus."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "What is the minimum number of guests required for Tabla catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Our catering services start at a minimum of 30 guests, allowing us to maintain quality, consistency, and proper service standards."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer North Indian catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We offer a complete North Indian menu including curries, biryanis, breads, appetizers, and traditional desserts."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you provide South Indian catering services?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Absolutely. Our South Indian catering includes dishes like dosa, idli, vada, sambar, coconut chutney, and regional rice specialties."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer kebab catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our grill and kebab menu features chicken, lamb, paneer, and vegetable options, ideal for weddings and corporate events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "What is Indian fusion catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Indian fusion catering blends traditional flavors with modern styles, including Indo-Chinese dishes, contemporary appetizers, and creative plating."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer Gujarati catering services?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We provide authentic Gujarati menus featuring sweet, savory, and traditional regional dishes upon request."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer live food stations for Sangeet or wedding events?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Live grill and chaat stations are available for weddings, Sangeet nights, and receptions."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can you cater for Indian regional wedding lunches?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We regularly cater regional wedding lunches and can tailor menus to North Indian, South Indian, Gujarati, or mixed traditions."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can I customize my catering menu?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Of course. All menus are customizable based on guest count, preferences, dietary needs, and event type."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer breakfast and lunch catering in Boston?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We provide dedicated breakfast and lunch catering packages for offices, universities, and community events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you have grill catering services in Boston?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our grill catering menu is one of our most popular offerings for both private and large-scale events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer corporate catering for Boston businesses?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We specialize in corporate catering for meetings, conferences, and office events across Boston."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "How early should I book catering in Boston?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We recommend booking at least 2–3 weeks in advance, especially during peak wedding and holiday seasons."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer private catering for small parties?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We cater for private events starting from 30 guests with fully customized menus and service options."
+
+        }
+
+      }]
+
+    },
+    website_schema: {
+
+      "@context": "https://schema.org/",
+
+      "@type": "WebSite",
+
+      "name": "Indian Catering in Boston, MA",
+
+      "url": "https://www.tablacatering.com/locations/indian-catering-boston",
+
+      "potentialAction": {
+
+        "@type": "SearchAction",
+
+        "target": "https://www.tablacatering.com/locations/indian-catering-boston{search_term_string}https://www.tablacatering.com/locations/indian-catering-boston",
+
+        "query-input": "required name=search_term_string"
+
+      }
+
+    },
+    local_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "Restaurant",
+
+      "@id": "https://www.tablacatering.com/locations/indian-catering-boston",
+
+      "name": "Indian Catering in Boston",
+
+      "url": "https://www.tablacatering.com/locations/indian-catering-boston",
+
+      "image": "https://www.tablacatering.com/shared/logo.webp",
+
+      "telephone": "+1 407-726-4020",
+
+      "servesCuisine": [
+
+        "Indian",
+
+        "North Indian",
+
+        "South Indian",
+
+        "Gujarati",
+
+        "Indian Fusion"
+
+      ],
+
+      "acceptsReservations": false,
+
+      "priceRange": "$$",
+
+      "address": {
+
+        "@type": "PostalAddress",
+
+        "addressLocality": "Boston",
+
+        "addressRegion": "MA",
+
+        "addressCountry": "US"
+
+      },
+
+      "areaServed": {
+
+        "@type": "AdministrativeArea",
+
+        "name": "Boston, MA",
+
+        "addressCountry": "US"
+
+      },
+
+      "hasOfferCatalog": {
+
+        "@type": "OfferCatalog",
+
+        "name": "Tabla Indian Catering Services",
+
+        "itemListElement": [
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Indian Wedding Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Indian Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Private Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Breakfast Catering Services"
+
+            }
+
+          }
+
+        ]
+
+      }
+
+    }
+  },
+
+  {
+    url: "/locations/catering-services-atlanta",
+    faq_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "FAQPage",
+
+      "mainEntity": [{
+
+        "@type": "Question",
+
+        "name": "What catering services do you offer in Atlanta?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We offer full-service Indian catering in Atlanta, including weddings, corporate events, private parties, cultural events, breakfast, lunch, dinner, and grill catering with customizable menus."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "What is the minimum number of guests required for Tabla catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Our minimum catering size is 30 guests. This allows us to maintain quality, consistency, and professional service for every event."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer North Indian catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, we specialize in North Indian catering with favorites like butter chicken, paneer dishes, dal, biryani, naan, and rich curries."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you provide South Indian catering services?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Absolutely. We offer South Indian catering in Atlanta, including idli, dosa, vada, sambhar, coconut chutney, and traditional meals."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer kebab catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our kebab and grill catering includes tandoori chicken, seekh kebabs, paneer tikka, lamb grills, and more."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "What is Indian fusion catering?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Indian fusion catering blends traditional Indian flavors with modern or global influences, like Indo-Chinese dishes and contemporary plating styles."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer Gujarati catering services?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes, we provide Gujarati catering with traditional vegetarian dishes, festive menus, and regional specialties."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer live food stations for Sangeet or wedding events?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We offer live stations for weddings and Sangeet events, including chaat counters, grill stations, dosa stations, and dessert bars"
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can you cater for Indian regional wedding lunches?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We customize menus for North Indian, South Indian, Gujarati, Punjabi, and regional-style wedding lunches and dinners."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Can I customize my catering menu?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Every Tabla catering menu in Atlanta is customizable based on taste, spice level, dietary needs, guest count, and budget."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer breakfast and lunch catering in Atlanta?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We provide Indian breakfast catering and lunch catering for offices, schools, temples, and private events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you have grill catering services in Atlanta?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. Our grill catering service includes live tandoor setups and grilled Indian specialties for outdoor and large-scale events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer corporate catering for Atlanta businesses?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We are trusted corporate caterers in Atlanta, serving meetings, conferences, team lunches, and business events."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "How early should I book catering in Atlanta?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "We recommend booking at least 2–4 weeks in advance. For weddings and large events, earlier is always better."
+
+        }
+
+      }, {
+
+        "@type": "Question",
+
+        "name": "Do you offer private catering for small parties?",
+
+        "acceptedAnswer": {
+
+          "@type": "Answer",
+
+          "text": "Yes. We provide private catering services in Atlanta for birthdays, anniversaries, family gatherings, and cultural events."
+
+        }
+
+      }]
+
+    },
+    website_schema: {
+
+      "@context": "https://schema.org/",
+
+      "@type": "WebSite",
+
+      "name": "Authentic Indian Catering in Atlanta, GA",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-atlanta",
+
+      "potentialAction": {
+
+        "@type": "SearchAction",
+
+        "target": "https://www.tablacatering.com/locations/catering-services-atlanta{search_term_string}https://www.tablacatering.com/locations/catering-services-atlanta",
+
+        "query-input": "required name=search_term_string"
+
+      }
+
+    },
+    local_schema: {
+
+      "@context": "https://schema.org",
+
+      "@type": "Restaurant",
+
+      "@id": "https://www.tablacatering.com/locations/catering-services-atlanta",
+
+      "name": "Indian Catering in Atlanta",
+
+      "url": "https://www.tablacatering.com/locations/catering-services-atlanta",
+
+      "image": "https://www.tablacatering.com/shared/logo.webp",
+
+      "telephone": "+1 407-726-4020",
+
+      "servesCuisine": [
+
+        "Indian",
+
+        "North Indian",
+
+        "South Indian",
+
+        "Gujarati",
+
+        "Indian Fusion"
+
+      ],
+
+      "acceptsReservations": false,
+
+      "priceRange": "$$",
+
+      "address": {
+
+        "@type": "PostalAddress",
+
+        "addressLocality": "Atlanta",
+
+        "addressRegion": "GA",
+
+        "addressCountry": "US"
+
+      },
+
+      "areaServed": {
+
+        "@type": "AdministrativeArea",
+
+        "name": "Atlanta, GA",
+
+        "addressCountry": "US"
+
+      },
+
+      "hasOfferCatalog": {
+
+        "@type": "OfferCatalog",
+
+        "name": "Tabla Indian Catering Services",
+
+        "itemListElement": [
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Indian Wedding Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Indian Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Private Catering Services"
+
+            }
+
+          },
+
+          {
+
+            "@type": "Offer",
+
+            "itemOffered": {
+
+              "@type": "Service",
+
+              "name": "Breakfast Catering Services"
+
+            }
+
+          }
+
+        ]
+
+      }
+
+    }
   },
 
 ];
