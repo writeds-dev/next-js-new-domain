@@ -51,7 +51,6 @@ export async function GET(request: NextRequest) {
   const scheme = request.headers.get("x-forwarded-proto") || "https";
   const baseUrl = `${scheme}://${host}`;
 
-  // Static URLs
   const staticUrls: { path: string; lastmod?: string }[] = [
     { path: "/" },
     { path: "/services/wedding-catering-service" },

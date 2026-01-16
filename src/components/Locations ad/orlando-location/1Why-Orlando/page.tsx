@@ -1,11 +1,9 @@
 "use client";
-import  { useState } from 'react';
+import { useState } from 'react';
 import Form from '@/shared/adForm';
 
 const TablaCatering = () => {
     const [isFormOpen, setIsFormOpen] = useState(false);
-
-    // Function to toggle modal
     const toggleForm = () => setIsFormOpen(!isFormOpen);
 
     const FEATURES = [
@@ -23,12 +21,12 @@ const TablaCatering = () => {
                 {/* Header Section */}
                 <div className="flex flex-col lg:flex-row justify-between items-start gap-8 lg:gap-12 mb-12 sm:mb-16 md:mb-20">
                     <div className="w-full lg:w-1/2">
-                        <p className="text-red-800 font-semibold text-sm sm:text-base md:text-lg mb-3 tracking-wide uppercase">
+                        <p className="text-red-800 font-semibold text-sm sm:text-base md:text-md mb-3 tracking-wide uppercase">
                             Why Orlando Chooses Tabla
                         </p>
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-black leading-tight">
-                        Why Orlando Chooses  <br className="hidden sm:block" />
-                        Tabla for Indian Catering <span className="text-red-800"></span>
+                        <h1 className="text-3xl sm:text-4xl md:text-2xl lg:text-4xl font-bold text-black leading-tight">
+                            Why Orlando Chooses  <br className="hidden sm:block" />
+                            Tabla for Indian Catering <span className="text-red-800"></span>
                         </h1>
                     </div>
                     <div className="w-full lg:w-[45%]">
